@@ -48,8 +48,20 @@
   <h2 id="install">Install PSF Studio</h2>
   <p>Get the installer for your computer from the <a href="https://github.com/theatrus/psf-guard/releases">PSF Guard releases</a>.</p>
   <ul>
-    <li><strong>Apple silicon Mac.</strong> Open the PSF Studio disk image. Drag <strong>PSF Studio</strong> to <strong>Applications</strong> and open it from there. This also lets links from PSF Guard open the app.</li>
-    <li><strong>Windows.</strong> Run the PSF Guard Setup EXE or MSI. Both install Studio. Open <strong>PSF Studio</strong> from the Start menu.</li>
+    <li><strong>Apple silicon Mac.</strong> Open the PSF Studio disk image. Drag <strong>PSF Studio</strong> to <strong>Applications</strong> and open it from there. This also lets links from PSF Guard open the app.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-installer-mac.webp"><span>Install on a Mac</span><img src="assets/step-installer-mac.webp" width="593" height="194" alt="The PSF Studio app in its disk image, beside the Applications shortcut." loading="lazy"></a>
+        </div>
+        <figcaption>Drag the PSF Studio icon onto the Applications shortcut in the disk image.</figcaption>
+      </figure></li>
+    <li><strong>Windows.</strong> Run the PSF Guard Setup EXE or MSI. Both install Studio. Open <strong>PSF Studio</strong> from the Start menu.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-installer-win.webp"><span>Choose the Windows installer</span><img src="assets/step-installer-win.webp" width="611" height="159" alt="The Windows build includes a Setup EXE and an en-US MSI. The filenames pictured come from the 0.15 development build." loading="lazy"></a>
+        </div>
+        <figcaption>Choose either the Setup EXE or the MSI for Windows. These are the two x64 packages from the 0.15 development build.</figcaption>
+      </figure></li>
   </ul>
 
   <p>To try the examples as you read, <a href="#open-files">open your stack files</a> or <a href="#open-guard">open a PSF Guard target</a>.</p>
@@ -97,28 +109,86 @@
 
 
   <h2 id="open-files">Open your stack files</h2>
-  <ol>
-    <li>Gather the linear, stacked FITS or XISF files for one field. For separate red, green and blue stacks, identify each filter in the <code>FILTER</code> header or at the end of the filename, as in <code>M42_R.fits</code>. For a broadband color-camera stack, use the single file with all three color planes.</li>
-    <li>If a picture is already open, click <strong>Open</strong> in the top bar. On the start page, under <strong>New picture from stack files</strong>, click <strong>Choose stack files…</strong>.</li>
-    <li>Select the files together and open them. Studio registers the channels to the first stack, prepares the inputs, and shows the picture. A three-plane broadband stack supplies red, green and blue from the same file. Keep your original stack files in place so Studio can read them again when tools need to run.</li>
+  <ol class="illustrated-steps">
+    <li>Gather the linear, stacked FITS or XISF files for one field. For separate red, green and blue stacks, identify each filter in the <code>FILTER</code> header or at the end of the filename, as in <code>M42_R.fits</code>. For a broadband color-camera stack, use the single file with all three color planes.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-file-names.webp"><span>Match the target and filters</span><img src="assets/step-file-names.webp" width="329" height="235" alt="Four FITS filenames ending in B, G, L and R identify the channels of the same Iris field." loading="lazy"></a>
+        </div>
+        <figcaption>The suffix identifies the filter. These four files all cover the same Iris field.</figcaption>
+      </figure></li>
+    <li>If a picture is already open, click <strong>Open</strong> in the top bar. On the start page, under <strong>New picture from stack files</strong>, click <strong>Choose stack files…</strong>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-choose-files.webp"><span>Open local stacks</span><img src="assets/step-choose-files.webp" width="671" height="179" alt="Choose stack files under New picture from stack files." loading="lazy"></a>
+        </div>
+        <figcaption>On the start page, choose the button under New picture from stack files.</figcaption>
+      </figure></li>
+    <li>Select the files together and open them. Studio registers the channels to the first stack, prepares the inputs, and shows the picture. A three-plane broadband stack supplies red, green and blue from the same file. Keep your original stack files in place so Studio can read them again when tools need to run.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-files-selected.webp"><span>Select the channels</span><img src="assets/step-files-selected.webp" width="985" height="230" alt="Four Iris FITS files selected together in Studio’s file chooser." loading="lazy"></a>
+          <a href="assets/step-files-open.webp"><span>Open the selected files</span><img src="assets/step-files-open.webp" width="384" height="120" alt="The Open button enabled after selecting the four channel files." loading="lazy"></a>
+        </div>
+        <figcaption>Select the four files together. Open becomes available with the selection in place.</figcaption>
+      </figure></li>
   </ol>
   <p>If Studio cannot identify a mono channel, give the file a filter suffix or set its <code>FILTER</code> header, then choose the files again. If two files identify the same channel, choose one stack for that filter.</p>
 
   <h2 id="open-guard">Start from a PSF Guard project</h2>
   <p>If your channel stacks are already in PSF Guard, you can open the target directly.</p>
-  <ol>
-    <li>Open the project’s <strong>Stacks</strong> page in PSF Guard. Under <strong>Combine channel stacks</strong>, click <strong>Open <em>target name</em> in PSF Studio</strong>. The link appears for a target with completed channel stacks.</li>
-    <li>The first time you open a link from this server, check the address in Studio and click <strong>Add and open</strong>. If Studio opens a connection page in your browser, sign in if prompted. Compare the code with the one in Studio and click <strong>Allow</strong> when the codes match.</li>
-    <li>Studio opens the target’s latest Studio document, or starts a picture from the channel stacks. With permission to save to the project, Studio also saves your edits there. A read-only account keeps edits on this computer.</li>
+  <ol class="illustrated-steps">
+    <li>Open the project’s <strong>Stacks</strong> page in PSF Guard. Under <strong>Combine channel stacks</strong>, click <strong>Open <em>target name</em> in PSF Studio</strong>. The link appears for a target with completed channel stacks.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-guard-link.webp"><span>Open the target in Studio</span><img src="assets/step-guard-link.webp" width="687" height="120" alt="Combine channel stacks in PSF Guard with the Open M31 in PSF Studio link outlined." loading="lazy"></a>
+        </div>
+        <figcaption>In this PSF Guard example, M31 has completed channel stacks. The link under Combine channel stacks opens that target in Studio.</figcaption>
+      </figure></li>
+    <li>The first time you open a link from this server, check the address in Studio and click <strong>Add and open</strong>. If Studio opens a connection page in your browser, sign in if prompted. Compare the code with the one in Studio and click <strong>Allow</strong> when the codes match.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-add-server.webp"><span>Confirm the server address</span><img src="assets/step-add-server.webp" width="948" height="419" alt="Studio’s first-time connection dialog with the server address and Add and open marked." loading="lazy"></a>
+        </div>
+        <figcaption>Check that the address is the server you chose in PSF Guard. Click Add and open to continue. Your server address will differ from this local example.</figcaption>
+      </figure></li>
+    <li>Studio opens the target’s latest Studio document, or starts a picture from the channel stacks. With permission to save to the project, Studio also saves your edits there. A read-only account keeps edits on this computer.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-server-picture.webp"><span>Identify the open server picture</span><img src="assets/step-server-picture.webp" width="599" height="81" alt="Gulf of Mexico document open in Studio with the cloud mark beside its title." loading="lazy"></a>
+        </div>
+        <figcaption>Read the document title when the picture opens. The save mark beside it gives access to the server document’s save options.</figcaption>
+      </figure></li>
   </ol>
 
   <p>To try an edit in a separate version of a saved server picture, click the cloud icon beside the picture name and choose <strong>Save as a variant</strong>. Studio opens a new document on the same target for your edits.</p>
 
   <h2 id="inspect">Compare a channel with the picture</h2>
-  <ol>
-    <li>In the top bar choose <strong>Selected row and final picture</strong>, or press <kbd>D</kbd>. Hover over an icon to see its name.</li>
-    <li>In the left pane, expand an input under <strong>Inputs</strong> and select its bottom row, <strong>Stack</strong>. The left canvas shows that channel before its processing steps. The right canvas shows the finished color picture. A view stretch makes the linear channel visible on screen. <a href="stretches.html#placement">Compare the preview stretch with a saved stretch</a>.</li>
-    <li>Select a <strong>Stretch</strong> row above <strong>Stack</strong> to see how the channel looks at that step. Click <strong>100%</strong> to examine a star at one image pixel per screen pixel. Click <strong>Fit</strong> to return to the whole field.</li>
+  <ol class="illustrated-steps">
+    <li>In the top bar choose <strong>Selected row and final picture</strong>, or press <kbd>D</kbd>. Hover over an icon to see its name.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-d-layout.webp"><span>Choose the comparison layout</span><img src="assets/step-d-layout.webp" width="369" height="89" alt="Selected row and final picture selected in the canvas layout controls." loading="lazy"></a>
+          <a href="assets/step-stretch-panes.webp"><span>Check the two panes</span><img src="assets/step-stretch-panes.webp" width="1150" height="391" alt="Processed luminance at left, final color at right, with the Iris reflection core marked in the selected input." loading="lazy"></a>
+        </div>
+        <figcaption>Choose the marked two-pane layout, or press D. Selecting a different input changes the left pane while the final picture stays at right.</figcaption>
+      </figure></li>
+    <li>In the left pane, expand an input under <strong>Inputs</strong> and select its bottom row, <strong>Stack</strong>. The left canvas shows that channel before its processing steps. The right canvas shows the finished color picture. A view stretch makes the linear channel visible on screen. <a href="stretches.html#placement">Compare the preview stretch with a saved stretch</a>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-stack-row.webp"><span>Select the original stack</span><img src="assets/step-stack-row.webp" width="581" height="684" alt="Stack at the bottom of the expanded red input, below sharpening and the other input steps." loading="lazy"></a>
+          <a href="assets/step-stack-panes.webp"><span>Compare stack and picture</span><img src="assets/step-stack-panes.webp" width="1150" height="394" alt="The linear red stack with a view stretch at left and the same dust and bright core in the finished image at right." loading="lazy"></a>
+        </div>
+        <figcaption>Click Stack at the bottom of the expanded input. The view stretch makes the source visible. The finished picture at right uses the processed inputs.</figcaption>
+      </figure></li>
+    <li>Select a <strong>Stretch</strong> row above <strong>Stack</strong> to see how the channel looks at that step. Click <strong>100%</strong> to examine a star at one image pixel per screen pixel. Click <strong>Fit</strong> to return to the whole field.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-stretch-row.webp"><span>Find Stretch above the tools</span><img src="assets/step-stretch-row.webp" width="581" height="401" alt="The selected Stretch row near the top of the red input steps." loading="lazy"></a>
+          <a href="assets/step-fit.webp"><span>Choose the viewing scale</span><img src="assets/step-fit.webp" width="235" height="82" alt="Fit near the 1:1 control for 100% zoom." loading="lazy"></a>
+        </div>
+        <figcaption>Select the saved Stretch on the input. Use 1:1 for the pixel check and Fit to see the full picture again.</figcaption>
+      </figure></li>
   </ol>
   <figure>
     <a href="assets/studio-picture.webp"><img src="assets/studio-picture.webp" alt="Final picture selected in a real narrowband edit, with the layer tree on the left and histogram on the right." width="2200" height="1317" loading="lazy"></a>
@@ -127,27 +197,98 @@
   <p>With both narrowband and RGB stacks, open <strong>Picture setup</strong> at the foot of the tree to see how the picture is composed. The <strong>Narrowband with RGB stars</strong> recipe uses narrowband inputs for the nebula and the stars separated from the RGB inputs for star color. If the stars part is empty, check the star removal tool on the RGB inputs. Click <strong>Show the canvas</strong> to return.</p>
 
   <h2 id="edit">Brighten the picture and compare the edit</h2>
-  <ol>
-    <li>Select <strong>Final picture</strong> at the top of the tree. In the <strong>Add</strong> row just above the layers, click <strong>Adjustment</strong> and choose <strong>Tone and color</strong>. Studio adds the adjustment above every layer and selects it.</li>
-    <li>In the right pane, click the number beside <strong>Exposure</strong>, type <code>0.25</code>, and press Enter. The adjustment brightens the picture by a quarter stop. Watch a patch of faint nebulosity and a bright star core as the canvas updates.</li>
-    <li>Press <kbd>Y</kbd> for <strong>Before, selected row and final picture</strong>. Compare the image before the adjustment at left with its result in the middle and the final picture at right. Click <strong>Clipping</strong> in the top bar to mark pixels clipped to white in red and pixels clipped to black in blue. Click it again to return to color.</li>
-    <li>Click <strong>Undo</strong> to restore the previous exposure. Click <strong>Redo</strong> to keep the brighter result, or leave the edit undone if the stars look better at the original exposure.</li>
+  <ol class="illustrated-steps">
+    <li>Select <strong>Final picture</strong> at the top of the tree. In the <strong>Add</strong> row just above the layers, click <strong>Adjustment</strong> and choose <strong>Tone and color</strong>. Studio adds the adjustment above every layer and selects it.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-adjustment.webp"><span>Add Tone and color</span><img src="assets/step-adjustment.webp" width="575" height="566" alt="The Adjustment menu open, with Tone and color marked." loading="lazy"></a>
+        </div>
+        <figcaption>With Final picture selected, open Adjustment and choose the marked Tone and color entry.</figcaption>
+      </figure></li>
+    <li>In the right pane, click the number beside <strong>Exposure</strong>, type <code>0.25</code>, and press Enter. The adjustment brightens the picture by a quarter stop. Watch a patch of faint nebulosity and a bright star core as the canvas updates.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-quarter.webp"><span>Brighten the picture by a quarter stop</span><img src="assets/step-quarter.webp" width="626" height="333" alt="The selected Tone and color adjustment shows Exposure at +0.25 stop." loading="lazy"></a>
+        </div>
+        <figcaption>Set Exposure to +0.25. This adjustment sits above the composition, so it brightens both the nebula and the stars.</figcaption>
+      </figure></li>
+    <li>Press <kbd>Y</kbd> for <strong>Before, selected row and final picture</strong>. Compare the image before the adjustment at left with its result in the middle and the final picture at right. Click <strong>Clipping</strong> in the top bar to mark pixels clipped to white in red and pixels clipped to black in blue. Click it again to return to color.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-y-example.webp"><span>Compare before, selected and final</span><img src="assets/step-y-example.webp" width="1150" height="269" alt="Three registered views at +0.25 stop, with the Iris core outlined in the middle pane." loading="lazy"></a>
+          <a href="assets/step-clipped.webp"><span>Inspect a clipping mark</span><img src="assets/step-clipped.webp" width="556" height="370" alt="Blue clipping overlay at the marked dark pixels in Iris. Most nearby dust remains gray." loading="lazy"></a>
+        </div>
+        <figcaption>Compare the core at the same position in all three panes. Switch on Clipping to see which pixels reach a display limit.</figcaption>
+      </figure></li>
+    <li>Click <strong>Undo</strong> to restore the previous exposure. Click <strong>Redo</strong> to keep the brighter result, or leave the edit undone if the stars look better at the original exposure.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-undo.webp"><span>Undo the change</span><img src="assets/step-undo.webp" width="203" height="89" alt="Undo enabled after changing Exposure." loading="lazy"></a>
+          <a href="assets/step-redo.webp"><span>Redo it</span><img src="assets/step-redo.webp" width="203" height="89" alt="Redo enabled after undoing the exposure change." loading="lazy"></a>
+        </div>
+        <figcaption>After changing Exposure, use the left arrow to undo it. The right arrow becomes available to restore the edit.</figcaption>
+      </figure></li>
   </ol>
 
   <h2 id="export">Export the finished image</h2>
-  <ol>
-    <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration. Choose <strong>Whole</strong> if you want to keep the entire frame.</li>
-    <li>Under <strong>Format</strong>, choose <strong>TIFF</strong>, then <strong>16-bit</strong> for an SDR image you can edit in another program. If you are working on a server picture, <strong>Also save to the project</strong> uploads a copy when enabled. Turn it off for a local export only.</li>
-    <li>Click <strong>Export…</strong>, choose a folder and filename, and save. Studio renders the selected crop at full resolution. Zooming the canvas has no effect on the file dimensions.</li>
-    <li>Read the export status. If it lists an omitted tool, click the warning triangle in the top bar to check the reason. Resolve the missing requirement, click <strong>Run tools</strong> and export again to include its result.</li>
+  <ol class="illustrated-steps">
+    <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration. Choose <strong>Whole</strong> if you want to keep the entire frame.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-export-crop.webp"><span>Check the output frame</span><img src="assets/step-export-crop.webp" width="622" height="135" alt="Crop choices Auto, Whole and Drawn above the dimensions used for export." loading="lazy"></a>
+        </div>
+        <figcaption>The Crop row offers Auto, Whole and Drawn. The dimensions below it are the dimensions Studio will export. This saved Gulf picture uses Drawn.</figcaption>
+      </figure></li>
+    <li>Under <strong>Format</strong>, choose <strong>TIFF</strong>, then <strong>16-bit</strong> for an SDR image you can edit in another program. If you are working on a server picture, <strong>Also save to the project</strong> uploads a copy when enabled. Turn it off for a local export only.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-tiff.webp"><span>Choose format and depth</span><img src="assets/step-tiff.webp" width="622" height="286" alt="TIFF format and 16-bit depth selected in Final picture." loading="lazy"></a>
+        </div>
+        <figcaption>Choose TIFF and 16-bit. For a server picture, the project option beneath the format controls determines whether to upload a copy.</figcaption>
+      </figure></li>
+    <li>Click <strong>Export…</strong>, choose a folder and filename, and save. Studio renders the selected crop at full resolution. Zooming the canvas has no effect on the file dimensions.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-file-save.webp"><span>Save the full-resolution image</span><img src="assets/step-file-save.webp" width="696" height="342" alt="The macOS Save dialog with the output filename entered and the Save button marked." loading="lazy"></a>
+        </div>
+        <figcaption>Enter a filename, choose the destination and click the marked Save button.</figcaption>
+      </figure></li>
+    <li>Read the export status. If it lists an omitted tool, click the warning triangle in the top bar to check the reason. Resolve the missing requirement, click <strong>Run tools</strong> and export again to include its result.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-export-status.webp"><span>Read the result</span><img src="assets/step-export-status.webp" width="600" height="254" alt="The actual completed export status reads Exported Gulf of Mexico.tif." loading="lazy"></a>
+          <a href="assets/step-problems.webp"><span>Check the problem list</span><img src="assets/step-problems.webp" width="784" height="402" alt="The Problems popover reports None for this completed picture." loading="lazy"></a>
+        </div>
+        <figcaption>The status in this example confirms a completed TIFF. If Studio reports an omitted tool, open Problems and inspect the affected step.</figcaption>
+      </figure></li>
   </ol>
 
   <h2 id="resume">Return to the edit or move it to another computer</h2>
   <p>Studio opens your last picture when you start it again. To resume another edit, click <strong>Open</strong> and choose it under <strong>Recent pictures</strong>.</p>
-  <ol>
-    <li>To carry an editable copy to another computer, select <strong>Final picture</strong> and click <strong>Export workspace…</strong>. Choose a destination with space for the channel stacks and any image files used by layers.</li>
-    <li>Copy the resulting <code>.psfstudio</code> file to the other computer. In Studio, click <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio checks the files and prepares a new local picture with the edits and history. A workspace from a server picture keeps its project link.</li>
-    <li>If a tool is missing on the new computer, Studio leaves its step available to run later. Open <strong>Problems</strong> to see what the tool needs. You can install Seiza models and ONNX Runtime under <strong>Settings</strong>. After the required tool is available, click <strong>Run tools</strong>.</li>
+  <ol class="illustrated-steps">
+    <li>To carry an editable copy to another computer, select <strong>Final picture</strong> and click <strong>Export workspace…</strong>. Choose a destination with space for the channel stacks and any image files used by layers.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-export-workspace.webp"><span>Create an editable workspace</span><img src="assets/step-export-workspace.webp" width="628" height="144" alt="Export workspace in the Workspace section of Final picture." loading="lazy"></a>
+        </div>
+        <figcaption>Under Workspace, select Export workspace to save an editable copy with its source files.</figcaption>
+      </figure></li>
+    <li>Copy the resulting <code>.psfstudio</code> file to the other computer. In Studio, click <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio checks the files and prepares a new local picture with the edits and history. A workspace from a server picture keeps its project link.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-import-workspace.webp"><span>Open the portable file</span><img src="assets/step-import-workspace.webp" width="801" height="133" alt="Import workspace on the Studio start page." loading="lazy"></a>
+        </div>
+        <figcaption>On the destination computer, click Import workspace on the start page, then choose the .psfstudio file you copied.</figcaption>
+      </figure></li>
+    <li>If a tool is missing on the new computer, Studio leaves its step available to run later. Open <strong>Problems</strong> to see what the tool needs. You can install Seiza models and ONNX Runtime under <strong>Settings</strong>. After the required tool is available, click <strong>Run tools</strong>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-models.webp"><span>Check the model</span><img src="assets/step-models.webp" width="1150" height="103" alt="Seiza noise model in Settings, with its installed status at the right." loading="lazy"></a>
+          <a href="assets/step-runtime.webp"><span>Check the runtime</span><img src="assets/step-runtime.webp" width="1150" height="100" alt="ONNX Runtime below the Seiza models in Settings." loading="lazy"></a>
+          <a href="assets/step-run-tools.webp"><span>Run the affected tool</span><img src="assets/step-run-tools.webp" width="619" height="185" alt="Run tools in the Star removal inspector." loading="lazy"></a>
+        </div>
+        <figcaption>Find the required model or runtime in Settings. After installation, return to its processing step and click Run tools.</figcaption>
+      </figure></li>
   </ol>
 <nav class="next" aria-label="Other chapters"><a href="walkthroughs.html">Broadband and narrowband walkthroughs</a><a href="workspace.html">Workspace reference</a><a href="processing.html">Processing reference</a></nav>
 </article>

@@ -171,18 +171,15 @@ input.view-after:checked ~ .pair-views .view-after { display: block; }
 input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 
 .reader .study-map { display: grid; grid-template-columns: minmax(9rem, 36%) 1fr; gap: 1rem; align-items: center; }
-.reader .study-map img, .reader .study-controls img, .reader .model-pair img { display: block; width: 100%; height: auto; }
+.reader .study-map img, .reader .model-pair img { display: block; width: 100%; height: auto; }
 .reader .study-map figcaption { margin: 0; }
-.study-controls, .study-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; align-items: start; }
-.study-controls:has(figure:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.reader .study-controls figure, .reader .study-links figure { margin: 0; }
-.reader .study-controls img { max-width: 24rem; }
+.study-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; align-items: start; }
+.reader .study-links figure { margin: 0; }
 .reader .study-proof img, .reader .study-color img { max-width: 100%; height: auto; }
 .reader .study-title { font-size: 1.55rem; }
 .reader .model-pair { max-width: 39rem; margin: .85rem 0 1.4rem; }
 @media (max-width: 42rem) {
-  .study-controls, .study-controls:has(figure:nth-child(3)), .study-links { grid-template-columns: 1fr; }
-  .reader .study-controls figure { max-width: 23rem; }
+  .study-links { grid-template-columns: 1fr; }
   .reader .study-map { grid-template-columns: 1fr; gap: .4rem; }
 }
 
@@ -196,3 +193,16 @@ input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 .familiar-tools figure { margin: auto 0 .55rem; padding-top: 1rem; width: 100%; }
 .familiar-tools img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: var(--inset); border: 1px solid var(--line); border-radius: .45rem; }
 @media (max-width: 48rem) { .familiar-tools { grid-template-columns: minmax(0, 1fr); } }
+
+.reader .illustrated-steps { padding-inline-start: 1.7rem; }
+.illustrated-steps > li::marker { color: var(--accent); font-weight: 650; }
+.reader .step-shot { margin: .8rem 0 1.6rem; }
+.step-views { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; align-items: start; gap: .85rem; }
+.step-views a { display: block; width: fit-content; max-width: 100%; text-decoration: none; }
+.step-views span { display: block; margin-bottom: .3rem; color: var(--ink); font-size: .85rem; font-weight: 650; }
+.step-views a:hover span, .step-views a:focus-visible span { text-decoration: underline; }
+.reader .step-views img { display: block; width: auto; max-width: 100%; height: auto; max-height: 20rem; border-radius: .25rem; }
+.reader .step-shot figcaption { margin-top: .55rem; }
+@media (max-width: 42rem) {
+  .step-views { grid-auto-flow: row; }
+}

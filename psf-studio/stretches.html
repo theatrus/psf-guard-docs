@@ -77,12 +77,46 @@
 
   <h2 id="first-stretch">Set the sky, the faint detail and the bright core</h2>
   <figure class="study-color"><a href="assets/iris-stretch-landmarks.webp"><img src="assets/iris-stretch-landmarks.webp" width="951" height="637" alt="The finished Iris field with quiet sky to the right, a faint brown dust lane at left and the bright reflection core marked in blue." loading="lazy"></a><figcaption>The three marks show what to watch in Iris. Sample the quiet sky between stars, trace the faint brown lane and check whether structure remains visible inside the blue core.</figcaption></figure>
-  <ol>
-    <li>Select the input’s first <strong>Stretch</strong> and press <kbd>D</kbd>. Compare the selected channel at left with <strong>Final picture</strong> at right. Use the three marked regions on Iris. On another target, choose a quiet sky patch, faint nebula and a bright area with visible structure. Keep those landmarks in view as you change one control at a time.</li>
-    <li>Start with <strong>Layered, HDR</strong>, Studio’s default first input stretch. Move <strong>Background</strong> a little and watch the sky patch. Raising it can reveal a faint lane. Stop when the lane is easy to follow and the sky still looks distinct from the dust. Check at <strong>100%</strong> if mottling becomes visible.</li>
-    <li>Examine the darkest part of the lane. Moving the black point toward the sky gives a darker background, but nearby dust can turn black with it. Turn on <strong>Clipping</strong> to locate those pixels. If a blue patch spreads across the lane, ease back the black point or the <strong>Sky floor</strong>. A quiet sky can still contain visible changes in brightness.</li>
-    <li>Check two adjacent bright folds around the core and the centers of several stars. If the folds merge into one bright patch, adjust <strong>Core compression</strong>. Compare the folds again and watch the star cores for clipping. A core already saturated throughout the original stack has no recorded light difference for a stretch to reveal.</li>
-    <li>Select <strong>Final picture</strong> and inspect the histogram. The horizontal position represents brightness and the height shows how often that level occurs. A concentration at the left is common in a field dominated by sky. Locate clipped pixels on the image before deciding whether to change the stretch. A single bright star and a broad clipped nebula core call for different choices.</li>
+  <ol class="illustrated-steps">
+    <li>Select the input’s first <strong>Stretch</strong> and press <kbd>D</kbd>. Compare the selected channel at left with <strong>Final picture</strong> at right. Use the three marked regions on Iris. On another target, choose a quiet sky patch, faint nebula and a bright area with visible structure. Keep those landmarks in view as you change one control at a time.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-stretch-panes.webp"><span>L beside the final picture</span><img src="assets/step-stretch-panes.webp" width="1150" height="391" alt="Processed luminance at left, final color at right, with the Iris reflection core marked in the selected input." loading="lazy"></a>
+          <a href="assets/iris-stretch-landmarks.webp"><span>Choose three landmarks</span><img src="assets/iris-stretch-landmarks.webp" width="951" height="637" alt="Three labeled marks identify quiet sky, faint dust and the bright Iris core." loading="lazy"></a>
+        </div>
+        <figcaption>The two panes show the same field. Use the marked sky, dust lane and core to judge what changes at each brightness.</figcaption>
+      </figure></li>
+    <li>Start with <strong>Layered, HDR</strong>, Studio’s default first input stretch. Move <strong>Background</strong> a little and watch the sky patch. Raising it can reveal a faint lane. Stop when the lane is easy to follow and the sky still looks distinct from the dust. Check at <strong>100%</strong> if mottling becomes visible.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-background.webp"><span>Set Background</span><img src="assets/step-background.webp" width="626" height="293" alt="Layered, HDR with the Background control marked." loading="lazy"></a>
+          <a href="assets/iris-stretch-landmarks.webp"><span>Compare faint dust with sky</span><img src="assets/iris-stretch-landmarks.webp" width="951" height="637" alt="Three labeled marks identify quiet sky, faint dust and the bright Iris core." loading="lazy"></a>
+        </div>
+        <figcaption>Move Background while looking at the faint dust. Compare its edge with the marked sky between stars.</figcaption>
+      </figure></li>
+    <li>Examine the darkest part of the lane. Moving the black point toward the sky gives a darker background, but nearby dust can turn black with it. Turn on <strong>Clipping</strong> to locate those pixels. If a blue patch spreads across the lane, ease back the black point or the <strong>Sky floor</strong>. A quiet sky can still contain visible changes in brightness.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-clipped.webp"><span>Inspect the clipped pixels</span><img src="assets/step-clipped.webp" width="556" height="370" alt="Blue clipping overlay at the marked dark pixels in Iris. Most nearby dust remains gray." loading="lazy"></a>
+        </div>
+        <figcaption>With Clipping on, the small blue area inside the box marks pixels clipped to black. Check whether it spreads into the neighboring dust as you lower the sky.</figcaption>
+      </figure></li>
+    <li>Check two adjacent bright folds around the core and the centers of several stars. If the folds merge into one bright patch, adjust <strong>Core compression</strong>. Compare the folds again and watch the star cores for clipping. A core already saturated throughout the original stack has no recorded light difference for a stretch to reveal.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-core.webp"><span>Adjust the core</span><img src="assets/step-core.webp" width="626" height="326" alt="Core compression marked above Core from, σ and Core size, px." loading="lazy"></a>
+          <a href="assets/study-iris-color-marks.webp"><span>Compare B and C</span><img src="assets/study-iris-color-marks.webp" width="1200" height="720" alt="Marks A, B and C locate the outer dust, bright fold and dark notch in Iris." loading="lazy"></a>
+        </div>
+        <figcaption>Adjust Core compression and watch B against C. The two marks sit on opposite sides of the bright fold and its notch.</figcaption>
+      </figure></li>
+    <li>Select <strong>Final picture</strong> and inspect the histogram. The horizontal position represents brightness and the height shows how often that level occurs. A concentration at the left is common in a field dominated by sky. Locate clipped pixels on the image before deciding whether to change the stretch. A single bright star and a broad clipped nebula core call for different choices.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-histogram.webp"><span>Read the final histogram</span><img src="assets/step-histogram.webp" width="626" height="363" alt="The final Iris histogram peaks at the left. Its clipping readout is marked beneath the chart." loading="lazy"></a>
+          <a href="assets/step-clipped.webp"><span>Locate the clipped area</span><img src="assets/step-clipped.webp" width="556" height="370" alt="Blue clipping overlay at the marked dark pixels in Iris. Most nearby dust remains gray." loading="lazy"></a>
+        </div>
+        <figcaption>The high peak at the left comes from dark pixels. Read the clipping figures below the plot, then locate the affected pixels on the canvas.</figcaption>
+      </figure></li>
   </ol>
 
   <h2 id="models">Choose a stretch model</h2>
@@ -123,21 +157,70 @@
 <figure class="view-stars"><a href="assets/stretch-iris-ghs-dust.webp"><img src="assets/stretch-iris-ghs-dust.webp" width="1280" height="796" alt="Iris after Midtones and a GHS pass sampled on A, with all three landmarks marked." loading="lazy"></a><figcaption><strong>Midtones + dust pass.</strong> Outer dust at A brightens. The fold and notch are closer in brightness.</figcaption></figure>
 <figure class="view-after"><a href="assets/stretch-iris-ghs-folds.webp"><img src="assets/stretch-iris-ghs-folds.webp" width="1280" height="796" alt="Iris after both GHS passes with B and C marked on opposite sides of the notch." loading="lazy"></a><figcaption><strong>Midtones + both GHS passes.</strong> The dark notch separates from the fold above it. The dust at A is darker again.</figcaption></figure></div></fieldset>
   <h3>Pick the dust, then pick the bright fold</h3>
-  <ol>
-    <li>Select the first <strong>Stretch</strong> row on L. Click <strong>Add stretch</strong> at the bottom of the controls. The next row starts as <strong>Generalized hyperbolic</strong>. Press <kbd>Y</kbd> to see the input to the selected row, its result and the final picture.</li>
-    <li>Click the eyedropper beside <strong>Symmetry point</strong>, then click A. Studio averages a 5 × 5 pixel patch before this step. The dust reads 0.2841 here. Set <strong>Local intensity</strong> to 4, <strong>Protect below</strong> to 0.055 and <strong>Protect above</strong> to 0.72. Raise <strong>Stretch factor</strong> to 0.88. Switch between the first two images and watch A. GHS increases contrast around that brightness wherever it occurs.</li>
-    <li>With the dust pass selected, click <strong>Add stretch</strong> again. Click the new <strong>Symmetry point</strong> eyedropper and sample B. The first GHS pass has already brightened this fold, so this pick reads 0.8482. Set <strong>Local intensity</strong> to 3, <strong>Protect below</strong> to 0.23, <strong>Protect above</strong> to 0.96 and <strong>Stretch factor</strong> to 0.60. Both passes use black 0, white 1 and Sky floor zero.</li>
+  <ol class="illustrated-steps">
+    <li>Select the first <strong>Stretch</strong> row on L. Click <strong>Add stretch</strong> at the bottom of the controls. The next row starts as <strong>Generalized hyperbolic</strong>. Press <kbd>Y</kbd> to see the input to the selected row, its result and the final picture.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-iris-controls-first.webp"><span>Keep the first curve</span><img src="assets/study-iris-controls-first.webp" width="620" height="567" alt="Annotated Studio controls for the starting curve on Iris L." loading="lazy"></a>
+          <a href="assets/stretch-iris-ghs-base.webp"><span>Before the dust pass</span><img src="assets/stretch-iris-ghs-base.webp" width="1280" height="796" alt="Iris luminance after Midtones, with A, B and C marked." loading="lazy"></a>
+        </div>
+        <figcaption>Click the outlined Add stretch button on the Midtones row. The image beside it shows the light entering the new GHS pass.</figcaption>
+      </figure></li>
+    <li>Click the eyedropper beside <strong>Symmetry point</strong>, then click A. Studio averages a 5 × 5 pixel patch before this step. The dust reads 0.2841 here. Set <strong>Local intensity</strong> to 4, <strong>Protect below</strong> to 0.055 and <strong>Protect above</strong> to 0.72. Raise <strong>Stretch factor</strong> to 0.88. Switch between the first two images and watch A. GHS increases contrast around that brightness wherever it occurs.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-iris-controls-ghs.webp"><span>Set the dust pass</span><img src="assets/study-iris-controls-ghs.webp" width="620" height="756" alt="Annotated Studio controls for the first GHS pass on Iris L." loading="lazy"></a>
+          <a href="assets/stretch-iris-ghs-dust.webp"><span>After the dust pass</span><img src="assets/stretch-iris-ghs-dust.webp" width="1280" height="796" alt="Iris luminance after the dust pass, with A, B and C marked." loading="lazy"></a>
+        </div>
+        <figcaption>Click the circled symmetry-point eyedropper, then A on the outer dust. Compare the notch at C after setting the factor.</figcaption>
+      </figure></li>
+    <li>With the dust pass selected, click <strong>Add stretch</strong> again. Click the new <strong>Symmetry point</strong> eyedropper and sample B. The first GHS pass has already brightened this fold, so this pick reads 0.8482. Set <strong>Local intensity</strong> to 3, <strong>Protect below</strong> to 0.23, <strong>Protect above</strong> to 0.96 and <strong>Stretch factor</strong> to 0.60. Both passes use black 0, white 1 and Sky floor zero.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-iris-controls-folds.webp"><span>Set the fold pass</span><img src="assets/study-iris-controls-folds.webp" width="620" height="756" alt="Annotated Studio controls for the second GHS pass on Iris L." loading="lazy"></a>
+          <a href="assets/stretch-iris-ghs-folds.webp"><span>After both GHS passes</span><img src="assets/stretch-iris-ghs-folds.webp" width="1280" height="796" alt="Iris luminance after the bright-fold pass, with A, B and C marked." loading="lazy"></a>
+        </div>
+        <figcaption>On the new GHS row, pick the bright fold at B. After the pass, look for separation between B and C along the same edge.</figcaption>
+      </figure></li>
   </ol>
-  <div class="study-controls"><figure class=""><a href="assets/study-iris-controls-first.webp"><img src="assets/study-iris-controls-first.webp" width="620" height="567" alt="Midtones inspector with Add stretch outlined." loading="lazy"></a><figcaption><strong>Start here.</strong> Click <strong>Add stretch</strong> on the Midtones row.</figcaption></figure><figure class=""><a href="assets/study-iris-controls-ghs.webp"><img src="assets/study-iris-controls-ghs.webp" width="620" height="756" alt="Native dust-pass inspector with the symmetry-point eyedropper circled in gold." loading="lazy"></a><figcaption><strong>Dust pass.</strong> Use the gold-circled eyedropper on A. Click <strong>Add stretch</strong> for the next pass.</figcaption></figure><figure class=""><a href="assets/study-iris-controls-folds.webp"><img src="assets/study-iris-controls-folds.webp" width="620" height="756" alt="Native fold-pass inspector with the symmetry-point eyedropper circled in blue." loading="lazy"></a><figcaption><strong>Fold pass.</strong> Use the blue-circled eyedropper on B. These settings affect the output of both earlier rows.</figcaption></figure></div>
   <p>After the dust pass the median light levels at B and C were 0.85 and 0.57. After the fold pass they were 0.76 and 0.39. The dark side fell farther, making the boundary easier to see. Switch back to the dust pass if you prefer the brighter outer field at A. If an earlier edit changes, pick the feature again on the later row. For the curve equations, see <a href="https://www.ghsastro.co.uk/doc/tools/GeneralizedHyperbolicStretch/GeneralizedHyperbolicStretch.html">the GHS reference</a>.</p>
 
   <h2 id="mix-stretches">Mix stretches across the nebula and star layers</h2>
   <p>Use a second input stretch when one channel needs work wherever it appears. Use <strong>Output stretch</strong> on a group when the channels already give you the color you want. An adjustment above the stars brightens them too. In Studio the rows run from the bottom up, so both the position of the adjustment and its <strong>Applies to</strong> setting matter.</p>
-  <ol>
-    <li><strong>Shape the nebula.</strong> On a variant of Iris with separated stars, hide <strong>RGB stars</strong>. Keep <strong>Layered, HDR</strong> on L if you want its broad core compression. Add a GHS input pass on L if the dust needs more separation throughout the luminance layer. If the sky level is your main reference on another target, try <strong>Median anchor</strong> first, then pick the filament for the GHS pass after it.</li>
-    <li><strong>Keep the color you mixed.</strong> If the LRGB mix is already balanced and the whole nebula needs more contrast, select <strong>Color</strong>. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>. Under <strong>Applies to</strong>, choose <strong>All of Color</strong>. Set <strong>Channels</strong> to <strong>Luminance</strong> and pick a fresh GHS symmetry point on the combined nebula. Studio scales the RGB channels together. Compare the blue center and the brown dust as you raise the factor.</li>
-    <li><strong>Limit a regional edit.</strong> If equally bright patches outside the nebula pick up too much contrast, use a <a href="processing.html#masks">feathered mask on the adjustment</a> to apply it only where you need it. To change the strength throughout the nebula, reduce the stretch factor. Check the edge of the mask at the same zoom for an abrupt transition.</li>
-    <li><strong>Return the stars.</strong> Show <strong>RGB stars</strong> and inspect several small stars and one bright core. Use <strong>Star stretch</strong> on the separated stars to lift faint stars. Raise <strong>Preserve highlights</strong> if the cores lose color. Adjust group <strong>Opacity</strong> for the final balance. Toggle the nebula adjustment and watch a bright star to confirm you chose the intended group. For a true HDR display, keep picture HDR on and <a href="processing.html#hdr">inspect the highlights with the SDR compression step hidden</a>.</li>
+  <ol class="illustrated-steps">
+    <li><strong>Shape the nebula.</strong> On a variant of Iris with separated stars, hide <strong>RGB stars</strong>. Keep <strong>Layered, HDR</strong> on L if you want its broad core compression. Add a GHS input pass on L if the dust needs more separation throughout the luminance layer. If the sky level is your main reference on another target, try <strong>Median anchor</strong> first, then pick the filament for the GHS pass after it.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-iris-starless.webp"><span>Inspect the nebula alone</span><img src="assets/step-iris-starless.webp" width="1150" height="690" alt="Starless Iris with the blue fold and adjoining dark notch outlined." loading="lazy"></a>
+          <a href="assets/study-iris-controls-ghs.webp"><span>Add contrast on L</span><img src="assets/study-iris-controls-ghs.webp" width="620" height="756" alt="Annotated Studio controls for the first GHS pass on Iris L." loading="lazy"></a>
+        </div>
+        <figcaption>With the stellar layer hidden, inspect the fold and notch in the starless picture. Add the second curve on L to change the dust wherever this input is used.</figcaption>
+      </figure></li>
+    <li><strong>Keep the color you mixed.</strong> If the LRGB mix is already balanced and the whole nebula needs more contrast, select <strong>Color</strong>. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>. Under <strong>Applies to</strong>, choose <strong>All of Color</strong>. Set <strong>Channels</strong> to <strong>Luminance</strong> and pick a fresh GHS symmetry point on the combined nebula. Studio scales the RGB channels together. Compare the blue center and the brown dust as you raise the factor.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-output.webp"><span>Stretch the combined luminance</span><img src="assets/step-output.webp" width="626" height="585" alt="GHS Output stretch on Color with the Luminance channel strategy and Symmetry point marked." loading="lazy"></a>
+          <a href="assets/step-output-scope.webp"><span>Keep the adjustment on Color</span><img src="assets/step-output-scope.webp" width="626" height="198" alt="All of Color highlighted under Applies to for the selected Output stretch." loading="lazy"></a>
+        </div>
+        <figcaption>On the group’s Output stretch, choose Luminance. The selected channel strategy controls how the same GHS curve changes the combined color picture.</figcaption>
+      </figure></li>
+    <li><strong>Limit a regional edit.</strong> If equally bright patches outside the nebula pick up too much contrast, use a <a href="processing.html#masks">feathered mask on the adjustment</a> to apply it only where you need it. To change the strength throughout the nebula, reduce the stretch factor. Check the edge of the mask at the same zoom for an abrupt transition.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-brush-feather.webp"><span>Soften the edge</span><img src="assets/step-brush-feather.webp" width="1150" height="62" alt="Mask brush toolbar with the Feather control marked." loading="lazy"></a>
+          <a href="assets/step-brush-canvas.webp"><span>Check the feathered edge</span><img src="assets/step-brush-canvas.webp" width="715" height="726" alt="Studio’s red painted-mask overlay fades into the unpainted dust at the marked edge, left of the bright core." loading="lazy"></a>
+        </div>
+        <figcaption>The red overlay shows where the stroke applies. At the marked edge it fades into the dust. Adjust Feather if a hard boundary shows in the picture.</figcaption>
+      </figure></li>
+    <li><strong>Return the stars.</strong> Show <strong>RGB stars</strong> and inspect several small stars and one bright core. Use <strong>Star stretch</strong> on the separated stars to lift faint stars. Raise <strong>Preserve highlights</strong> if the cores lose color. Adjust group <strong>Opacity</strong> for the final balance. Toggle the nebula adjustment and watch a bright star to confirm you chose the intended group. For a true HDR display, keep picture HDR on and <a href="processing.html#hdr">inspect the highlights with the SDR compression step hidden</a>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-iris-stars.webp"><span>Check the star settings</span><img src="assets/step-iris-stars.webp" width="626" height="406" alt="RGB stars group with its saved opacity marked." loading="lazy"></a>
+          <a href="assets/step-iris-stars-full.webp"><span>100% group opacity</span><img src="assets/step-iris-stars-full.webp" width="720" height="420" alt="The same Iris star field at 100% group opacity. The box encloses the same comparison patch." loading="lazy"></a>
+          <a href="assets/step-iris-stars-saved.webp"><span>60% group opacity</span><img src="assets/step-iris-stars-saved.webp" width="720" height="420" alt="The same Iris star field at 60% group opacity. The box encloses the same comparison patch." loading="lazy"></a>
+        </div>
+        <figcaption>Compare the same marked stars at the two group opacities. In the inspector, Preserve highlights controls how Star stretch treats bright cores.</figcaption>
+      </figure></li>
   </ol>
   <h2 id="color">Keep luminance and color in balance</h2>
   <p>In LRGB, R, G and B supply color and a separate L stack supplies lightness. Start with the three color layers visible, then show <strong>L as luminance</strong> above them. Compare the dark lane and the color around a bright star. If L reveals the lane but the blue core becomes too pale, lower the L layer’s <strong>Opacity</strong> to blend more of the RGB lightness back in. If only the brightest folds lose separation, revisit the bright end of the L stretch. Opacity changes L’s contribution everywhere. Changing the curve lets you target a brightness range.</p>

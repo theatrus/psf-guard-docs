@@ -50,10 +50,31 @@
     </nav>
 
   <h2 id="save">Start a variant</h2>
-  <ol>
-    <li>For a picture saved to PSF Guard, click <strong>Open</strong>, then <strong>Choose a server and target…</strong>. Choose the database, project and target. Select the saved document you want to start from and click <strong>Open</strong>. You need permission to save documents to that project.</li>
-    <li>Click the save mark beside the picture name and choose <strong>Save as a variant</strong>. When the title ends in <strong>(variant)</strong>, click the title, enter a name and press Return. Studio saves further edits to this document. You can reopen either version from the target.</li>
-    <li>If you opened a finished example, expand its groups to inspect the saved settings. To build from your own stacks, click <strong>Recipe</strong> above the layers and choose the recipe in the walkthrough. Applying a recipe rebuilds the groups and their input layers. Studio removes the steps attached to the rows it replaces. Use <strong>Undo</strong> to restore the previous arrangement.</li>
+  <ol class="illustrated-steps">
+    <li>For a picture saved to PSF Guard, click <strong>Open</strong>, then <strong>Choose a server and target…</strong>. Choose the database, project and target. Select the saved document you want to start from and click <strong>Open</strong>. You need permission to save documents to that project.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-open-server.webp"><span>Open from PSF Guard</span><img src="assets/step-open-server.webp" width="817" height="179" alt="Choose a server and target on the Studio start page." loading="lazy"></a>
+          <a href="assets/step-document.webp"><span>Choose the saved document</span><img src="assets/step-document.webp" width="839" height="373" alt="NGC 7023 selected in Targets, its Iris Nebula LRGB walkthrough document selected in the adjacent column." loading="lazy"></a>
+          <a href="assets/step-open-document.webp"><span>Open the picture</span><img src="assets/step-open-document.webp" width="189" height="108" alt="Open enabled after selecting the saved server document." loading="lazy"></a>
+        </div>
+        <figcaption>Choose the server option on the start page. In the picker, the highlighted target and saved document show which picture will open.</figcaption>
+      </figure></li>
+    <li>Click the save mark beside the picture name and choose <strong>Save as a variant</strong>. When the title ends in <strong>(variant)</strong>, click the title, enter a name and press Return. Studio saves further edits to this document. You can reopen either version from the target.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-variant.webp"><span>Save a separate edit</span><img src="assets/step-variant.webp" width="900" height="149" alt="Save mark beside the Gulf picture title and the open Save as a variant menu." loading="lazy"></a>
+          <a href="assets/step-rename.webp"><span>Rename your variant</span><img src="assets/step-rename.webp" width="1010" height="81" alt="Iris variant title in edit mode beside the Return and Escape instructions." loading="lazy"></a>
+        </div>
+        <figcaption>Click the save mark beside the picture title to open this menu. Choose Save as a variant before renaming or processing your copy.</figcaption>
+      </figure></li>
+    <li>If you opened a finished example, expand its groups to inspect the saved settings. To build from your own stacks, click <strong>Recipe</strong> above the layers and choose the recipe in the walkthrough. Applying a recipe rebuilds the groups and their input layers. Studio removes the steps attached to the rows it replaces. Use <strong>Undo</strong> to restore the previous arrangement.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-recipe.webp"><span>Choose a starting composition</span><img src="assets/step-recipe.webp" width="582" height="601" alt="Recipe above the menu of broadband and narrowband choices." loading="lazy"></a>
+        </div>
+        <figcaption>Click Recipe above the layers. The choice you make here determines which groups and input layers Studio builds.</figcaption>
+      </figure></li>
   </ol>
   <p>To follow along with your own stacks, click <strong>Open</strong>, then <strong>Choose stack files…</strong> and select one stack for each filter you plan to use. Studio aligns the stacks. You can use the recipes in a local picture. The named variants below are saved in their respective PSF Guard projects.</p>
 
@@ -61,22 +82,85 @@
   <p>Open <strong>Iris Nebula — LRGB walkthrough</strong> on the <strong>NGC 7023</strong> target. A blue and lilac glow surrounds the center. Just below it, a dark notch separates two bright folds. Farther out, warm brown dust fades into a field of small stars. Use those three features to judge different decisions. The color stacks establish the hue, L reveals the shape of the dust, and a separate group sets the brightness of the stars.</p>
   <figure class="study-color"><a href="assets/study-iris-color-marks.webp"><img src="assets/study-iris-color-marks.webp" width="1200" height="720" alt="The cropped Iris color image with A on outer dust, B on a bright fold and C in the neighboring dark notch." loading="lazy"></a><figcaption><strong>A</strong> marks outer dust, <strong>B</strong> a bright fold, and <strong>C</strong> the dark notch just below it. These same three spots appear in the <a href="stretches.html#stack-ghs">illustrated GHS sequence</a>.</figcaption></figure>
   <h3>Prepare the nebula and separate the stars</h3>
-  <ol>
-    <li>Start a variant with the L, R, G and B stacks. Under <strong>Inputs</strong>, the example uses the first set of broadband color stacks, labeled <strong>R</strong>, <strong>G</strong> and <strong>B</strong>. On these channels and L, the order is BlurXTerminator for <strong>Sharpening</strong>, NoiseXTerminator for <strong>Noise reduction</strong>, then StarXTerminator for <strong>Star removal</strong>. Sharpening can use the stars before they are separated. Denoising here helps keep a later lift of the faint dust from amplifying sky noise. These providers require a licensed local RC-Astro command-line installation. Wait for the tools to finish and look for the separated star inputs under <strong>Stars and lines</strong>.</li>
-    <li>Choose <strong>Recipe</strong>, then <strong>RGB with RGB stars</strong>. Studio makes a <strong>Color</strong> group from the starless R, G and B inputs. <strong>RGB stars</strong> above it uses the separated broadband stars with the <strong>screen</strong> blend. Hide <strong>RGB stars</strong> while you judge the nebula. This gives you two independent decisions about the same field.</li>
-    <li>Select the first <strong>Stretch</strong> on each of the four inputs. This edit uses <strong>Layered, HDR</strong> with <strong>Background</strong> at 0.15. <strong>Sky floor</strong> is 0.08 for R, 0.07 for G and 0.05 for B. It is zero for L, preserving low-level changes in the dust for the luminance layer. Use the notch and the outer dust to judge a new stack before adopting those values. <a href="stretches.html#compare">Compare three curves on this L stack</a>. To try a different finish in a variant, <a href="stretches.html#stack-ghs">build separate GHS passes for the outer dust and the bright folds</a>.</li>
+  <ol class="illustrated-steps">
+    <li>Start a variant with the L, R, G and B stacks. Under <strong>Inputs</strong>, the example uses the first set of broadband color stacks, labeled <strong>R</strong>, <strong>G</strong> and <strong>B</strong>. On these channels and L, the order is BlurXTerminator for <strong>Sharpening</strong>, NoiseXTerminator for <strong>Noise reduction</strong>, then StarXTerminator for <strong>Star removal</strong>. Sharpening can use the stars before they are separated. Denoising here helps keep a later lift of the faint dust from amplifying sky noise. These providers require a licensed local RC-Astro command-line installation. Wait for the tools to finish and look for the separated star inputs under <strong>Stars and lines</strong>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-workflow.webp"><span>Read the input steps</span><img src="assets/step-workflow.webp" width="582" height="685" alt="Red input tree with Star removal, Noise reduction and Sharpening outlined above Stack. Read from the bottom up." loading="lazy"></a>
+          <a href="assets/step-remove-iris.webp"><span>Check the star-removal provider</span><img src="assets/step-remove-iris.webp" width="626" height="778" alt="Star removal is on. The selected L step uses RC-Astro StarXTerminator." loading="lazy"></a>
+        </div>
+        <figcaption>Read the red input from Stack upward. Sharpening and noise reduction run before star removal. The L inspector shows the provider that separated the stars in this example.</figcaption>
+      </figure></li>
+    <li>Choose <strong>Recipe</strong>, then <strong>RGB with RGB stars</strong>. Studio makes a <strong>Color</strong> group from the starless R, G and B inputs. <strong>RGB stars</strong> above it uses the separated broadband stars with the <strong>screen</strong> blend. Hide <strong>RGB stars</strong> while you judge the nebula. This gives you two independent decisions about the same field.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-recipe-iris.webp"><span>Choose RGB with RGB stars</span><img src="assets/step-recipe-iris.webp" width="580" height="603" alt="RGB with RGB stars highlighted in the Recipe menu." loading="lazy"></a>
+          <a href="assets/step-iris-starless.webp"><span>Inspect the starless core</span><img src="assets/step-iris-starless.webp" width="1150" height="690" alt="Starless Iris with the blue fold and adjoining dark notch outlined." loading="lazy"></a>
+        </div>
+        <figcaption>Choose the marked recipe. With RGB stars hidden, inspect the dust lane next to the bright blue fold in the starless Color group.</figcaption>
+      </figure></li>
+    <li>Select the first <strong>Stretch</strong> on each of the four inputs. This edit uses <strong>Layered, HDR</strong> with <strong>Background</strong> at 0.15. <strong>Sky floor</strong> is 0.08 for R, 0.07 for G and 0.05 for B. It is zero for L, preserving low-level changes in the dust for the luminance layer. Use the notch and the outer dust to judge a new stack before adopting those values. <a href="stretches.html#compare">Compare three curves on this L stack</a>. To try a different finish in a variant, <a href="stretches.html#stack-ghs">build separate GHS passes for the outer dust and the bright folds</a>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-floor-l.webp"><span>L · Sky floor 0.00</span><img src="assets/step-floor-l.webp" width="626" height="476" alt="Luminance Layered, HDR controls with Background and Sky floor marked." loading="lazy"></a>
+          <a href="assets/step-floor-r.webp"><span>R · Sky floor 0.08</span><img src="assets/step-floor-r.webp" width="626" height="476" alt="Red Layered, HDR controls with Background and Sky floor marked." loading="lazy"></a>
+        </div>
+        <figcaption>Both inputs have Background at 0.15. Compare the Sky floor values at the bottom of the controls. L keeps the lower end of the dust signal.</figcaption>
+      </figure></li>
   </ol>
   <h3>Add luminance and balance it against the color</h3>
-  <ol>
-    <li>Select <strong>Color</strong>, click <strong>Layer</strong> and choose <strong>L</strong>. Studio adds <strong>L as luminance</strong> above the three color layers in that group. <a href="guide.html#luminance-layer">See the layer and compare L hidden with L visible</a>. The luminance blend takes lightness from the processed L input and color from the layers beneath it. The saved variant uses 100% opacity. Show and hide the L layer while looking at the thin bright edge beside the dark notch. If L washes out the color in your picture, try a lower opacity or ease the bright end of the L stretch.</li>
-    <li>With <strong>Color</strong> selected, add <strong>Tone and color</strong> and choose <strong>All of Color</strong>. The saved edit uses <strong>Exposure</strong> +0.15 stop, <strong>Contrast</strong> +0.20, <strong>Whites</strong> −0.18 and <strong>Blacks</strong> −0.19. <strong>Highlights</strong> +0.21 and <strong>Shadows</strong> +0.09 lift detail within those ranges. In the core, compare the bright folds on either side of the notch. In the outer field, check that the faint brown dust still has a visible edge.</li>
-    <li>Keep the color adjustments in this group so the returned RGB stars retain their own balance. In <strong>Tone and color</strong>, <strong>Texture</strong> +0.15 and <strong>Clarity</strong> +0.27 bring out structure, with <strong>Dehaze</strong> +0.09. <strong>Saturation</strong> −0.17 and <strong>Vibrance</strong> +0.33 give the weaker colors more weight. The next steps are <strong>White balance</strong> (Temperature +0.26, Tint 0), <strong>Green reduction</strong> (Amount 1.00) and <strong>Color mixer</strong>. The mixer reduces red Saturation to −1.00 and magenta Saturation to −0.32. It also shifts green Hue to −1.00 and reduces green Saturation to −0.50. Compare the cool center with the warm dust at the edge after each edit.</li>
+  <ol class="illustrated-steps">
+    <li>Select <strong>Color</strong>, click <strong>Layer</strong> and choose <strong>L</strong>. Studio adds <strong>L as luminance</strong> above the three color layers in that group. <a href="guide.html#luminance-layer">See the layer and compare L hidden with L visible</a>. The luminance blend takes lightness from the processed L input and color from the layers beneath it. The saved variant uses 100% opacity. Show and hide the L layer while looking at the thin bright edge beside the dark notch. If L washes out the color in your picture, try a lower opacity or ease the bright end of the L stretch.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-add-l.webp"><span>Choose the L input</span><img src="assets/step-add-l.webp" width="577" height="339" alt="Layer menu opened on Color, with L marked above the RGB inputs." loading="lazy"></a>
+          <a href="assets/step-luminance.webp"><span>Locate the luminance layer</span><img src="assets/step-luminance.webp" width="1150" height="631" alt="L as luminance at 100% above the additive red, green and blue layers, beside the finished Iris." loading="lazy"></a>
+        </div>
+        <figcaption>Inside Color, find L as luminance immediately above R as red. Toggle the eye on the L row and watch the edge of the blue fold.</figcaption>
+      </figure></li>
+    <li>With <strong>Color</strong> selected, add <strong>Tone and color</strong> and choose <strong>All of Color</strong>. The saved edit uses <strong>Exposure</strong> +0.15 stop, <strong>Contrast</strong> +0.20, <strong>Whites</strong> −0.18 and <strong>Blacks</strong> −0.19. <strong>Highlights</strong> +0.21 and <strong>Shadows</strong> +0.09 lift detail within those ranges. In the core, compare the bright folds on either side of the notch. In the outer field, check that the faint brown dust still has a visible edge.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-tone.webp"><span>Set the light and dark tones</span><img src="assets/step-tone.webp" width="626" height="440" alt="Tone and color with Exposure and Contrast marked above Whites and Blacks." loading="lazy"></a>
+          <a href="assets/step-scope.webp"><span>Check the adjustment scope</span><img src="assets/step-scope.webp" width="626" height="152" alt="All of Color selected under Applies to." loading="lazy"></a>
+        </div>
+        <figcaption>Set the tonal range on the Color group. All of Color applies the adjustment to the nebula, including its luminance layer.</figcaption>
+      </figure></li>
+    <li>Keep the color adjustments in this group so the returned RGB stars retain their own balance. In <strong>Tone and color</strong>, <strong>Texture</strong> +0.15 and <strong>Clarity</strong> +0.27 bring out structure, with <strong>Dehaze</strong> +0.09. <strong>Saturation</strong> −0.17 and <strong>Vibrance</strong> +0.33 give the weaker colors more weight. The next steps are <strong>White balance</strong> (Temperature +0.26, Tint 0), <strong>Green reduction</strong> (Amount 1.00) and <strong>Color mixer</strong>. The mixer reduces red Saturation to −1.00 and magenta Saturation to −0.32. It also shifts green Hue to −1.00 and reduces green Saturation to −0.50. Compare the cool center with the warm dust at the edge after each edit.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-presence.webp"><span>Set texture and color strength</span><img src="assets/step-presence.webp" width="626" height="310" alt="Texture, Clarity, Dehaze, Vibrance and Saturation for the Iris Color group." loading="lazy"></a>
+          <a href="assets/step-mixer.webp"><span>Check the mixer channels</span><img src="assets/step-mixer.webp" width="626" height="636" alt="Color mixer with the saved red, green and magenta channel changes marked." loading="lazy"></a>
+        </div>
+        <figcaption>Compare the presence sliders with the individual mixer channels. The saved mixer reduces red and magenta while the reflection nebula keeps its blue center.</figcaption>
+      </figure></li>
   </ol>
   <h3>Return the stars and frame the picture</h3>
-  <ol>
-    <li>Show <strong>RGB stars</strong>, select it and press <kbd>Y</kbd>. The first pane shows the nebula, the middle pane adds the stars, and the right pane includes the final adjustments. The three broadband star inputs use <strong>Star stretch</strong> at 5.0. Compare group <strong>Opacity</strong> at 100% and 60% over the same dark lane. The saved 60% brings back small points of light while the outline of the dust stays easy to follow.</li>
-    <li>Above both groups the picture uses <strong>Saturation</strong> at 1.15. For SDR, <strong>Compress highlights</strong> has <strong>Compress to</strong> 1.00 and <strong>Knee</strong> 0.72. A final <strong>Unsharp mask</strong> uses radius 1.0 px and amount 0.50. Check the fine edges in the bright core at 100% before judging sharpening.</li>
-    <li>Select <strong>Crop</strong> and frame the image. This picture keeps an area 8,560 × 5,731 pixels. Press <kbd>Return</kbd> to commit the frame and choose <strong>Fit</strong> to review it. The crop is saved with the picture and sets the dimensions of the full-resolution export.</li>
+  <ol class="illustrated-steps">
+    <li>Show <strong>RGB stars</strong>, select it and press <kbd>Y</kbd>. The first pane shows the nebula, the middle pane adds the stars, and the right pane includes the final adjustments. The three broadband star inputs use <strong>Star stretch</strong> at 5.0. Compare group <strong>Opacity</strong> at 100% and 60% over the same dark lane. The saved 60% brings back small points of light while the outline of the dust stays easy to follow.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-iris-stars-full.webp"><span>RGB stars at 100%</span><img src="assets/step-iris-stars-full.webp" width="720" height="420" alt="The same Iris star field at 100% group opacity. The box encloses the same comparison patch." loading="lazy"></a>
+          <a href="assets/step-iris-stars-saved.webp"><span>RGB stars at 60%</span><img src="assets/step-iris-stars-saved.webp" width="720" height="420" alt="The same Iris star field at 60% group opacity. The box encloses the same comparison patch." loading="lazy"></a>
+        </div>
+        <figcaption>The outlines cover identical pixels. Compare the small stars with the dust around them as you switch the group between full and saved opacity.</figcaption>
+      </figure></li>
+    <li>Above both groups the picture uses <strong>Saturation</strong> at 1.15. For SDR, <strong>Compress highlights</strong> has <strong>Compress to</strong> 1.00 and <strong>Knee</strong> 0.72. A final <strong>Unsharp mask</strong> uses radius 1.0 px and amount 0.50. Check the fine edges in the bright core at 100% before judging sharpening.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-sdr.webp"><span>Compress highlights for SDR</span><img src="assets/step-sdr.webp" width="626" height="317" alt="Compress highlights with Compress to and Knee marked." loading="lazy"></a>
+          <a href="assets/step-sharp.webp"><span>Check final sharpening</span><img src="assets/step-sharp.webp" width="626" height="408" alt="Final Unsharp mask with Amount and Radius marked." loading="lazy"></a>
+        </div>
+        <figcaption>For the SDR version, set the compression knee before the final sharpening. For an HDR display, turn off Compress highlights to keep the brightest folds above SDR white.</figcaption>
+      </figure></li>
+    <li>Select <strong>Crop</strong> and frame the image. This picture keeps an area 8,560 × 5,731 pixels. Press <kbd>Return</kbd> to commit the frame and choose <strong>Fit</strong> to review it. The crop is saved with the picture and sets the dimensions of the full-resolution export.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-crop.webp"><span>Frame the Iris Nebula</span><img src="assets/step-crop.webp" width="1150" height="942" alt="The saved Iris crop in the Crop tool. The outlined upper-left handle and the thirds grid locate the frame." loading="lazy"></a>
+          <a href="assets/step-crop-size.webp"><span>Read the frame dimensions</span><img src="assets/step-crop-size.webp" width="1150" height="92" alt="Crop toolbar with the frame dimensions 8560 × 5731 px at the right." loading="lazy"></a>
+        </div>
+        <figcaption>The crop handle marks the upper-left corner of the saved frame. The thirds grid spans the pixels Studio keeps after you press Return.</figcaption>
+      </figure></li>
   </ol>
   <p><strong>Viewing Iris on a true HDR display.</strong> Keep picture <strong>HDR</strong> on with two stops of headroom and hide <strong>Compress highlights</strong>. Its ceiling of 1.00 was chosen for the SDR rendition. Disabling that layer makes the range above SDR white available to the brightest pixels. Turn on <strong>In HDR range</strong> to locate those pixels, then turn the overlay off to judge the color. <a href="processing.html#hdr">Compare the histograms and export for HDR</a>.</p>
   <fieldset class="explore pair iris-stages"><legend>Compare three stages of the Iris picture</legend>
@@ -93,11 +177,41 @@
   <span id="golf" aria-hidden="true"></span>
   <h2 id="gulf">Gulf of Mexico · add RGB stars to HOO</h2>
   <p>Use Ha and OIII for the nebula and separate R, G and B stacks for the stars. The source picture uses Foraxx HOO, which varies the mix with the strength of the lines at each pixel. The variant <strong>Gulf of Mexico — HOO and RGB stars</strong> uses the fixed HOO palette so you can follow each emission line into the picture. <a href="#gulf-oxygen">See the marked OIII boundary before and after each stretch</a>.</p>
-  <ol>
-    <li>Open the source picture in PSF Guard and save a variant in Studio. Choose <strong>Recipe</strong>, then <strong>Narrowband with RGB stars</strong>. Select <strong>Nebula</strong> and check its <strong>Palette</strong>. Choose <strong>HOO</strong> if needed. Expand the group to see <strong>Ha as red</strong> and <strong>OIII as teal</strong>. OIII supplies both green and blue. Follow the edge of the dark gulf. Red there comes from Ha, teal from OIII, and a paler patch can contain light from both.</li>
-    <li>Expand <strong>RGB stars</strong> above the nebula. Its three layers use <strong>R stars</strong>, <strong>G stars</strong> and <strong>B stars</strong>. The example already has stars separated from the nebula inputs and the three broadband inputs. If you start with fresh stacks, check <strong>Star removal</strong> on those inputs. The StarXTerminator tool requires a local RC-Astro license and command-line installation. If you run tools manually, click <strong>Run tools</strong> and wait for the stars inputs.</li>
-    <li>Select the <strong>RGB stars</strong> group. Set <strong>Opacity</strong> to <strong>65%</strong>. This scales all three star colors together. Compare a cluster against the dark lane and a faint wisp beside it. At 65% you can pick out the cluster and still follow the wisp. When you want to change the brightness of the gas, adjust the Ha or OIII <a href="stretches.html#narrowband">input stretch</a>.</li>
-    <li>Press <kbd>Y</kbd> while <strong>RGB stars</strong> is selected. Look along the dark dust lane in the left pane, then the middle pane. Small stars appear against the same dust. The right pane also includes the saved <strong>Tone and color</strong>, <strong>Tone curve</strong> and <strong>Unsharp mask</strong> adjustments.</li>
+  <ol class="illustrated-steps">
+    <li>Open the source picture in PSF Guard and save a variant in Studio. Choose <strong>Recipe</strong>, then <strong>Narrowband with RGB stars</strong>. Select <strong>Nebula</strong> and check its <strong>Palette</strong>. Choose <strong>HOO</strong> if needed. Expand the group to see <strong>Ha as red</strong> and <strong>OIII as teal</strong>. OIII supplies both green and blue. Follow the edge of the dark gulf. Red there comes from Ha, teal from OIII, and a paler patch can contain light from both.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-recipe-gulf.webp"><span>Build the two groups</span><img src="assets/step-recipe-gulf.webp" width="580" height="603" alt="Narrowband with RGB stars highlighted in the Recipe menu." loading="lazy"></a>
+          <a href="assets/step-palette-gulf.webp"><span>Check the HOO palette</span><img src="assets/step-palette-gulf.webp" width="626" height="512" alt="Nebula inspector with HOO selected and the contributing input channels below." loading="lazy"></a>
+          <a href="assets/step-layers-gulf.webp"><span>Trace the channel layers</span><img src="assets/step-layers-gulf.webp" width="585" height="360" alt="Nebula with Ha as red and OIII as teal." loading="lazy"></a>
+        </div>
+        <figcaption>Choose Narrowband with RGB stars. Select Nebula and check the marked palette. HOO uses Ha for red and OIII for green and blue.</figcaption>
+      </figure></li>
+    <li>Expand <strong>RGB stars</strong> above the nebula. Its three layers use <strong>R stars</strong>, <strong>G stars</strong> and <strong>B stars</strong>. The example already has stars separated from the nebula inputs and the three broadband inputs. If you start with fresh stacks, check <strong>Star removal</strong> on those inputs. The StarXTerminator tool requires a local RC-Astro license and command-line installation. If you run tools manually, click <strong>Run tools</strong> and wait for the stars inputs.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-gulf-sxt.webp"><span>Separate broadband stars</span><img src="assets/step-gulf-sxt.webp" width="626" height="549" alt="RC-Astro StarXTerminator set to run on R, G, B together." loading="lazy"></a>
+          <a href="assets/step-gulf-rgb.webp"><span>Trace the stars into the group</span><img src="assets/step-gulf-rgb.webp" width="626" height="379" alt="RGB stars group uses Screen blending and the separated B, G and R star inputs." loading="lazy"></a>
+        </div>
+        <figcaption>In Star removal, check which inputs run together. In the RGB stars group, check that the three sources are the separated star images.</figcaption>
+      </figure></li>
+    <li>Select the <strong>RGB stars</strong> group. Set <strong>Opacity</strong> to <strong>65%</strong>. This scales all three star colors together. Compare a cluster against the dark lane and a faint wisp beside it. At 65% you can pick out the cluster and still follow the wisp. When you want to change the brightness of the gas, adjust the Ha or OIII <a href="stretches.html#narrowband">input stretch</a>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-gulf-opacity.webp"><span>Set the group opacity</span><img src="assets/step-gulf-opacity.webp" width="626" height="356" alt="Opacity 65% on the RGB stars group, above its Star stretch controls." loading="lazy"></a>
+          <a href="assets/step-gulf-pane-1.webp"><span>Check the dust and stars</span><img src="assets/step-gulf-pane-1.webp" width="600" height="360" alt="Layers up to RGB stars at the same position in the Gulf. The outline marks a comparison patch in the dust." loading="lazy"></a>
+        </div>
+        <figcaption>Set the group opacity to 65%. The marked patch shows where the newly visible stars sit against the dust.</figcaption>
+      </figure></li>
+    <li>Press <kbd>Y</kbd> while <strong>RGB stars</strong> is selected. Look along the dark dust lane in the left pane, then the middle pane. Small stars appear against the same dust. The right pane also includes the saved <strong>Tone and color</strong>, <strong>Tone curve</strong> and <strong>Unsharp mask</strong> adjustments.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-gulf-pane-0.webp"><span>Nebula alone</span><img src="assets/step-gulf-pane-0.webp" width="600" height="360" alt="Layers up to Nebula at the same position in the Gulf. The outline marks a comparison patch in the dust." loading="lazy"></a>
+          <a href="assets/step-gulf-pane-1.webp"><span>RGB stars added</span><img src="assets/step-gulf-pane-1.webp" width="600" height="360" alt="Layers up to RGB stars at the same position in the Gulf. The outline marks a comparison patch in the dust." loading="lazy"></a>
+          <a href="assets/step-gulf-pane-2.webp"><span>Final picture</span><img src="assets/step-gulf-pane-2.webp" width="600" height="360" alt="Final picture at the same position in the Gulf. The outline marks a comparison patch in the dust." loading="lazy"></a>
+        </div>
+        <figcaption>Read the Y view from left to right. Compare the same marked patch before the RGB stars, after the stars, and after the finishing adjustments.</figcaption>
+      </figure></li>
   </ol>
   <fieldset class="explore pair"><legend>Compare views of Gulf of Mexico</legend>
     <input type="radio" name="gulf-view" class="view-before" id="gulf-before"><label for="gulf-before">Nebula alone</label>
@@ -119,12 +233,32 @@
 <div class="pair-views"><figure class="view-before"><a href="assets/study-gulf-linear.webp"><img src="assets/study-gulf-linear.webp" width="1280" height="784" alt="The processed OIII channel before the first curve, with A, B and C marked." loading="lazy"></a><figcaption><strong>Before either pass.</strong> A and B straddle the same dark lip.</figcaption></figure>
 <figure class="view-stars"><a href="assets/study-gulf-first.webp"><img src="assets/study-gulf-first.webp" width="1280" height="784" alt="The first OIII pass with the feature and the same control patch marked." loading="lazy"></a><figcaption><strong>After Asinh.</strong> The bank is easier to trace around the hook.</figcaption></figure>
 <figure class="view-after"><a href="assets/study-gulf-ghs.webp"><img src="assets/study-gulf-ghs.webp" width="1280" height="784" alt="The same OIII field and sample marks after both passes." loading="lazy"></a><figcaption><strong>After both passes.</strong> The dark lip at B separates more clearly from the brighter bank at A.</figcaption></figure></div></fieldset>
-  <ol>
-    <li>Choose <strong>Asinh</strong> on the first <strong>Stretch</strong>. Keep <strong>Black point</strong> at 0, <strong>White point</strong> at 1 and <strong>Sky floor</strong> at zero. Raise <strong>Strength</strong> to 10. Compare the bright bank at A with the dark lip at B. The broad lift reveals the curve of the bank. The pocket at C also gets brighter.</li>
-    <li>Click <strong>Add stretch</strong>. Studio adds <strong>Generalized hyperbolic</strong> after the first curve. Click the eyedropper beside <strong>Symmetry point</strong>, then A in the picture. Beside <strong>Protect below</strong>, click the eyedropper and sample C. Studio reads the light entering this pass. In this example A reads 0.3208 and C reads 0.0207.</li>
-    <li>Set <strong>Local intensity</strong> to 3, <strong>Protect above</strong> to 0.68 and <strong>Stretch factor</strong> to 0.72. Leave the black and white points at 0 and 1. Watch the lip from left to right. The brighter bank pulls away from the dark side while the hook keeps its shape.</li>
+  <ol class="illustrated-steps">
+    <li>Choose <strong>Asinh</strong> on the first <strong>Stretch</strong>. Keep <strong>Black point</strong> at 0, <strong>White point</strong> at 1 and <strong>Sky floor</strong> at zero. Raise <strong>Strength</strong> to 10. Compare the bright bank at A with the dark lip at B. The broad lift reveals the curve of the bank. The pocket at C also gets brighter.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-gulf-controls-first.webp"><span>Asinh</span><img src="assets/study-gulf-controls-first.webp" width="620" height="567" alt="Annotated Studio controls for the starting curve on Gulf OIII." loading="lazy"></a>
+          <a href="assets/study-gulf-first.webp"><span>After the first pass</span><img src="assets/study-gulf-first.webp" width="1280" height="784" alt="OIII after the first stretch with A on the feature, B beside it and C in the quiet patch." loading="lazy"></a>
+        </div>
+        <figcaption>Set the first curve, then compare A and B. The marked bank curves around the dark lip.</figcaption>
+      </figure></li>
+    <li>Click <strong>Add stretch</strong>. Studio adds <strong>Generalized hyperbolic</strong> after the first curve. Click the eyedropper beside <strong>Symmetry point</strong>, then A in the picture. Beside <strong>Protect below</strong>, click the eyedropper and sample C. Studio reads the light entering this pass. In this example A reads 0.3208 and C reads 0.0207.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-gulf-controls-ghs.webp"><span>Choose the eyedropper</span><img src="assets/study-gulf-controls-ghs.webp" width="620" height="756" alt="Annotated Studio controls for the first GHS pass on Gulf OIII." loading="lazy"></a>
+          <a href="assets/study-gulf-first.webp"><span>Sample these marks</span><img src="assets/study-gulf-first.webp" width="1280" height="784" alt="OIII after the first stretch with A on the feature, B beside it and C in the quiet patch." loading="lazy"></a>
+        </div>
+        <figcaption>Click the gold-circled eyedropper, then A on the bright bank. Click the white-circled eyedropper, then the quiet patch at C. Both readings come from the image entering GHS.</figcaption>
+      </figure></li>
+    <li>Set <strong>Local intensity</strong> to 3, <strong>Protect above</strong> to 0.68 and <strong>Stretch factor</strong> to 0.72. Leave the black and white points at 0 and 1. Watch the lip from left to right. The brighter bank pulls away from the dark side while the hook keeps its shape.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-pass-gulf.webp"><span>Set the second pass</span><img src="assets/step-pass-gulf.webp" width="620" height="411" alt="GHS inspector with Stretch factor and Local intensity marked for Gulf of Mexico." loading="lazy"></a>
+          <a href="assets/study-gulf-ghs.webp"><span>After both passes</span><img src="assets/study-gulf-ghs.webp" width="1280" height="784" alt="OIII after both stretches with A on the feature, B beside it and C in the quiet patch." loading="lazy"></a>
+        </div>
+        <figcaption>Change the two outlined controls while watching A and B. Check the patch at C at the same zoom before increasing the factor again.</figcaption>
+      </figure></li>
   </ol>
-  <div class="study-controls"><figure class=""><a href="assets/study-gulf-controls-first.webp"><img src="assets/study-gulf-controls-first.webp" width="620" height="567" alt="Native Asinh controls with the Add stretch button outlined." loading="lazy"></a><figcaption><strong>First pass.</strong> Asinh settings. Click the outlined <strong>Add stretch</strong> button to keep this curve and add the next one.</figcaption></figure><figure class=""><a href="assets/study-gulf-controls-ghs.webp"><img src="assets/study-gulf-controls-ghs.webp" width="620" height="756" alt="Native GHS settings with the symmetry-point and shadow-protection eyedroppers circled." loading="lazy"></a><figcaption><strong>Second pass.</strong> Click the gold-circled eyedropper, then A. Click the white-circled eyedropper, then C. The numbers come from this OIII input.</figcaption></figure></div>
   <h4>Test the stronger stretch against the quiet patch</h4>
   <p>The left column uses the two passes above. For the comparison on the right, change only the second row. Pick C for <strong>Symmetry point</strong>, set <strong>Stretch factor</strong> to 4, <strong>Local intensity</strong> to 8, <strong>Protect below</strong> to 0.005 and <strong>Protect above</strong> to 0.70. Both columns enlarge the same original pixels equally.</p>
   <figure class="study-proof"><a href="assets/study-gulf-limit.webp"><img src="assets/study-gulf-limit.webp" width="940" height="470" alt="Matched close-ups of feature A and control C under the chosen and excessive GHS settings." loading="lazy"></a><figcaption><strong>A</strong> marks the feature between the ticks. The square in <strong>C</strong> marks the quiet sample. The strong curve makes the right-facing bank nearly white. Inside C, speckles brighten enough to compete with the edge. The brighter and darker sides at A and B are now closer together.</figcaption></figure>
@@ -133,11 +267,41 @@
 
   <h2 id="snr">SNR G132 · trace filaments in SHO</h2>
   <p>Use SII, Ha and OIII to see where the three emission lines contribute to the remnant. Removing the stars makes it easier to follow a strand continuously across the field. The saved variant, <strong>SNR G132 — SHO filaments</strong>, shows the line emission with the stars removed. <a href="#snr-oxygen">Compare the marked filament with the quiet patch through two stretches</a>.</p>
-  <ol>
-    <li>Make a variant of <strong>SNR G132</strong>. Choose <strong>Recipe</strong>, then <strong>Narrowband</strong>. Studio rebuilds the nebula group. The previous RGB color and star groups drop out of the composition. The target’s broadband stacks remain available as inputs.</li>
-    <li>Select <strong>Nebula</strong> and check that <strong>Palette</strong> is <strong>SHO</strong>. Expand the group. Follow <strong>SII as red</strong>, <strong>Ha as green</strong> and <strong>OIII as blue</strong>. Each line now has a distinct route into the picture. A violet rim is a good place to compare the OIII and SII inputs for overlapping structure.</li>
-    <li>Check that <strong>Star removal</strong> has run for the three line inputs. Open the <strong>OIII</strong> input and select its processed row. Press <kbd>D</kbd>. Follow the thin bright strands on the outer rim in the gray OIII pane. Look for the same bends in blue and violet in the final picture.</li>
-    <li>Select <strong>Ha</strong>, then <strong>SII</strong>, to compare the other two lines at the same position. Hold the same bend in view as you switch inputs. If a strand is visible in OIII but almost disappears in the combined picture, inspect the OIII stretch and the opacity of its blue layer. Return to <strong>Final picture</strong> to review the whole shell. The variant keeps <strong>Tone and color</strong>, <strong>Unsharp mask</strong> and <strong>HDR to SDR</strong> from the source picture. <strong>Color grading</strong> is off.</li>
+  <ol class="illustrated-steps">
+    <li>Make a variant of <strong>SNR G132</strong>. Choose <strong>Recipe</strong>, then <strong>Narrowband</strong>. Studio rebuilds the nebula group. The previous RGB color and star groups drop out of the composition. The target’s broadband stacks remain available as inputs.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-recipe-snr.webp"><span>Choose Narrowband</span><img src="assets/step-recipe-snr.webp" width="580" height="603" alt="Narrowband highlighted in the Recipe menu." loading="lazy"></a>
+          <a href="assets/step-layers-snr.webp"><span>Inspect the rebuilt group</span><img src="assets/step-layers-snr.webp" width="585" height="494" alt="The expanded SHO Nebula group with SII as red, Ha as green and OIII as blue." loading="lazy"></a>
+        </div>
+        <figcaption>Choose Narrowband on the variant. The expanded Nebula group shows the three emission-line layers the recipe made.</figcaption>
+      </figure></li>
+    <li>Select <strong>Nebula</strong> and check that <strong>Palette</strong> is <strong>SHO</strong>. Expand the group. Follow <strong>SII as red</strong>, <strong>Ha as green</strong> and <strong>OIII as blue</strong>. Each line now has a distinct route into the picture. A violet rim is a good place to compare the OIII and SII inputs for overlapping structure.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-palette-snr.webp"><span>Check the palette</span><img src="assets/step-palette-snr.webp" width="626" height="512" alt="Nebula inspector with SHO selected and the contributing input channels below." loading="lazy"></a>
+          <a href="assets/step-layers-snr.webp"><span>Follow the three channels</span><img src="assets/step-layers-snr.webp" width="585" height="494" alt="The expanded SHO Nebula group with SII as red, Ha as green and OIII as blue." loading="lazy"></a>
+        </div>
+        <figcaption>Select Nebula and check the SHO palette. Trace SII, Ha and OIII into their red, green and blue layers in the expanded group.</figcaption>
+      </figure></li>
+    <li>Check that <strong>Star removal</strong> has run for the three line inputs. Open the <strong>OIII</strong> input and select its processed row. Press <kbd>D</kbd>. Follow the thin bright strands on the outer rim in the gray OIII pane. Look for the same bends in blue and violet in the final picture.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-snr-sxt.webp"><span>Check all three inputs</span><img src="assets/step-snr-sxt.webp" width="626" height="506" alt="StarXTerminator selected for SII, Ha and OIII together." loading="lazy"></a>
+          <a href="assets/step-snr-oiii-0.webp"><span>Processed OIII</span><img src="assets/step-snr-oiii-0.webp" width="668" height="420" alt="The same bend marked in the OIII channel." loading="lazy"></a>
+          <a href="assets/step-snr-oiii-1.webp"><span>Final SHO</span><img src="assets/step-snr-oiii-1.webp" width="668" height="420" alt="The same bend marked in the final SHO picture." loading="lazy"></a>
+        </div>
+        <figcaption>Check the shared star-removal provider. The box marks the same turn in the strand in processed OIII and in the final SHO picture.</figcaption>
+      </figure></li>
+    <li>Select <strong>Ha</strong>, then <strong>SII</strong>, to compare the other two lines at the same position. Hold the same bend in view as you switch inputs. If a strand is visible in OIII but almost disappears in the combined picture, inspect the OIII stretch and the opacity of its blue layer. Return to <strong>Final picture</strong> to review the whole shell. The variant keeps <strong>Tone and color</strong>, <strong>Unsharp mask</strong> and <strong>HDR to SDR</strong> from the source picture. <strong>Color grading</strong> is off.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-snr-ha-0.webp"><span>Ha</span><img src="assets/step-snr-ha-0.webp" width="668" height="420" alt="The same bend marked in the Ha channel." loading="lazy"></a>
+          <a href="assets/step-snr-sii-0.webp"><span>SII</span><img src="assets/step-snr-sii-0.webp" width="668" height="420" alt="The same bend marked in the SII channel." loading="lazy"></a>
+          <a href="assets/step-snr-oiii-0.webp"><span>OIII</span><img src="assets/step-snr-oiii-0.webp" width="668" height="420" alt="The same bend marked in the OIII channel." loading="lazy"></a>
+        </div>
+        <figcaption>Keep the outlined bend in view as you select each line. Compare its shape with OIII before changing the strength of a color layer.</figcaption>
+      </figure></li>
   </ol>
   <fieldset class="explore pair"><legend>Compare views of SNR G132</legend>
     <input type="radio" name="snr-view" class="view-before" id="snr-before"><label for="snr-before">OIII input</label>
@@ -159,12 +323,32 @@
 <div class="pair-views"><figure class="view-before"><a href="assets/study-snr-linear.webp"><img src="assets/study-snr-linear.webp" width="1280" height="768" alt="The processed OIII channel before the first curve, with A, B and C marked." loading="lazy"></a><figcaption><strong>Before either pass.</strong> A marks the faint strand. B sits in the gap beside it.</figcaption></figure>
 <figure class="view-stars"><a href="assets/study-snr-first.webp"><img src="assets/study-snr-first.webp" width="1280" height="768" alt="The first OIII pass with the feature and the same control patch marked." loading="lazy"></a><figcaption><strong>After Median anchor.</strong> The strand at A can be followed between the brighter filaments.</figcaption></figure>
 <figure class="view-after"><a href="assets/study-snr-ghs.webp"><img src="assets/study-snr-ghs.webp" width="1280" height="768" alt="The same OIII field and sample marks after both passes." loading="lazy"></a><figcaption><strong>After both passes.</strong> A separates more clearly from B. The background around C stays subdued.</figcaption></figure></div></fieldset>
-  <ol>
-    <li>Choose <strong>Median anchor</strong> on the first <strong>Stretch</strong>. Set <strong>Background</strong> to 0.10 and <strong>Black point, σ</strong> to 4. Leave <strong>Curves boost</strong>, <strong>Highlight compression</strong> and <strong>Sky floor</strong> at zero. This places the median while keeping room below it for faint structure. Trace the shallow bend at A across the gap. B sits just below it, off the strand.</li>
-    <li>Click <strong>Add stretch</strong>. Studio adds <strong>Generalized hyperbolic</strong> after the first curve. Click the eyedropper beside <strong>Symmetry point</strong>, then A in the picture. Beside <strong>Protect below</strong>, click the eyedropper and sample C. Studio reads the light entering this pass. In this example A reads 0.3988 and C reads 0.0683.</li>
-    <li>Set <strong>Local intensity</strong> to 5, <strong>Protect above</strong> to 0.72 and <strong>Stretch factor</strong> to 0.95. Leave the black and white points at 0 and 1. Follow the strand through the bend and out toward the brighter filament on the right. A stays brighter than B along a continuous path. Compare the quieter field at C for grain of a similar size.</li>
+  <ol class="illustrated-steps">
+    <li>Choose <strong>Median anchor</strong> on the first <strong>Stretch</strong>. Set <strong>Background</strong> to 0.10 and <strong>Black point, σ</strong> to 4. Leave <strong>Curves boost</strong>, <strong>Highlight compression</strong> and <strong>Sky floor</strong> at zero. This places the median while keeping room below it for faint structure. Trace the shallow bend at A across the gap. B sits just below it, off the strand.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-snr-controls-first.webp"><span>Median anchor</span><img src="assets/study-snr-controls-first.webp" width="620" height="661" alt="Annotated Studio controls for the starting curve on SNR G132 OIII." loading="lazy"></a>
+          <a href="assets/study-snr-first.webp"><span>After the first pass</span><img src="assets/study-snr-first.webp" width="1280" height="768" alt="OIII after the first stretch with A on the feature, B beside it and C in the quiet patch." loading="lazy"></a>
+        </div>
+        <figcaption>Set the first curve, then compare A and B. Check how far the bend continues on either side of A.</figcaption>
+      </figure></li>
+    <li>Click <strong>Add stretch</strong>. Studio adds <strong>Generalized hyperbolic</strong> after the first curve. Click the eyedropper beside <strong>Symmetry point</strong>, then A in the picture. Beside <strong>Protect below</strong>, click the eyedropper and sample C. Studio reads the light entering this pass. In this example A reads 0.3988 and C reads 0.0683.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-snr-controls-ghs.webp"><span>Choose the eyedropper</span><img src="assets/study-snr-controls-ghs.webp" width="620" height="756" alt="Annotated Studio controls for the first GHS pass on SNR G132 OIII." loading="lazy"></a>
+          <a href="assets/study-snr-first.webp"><span>Sample these marks</span><img src="assets/study-snr-first.webp" width="1280" height="768" alt="OIII after the first stretch with A on the feature, B beside it and C in the quiet patch." loading="lazy"></a>
+        </div>
+        <figcaption>Click the gold-circled eyedropper, then A on the thin strand. Click the white-circled eyedropper, then the quiet patch at C. Both readings come from the image entering GHS.</figcaption>
+      </figure></li>
+    <li>Set <strong>Local intensity</strong> to 5, <strong>Protect above</strong> to 0.72 and <strong>Stretch factor</strong> to 0.95. Leave the black and white points at 0 and 1. Follow the strand through the bend and out toward the brighter filament on the right. A stays brighter than B along a continuous path. Compare the quieter field at C for grain of a similar size.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-pass-snr.webp"><span>Set the second pass</span><img src="assets/step-pass-snr.webp" width="620" height="411" alt="GHS inspector with Stretch factor and Local intensity marked for SNR G132." loading="lazy"></a>
+          <a href="assets/study-snr-ghs.webp"><span>After both passes</span><img src="assets/study-snr-ghs.webp" width="1280" height="768" alt="OIII after both stretches with A on the feature, B beside it and C in the quiet patch." loading="lazy"></a>
+        </div>
+        <figcaption>Change the two outlined controls while watching A and B. Check the patch at C at the same zoom before increasing the factor again.</figcaption>
+      </figure></li>
   </ol>
-  <div class="study-controls"><figure class=""><a href="assets/study-snr-controls-first.webp"><img src="assets/study-snr-controls-first.webp" width="620" height="661" alt="Native Median anchor controls with the Add stretch button outlined." loading="lazy"></a><figcaption><strong>First pass.</strong> Median anchor settings. Click the outlined <strong>Add stretch</strong> button to keep this curve and add the next one.</figcaption></figure><figure class=""><a href="assets/study-snr-controls-ghs.webp"><img src="assets/study-snr-controls-ghs.webp" width="620" height="756" alt="Native GHS settings with the symmetry-point and shadow-protection eyedroppers circled." loading="lazy"></a><figcaption><strong>Second pass.</strong> Click the gold-circled eyedropper, then A. Click the white-circled eyedropper, then C. The numbers come from this OIII input.</figcaption></figure></div>
   <h4>Test the stronger stretch against the quiet patch</h4>
   <p>The left column uses the two passes above. For the comparison on the right, change only the second row. Pick C for <strong>Symmetry point</strong>, set <strong>Stretch factor</strong> to 4, <strong>Local intensity</strong> to 8, <strong>Protect below</strong> to 0.005 and <strong>Protect above</strong> to 0.70. Both columns enlarge the same original pixels equally.</p>
   <figure class="study-proof"><a href="assets/study-snr-limit.webp"><img src="assets/study-snr-limit.webp" width="940" height="470" alt="Matched close-ups of feature A and control C under the chosen and excessive GHS settings." loading="lazy"></a><figcaption><strong>A</strong> marks the feature between the ticks. The square in <strong>C</strong> marks the quiet sample. The stronger curve fills the smooth patch at C with visible grain. The fine strand at A becomes almost as bright as its surroundings, so its bend is harder to trace.</figcaption></figure>
@@ -175,22 +359,60 @@
   <h2 id="assistant">Process a variant with an MCP assistant</h2>
   <p>On macOS, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server gives the assistant access to the inputs, layers and canvas. You can watch each edit and use <strong>Undo</strong>.</p>
   <h3>Connect the running app</h3>
-  <ol>
-    <li>Open the target in PSF Studio. To keep the source picture, choose <strong>Save as a variant</strong> and give the variant a distinct name. Leave its window open.</li>
+  <ol class="illustrated-steps">
+    <li>Open the target in PSF Studio. To keep the source picture, choose <strong>Save as a variant</strong> and give the variant a distinct name. Leave its window open.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-variant.webp"><span>Create a variant</span><img src="assets/step-variant.webp" width="900" height="149" alt="Save mark beside the Gulf picture title and the open Save as a variant menu." loading="lazy"></a>
+          <a href="assets/step-iris-title.webp"><span>Check the open title</span><img src="assets/step-iris-title.webp" width="662" height="91" alt="The window title identifies the Iris Nebula LRGB walkthrough variant." loading="lazy"></a>
+        </div>
+        <figcaption>Choose Save as a variant. Read the new title in the window you want the assistant to edit. This example uses Iris Nebula — LRGB walkthrough.</figcaption>
+      </figure></li>
     <li>Register the helper inside your installed Mac app. For Studio in <strong>Applications</strong>, run this command in Terminal.
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
       If you installed Studio with PSF Guard, use the bundled copy instead.
-      <pre><code>codex mcp add psf-studio -- "/Applications/PSF Guard.app/Contents/Helpers/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre></li>
-    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 Mac package. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.</li>
-    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same Mac under the same user account. A window started with <code>--no-control</code> has no control socket.</li>
+      <pre><code>codex mcp add psf-studio -- "/Applications/PSF Guard.app/Contents/Helpers/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-register.webp"><span>Register the bundled helper</span><img src="assets/step-register.webp" width="849" height="85" alt="Terminal command with the quoted path to the MCP helper inside PSF Studio.app." loading="lazy"></a>
+        </div>
+        <figcaption>The quoted command path ends with psf-studio-mcp inside the installed Studio app. The line break after the backslash continues the same command.</figcaption>
+      </figure></li>
+    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 Mac package. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-stdio.webp"><span>Check the transport and command</span><img src="assets/step-stdio.webp" width="914" height="111" alt="MCP configuration output showing the stdio transport, the helper command and an empty argument list." loading="lazy"></a>
+        </div>
+        <figcaption>These three lines show the settings for a local MCP client. Use stdio, the full executable path and an empty argument list.</figcaption>
+      </figure></li>
+    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same Mac under the same user account. A window started with <code>--no-control</code> has no control socket.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-titles.webp"><span>Match a live window</span><img src="assets/step-titles.webp" width="772" height="104" alt="Live studio_list titles with the Iris Nebula LRGB walkthrough instance marked." loading="lazy"></a>
+        </div>
+        <figcaption>These titles came from studio_list. Match the Iris variant and use the instance number on that row. Instance numbers change when Studio restarts.</figcaption>
+      </figure></li>
   </ol>
   <h3>Give the assistant an image-processing brief</h3>
   <p>Use the exact title of your open variant. Studio saves edits as they happen, so identifying the window first protects the picture you started from. Describe a visible feature the assistant can use to judge the result.</p>
-  <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open “Iris practice” variant. List the windows and use that instance for every edit. Read its inputs, layers and tool status. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
+  <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open “Iris Nebula — LRGB walkthrough” variant. List the windows and use that instance for every edit. Read its inputs, layers and tool status. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
     <p>If the picture already has Color and RGB stars, use the existing groups. Otherwise start with RGB with RGB stars. Show me the starless color and compare the dust with the L input. Use L as luminance inside Color, above the three color layers. Add it if the group lacks that layer. Compare two luminance opacities and keep the one that reveals texture while retaining the blue around the core. Keep the dark dust distinct around the blue core. Bring back the separated RGB stars on their own group. Compare two star opacities over the same patch, keep the subtler one that still shows the small stars, and check the brightest cores. Show the same crop before and after, list the settings you kept and verify the variant has saved.</p></blockquote>
+  <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/study-iris-color-marks.webp"><span>Point the assistant to the feature</span><img src="assets/study-iris-color-marks.webp" width="1200" height="720" alt="Marks A, B and C locate the outer dust, bright fold and dark notch in Iris." loading="lazy"></a>
+        </div>
+        <figcaption>Use the labeled features in the brief. Ask the assistant to preserve the notch at C while revealing the outer dust at A.</figcaption>
+      </figure>
   <h3>Review what changed</h3>
   <p><code>studio_state</code> shows the selected window’s input steps, layers and any results omitted from its panes. <code>studio_wait_idle</code> reports whether work is still pending. Once the relevant steps are ready, <code>studio_use_recipe</code> can build the parts and <code>studio_set_layer</code> can change the stars group’s opacity. MCP opacity <code>0.60</code> is <strong>60%</strong> in Studio.</p>
   <p>A pending star-removal step can leave stars in the nebula pane. Check that the needed results are present before deciding how many stars to add back. Use <code>studio_capture</code> for a canvas preview. Ask the assistant to use <code>studio_sample</code> on the marked feature and repeat the same sample after the edit. The assistant can reuse the region from its first measurement. For an exported image, specify a format and destination.</p>
+  <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-iris-stars-full.webp"><span>Sample at 100%</span><img src="assets/step-iris-stars-full.webp" width="720" height="420" alt="The same Iris star field at 100% group opacity. The box encloses the same comparison patch." loading="lazy"></a>
+          <a href="assets/step-iris-stars-saved.webp"><span>Repeat at 60%</span><img src="assets/step-iris-stars-saved.webp" width="720" height="420" alt="The same Iris star field at 60% group opacity. The box encloses the same comparison patch." loading="lazy"></a>
+        </div>
+        <figcaption>The two studio_sample results cover the same 720 × 420 pixels after rendering finished. Compare the marked stars and the surrounding dust before accepting the opacity change.</figcaption>
+      </figure>
   </section>
   <nav class="next" aria-label="Other chapters"><a href="guide.html">Process your first picture</a><a href="processing.html#recipes">Recipes, palettes and layers</a></nav>
 </article>

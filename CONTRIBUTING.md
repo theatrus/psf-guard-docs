@@ -119,7 +119,9 @@ when they remove ambiguity.
 
 Keep guides focused on one task or subject. When splitting a guide, preserve
 its content, update links and navigation, and keep old section bookmarks
-working. Keep screenshot instructions with the section they describe.
+working. Keep screenshot instructions with the section they describe. In PSF
+Studio walkthroughs, place an annotated screenshot in each step. Mark the
+control to use or the feature to compare.
 
 For every screenshot capture or reshoot, add its actual source, UI state,
 build, viewport, crop and reshoot steps to the
