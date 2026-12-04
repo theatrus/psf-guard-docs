@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://psf-guard.com/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://psf-guard.com/studio/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://psf-guard.com/docs/activation.html</loc>
@@ -70,7 +74,7 @@
   </url>
   <url>
     <loc>https://psf-guard.com/docs/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://psf-guard.com/docs/install.html</loc>
@@ -130,7 +134,7 @@
   </url>
   <url>
     <loc>https://psf-guard.com/docs/stacking.html</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://psf-guard.com/docs/storage.html</loc>

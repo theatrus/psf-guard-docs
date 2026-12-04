@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Processing reference · PSF Studio 0.15</title>
+  <meta name="description" content="Choose processing steps and settings for background extraction, color calibration, stretches, masks, pixel math and HDR.">
+  <link rel="canonical" href="https://psf.studio/processing.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="contents.js" defer></script>
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
+  <nav aria-label="Studio manual">
+      <a href="guide.html">First picture</a>
+      <a href="walkthroughs.html">Walkthroughs</a>
+      <a href="stretches.html">Stretches</a>
+      <a href="workspace.html">Workspace</a>
+      <a href="processing.html" aria-current="page">Processing</a>
+      <a href="pixel-math.html">Pixel math</a>
+  </nav>
+</div></header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#scope">Choose what a step changes</a>
+      <a href="#background">Remove a sky gradient</a>
+      <a href="#calibration">Match channels and calibrate color</a>
+      <a href="#tools">Sharpen, denoise and separate stars</a>
+      <a href="#stretch">Stretch a channel or the combined picture</a>
+      <a href="#recipes">Compose with recipes, palettes and layers</a>
+      <a href="#adjustments">Adjust brightness, color and detail</a>
+      <a href="#masks">Limit an edit to part of the image</a>
+      <a href="#hdr">Inspect HDR highlights before export</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>Processing reference</h1>
+  <p>Choose an input when an edit should follow that channel into every layer that uses it. Choose a layer when the edit belongs to one part of the composition. The canvas updates as you edit. <strong>Final picture</strong> shows the combined result of the visible layers. <a href="guide.html#input-layer-model">Follow an edit from its input to the final picture</a>.</p>
+
+  <details class="function-index">
+    <summary>Find an adjustment by name</summary>
+    <ul>
+      <li><a href="#adjust-color-grading">Color grading</a></li>
+      <li><a href="#adjust-color-mixer">Color mixer</a></li>
+      <li><a href="#adjust-compress-highlights">Compress highlights</a></li>
+      <li><a href="#adjust-curves">Curves</a></li>
+      <li><a href="#adjust-exposure">Exposure</a></li>
+      <li><a href="#adjust-green-reduction">Green reduction</a></li>
+      <li><a href="#adjust-hdr-to-sdr">HDR to SDR</a></li>
+      <li><a href="#adjust-multiscale-hdr">Multiscale HDR</a></li>
+      <li><a href="#adjust-output-stretch">Output stretch</a></li>
+      <li><a href="#adjust-pixel-math">Pixel math</a></li>
+      <li><a href="#adjust-saturation">Saturation</a></li>
+      <li><a href="#adjust-tone-and-color">Tone and color</a></li>
+      <li><a href="#adjust-tone-curve">Tone curve</a></li>
+      <li><a href="#adjust-unsharp-mask">Unsharp mask</a></li>
+      <li><a href="#adjust-white-balance">White balance</a></li>
+    </ul>
+  </details>
+
+  <h2 id="scope">Choose what a step changes</h2>
+  <p>Read each list from the bottom up. Under <strong>Inputs</strong>, <strong>Stack</strong> shows the registered channel before processing. Select a step to see the channel after that step. Press <kbd>Y</kbd> to compare the picture before the step, the selected row and the final picture. Press <kbd>Y</kbd> again to return.</p>
+  <ul>
+    <li><strong>Input.</strong> Select a channel. Use <strong>Step</strong> for a stretch, deconvolution or group linear fit. Use <strong>Tool</strong> for a processing tool, or <strong>Adjustment</strong> for an edit after the stretch. An input adjustment affects every layer that uses the input.</li>
+    <li><strong>Input group.</strong> Select the step and use <strong>Applies to</strong> to choose one input, its group or every input. A group tool processes the group's inputs together as a color image. An adjustment on a group processes each input separately by default. Choose <strong>Combined</strong> under <strong>Works on</strong> to adjust the blended color wherever one layer group shows precisely those inputs. An individual input pane still shows that input's own result.</li>
+    <li><strong>Layer or group.</strong> Select a layer in <strong>Combine</strong> and add an <strong>Adjustment</strong> or <strong>Tool</strong>. The new row goes above the selected layer. Use <strong>Applies to</strong> to limit it to one layer, its group, the layers below it in the group, or all the layers below it. With no layer selected, the new row goes on top.</li>
+    <li><strong>Order.</strong> Drag an input step above or below another step on the same input, or use <strong>Move up</strong> and <strong>Move down</strong>. The last step to run appears at the top. Stretches can change order among themselves. The input's linear processing comes before its stretches.</li>
+  </ul>
+
+  <h2 id="background">Remove a sky gradient</h2>
+  <p>Select <strong>Background extraction</strong> under the affected input. Choose a <strong>Method</strong> and compare a patch of empty sky with a patch of faint nebulosity. A change of method or model settings takes effect when the tools run. Once Studio has fitted the model, adjust <strong>Amount</strong> to blend the correction into the picture.</p>
+  <dl>
+    <dt><strong>Surface</strong></dt><dd>Use for a smooth gradient across the field. Studio fits a plane or a gentle curve through quiet patches of sky.</dd>
+    <dt><strong>Multiscale</strong></dt><dd>Use for uneven sky glow. <strong>Scale</strong> is a fraction of the frame's longer side. Objects smaller than about half that size stay out of the model. Raise it or protect a region if the model picks up a galaxy's halo. <strong>Smoothness</strong> evens the model across neighboring areas. Lower <strong>Object protection</strong> if a real gradient at that scale remains.</dd>
+    <dt><strong>GraXpert</strong></dt><dd>Install GraXpert and run its AI background extraction there once to download its model. Choose <strong>GraXpert</strong> in Studio. Raise <strong>Smoothing</strong> for a smoother model. Subtract the model for additive glow, or divide by it for a gradient that scales with signal, such as vignetting.</dd>
+  </dl>
+  <p>For <strong>Surface</strong> or <strong>Multiscale</strong>, choose <strong>Draw a region</strong> and drag from the center of an object to mark its extent. Studio excludes the marked region from the fit. GraXpert uses its own model across the frame.</p>
+  <p>For a <strong>Multiscale</strong> fit with a reference, choose <strong>Choose…</strong> beside <strong>Reference image</strong>. Use a linear FITS, XISF or TIFF image of overlapping sky with a clean background. A gradient in the reference transfers to your picture. Studio copies the reference into the picture and aligns the two using their plate solutions. For a reference without a solution, install <strong>Star catalog</strong> and <strong>Blind index</strong> in Settings. Run the tools and inspect the sky near the edge of the overlap, where the fit has less information.</p>
+
+  <h2 id="calibration">Match channels and calibrate color</h2>
+  <h3 id="linear-fit">Linear fit</h3>
+  <p>Select an input in the RGB or narrowband group. Open <strong>Step</strong> and choose the <strong>Linear fit</strong> entry for the group. Studio matches each input's sky level and extended signal to green in an RGB group, or to H-alpha in a group of emission lines. It discounts stars that differ between channels. The fit has no sliders. Switch it off to compare the result after preparation. With color calibration enabled, the fit levels the skies and the measured star colors determine the channel balance.</p>
+  <h3 id="color-calibration">Color calibration</h3>
+  <p>Studio needs a plate solution for the first stack, <strong>Gaia photometry</strong> in <strong>Settings</strong>, and enough usable stars in the field. It measures stars in the registered stacks before star removal. You can use the resulting gains on a starless nebula.</p>
+  <ol>
+    <li>For RGB, select <strong>Color calibration</strong> under L, R, G or B. For a mono camera, choose your <strong>LRGB filters</strong> and check <strong>Sensor</strong>. <strong>From camera</strong> uses the recorded camera model when Studio recognizes it. With usable filter and sensor curves, Studio predicts how each catalog star should appear through your equipment. A recognized one-shot-color sensor uses its own red, green and blue response curves.</li>
+    <li>Choose <strong>Neutral sky</strong> if you want the RGB sky background balanced. With no usable broadband curves, Studio fits RGB using the measured stars and their Gaia colors. For calibration through curves, optional <strong>Gaia spectra</strong> supplies XP spectra for catalog stars down to magnitude 13. Otherwise Studio models the stellar spectrum from Gaia color.</li>
+    <li>For line calibration, select the same step under Ha, OIII or SII and choose the matching <strong>Narrowband filters</strong>. Choose the model and bandwidth you used. <strong>None</strong> leaves the line gains alone. Calibration through known passbands and sensor response scales equal emission-line fluxes equally. Use a field with enough bright stars. You can choose the display palette afterward.</li>
+    <li>Let Studio prepare the picture, or click <strong>Run tools</strong> if you run tools manually. Check the step's result. If the colors were left as stacked, open the problems list in the top bar for the reason. Use <strong>Open Settings</strong> for a missing catalog, or correct the sensor choice and run again.</li>
+  </ol>
+  <h3 id="continuum">Subtract continuum</h3>
+  <p>For pictures with broadband and emission-line stacks, select a line input and choose <strong>Subtract</strong> under <strong>Continuum</strong>. Studio estimates the broadband light under the emission using R, G and B. The choice applies to Ha, OIII and SII together. Run the tools, then use the resulting line, such as <strong>Ha line</strong>, as a layer input. Select <strong>Keep</strong> for the original continuum. A derived line accepts adjustments. Put processing tools on its source input.</p>
+
+  <h2 id="tools">Sharpen, denoise and separate stars</h2>
+  <p>Select an input and open its <strong>Tools</strong> controls. Choose a provider under <strong>Sharpen</strong>, <strong>Denoise</strong> or <strong>Stars</strong>. You can also add a tool as a layer to process the image produced by the layers beneath it. Provider controls depend on the installed tool.</p>
+  <dl>
+    <dt><strong>Deconvolution</strong></dt><dd>Select the input and choose <strong>Step</strong>, then <strong>Deconvolution</strong>. This runs Seiza's damped Richardson–Lucy deconvolution. Set <strong>Star width</strong> to the full width at half maximum of a few unsaturated stars, in pixels. <strong>Passes</strong> controls the iteration count, and <strong>Amount</strong> blends the sharpened result with the input. <strong>Noise floor</strong> damps small corrections. <strong>Max change</strong> limits each pass. Inspect the result at 100%. If stars acquire dark rings, reduce <strong>Amount</strong> or <strong>Passes</strong>.</dd>
+    <dt><strong>Sharpening</strong></dt><dd>Choose <strong>Seiza sharpen model</strong> or BlurXTerminator. The Seiza model measures stars in the image it sharpens. Place it before star removal so it has stars to measure. For tile seams from BlurXTerminator, try <strong>Second pass, shifted</strong>. Studio averages the shifted and unshifted results, which takes longer.</dd>
+    <dt><strong>Noise reduction</strong></dt><dd>Choose <strong>Seiza noise model</strong> or NoiseXTerminator. Compare a dark sky patch and faint structure at 100% after the run. Seiza's noise and sharpen models each need their model files and <strong>ONNX Runtime</strong> on this computer. Install them in <strong>Settings</strong> under <strong>Catalogs and models</strong>.</dd>
+    <dt><strong>Star removal</strong></dt><dd>Choose StarXTerminator for an input or its color group. A group run uses one registered color image. Studio keeps the removed stars as separate inputs under <strong>Stars and lines</strong>. A star removal added above layers can also return its stars on a separate layer. For a tool nested inside a layer, choose whether to add the stars back immediately after that step.</dd>
+  </dl>
+  <p>The RC-Astro tools require the licensed <code>rc-astro</code> command-line program on the computer running Studio. If a tool cannot run, inspect its status. Under <strong>Runs</strong>, choose <strong>Automatically</strong> to prepare after changes, or <strong>When I click</strong> to make several changes before you click <strong>Run tools</strong>. Studio reuses results whose inputs and settings still match. If you stop a run or it fails, click <strong>Run tools</strong> to retry.</p>
+
+  <h2 id="stretch">Stretch a channel or the combined picture</h2>
+  <p>Select <strong>Stretch</strong> under an input to change how its faint and bright values appear everywhere that channel is used. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>, to work on the picture built by the layers below. Press <kbd>S</kbd> for the separate <strong>View stretch</strong> used to inspect a linear row.</p>
+  <p><a href="stretches.html">Compare stretch curves on the same Iris luminance stack</a>, then <a href="stretches.html#models">look up the controls for each stretch</a>. For stars you have removed, see <a href="#stars">Stretch and reduce separated stars</a>.</p>
+
+  <h2 id="recipes">Compose with recipes, palettes and layers</h2>
+  <p>Open <strong>Picture setup</strong> and choose a <strong>Recipe</strong> that fits your inputs. Studio rebuilds the groups and their input layers. Separate adjustment layers move above the new groups. Studio removes the steps attached to each group or input layer it replaces. For example, applying a recipe to the finished Iris picture removes the white balance attached to <strong>Color</strong>. Use <strong>Undo</strong> to restore the previous arrangement.</p>
+  <ul>
+    <li><strong>RGB</strong> uses red, green and blue. <strong>LRGB</strong> adds lightness from L. <strong>RGB with RGB stars</strong> separates the stars so you can stretch them independently. <strong>RGB with emission lines</strong> and <strong>LRGB with emission lines</strong> add the line inputs over broadband color.</li>
+    <li><strong>Narrowband</strong> builds a nebula from line inputs. Choose <strong>Narrowband with RGB stars</strong> for stars from a broadband RGB set, or <strong>Narrowband with its own stars</strong> to add back the stars separated from a line input. Star separation needs a working star-removal tool.</li>
+  </ul>
+  <p>Select the nebula group and choose its <strong>Palette</strong>. SHO maps SII to red, Ha to green and OIII to blue. HSO, SOH, HOS, OSH and OHS reorder those assignments. HOO maps Ha to red and OIII to green and blue. Choose <strong>SHO, gold and teal</strong>, <strong>SHO, orange and blue</strong>, <strong>HOO, red and teal</strong> or <strong>HOO, orange and blue</strong> for tinted layers. <strong>SHO, Foraxx</strong> and <strong>HOO, Foraxx</strong> use masks calculated from the strength of the emission at each pixel and suit stretched, starless inputs. A palette replaces the layers it created. Use its input menus to change which channel fills a slot.</p>
+  <p>For a document with <strong>Narrowband balance and stars</strong>, turn on <strong>Balance</strong> to match stretched OIII and SII to Ha. Use <strong>OIII boost</strong> and <strong>SII boost</strong> to tune the contributions. <strong>Shadow protection</strong> preserves the darkest sky.</p>
+  <p>Use <strong>Layer</strong> to add an input or file to the composition. Select an input layer to set its color and <strong>Opacity</strong>. Under <strong>Blend</strong>, <strong>normal</strong> overlays the layer, <strong>add</strong> sums light and <strong>screen</strong> lightens, which is useful for adding stars. <strong>multiply</strong> darkens. <strong>lighten</strong> and <strong>darken</strong> choose the brighter or darker contribution. <strong>luminance</strong> applies lightness to the color beneath. Groups normally blend their layers together first. With <strong>Layers pass through</strong>, each layer blends with the image beneath the group and the group's own adjustments have no effect.</p>
+
+  <h3 id="stars">Stretch and reduce separated stars</h3>
+  <p>Select a stars input under <strong>Stars and lines</strong>. Choose <strong>As the input</strong> to return the stars with the source input's stretch, <strong>Own Stretch step</strong> for an independent curve, or <strong>Star stretch</strong> to brighten stars by <strong>Amount</strong>. On an RGB stars group, one star stretch can act on the three channels together.</p>
+  <p>Increase <strong>Preserve highlights</strong> to retain differences between bright cores. <strong>Keep star color</strong> measures a star's color outside its core and uses it throughout the star. In HDR, lower <strong>Headroom from</strong> to extend the effect to fainter stars. Raise <strong>Headroom amount</strong> to take bright stars above SDR white. On a stars layer or stars group, <strong>Star reduction</strong> reduces apparent star size. At 100%, stars are about half their size and the faintest fade out. Give Studio time to recompute the stars after changing the amount.</p>
+
+  <h2 id="adjustments">Adjust brightness, color and detail</h2>
+  <p>Choose <strong>Adjustment</strong> above the layer list. Check the new row's <strong>Applies to</strong> setting, then select the row to adjust it. A brightness control with an eyedropper can sample the picture at the input to that step. Click the eyedropper, then click the part of the picture you want to measure.</p>
+  <dl>
+    <dt id="adjust-exposure"><strong>Exposure</strong></dt><dd>Raise or lower all channels by <strong>Amount</strong> in stops. A change of one stop doubles or halves the light.</dd>
+    <dt id="adjust-curves"><strong>Curves</strong></dt><dd>Adjust the tonal response with one <strong>Amount</strong> slider. Set it to zero for the original tones. For control over individual brightness ranges or points, add <strong>Tone curve</strong>.</dd>
+    <dt id="adjust-saturation"><strong>Saturation</strong></dt><dd>Set <strong>Amount</strong> to 0 for gray, 1 for the original color, or above 1 for stronger color.</dd>
+    <dt id="adjust-green-reduction"><strong>Green reduction</strong></dt><dd>Use <strong>Amount</strong> to reduce excess green, for example a green cast after combining narrowband lines.</dd>
+    <dt id="adjust-white-balance"><strong>White balance</strong></dt><dd>Raise <strong>Temperature</strong> for yellower colors or lower it for bluer colors. Raise <strong>Tint</strong> for magenta or lower it for green. Zero on both controls preserves the original balance.</dd>
+    <dt id="adjust-tone-and-color"><strong>Tone and color</strong></dt><dd>Use <strong>Exposure</strong> and <strong>Contrast</strong> for the overall tone. Adjust <strong>Highlights</strong> or <strong>Shadows</strong> to change those regions while retaining local detail. <strong>Whites</strong> and <strong>Blacks</strong> move the endpoints. Under <strong>Presence</strong>, <strong>Texture</strong> changes fine detail and <strong>Clarity</strong> changes local contrast in larger midtone structures. Use <strong>Dehaze</strong> for a gray veil, <strong>Vibrance</strong> for weaker colors and <strong>Saturation</strong> for overall color strength.</dd>
+    <dt id="adjust-tone-curve"><strong>Tone curve</strong></dt><dd>Set <strong>Shadows</strong>, <strong>Darks</strong>, <strong>Lights</strong> and <strong>Highlights</strong> and adjust where the regions meet. The graph runs from input brightness across to output brightness up. Click to add a point, drag to reposition it, or drag it outside the graph to remove it. Apply the curve to <strong>Luminance</strong> to keep the hue, or <strong>RGB</strong> to curve the channels individually.</dd>
+    <dt id="adjust-color-mixer"><strong>Color mixer</strong></dt><dd>Select the hue range to change, from <strong>Red</strong> through <strong>Magenta</strong>. Adjust <strong>Hue</strong> to shift nearby colors, <strong>Saturation</strong> for their strength and <strong>Luminance</strong> for their brightness. The ranges overlap to keep color transitions smooth.</dd>
+    <dt id="adjust-color-grading"><strong>Color grading</strong></dt><dd>Choose <strong>Shadows</strong>, <strong>Midtones</strong>, <strong>Highlights</strong> or <strong>Whole picture</strong>. Choose a <strong>Hue</strong> and raise <strong>Saturation</strong> to see the tint. Use <strong>Luminance</strong> to adjust brightness, <strong>Blending</strong> for overlap between ranges and <strong>Balance</strong> to shift the division toward shadows or highlights.</dd>
+    <dt id="adjust-unsharp-mask"><strong>Unsharp mask</strong></dt><dd>Adjust <strong>Radius</strong> in image pixels to the scale of the feature to sharpen. <strong>Amount</strong> sets how much local detail to add. Raise <strong>Threshold</strong> to leave small differences such as sky noise alone. Increase <strong>Masking</strong> to concentrate sharpening on edges.</dd>
+    <dt id="adjust-multiscale-hdr"><strong>Multiscale HDR</strong></dt><dd>Control a bright core while retaining smaller details. <strong>Starts at</strong> sets the lower brightness limit and <strong>Scale</strong> sets the size of the large structures in pixels. Increase <strong>Amount</strong> to move their brightness and <strong>Detail</strong> to strengthen fine detail there. At zero, <strong>Into headroom</strong> compresses bright areas beneath white. At one, with picture HDR on, it lifts them into the headroom.</dd>
+    <dt id="adjust-hdr-to-sdr"><strong>HDR to SDR</strong></dt><dd>Bring light above white back into an SDR picture. Set <strong>Starts at</strong> for the brightness where compression begins. Use <strong>Scale</strong> and <strong>Detail</strong> to retain structure in a bright nebula or galaxy core. Turn picture HDR off when exporting the SDR result.</dd>
+    <dt id="adjust-compress-highlights"><strong>Compress highlights</strong></dt><dd>Set <strong>Compress to</strong> for the brightness ceiling, where 1.00 is SDR white. <strong>Knee</strong> sets the start of compression as a fraction of that ceiling. Lower the knee for a gentler transition across more of the bright range. Pixels below the knee keep their values.</dd>
+    <dt id="adjust-output-stretch"><strong>Output stretch</strong></dt><dd>Add another stretch at this point in the composition. Use the <a href="#stretch">stretch models and channel controls</a> to choose the curve.</dd>
+    <dt id="adjust-pixel-math"><strong>Pixel math</strong></dt><dd>Write a channel expression that can read both the picture underneath and the stretched inputs. Use the <a href="#pixel-math">pixel math editor</a> to enter it.</dd>
+  </dl>
+
+  <h3 id="pixel-math">Write a pixel math expression</h3>
+  <p>The <a href="pixel-math.html">Pixel math reference</a> covers every operator, function and template, plus worked examples for color and masks.</p>
+  <ol>
+    <li>Choose <strong>Adjustment</strong>, then <strong>Pixel math</strong>. Choose <strong>One for RGB</strong> to apply one expression to each channel in turn. Here <code>t</code> is the current channel. For a half-stop lift, enter <code>t * 2 ^ 0.5</code>. To build separate channels, choose <strong>Split</strong>. In a picture with H-alpha, try <code>max(r, Ha)</code> for red, <code>g</code> for green and <code>b</code> for blue.</li>
+    <li>Click a field to edit. <code>r</code>, <code>g</code>, <code>b</code> and <code>l</code> read the picture beneath the layer, with <code>l</code> for luminance. Input names such as <code>Ha</code> and <code>OIII</code> read their stretched channels. A layer can read up to eight inputs. Press <kbd>Tab</kbd> to accept a suggestion, <kbd>Shift</kbd>+<kbd>Return</kbd> for a new line and <kbd>Return</kbd> to apply. <kbd>Esc</kbd> cancels the edit. A template replaces the displayed expressions with a working example.</li>
+    <li>Under <strong>Result</strong>, <strong>As computed</strong> keeps intermediate values, including HDR values above white. The final picture limits values at its peak. Choose <strong>Rescale</strong> to fit an out-of-range result proportionally into the picture's range. Wait for Studio to measure the whole image before judging the change.</li>
+  </ol>
+
+  <h2 id="masks">Limit an edit to part of the image</h2>
+  <dl>
+    <dt><strong>Mask brush</strong> and <strong>Mask gradient</strong></dt><dd>Select a layer or adjustment and paint where it should apply. For a gradual fade, drag a linear gradient from the start of the transition to full strength, or choose <strong>Radial</strong> and drag out from the center. Use <strong>Feather</strong> to soften the radial transition. Gradients sit beneath brush strokes. <strong>Invert</strong> reverses a gradient. To relocate it, choose <strong>Remove</strong> and draw it again.</dd>
+    <dt><strong>Input tool mask</strong></dt><dd>On an input's processing tool or deconvolution step, paint the region you want to <em>protect</em>. Inside that mask, the input keeps its pixels from before the step. For example, paint over a small planetary nebula that sharpening mistakes for a star. Put down the brush and let Studio prepare the result, or click <strong>Run tools</strong>. Studio can reuse the tool result when only the mask changes.</dd>
+    <dt><strong>Mask by brightness</strong></dt><dd>Select a layer or step with no conflicting mask. Choose <strong>Mask by brightness</strong>. <strong>From</strong> and <strong>To</strong> select a brightness interval and <strong>Softness</strong> feathers the transition beyond it. On an input layer the mask reads that layer's brightness. On an adjustment it reads the picture being adjusted. In HDR, set <strong>From</strong> to 1.00 to isolate highlights above SDR white.</dd>
+    <dt><strong>Computed from inputs</strong></dt><dd>Select a layer and choose <strong>New mask for this layer</strong>. Pick inputs and a <strong>Shape</strong>, or enter the mask's <strong>Pixel math</strong>. The input shortcut multiplies the chosen stretched channels and replaces the previous expression. Use <strong>Lift faint</strong> to include weak signal. Lower <strong>Reach</strong> below 1 to extend coverage, or raise it above 1 for stronger signal alone. <strong>Smoothing</strong> blurs the mask in pixels. Touch up the result with the brush. <a href="pixel-math.html#oxygen-mask">Build an oxygen mask with an expression</a>.</dd>
+    <dt><strong>Strong</strong> and <strong>Weak</strong></dt><dd>Several layers can share a computed mask. For each layer, choose <strong>Strong</strong> to show it where the mask is white or <strong>Weak</strong> to show it where the mask is black. Editing the shared mask changes every layer that uses it. To give one layer its own version, right-click the computed mask's row, choose <strong>Duplicate</strong>, then assign the copy to that layer.</dd>
+  </dl>
+  <p>To see the effective mask, select the layer's mask row under <strong>Masks</strong>. A shared mask, painted strokes and clipping to another layer can all limit coverage. A brightness range follows the image being processed and is omitted from the gray mask preview. Use the picture view to inspect its effect.</p>
+
+  <h3 id="heal">Heal a local defect</h3>
+  <p>Select the input, image layer or <strong>Final picture</strong> you want to retouch. Choose <strong>Heal</strong> and paint the defect. For a chosen source, select <strong>Pick a point</strong> and click where the stroke should copy from. On a layer or the picture, <strong>Matched</strong> adjusts the copied pixels to the brightness and color around the stroke. <strong>Exact</strong> copies the source values directly. A heal on an input always copies the source directly. Select the heal row later to inspect its source or change the match.</p>
+
+  <h2 id="hdr">Inspect HDR highlights before export</h2>
+  <p>Select <strong>Final picture</strong> and turn on <strong>HDR</strong>. Each stop of <strong>Headroom</strong> doubles the light available above SDR white. Use <strong>In HDR range</strong> to see which pixels use that range. Amber marks pixels just above white and magenta marks the top of the range. Use <strong>Clipping</strong> to locate pixels at black or at the picture's peak.</p>
+  <p>Under <strong>Above white</strong>, <strong>Clip</strong> caps each channel at the peak. <strong>Roll off</strong> compresses the bright end and scales the three channels together, which helps retain star color. Set its <strong>Knee</strong> closer to the peak to limit the effect to the very brightest areas. Use a gain-map JPEG, HDR AVIF or a floating-point export to carry HDR highlights into a file.</p>
+  <h3>Choose the Iris finish for your display</h3>
+  <p>Open the cropped <strong>Iris Nebula — LRGB walkthrough</strong>. Its saved <strong>Compress highlights</strong> layer brings the brightest values toward a ceiling of 1.00, with a <strong>Knee</strong> of 0.72. This is the SDR finish. The picture itself has two stops of HDR headroom, so you can also use those same stacks and layers to prepare an HDR export.</p>
+  <ol>
+    <li>For a true HDR display, leave picture <strong>HDR</strong> on and hide <strong>Compress highlights</strong> using its visibility control. Select <strong>Final picture</strong> and choose <strong>Fit</strong>. Wait for the canvas and histogram to finish. Toggle <strong>In HDR range</strong> to find the highlights above SDR white. Then turn the overlay off and judge the bright core on the HDR display.</li>
+    <li>Choose <strong>AVIF, HDR</strong> for a Rec. 2020 image with the PQ transfer function. For a JPEG with an SDR rendition and extra highlight information, choose <strong>JPEG</strong> and <strong>With a gain map</strong>. Click <strong>Export…</strong>. If you want both finishes as editable server documents, save a variant before hiding the compression layer.</li>
+  </ol>
+  <p><a href="assets/iris-display-hdr.avif">Open the full-resolution HDR Iris image (AVIF, 13 MB)</a> on a compatible HDR display. This is the 8,560 × 5,731 export with compression disabled. The two screenshots below show Studio’s controls and sampled histograms in SDR.</p>
+  <fieldset class="explore pair hdr-stages"><legend>Compare the settled Iris histograms</legend>
+    <input type="radio" name="hdr-compare" class="view-before" id="sdr-view" checked><label for="sdr-view">SDR finish</label>
+    <input type="radio" name="hdr-compare" class="view-after" id="hdr-view"><label for="hdr-view">HDR finish</label>
+    <div class="pair-views">
+      <figure class="view-before"><a href="assets/iris-hdr.webp"><img src="assets/iris-hdr.webp" width="1467" height="660" alt="The cropped Iris final picture and histogram with Compress highlights enabled." loading="lazy"></a><figcaption><strong>Compression on.</strong> The finished histogram sampled 1,048,576 pixels within the crop. None of the samples exceeded SDR white or clipped to black or peak white.</figcaption></figure>
+      <figure class="view-after"><a href="assets/iris-hdr-open.webp"><img src="assets/iris-hdr-open.webp" width="1467" height="660" alt="The same Iris field with Compress highlights hidden and two stops of HDR headroom." loading="lazy"></a><figcaption><strong>Compression off.</strong> One sample exceeded SDR white and none clipped to the picture’s peak. Studio rounds this fraction to 0.00%. The change is concentrated in the brightest pixels.</figcaption></figure>
+    </div>
+  </fieldset>
+<nav class="next" aria-label="Other chapters"><a href="guide.html">Process your first picture</a><a href="workspace.html">Workspace reference</a></nav>
+</article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

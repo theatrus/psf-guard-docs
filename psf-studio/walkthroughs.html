@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RGB and narrowband walkthroughs · PSF Studio 0.15</title>
+  <meta name="description" content="Follow three saved pictures in PSF Studio, from broadband RGB on the Iris Nebula to HOO with RGB stars and a starless SHO remnant.">
+  <link rel="canonical" href="https://psf.studio/walkthroughs.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="contents.js" defer></script>
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
+  <nav aria-label="Studio manual">
+      <a href="guide.html">First picture</a>
+      <a href="walkthroughs.html" aria-current="page">Walkthroughs</a>
+      <a href="stretches.html">Stretches</a>
+      <a href="workspace.html">Workspace</a>
+      <a href="processing.html">Processing</a>
+      <a href="pixel-math.html">Pixel math</a>
+  </nav>
+</div></header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#save">Start a variant</a>
+      <a href="#iris">Iris Nebula · balance luminance and RGB</a>
+      <a href="#gulf">Gulf of Mexico · add RGB stars to HOO</a>
+      <a href="#snr">SNR G132 · trace filaments in SHO</a>
+      <a href="#assistant">Process a variant with an MCP assistant</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>Process a picture with a recipe</h1>
+  <p>Combine luminance with red, green and blue for the Iris Nebula, add broadband stars to a two-filter nebula, or trace a supernova remnant in three emission lines. Switch between views of the same patch of sky in each saved picture. The fourth walkthrough shows how to guide an MCP assistant through an edit.</p>
+
+  <p><a href="guide.html#install">Install PSF Studio</a> and open your channel stacks or a saved PSF Guard picture. Each input starts with a channel stack. Layers use the processed inputs to build the color picture. A recipe sets up those connections. Change an input’s stretch and every layer that uses it updates. Change the opacity of a stars layer and you can watch the stars fade over the nebula. <a href="guide.html#input-layer-model">See how inputs and layers work together</a>.</p>
+  <nav class="case-gallery" aria-label="Choose a processing example">
+      <a href="#iris"><img src="assets/iris-full.webp" width="951" height="637" alt="Blue reflection nebula in a wide field of stars and dark dust." loading="lazy"><strong>Iris Nebula</strong><span>LRGB with RGB stars</span></a>
+      <a href="#gulf"><img src="assets/gulf-full.webp" width="951" height="631" alt="Red and teal emission around a dark gulf-shaped dust lane." loading="lazy"><strong>Gulf of Mexico</strong><span>HOO with RGB stars</span></a>
+      <a href="#snr"><img src="assets/snr-full.webp" width="951" height="629" alt="Green and gold emission inside a shell edged with blue and violet filaments." loading="lazy"><strong>SNR G132</strong><span>SHO</span></a>
+    </nav>
+
+  <h2 id="save">Start a variant</h2>
+  <ol>
+    <li>For a picture saved to PSF Guard, click <strong>Open</strong>, then <strong>Choose a server and target…</strong>. Choose the database, project and target. Select the saved document you want to start from and click <strong>Open</strong>. You need permission to save documents to that project.</li>
+    <li>Click the save mark beside the picture name and choose <strong>Save as a variant</strong>. When the title ends in <strong>(variant)</strong>, click the title, enter a name and press Return. Studio saves further edits to this document. You can reopen either version from the target.</li>
+    <li>If you opened a finished example, expand its groups to inspect the saved settings. To build from your own stacks, click <strong>Recipe</strong> above the layers and choose the recipe in the walkthrough. Applying a recipe rebuilds the groups and their input layers. Studio removes the steps attached to the rows it replaces. Use <strong>Undo</strong> to restore the previous arrangement.</li>
+  </ol>
+  <p>To follow along with your own stacks, click <strong>Open</strong>, then <strong>Choose stack files…</strong> and select one stack for each filter you plan to use. Studio aligns the stacks. You can use the recipes in a local picture. The named variants below are saved in their respective PSF Guard projects.</p>
+
+  <h2 id="iris">Iris Nebula · balance luminance and RGB</h2>
+  <p>Open <strong>Iris Nebula — LRGB walkthrough</strong> on the <strong>NGC 7023</strong> target. A blue and lilac glow surrounds the center. Just below it, a dark notch separates two bright folds. Farther out, warm brown dust fades into a field of small stars. Use those three features to judge different decisions. The color stacks establish the hue, L reveals the shape of the dust, and a separate group sets the brightness of the stars.</p>
+  <h3>Prepare the nebula and separate the stars</h3>
+  <ol>
+    <li>Start a variant with the L, R, G and B stacks. Under <strong>Inputs</strong>, the example uses the first set of broadband color stacks, labeled <strong>R</strong>, <strong>G</strong> and <strong>B</strong>. On these channels and L, the order is BlurXTerminator for <strong>Sharpening</strong>, NoiseXTerminator for <strong>Noise reduction</strong>, then StarXTerminator for <strong>Star removal</strong>. Sharpening can use the stars before they are separated. Denoising here helps keep a later lift of the faint dust from amplifying sky noise. These providers require a licensed local RC-Astro command-line installation. Wait for the tools to finish and look for the separated star inputs under <strong>Stars and lines</strong>.</li>
+    <li>Choose <strong>Recipe</strong>, then <strong>RGB with RGB stars</strong>. Studio makes a <strong>Color</strong> group from the starless R, G and B inputs. <strong>RGB stars</strong> above it uses the separated broadband stars with the <strong>screen</strong> blend. Hide <strong>RGB stars</strong> while you judge the nebula. This gives you two independent decisions about the same field.</li>
+    <li>Select the first <strong>Stretch</strong> on each of the four inputs. This edit uses <strong>Layered, HDR</strong> with <strong>Background</strong> at 0.15. <strong>Sky floor</strong> is 0.08 for R, 0.07 for G and 0.05 for B. It is zero for L, preserving low-level changes in the dust for the luminance layer. Use the notch and the outer dust to judge a new stack before adopting those values. <a href="stretches.html#compare">See three curves on this L stack</a>.</li>
+  </ol>
+  <h3>Add luminance and balance it against the color</h3>
+  <ol>
+    <li>Select <strong>Color</strong>, click <strong>Layer</strong> and choose <strong>L</strong>. Studio adds <strong>L as luminance</strong> above the three color layers in that group. <a href="guide.html#luminance-layer">See the layer and compare L hidden with L visible</a>. The luminance blend takes lightness from the processed L input and color from the layers beneath it. The saved variant uses 100% opacity. Show and hide the L layer while looking at the thin bright edge beside the dark notch. If L washes out the color in your picture, try a lower opacity or ease the bright end of the L stretch.</li>
+    <li>With <strong>Color</strong> selected, add <strong>Tone and color</strong> and choose <strong>All of Color</strong>. The saved edit uses <strong>Exposure</strong> +0.15 stop, <strong>Contrast</strong> +0.20, <strong>Whites</strong> −0.18 and <strong>Blacks</strong> −0.19. <strong>Highlights</strong> +0.21 and <strong>Shadows</strong> +0.09 lift detail within those ranges. In the core, compare the bright folds on either side of the notch. In the outer field, check that the faint brown dust still has a visible edge.</li>
+    <li>Keep the color adjustments in this group so the returned RGB stars retain their own balance. In <strong>Tone and color</strong>, <strong>Texture</strong> +0.15 and <strong>Clarity</strong> +0.27 bring out structure, with <strong>Dehaze</strong> +0.09. <strong>Saturation</strong> −0.17 and <strong>Vibrance</strong> +0.33 give the weaker colors more weight. The next steps are <strong>White balance</strong> (Temperature +0.26, Tint 0), <strong>Green reduction</strong> (Amount 1.00) and <strong>Color mixer</strong>. The mixer reduces red Saturation to −1.00 and magenta Saturation to −0.32. It also shifts green Hue to −1.00 and reduces green Saturation to −0.50. Compare the cool center with the warm dust at the edge after each edit.</li>
+  </ol>
+  <h3>Return the stars and frame the picture</h3>
+  <ol>
+    <li>Show <strong>RGB stars</strong>, select it and press <kbd>Y</kbd>. The first pane shows the nebula, the middle pane adds the stars, and the right pane includes the final adjustments. The three broadband star inputs use <strong>Star stretch</strong> at 5.0. Compare group <strong>Opacity</strong> at 100% and 60% over the same dark lane. The saved 60% brings back small points of light while the outline of the dust stays easy to follow.</li>
+    <li>Above both groups the picture uses <strong>Saturation</strong> at 1.15. For SDR, <strong>Compress highlights</strong> has <strong>Compress to</strong> 1.00 and <strong>Knee</strong> 0.72. A final <strong>Unsharp mask</strong> uses radius 1.0 px and amount 0.50. Check the fine edges in the bright core at 100% before judging sharpening.</li>
+    <li>Select <strong>Crop</strong> and frame the image. This picture keeps an area 8,560 × 5,731 pixels. Press <kbd>Return</kbd> to commit the frame and choose <strong>Fit</strong> to review it. The crop is saved with the picture and sets the dimensions of the full-resolution export.</li>
+  </ol>
+  <p><strong>Viewing Iris on a true HDR display.</strong> Keep picture <strong>HDR</strong> on with two stops of headroom and hide <strong>Compress highlights</strong>. Its ceiling of 1.00 was chosen for the SDR rendition. Disabling that layer makes the range above SDR white available to the brightest pixels. Turn on <strong>In HDR range</strong> to locate those pixels, then turn the overlay off to judge the color. <a href="processing.html#hdr">Compare the histograms and export for HDR</a>.</p>
+  <fieldset class="explore pair iris-stages"><legend>Compare three stages of the Iris picture</legend>
+    <input type="radio" name="iris-view" class="view-before" id="iris-before"><label for="iris-before">Starless nebula</label>
+    <input type="radio" name="iris-view" class="view-stars" id="iris-stars"><label for="iris-stars">RGB stars alone</label>
+    <input type="radio" name="iris-view" class="view-after" id="iris-after" checked><label for="iris-after">Recombined LRGB</label>
+    <div class="pair-views">
+      <figure class="view-before"><img src="assets/iris-before.webp" width="1200" height="720" alt="Blue and brown reflection nebulosity without the surrounding star field." loading="lazy"><figcaption><strong>Starless nebula.</strong> The Color group includes L above the three color channels. Follow the dark lanes around the bright center.</figcaption></figure>
+      <figure class="view-stars"><img src="assets/iris-stars.webp" width="1200" height="720" alt="Isolated RGB stars on black, including the bright central star." loading="lazy"><figcaption><strong>RGB stars alone.</strong> The Color group is hidden. The RGB stars group returns the broadband stars at 60% opacity.</figcaption></figure>
+      <figure class="view-after"><img src="assets/iris-after.webp" width="1200" height="720" alt="Fine stars over the Iris Nebula and the same dark dust lanes." loading="lazy"><figcaption><strong>Recombined LRGB.</strong> Both groups are visible. All three views use the same crop and finishing adjustments.</figcaption></figure>
+    </div>
+  </fieldset>
+
+  <span id="golf" aria-hidden="true"></span>
+  <h2 id="gulf">Gulf of Mexico · add RGB stars to HOO</h2>
+  <p>Use Ha and OIII for the nebula and separate R, G and B stacks for the stars. The source picture uses Foraxx HOO, which varies the mix with the strength of the lines at each pixel. The variant <strong>Gulf of Mexico — HOO and RGB stars</strong> uses the fixed HOO palette so you can follow each emission line into the picture.</p>
+  <ol>
+    <li>Open the source picture in PSF Guard and save a variant in Studio. Choose <strong>Recipe</strong>, then <strong>Narrowband with RGB stars</strong>. Select <strong>Nebula</strong> and check its <strong>Palette</strong>. Choose <strong>HOO</strong> if needed. Expand the group to see <strong>Ha as red</strong> and <strong>OIII as teal</strong>. OIII supplies both green and blue. Follow the edge of the dark gulf. Red there comes from Ha, teal from OIII, and a paler patch can contain light from both.</li>
+    <li>Expand <strong>RGB stars</strong> above the nebula. Its three layers use <strong>R stars</strong>, <strong>G stars</strong> and <strong>B stars</strong>. The example already has stars separated from the nebula inputs and the three broadband inputs. If you start with fresh stacks, check <strong>Star removal</strong> on those inputs. The StarXTerminator tool requires a local RC-Astro license and command-line installation. If you run tools manually, click <strong>Run tools</strong> and wait for the stars inputs.</li>
+    <li>Select the <strong>RGB stars</strong> group. Set <strong>Opacity</strong> to <strong>65%</strong>. This scales all three star colors together. Compare a cluster against the dark lane and a faint wisp beside it. At 65% you can pick out the cluster and still follow the wisp. When you want to change the brightness of the gas, adjust the Ha or OIII <a href="stretches.html#narrowband">input stretch</a>.</li>
+    <li>Press <kbd>Y</kbd> while <strong>RGB stars</strong> is selected. Look along the dark dust lane in the left pane, then the middle pane. Small stars appear against the same dust. The right pane also includes the saved <strong>Tone and color</strong>, <strong>Tone curve</strong> and <strong>Unsharp mask</strong> adjustments.</li>
+  </ol>
+  <fieldset class="explore pair"><legend>Compare views of Gulf of Mexico</legend>
+    <input type="radio" name="gulf-view" class="view-before" id="gulf-before"><label for="gulf-before">Nebula alone</label>
+    <input type="radio" name="gulf-view" class="view-after" id="gulf-after" checked><label for="gulf-after">With RGB stars</label>
+    <div class="pair-views">
+      <figure class="view-before"><img src="assets/gulf-before.webp" width="600" height="360" alt="The HOO nebula through the layer immediately below RGB stars." loading="lazy"><figcaption><strong>Nebula alone.</strong> The HOO nebula through the layer immediately below RGB stars.</figcaption></figure>
+      <figure class="view-after"><img src="assets/gulf-after.webp" width="600" height="360" alt="The RGB stars group adds points of light over the dark dust at 65% opacity." loading="lazy"><figcaption><strong>With RGB stars.</strong> The RGB stars group adds points of light over the dark dust at 65% opacity.</figcaption></figure>
+    </div>
+  </fieldset>
+
+  <h2 id="snr">SNR G132 · trace filaments in SHO</h2>
+  <p>Use SII, Ha and OIII to see where the three emission lines contribute to the remnant. Removing the stars makes it easier to follow a strand continuously across the field. The saved variant, <strong>SNR G132 — SHO filaments</strong>, shows the line emission with the stars removed.</p>
+  <ol>
+    <li>Make a variant of <strong>SNR G132</strong>. Choose <strong>Recipe</strong>, then <strong>Narrowband</strong>. Studio rebuilds the nebula group. The previous RGB color and star groups drop out of the composition. The target’s broadband stacks remain available as inputs.</li>
+    <li>Select <strong>Nebula</strong> and check that <strong>Palette</strong> is <strong>SHO</strong>. Expand the group. Follow <strong>SII as red</strong>, <strong>Ha as green</strong> and <strong>OIII as blue</strong>. Each line now has a distinct route into the picture. A violet rim is a good place to compare the OIII and SII inputs for overlapping structure.</li>
+    <li>Check that <strong>Star removal</strong> has run for the three line inputs. Open the <strong>OIII</strong> input and select its processed row. Press <kbd>D</kbd>. Follow the thin bright strands on the outer rim in the gray OIII pane. Look for the same bends in blue and violet in the final picture.</li>
+    <li>Select <strong>Ha</strong>, then <strong>SII</strong>, to compare the other two lines at the same position. Hold the same bend in view as you switch inputs. If a strand is visible in OIII but almost disappears in the combined picture, inspect the OIII stretch and the opacity of its blue layer. Return to <strong>Final picture</strong> to review the whole shell. The variant keeps <strong>Tone and color</strong>, <strong>Unsharp mask</strong> and <strong>HDR to SDR</strong> from the source picture. <strong>Color grading</strong> is off.</li>
+  </ol>
+  <fieldset class="explore pair"><legend>Compare views of SNR G132</legend>
+    <input type="radio" name="snr-view" class="view-before" id="snr-before"><label for="snr-before">OIII input</label>
+    <input type="radio" name="snr-view" class="view-after" id="snr-after" checked><label for="snr-after">Final SHO</label>
+    <div class="pair-views">
+      <figure class="view-before"><img src="assets/snr-before.webp" width="1200" height="720" alt="The OIII input shows a network of bright filaments near the rim." loading="lazy"><figcaption><strong>OIII input.</strong> The OIII input shows a network of bright filaments near the rim.</figcaption></figure>
+      <figure class="view-after"><img src="assets/snr-after.webp" width="1200" height="720" alt="The same filaments cross the final SHO picture in blue and violet." loading="lazy"><figcaption><strong>Final SHO.</strong> The same filaments cross the final SHO picture in blue and violet.</figcaption></figure>
+    </div>
+  </fieldset>
+  <section class="assistant-walkthrough">
+  <h2 id="assistant">Process a variant with an MCP assistant</h2>
+  <p>On macOS, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server gives the assistant access to the inputs, layers and canvas. You can watch each edit and use <strong>Undo</strong>.</p>
+  <h3>Connect the running app</h3>
+  <ol>
+    <li>Open the target in PSF Studio. To keep the source picture, choose <strong>Save as a variant</strong> and give the variant a distinct name. Leave its window open.</li>
+    <li>Register the helper inside your installed Mac app. For Studio in <strong>Applications</strong>, run this command in Terminal.
+      <pre><code>codex mcp add psf-studio -- "/Applications/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
+      If you installed Studio with PSF Guard, use the bundled copy instead.
+      <pre><code>codex mcp add psf-studio -- "/Applications/PSF Guard.app/Contents/Helpers/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre></li>
+    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 Mac package. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.</li>
+    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same Mac under the same user account. A window started with <code>--no-control</code> has no control socket.</li>
+  </ol>
+  <h3>Give the assistant an image-processing brief</h3>
+  <p>Use the exact title of your open variant. Studio saves edits as they happen, so identifying the window first protects the picture you started from. Describe a visible feature the assistant can use to judge the result.</p>
+  <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open “Iris practice” variant. List the windows and use that instance for every edit. Read its inputs, layers and tool status. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
+    <p>If the picture already has Color and RGB stars, use the existing groups. Otherwise start with RGB with RGB stars. Show me the starless color and compare the dust with the L input. Use L as luminance inside Color, above the three color layers. Add it if the group lacks that layer. Compare two luminance opacities and keep the one that reveals texture while retaining the blue around the core. Keep the dark dust distinct around the blue core. Bring back the separated RGB stars on their own group. Compare two star opacities over the same patch, keep the subtler one that still shows the small stars, and check the brightest cores. Show the same crop before and after, list the settings you kept and verify the variant has saved.</p></blockquote>
+  <h3>Review what changed</h3>
+  <p><code>studio_state</code> shows the selected window’s input steps, layers and any results omitted from its panes. <code>studio_wait_idle</code> reports whether work is still pending. Once the relevant steps are ready, <code>studio_use_recipe</code> can build the parts and <code>studio_set_layer</code> can change the stars group’s opacity. MCP opacity <code>0.60</code> is <strong>60%</strong> in Studio.</p>
+  <p>A pending star-removal step can leave stars in the nebula pane. Check that the needed results are present before deciding how many stars to add back. Use <code>studio_capture</code> for a canvas preview. Use <code>studio_sample</code> at the same coordinates and dimensions to compare an edit. For an exported image, specify a format and destination.</p>
+  </section>
+  <nav class="next" aria-label="Other chapters"><a href="guide.html">Process your first picture</a><a href="processing.html#recipes">Recipes, palettes and layers</a></nav>
+</article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

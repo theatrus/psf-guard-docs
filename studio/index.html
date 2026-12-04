@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSF Studio · Process your PSF Guard stacks</title>
+  <meta name="description" content="Open a target from PSF Guard 0.15 in PSF Studio, process its stacked channels in layers and save the editable picture with the project.">
+  <link rel="canonical" href="https://psf-guard.com/studio/">
+  <meta property="og:title" content="PSF Studio for PSF Guard">
+  <meta property="og:description" content="Develop the stacked channels from your PSF Guard project in a native deep-sky image editor.">
+  <meta property="og:image" content="https://psf-guard.com/psf-studio/assets/nebula.webp">
+  <meta property="og:url" content="https://psf-guard.com/studio/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../psf-studio/assets/studio.svg">
+  <link rel="stylesheet" href="../css/site.css?v=7">
+<!-- google-tag:start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1059723840');
+  gtag('config', 'GT-WPLWLB7B');
+</script>
+<!-- Event snippets for Outbound click conversions (call from a link's onclick). -->
+<!-- gtag_report_conversion: Download + GitHub links (same-tab; navigates after the beacon). -->
+<!-- gtag_report_demo: the Live demo link (target=_blank; fire-and-forget so the new tab still opens). -->
+<script>
+function gtag_report_conversion(url) {
+  var done = false;
+  var go = function () {
+    if (done) return;
+    done = true;
+    if (typeof(url) !== 'undefined') { window.location = url; }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/lLNaCJjDgdccEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': go
+  });
+  setTimeout(go, 1000);
+  return false;
+}
+function gtag_report_demo() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/haZMCIXZ6dYcEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD'
+  });
+}
+</script>
+<!-- google-tag:end -->
+</head>
+<body>
+<!-- site-header:start -->
+<header class="site-header">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> PSF Guard</a>
+    <div class="nav-links">
+      <a href="../docs/" class="keep">Docs</a>
+      <a href="../docs/install.html">Install</a>
+      <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+      <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
+      <a class="cta" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>
+    </div>
+  </nav>
+</header>
+<!-- site-header:end -->
+<main>
+  <section class="hero">
+    <div>
+      <img class="hero-logo" src="../psf-studio/assets/studio.svg" alt="" width="64" height="64">
+      <h1>Finish your stacks in <span class="grad">PSF Studio</span></h1>
+      <p class="lede">Open your PSF Guard 0.15 channel stacks as inputs in Studio. Layers combine the processed channels into a picture. When you change an input’s stretch, every layer using that input updates on the canvas. Studio saves the editable picture with the project when you have permission to write.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="https://psf.studio/">Explore PSF Studio</a>
+        <a class="btn" href="#open-target">Open a target</a>
+      </div>
+    </div>
+    <figure class="hero-shot">
+      <img src="../psf-studio/assets/studio-picture.webp" alt="A PSF Studio document with narrowband nebula layers, a separate RGB stars group and the finished color picture." width="2200" height="1317">
+      <figcaption>The nebula and its RGB stars have separate layers. The tone curve above both groups changes the whole picture.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section compact" id="open-target">
+    <h2>Open a target from Stacks</h2>
+    <ol>
+      <li><a href="https://psf.studio/guide.html#install">Install PSF Studio</a> on the Mac or Windows computer where you will edit. PSF Guard can run on a different computer.</li>
+      <li>In PSF Guard, open your project and choose <strong>Stacks</strong>. If the target has no completed channel stacks yet, <a href="../docs/stacking.html#mono">build its stacks</a> first.</li>
+      <li>Under <strong>Combine channel stacks</strong>, choose <strong>Open <em>target name</em> in PSF Studio</strong>. The first time you connect, check the server address and choose <strong>Add and open</strong>. Studio opens the latest document or creates one from this target’s stacks.</li>
+    </ol>
+    <p>To choose between PSF Guard stacks and WBPP masters, open <strong>PSF Guard</strong> in Studio, select the server, project and target, and choose the source in the <strong>Stacks</strong> column when both are available. A mosaic project also lists the assembled mosaic when its stacks are ready.</p>
+  </section>
+  <section class="section compact">
+    <h2>Keep another version of the picture</h2>
+    <p>Studio saves as you edit. With permission to write to the project, it also saves the linked document to PSF Guard. Before trying another treatment, click the save mark beside the picture name and choose <strong>Save as a variant</strong>. Studio continues in the new document. The project keeps the last saved version of the original. With a read-only account, Studio keeps your edits on your computer.</p>
+  </section>
+  <section class="section compact">
+    <h2>Review the result in PSF Guard</h2>
+    <p>In <strong>Stacks</strong>, find the target under <strong>PSF Studio documents</strong>. Choose <strong>Open in PSF Guard</strong> and select a row to see the server’s rendering at that point. If you can edit the project, change a setting and click <strong>Save</strong> to keep a new revision. Choose <strong>Open in PSF Studio</strong> for canvas tools such as the mask brush and crop.</p>
+    <p>To attach a finished image to the project, select <strong>Final picture</strong> in Studio, choose the format and turn on <strong>Also save to the project</strong> before clicking <strong>Export…</strong>.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://psf.studio/guide.html">Process your first picture</a>
+      <a class="btn" href="https://psf.studio/walkthroughs.html">Broadband and narrowband walkthroughs</a>
+      <a class="btn" href="https://psf.studio/stretches.html">Stretch a channel</a>
+      <a class="btn" href="https://psf.studio/pixel-math.html">Pixel math reference</a>
+      <a class="btn" href="https://psf.studio/processing.html">Processing reference</a>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-inner"><a href="../">PSF Guard</a><a href="../docs/stacking.html">Stacks guide</a><a href="https://psf.studio/">PSF Studio</a></div>
+</footer>
+<script src="../js/lightbox.js?v=1" defer></script>
+</body>
+</html>

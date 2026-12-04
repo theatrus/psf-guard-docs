@@ -1,0 +1,81 @@
+@page {
+  size: letter;
+  margin: .68in .84in .72in;
+  @top-left { content: "PSF Studio 0.15"; color: #52605e; font: 9pt system-ui, sans-serif; }
+  @bottom-right { content: counter(page); color: #52605e; font: 9pt system-ui, sans-serif; }
+}
+@page :first { @top-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.43 system-ui, sans-serif; color: #1c2426; }
+h1, h2, h3, dt { break-after: avoid; }
+h1 { font: 600 29pt/1.08 system-ui, sans-serif; letter-spacing: -.04em; margin: 0 0 13pt; }
+h2 { font: 600 17pt/1.18 system-ui, sans-serif; letter-spacing: -.025em; margin: 19pt 0 6pt; }
+h3 { font: 650 12pt/1.25 system-ui, sans-serif; margin: 12pt 0 3pt; color: #234c4a; }
+p { margin: 5pt 0; }
+p, dd, li { orphans: 2; widows: 2; }
+a { color: #15564f; text-decoration: underline; text-underline-offset: .15em; }
+ul, ol { padding-left: 17pt; margin: 6pt 0; }
+li { padding-left: 2pt; margin: 3.5pt 0; }
+dt { font-weight: bold; margin: 7pt 0 1pt; }
+dd { margin: 0 0 4pt; }
+code, kbd { font: .9em ui-monospace, monospace; }
+figure { margin: 10pt 0; break-inside: avoid; }
+figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: 2.8in; }
+figure.detail { display: flex; align-items: flex-end; gap: 12pt; }
+figure.detail img { max-height: 3.25in; }
+figure.detail figcaption { max-width: 19em; }
+figcaption, .caption, .web { font-size: 9pt; color: #465457; }
+figcaption { margin-top: 4pt; }
+.cover { padding-top: 12pt; }
+.cover h1 { font-size: 42pt; margin-top: 7pt; }
+.cover .edition { font-weight: 600; font-size: 15pt; }
+.cover .lead { font-size: 15pt; line-height: 1.4; max-width: 29em; margin-bottom: 16pt; }
+.cover img { width: 100%; height: 3.45in; object-fit: cover; }
+.cover h2 { margin-top: 17pt; }
+.cover li { font-size: 12pt; }
+.cover .web { margin-top: 16pt; }
+article { break-before: page; }
+article > p:first-of-type { font-size: 12pt; }
+
+#workspace { font-size: 10.25pt; line-height: 1.38; }
+.case-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; margin: 14pt 0; }
+.case-gallery a { display: block; text-decoration: none; }
+.case-gallery img { display: block; width: 100%; height: auto; margin-bottom: 4pt; }
+.case-gallery strong, .case-gallery span { display: block; }
+.case-gallery span { font-size: 9pt; }
+#walkthroughs-iris, #walkthroughs-gulf, #walkthroughs-snr { break-before: page; }
+.pair { padding: 0; margin: 12pt 0; border: 0; break-inside: avoid; }
+.pair legend, .pair input, .pair label { display: none; }
+.pair-views { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+.pair-views figure { margin: 0; }
+.pair-views img { width: 100%; height: auto; }
+#walkthroughs-assistant { break-before: page; }
+.example-prompt { margin: 6pt 0; padding: 0 10pt; border-inline-start: 1pt solid #58736e; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 5pt 0; }
+.iris-stages .pair-views { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#guide li { break-inside: avoid; }
+.assistant-walkthrough { font-size: 9.75pt; line-height: 1.30; }
+.assistant-walkthrough h3 { margin-top: 9pt; }
+
+table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-inside: avoid; font-size: 9.5pt; line-height: 1.25; }
+.shortcuts caption { padding: 0 0 3pt; text-align: left; color: #234c4a; font-size: 12pt; }
+.shortcuts thead { display: table-header-group; }
+.shortcuts tr { break-inside: avoid; }
+.shortcuts th, .shortcuts td { padding: 3pt 5pt; border-bottom: .5pt solid #c8d1d0; text-align: left; vertical-align: top; }
+.shortcuts thead th { background: #e9eeec; }
+.shortcuts th[scope="row"] { width: 54%; font-weight: normal; }
+.shortcuts td { width: 23%; }
+.shortcuts kbd { white-space: nowrap; }
+.stretch-stages .pair-views { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#pixel-math table:not(.shortcuts) { width: 100%; border-collapse: collapse; margin: 7pt 0; font-size: 9.5pt; }
+#pixel-math table:not(.shortcuts) :is(th,td) { padding: 3pt 5pt; text-align: left; vertical-align: top; border-bottom: .5pt solid #c8d1d0; }
+#pixel-math table:not(.shortcuts) th { background: #e9eeec; }
+#pixel-math thead { display: table-header-group; }
+#pixel-math tr { break-inside: avoid; }
+#stretches { font-size: 10.25pt; line-height: 1.38; }
+#stretches dt { margin-top: 5pt; }
+.hdr-stages .pair-views { grid-template-columns: 1fr; gap: 8pt; }
+.hdr-stages .pair-views img { width: auto; max-height: 1.75in; }
+
+#guide figure.model-overview img { max-height: 2.9in; }
+#workspace-shortcuts + p { break-after: avoid; }
