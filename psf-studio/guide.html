@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Process your first picture · PSF Studio 0.15</title>
+  <meta name="description" content="Open local stacks or a PSF Guard target, adjust exposure and export a full-resolution image.">
+  <link rel="canonical" href="https://psf.studio/guide.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="contents.js" defer></script>
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
+  <nav aria-label="Studio manual">
+      <a href="guide.html" aria-current="page">First picture</a>
+      <a href="walkthroughs.html">Walkthroughs</a>
+      <a href="stretches.html">Stretches</a>
+      <a href="workspace.html">Workspace</a>
+      <a href="processing.html">Processing</a>
+      <a href="pixel-math.html">Pixel math</a>
+  </nav>
+</div></header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#install">Install PSF Studio</a>
+      <a href="#input-layer-model">How inputs and layers build the picture</a>
+      <a href="#open-files">Open your stack files</a>
+      <a href="#open-guard">Start from a PSF Guard project</a>
+      <a href="#inspect">Compare a channel with the picture</a>
+      <a href="#edit">Brighten the picture and compare the edit</a>
+      <a href="#export">Export the finished image</a>
+      <a href="#resume">Return to the edit or move it to another computer</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>Process your first picture</h1>
+  <p>Install Studio and follow a channel from its stack into the finished picture. Start with red, green and blue stacks of one target. If you have a luminance stack, you can use it for detail in the same picture. You can also use a single three-plane stack from a color camera. You’ll compare an edit and export a full-resolution image.</p>
+
+  <h2 id="install">Install PSF Studio</h2>
+  <p>Get the installer for your computer from the <a href="https://github.com/theatrus/psf-guard/releases">PSF Guard releases</a>.</p>
+  <ul>
+    <li><strong>Apple silicon Mac.</strong> Open the PSF Studio disk image. Drag <strong>PSF Studio</strong> to <strong>Applications</strong> and open it from there. This also lets links from PSF Guard open the app.</li>
+    <li><strong>Windows.</strong> Run the PSF Guard Setup EXE or MSI. Both install Studio. Open <strong>PSF Studio</strong> from the Start menu.</li>
+  </ul>
+
+  <p>To try the examples as you read, <a href="#open-files">open your stack files</a> or <a href="#open-guard">open a PSF Guard target</a>.</p>
+
+  <h2 id="input-layer-model">How inputs and layers build the picture</h2>
+  <p>An <strong>input</strong> starts with a channel from your stacked images, such as R, L or Ha. Under <strong>Inputs</strong>, read from the bottom up. <strong>Stack</strong> is the channel before processing. The steps above it prepare that channel. Selecting the input shows the result after its enabled steps.</p>
+  <p>A <strong>layer</strong> controls how that result appears in the picture. It can give an input a color, blend it with the layers below, or apply an adjustment. Layers stay connected to their inputs. Several layers can use the same channel. A <strong>recipe</strong> sets up layers and groups for the inputs you have.</p>
+  <figure class="model-overview">
+    <a href="assets/model-luminance-layer.webp"><img src="assets/model-luminance-layer.webp" width="1472" height="808" alt="The final Iris Color group expanded, with L as luminance above R as red, G as green and B as blue."></a>
+    <figcaption>The finished Iris picture. Read <strong>Color</strong> from the bottom up. B, G and R add the three colors. <strong>L as luminance</strong> supplies their lightness at 100%. The adjustments above those four layers act on that group. The separate RGB stars appear in the finished field at right.</figcaption>
+  </figure>
+  <p>Stretch, color and opacity changes update the canvas as you edit. Tools such as star removal need time to calculate. With <strong>Runs</strong> set to <strong>Automatically</strong>, Studio starts that work after you pause and updates the picture when the result is ready. The activity indicator in the top bar shows what is running. If you choose <strong>When I click</strong>, click <strong>Run tools</strong> to calculate pending results. Studio saves your editable document as you work. Choose <strong>Export…</strong> when you want an image file.</p>
+  <h3>Follow the red input into the picture</h3>
+  <figure>
+    <a href="assets/model-red-input.webp"><img src="assets/model-red-input.webp" width="1616" height="685" alt="The R input's Stretch row is selected. The left pane shows the processed grayscale channel and the right pane shows the color picture." loading="lazy"></a>
+    <figcaption>Press <kbd>D</kbd> and select <strong>Stretch</strong> under R. Read the input steps upward from <strong>Stack</strong>. The pane labeled <strong>R · after Stretch</strong> shows what the color layer will receive. The stars visible at right come from another group.</figcaption>
+  </figure>
+
+  <p>The next two views show the RGB stage of the edit. First follow the red input into its layer, then change just that layer’s opacity.</p>
+  <figure>
+    <a href="assets/model-rgb-layers.webp"><img src="assets/model-rgb-layers.webp" width="1580" height="341" alt="The expanded Color group shows R as red, G as green and B as blue beside the blue core and brown dust of the Iris Nebula." loading="lazy"></a>
+    <figcaption>In this RGB stage of the Iris edit, each of the three rows adds one channel to <strong>Color</strong>. Follow the names from input to layer. The picture also includes a separate group for the stars.</figcaption>
+  </figure>
+  <dl class="model-example">
+    <dt>Change an input</dt><dd>In an RGB picture, brighten the <strong>Stretch</strong> on <strong>R</strong>. <strong>R as red</strong> immediately uses the brighter red channel. Every other layer using that processed R input updates too.</dd>
+    <dt>Change a layer</dt><dd>Lower <strong>Opacity</strong> on <strong>R as red</strong>. That layer contributes less red to the mix. The R input still has the stretch you set.</dd>
+    <dt>Watch the result</dt><dd>Select the R input and press <kbd>D</kbd>. The left pane shows R after its steps. The right pane shows <strong>Final picture</strong>, with the visible layers combined from the bottom up. Both panes follow your edits.</dd>
+  </dl>
+  <figure>
+    <a href="assets/model-red-opacity.webp"><img src="assets/model-red-opacity.webp" width="1400" height="555" alt="The same RGB nebula with the R as red layer at full and half opacity." loading="lazy"></a>
+    <figcaption><strong>R as red</strong> at 100% on the left and 50% on the right. The mix shifts toward green and blue as the layer contributes less red. Both views use the same processed R input.</figcaption>
+  </figure>
+  <h3 id="luminance-layer">Add detail from the L stack</h3>
+  <p>The <strong>L</strong> input is a grayscale stack with its own processing and stretch. To use it in the color picture, select the <strong>Color</strong> group, click <strong>Layer</strong> and choose <strong>L</strong>. Studio adds <strong>L as luminance</strong> above the three color layers. With its <strong>Blend</strong> set to <strong>luminance</strong>, that layer takes brightness from L and preserves the hue of the RGB mixture beneath. <strong>RGB stars</strong> above the group returns the separated stars.</p>
+
+  <fieldset class="explore pair"><legend>Compare the contribution of the luminance layer</legend>
+    <input type="radio" name="model-l" class="view-before" id="model-l-off"><label for="model-l-off">L hidden</label>
+    <input type="radio" name="model-l" class="view-after" id="model-l-on" checked><label for="model-l-on">L visible</label>
+    <div class="pair-views">
+      <figure class="view-before"><img src="assets/iris-rgb.webp" width="1200" height="720" alt="Iris core with brightness from the RGB channels." loading="lazy"><figcaption><strong>L hidden.</strong> The three color channels provide both hue and brightness. Find the dark notch just below the blue core.</figcaption></figure>
+      <figure class="view-after"><img src="assets/iris-after.webp" width="1200" height="720" alt="The identical Iris core with lightness from the L stack." loading="lazy"><figcaption><strong>L visible.</strong> The faint dust around the core is brighter and the rim of the notch is easier to trace. The blue center and brown outer dust keep their color. Only the L layer’s visibility changed.</figcaption></figure>
+    </div>
+  </fieldset>
+  <p>Try both edits. Adjust the <strong>Stretch</strong> on the L input to change the relationship between bright folds and faint dust. Adjust <strong>Opacity</strong> on <strong>L as luminance</strong> to mix that result with the original RGB brightness. At 0% the picture has the underlying RGB lightness. At 100% it uses L at that point in the group.</p>
+
+
+  <h2 id="open-files">Open your stack files</h2>
+  <ol>
+    <li>Gather the linear, stacked FITS or XISF files for one field. For separate red, green and blue stacks, identify each filter in the <code>FILTER</code> header or at the end of the filename, as in <code>M42_R.fits</code>. For a broadband color-camera stack, use the single file with all three color planes.</li>
+    <li>If a picture is already open, click <strong>Open</strong> in the top bar. On the start page, under <strong>New picture from stack files</strong>, click <strong>Choose stack files…</strong>.</li>
+    <li>Select the files together and open them. Studio registers the channels to the first stack, prepares the inputs, and shows the picture. A three-plane broadband stack supplies red, green and blue from the same file. Keep your original stack files in place so Studio can read them again when tools need to run.</li>
+  </ol>
+  <p>If Studio cannot identify a mono channel, give the file a filter suffix or set its <code>FILTER</code> header, then choose the files again. If two files identify the same channel, choose one stack for that filter.</p>
+
+  <h2 id="open-guard">Start from a PSF Guard project</h2>
+  <p>If your channel stacks are already in PSF Guard, you can open the target directly.</p>
+  <ol>
+    <li>Open the project’s <strong>Stacks</strong> page in PSF Guard. Under <strong>Combine channel stacks</strong>, click <strong>Open <em>target name</em> in PSF Studio</strong>. The link appears for a target with completed channel stacks.</li>
+    <li>The first time you open a link from this server, check the address in Studio and click <strong>Add and open</strong>. If Studio opens a connection page in your browser, sign in if prompted. Compare the code with the one in Studio and click <strong>Allow</strong> when the codes match.</li>
+    <li>Studio opens the target’s latest Studio document, or starts a picture from the channel stacks. With permission to save to the project, Studio also saves your edits there. A read-only account keeps edits on this computer.</li>
+  </ol>
+
+  <p>To try an edit in a separate version of a saved server picture, click the cloud icon beside the picture name and choose <strong>Save as a variant</strong>. Studio opens a new document on the same target for your edits.</p>
+
+  <h2 id="inspect">Compare a channel with the picture</h2>
+  <ol>
+    <li>In the top bar choose <strong>Selected row and final picture</strong>, or press <kbd>D</kbd>. Hover over an icon to see its name.</li>
+    <li>In the left pane, expand an input under <strong>Inputs</strong> and select its bottom row, <strong>Stack</strong>. The left canvas shows that channel before its processing steps. The right canvas shows the finished color picture. A view stretch makes the linear channel visible on screen. <a href="stretches.html#placement">Compare the preview stretch with a saved stretch</a>.</li>
+    <li>Select a <strong>Stretch</strong> row above <strong>Stack</strong> to see how the channel looks at that step. Click <strong>100%</strong> to examine a star at one image pixel per screen pixel. Click <strong>Fit</strong> to return to the whole field.</li>
+  </ol>
+  <figure>
+    <a href="assets/studio-picture.webp"><img src="assets/studio-picture.webp" alt="Final picture selected in a real narrowband edit, with the layer tree on the left and histogram on the right." width="2200" height="1317" loading="lazy"></a>
+    <figcaption>In this narrowband picture, the RGB stars sit above the nebula. Select a different row to inspect its contribution.</figcaption>
+  </figure>
+  <p>With both narrowband and RGB stacks, open <strong>Picture setup</strong> at the foot of the tree to see how the picture is composed. The <strong>Narrowband with RGB stars</strong> recipe uses narrowband inputs for the nebula and the stars separated from the RGB inputs for star color. If the stars part is empty, check the star removal tool on the RGB inputs. Click <strong>Show the canvas</strong> to return.</p>
+
+  <h2 id="edit">Brighten the picture and compare the edit</h2>
+  <ol>
+    <li>Select <strong>Final picture</strong> at the top of the tree. In the <strong>Add</strong> row just above the layers, click <strong>Adjustment</strong> and choose <strong>Tone and color</strong>. Studio adds the adjustment above every layer and selects it.</li>
+    <li>In the right pane, click the number beside <strong>Exposure</strong>, type <code>0.25</code>, and press Enter. The adjustment brightens the picture by a quarter stop. Watch a patch of faint nebulosity and a bright star core as the canvas updates.</li>
+    <li>Press <kbd>Y</kbd> for <strong>Before, selected row and final picture</strong>. Compare the image before the adjustment at left with its result in the middle and the final picture at right. Click <strong>Clipping</strong> in the top bar to mark pixels clipped to white in red and pixels clipped to black in blue. Click it again to return to color.</li>
+    <li>Click <strong>Undo</strong> to restore the previous exposure. Click <strong>Redo</strong> to keep the brighter result, or leave the edit undone if the stars look better at the original exposure.</li>
+  </ol>
+
+  <h2 id="export">Export the finished image</h2>
+  <ol>
+    <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration. Choose <strong>Whole</strong> if you want to keep the entire frame.</li>
+    <li>Under <strong>Format</strong>, choose <strong>TIFF</strong>, then <strong>16-bit</strong> for an SDR image you can edit in another program. If you are working on a server picture, <strong>Also save to the project</strong> uploads a copy when enabled. Turn it off for a local export only.</li>
+    <li>Click <strong>Export…</strong>, choose a folder and filename, and save. Studio renders the selected crop at full resolution. Zooming the canvas has no effect on the file dimensions.</li>
+    <li>Read the export status. If it lists an omitted tool, click the warning triangle in the top bar to check the reason. Resolve the missing requirement, click <strong>Run tools</strong> and export again to include its result.</li>
+  </ol>
+
+  <h2 id="resume">Return to the edit or move it to another computer</h2>
+  <p>Studio opens your last picture when you start it again. To resume another edit, click <strong>Open</strong> and choose it under <strong>Recent pictures</strong>.</p>
+  <ol>
+    <li>To carry an editable copy to another computer, select <strong>Final picture</strong> and click <strong>Export workspace…</strong>. Choose a destination with space for the channel stacks and any image files used by layers.</li>
+    <li>Copy the resulting <code>.psfstudio</code> file to the other computer. In Studio, click <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio checks the files and prepares a new local picture with the edits and history. A workspace from a server picture keeps its project link.</li>
+    <li>If a tool is missing on the new computer, Studio leaves its step available to run later. Open <strong>Problems</strong> to see what the tool needs. You can install Seiza models and ONNX Runtime under <strong>Settings</strong>. After the required tool is available, click <strong>Run tools</strong>.</li>
+  </ol>
+<nav class="next" aria-label="Other chapters"><a href="walkthroughs.html">Broadband and narrowband walkthroughs</a><a href="workspace.html">Workspace reference</a><a href="processing.html">Processing reference</a></nav>
+</article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

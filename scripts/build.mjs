@@ -3,6 +3,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 
+import { renderStudioPage, studioPages } from "./studio-site.mjs";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
 const stylesheetVersion = 7;
@@ -13,10 +15,10 @@ const docsPages = fs
   .filter((name) => name.endsWith(".html"))
   .sort();
 
-const pages = ["index.html", "404.html", ...docsPages
+const pages = ["index.html", "404.html", "studio/index.html", ...docsPages
   .filter((name) => name !== "web-grader.html")
   .map((name) => `docs/${name}`)];
-const trackedPages = ["index.html", "404.html", ...docsPages.map((name) => `docs/${name}`)];
+const trackedPages = ["index.html", "404.html", "studio/index.html", ...docsPages.map((name) => `docs/${name}`)];
 
 const docsNavigation = [
   {
@@ -105,6 +107,14 @@ function pageLinks(file) {
       logo: "/assets/logo.svg",
       docs: "/docs/",
       install: "/docs/install.html",
+    };
+  }
+  if (file === "studio/index.html") {
+    return {
+      home: "../",
+      logo: "../assets/logo.svg",
+      docs: "../docs/",
+      install: "../docs/install.html",
     };
   }
   if (file.startsWith("docs/")) {
@@ -233,12 +243,6 @@ ${groups}
 // page (all of `pages` except 404.html), so adding/removing a page and rebuilding
 // keeps it current — no hand-maintained URL list. lastmod comes from each file's
 // last git commit (stable; changes only when the page changes).
-function pageUrl(file) {
-  if (file === "index.html") return `${siteUrl}/`;
-  if (file === "docs/index.html") return `${siteUrl}/docs/`;
-  return `${siteUrl}/${file}`;
-}
-
 function lastmod(file) {
   try {
     const d = execSync(`git log -1 --format=%cs -- "${file}"`, {
@@ -251,12 +255,13 @@ function lastmod(file) {
   }
 }
 
-function sitemapXml() {
-  const urls = pages
+function sitemapXml(files, origin, sourceDirectory = "") {
+  const urls = files
     .filter((f) => f !== "404.html")
     .map((file) => {
-      const lm = lastmod(file);
-      return `  <url>\n    <loc>${pageUrl(file)}</loc>\n` +
+      const lm = lastmod(path.join(sourceDirectory, file));
+      const url = origin + "/" + file.replace(/(^|\/)index\.html$/, "$1");
+      return `  <url>\n    <loc>${url}</loc>\n` +
         (lm ? `    <lastmod>${lm}</lastmod>\n` : "") +
         `  </url>`;
     });
@@ -265,8 +270,8 @@ function sitemapXml() {
     `${urls.join("\n")}\n</urlset>\n`;
 }
 
-function robotsTxt() {
-  return `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`;
+function robotsTxt(origin) {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
 }
 
 function replaceGeneratedBlock(html, name, fallback, generated, file) {
@@ -328,10 +333,23 @@ for (const file of trackedPages) {
   }
 }
 
-// Generated site-wide files: sitemap.xml + robots.txt.
+for (const file of studioPages) {
+  const name = `psf-studio/${file}`;
+  const fullPath = path.join(root, name);
+  const html = fs.readFileSync(fullPath, "utf8");
+  const generated = renderStudioPage(file, html);
+  if (html !== generated) {
+    stale.push(name);
+    if (!checkOnly) fs.writeFileSync(fullPath, generated);
+  }
+}
+
+// Each domain has its own document root.
 for (const [name, content] of [
-  ["sitemap.xml", sitemapXml()],
-  ["robots.txt", robotsTxt()],
+  ["sitemap.xml", sitemapXml(pages, siteUrl)],
+  ["robots.txt", robotsTxt(siteUrl)],
+  ["psf-studio/sitemap.xml", sitemapXml(studioPages, "https://psf.studio", "psf-studio")],
+  ["psf-studio/robots.txt", robotsTxt("https://psf.studio")],
 ]) {
   const p = path.join(root, name);
   const current = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
@@ -347,8 +365,5 @@ if (checkOnly && stale.length > 0) {
   process.exit(1);
 }
 
-console.log(
-  checkOnly
-    ? `Checked ${trackedPages.length} generated HTML pages + sitemap.xml/robots.txt.`
-    : `Generated shared elements in ${trackedPages.length} pages + sitemap.xml/robots.txt.`,
-);
+const count = trackedPages.length + studioPages.length;
+console.log(`${checkOnly ? "Checked" : "Generated"} shared elements in ${count} pages and both sites' sitemaps and robots.txt.`);

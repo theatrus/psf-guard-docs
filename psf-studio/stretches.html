@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stretch a channel or a picture · PSF Studio 0.15</title>
+  <meta name="description" content="Compare stretch curves on real luminance data and learn how to expose faint dust, protect bright cores and balance color.">
+  <link rel="canonical" href="https://psf.studio/stretches.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script src="contents.js" defer></script>
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
+  <nav aria-label="Studio manual">
+      <a href="guide.html">First picture</a>
+      <a href="walkthroughs.html">Walkthroughs</a>
+      <a href="stretches.html" aria-current="page">Stretches</a>
+      <a href="workspace.html">Workspace</a>
+      <a href="processing.html">Processing</a>
+      <a href="pixel-math.html">Pixel math</a>
+  </nav>
+</div></header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#compare">Compare three stretches on the Iris Nebula</a>
+      <a href="#placement">Choose where to put the stretch</a>
+      <a href="#first-stretch">Set the sky, the faint detail and the bright core</a>
+      <a href="#models">Choose a stretch model</a>
+      <a href="#color">Keep luminance and color in balance</a>
+      <a href="#narrowband">Stretch a weak emission line</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>Stretch a channel or a picture</h1>
+  <p>A linear stack records light in proportion to the signal. In a nebula, much of the dust can occupy a narrow range just above the sky, while a few stars are hundreds of times brighter. A stretch gives those faint differences more of the visible brightness range. The shape of the curve determines how much room remains for the bright core and stars.</p>
+
+  <h2 id="compare">Compare three stretches on the Iris Nebula</h2>
+  <p>Look for the dark notch beside the bright reflection nebula, then follow the dust outward to where it meets the sky. These three renderings use exactly the same crop of the L stack and the same black and white points. Only the curve changes.</p>
+  <fieldset class="explore pair stretch-stages"><legend>Compare the same luminance pixels</legend>
+    <input type="radio" name="curve-view" class="view-before" id="curve-linear" checked><label for="curve-linear">Linear</label>
+    <input type="radio" name="curve-view" class="view-stars" id="curve-midtones"><label for="curve-midtones">Midtones</label>
+    <input type="radio" name="curve-view" class="view-after" id="curve-asinh"><label for="curve-asinh">Asinh</label>
+    <div class="pair-views">
+      <figure class="view-before"><img src="assets/stretch-iris-linear.webp" width="1008" height="624" alt="A small bright core and stars stand out against dim surrounding dust." loading="lazy"><figcaption><strong>Linear.</strong> Equal increases in the stack give equal increases in output light. The core is easy to find. The surrounding dust is hard to trace.</figcaption></figure>
+      <figure class="view-stars"><img src="assets/stretch-iris-midtones.webp" width="1008" height="624" alt="The same core with more visible surrounding dust and a distinct dark notch." loading="lazy"><figcaption><strong>Midtones, 0.22.</strong> More of the range goes to the low and middle values. Follow the dark notch into the brighter dust.</figcaption></figure>
+      <figure class="view-after"><img src="assets/stretch-iris-asinh.webp" width="1008" height="624" alt="Faint surrounding dust, mottled sky and many small stars appear across the same field." loading="lazy"><figcaption><strong>Asinh, Strength 80.</strong> The broad dust field is easier to see. Sky variation also stands out, and the brightest parts have less separation.</figcaption></figure>
+    </div>
+  </fieldset>
+  <p>The comparison maps stack values 760 to 4,000 into the interval from 0 to 1 before applying each curve. A pixel one-tenth of the way through that interval stays at 0.10 with <strong>Linear</strong>, becomes 0.28 with this <strong>Midtones</strong> curve and 0.55 with this <strong>Asinh</strong> curve. These are output light levels before the image is encoded for a screen. Use the sky and core in your own stack to choose a stretch.</p>
+
+  <h2 id="placement">Choose where to put the stretch</h2>
+  <dl>
+    <dt>Inspect a linear row with View stretch</dt><dd>Select <strong>Stack</strong> and press <kbd>S</kbd> to open <strong>View stretch</strong>. Use it to see structure before processing. It changes how an unstretched row appears in the panes. The document and the exported linear row keep their values.</dd>
+    <dt>Prepare one channel with Stretch</dt><dd>Expand a channel under <strong>Inputs</strong> and select its <strong>Stretch</strong> row. The first stretch follows the linear processing. Every layer that uses that processed input receives the new result. An R stretch changes how much red that input contributes. An L stretch changes the lightness supplied by a layer that uses L.</dd>
+    <dt>Refine an already stretched channel</dt><dd>Add another <strong>Stretch</strong> under the same input. It receives the first stretch’s output. This is a good place for a gentle lift around the brightness of a faint filament after you have established the sky and core. New later stretches start with <strong>Generalized hyperbolic</strong>.</dd>
+    <dt>Adjust the composition with Output stretch</dt><dd>Select the part of the picture you want to work on. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>, and check <strong>Applies to</strong>. Above the whole picture it sees the blended nebula and stars. Inside a group it sees that group at that step. Changes beneath it feed into the stretch as the picture updates.</dd>
+    <dt>Control the stars separately</dt><dd>After star removal, select the stars input under <strong>Stars and lines</strong>. <strong>As the input</strong> follows the source stretch. <strong>Own Stretch step</strong> gives the stars an independent curve. <strong>Star stretch</strong> lets you raise faint stars and protect bright cores. Group opacity then sets how much of the entire star field returns. <a href="processing.html#stars">Stretch and reduce separated stars</a>.</dd>
+  </dl>
+
+  <h2 id="first-stretch">Set the sky, the faint detail and the bright core</h2>
+  <ol>
+    <li>Select the input’s first <strong>Stretch</strong> and press <kbd>D</kbd>. Compare the selected channel at left with <strong>Final picture</strong> at right. Find a patch of quiet sky, faint dust next to it, and a bright area with visible internal structure. Keep those landmarks in view as you change one control at a time.</li>
+    <li>Start with <strong>Layered, HDR</strong>, Studio’s default first input stretch. Move <strong>Background</strong> a little and watch the sky patch. Raising it can reveal a faint lane. Stop when the lane is easy to follow and the sky still looks distinct from the dust. Check at <strong>100%</strong> if mottling becomes visible.</li>
+    <li>Examine the darkest part of the lane. Moving the black point toward the sky gives a darker background, but nearby dust can turn black with it. Turn on <strong>Clipping</strong> to locate those pixels. If a blue patch spreads across the lane, ease back the black point or the <strong>Sky floor</strong>. A quiet sky can still contain visible changes in brightness.</li>
+    <li>Check two adjacent bright folds around the core and the centers of several stars. If the folds merge into one bright patch, adjust <strong>Core compression</strong>. Compare the folds again and watch the star cores for clipping. A core already saturated throughout the original stack has no recorded light difference for a stretch to reveal.</li>
+    <li>Select <strong>Final picture</strong> and inspect the histogram. The horizontal position represents brightness and the height shows how often that level occurs. A concentration at the left is common in a field dominated by sky. Locate clipped pixels on the image before deciding whether to change the stretch. A single bright star and a broad clipped nebula core call for different choices.</li>
+  </ol>
+
+  <h2 id="models">Choose a stretch model</h2>
+  <h3>Start with an estimate from the image</h3>
+  <dl>
+    <dt>Automatic midtones</dt><dd>Studio measures the median and the spread of the background, estimates a black point and chooses a midtone curve. <strong>Background</strong> sets the target level. Moving <strong>Shadows clip</strong> toward zero moves the cutoff closer to the median and can remove faint structure. This is a quick way to compare several stacks. A field filled with emission can have a median well above the clear sky.</dd>
+    <dt>Median anchor</dt><dd>Place the median at <strong>Background</strong>. <strong>Black point, σ</strong> sets the distance below it in units of the measured background variation. A larger distance retains more of the dark end. Raise <strong>Curves boost</strong> to lift tones above the anchor while keeping the anchor fixed. <strong>Highlight compression</strong> softens the bright end above <strong>Compress from</strong>. Try this when the sky is already where you want it and the nebulosity above it needs separation.</dd>
+    <dt>Layered</dt><dd>Studio separates broad structure from fine detail on an input’s first stretch. <strong>Background</strong> places the sky. A higher <strong>Black point</strong> moves the cutoff closer to the median. <strong>Contrast</strong> restores local detail on brighter structure. Increase <strong>Star cores</strong> to compress bright stellar centers. Check that the smaller stars still have distinct centers and wings.</dd>
+    <dt>Layered, HDR</dt><dd>Use this first stretch when a bright core sits inside much fainter emission. <strong>Core compression</strong> reduces the broad bright component. <strong>Core from, σ</strong> sets how far above the background compression begins. <strong>Core size, px</strong> sets its spatial scale. <strong>Knee</strong> controls where highlights begin extending into HDR headroom. With picture HDR off, highlights roll off to SDR white. Both layered models need the first input position for their local detail treatment. A later layered input stretch uses a plain curve. An output stretch offers the other models.</dd>
+  </dl>
+  <h3>Set the curve yourself</h3>
+  <dl>
+    <dt>Linear</dt><dd><strong>Black point</strong> and <strong>White point</strong> set the endpoints. The values between them spread evenly over the range. Use this to inspect contrast from an endpoint change alone. Setting the white point too low makes bright star cores merge into white.</dd>
+    <dt>Asinh</dt><dd>Set the endpoints, then raise <strong>Strength</strong> to lift faint signal. The slope becomes gentler toward highlights, giving a wide brightness range room near the top. Compare the outer dust with the sky and look for a loss of contrast in the core as strength increases.</dd>
+    <dt>Asinh, by percentiles</dt><dd>The same curve uses the image distribution to select its endpoints. A <strong>White percentile</strong> of 0.99 places the white point at the 99th percentile. A few unusually bright pixels then have little influence on where the rest of the field appears. Inspect the brightest stars for clipping. Raising <strong>Black percentile</strong> can remove real faint nebulosity along with the darkest sky.</dd>
+    <dt>Midtones</dt><dd>With <strong>Shadows</strong> at 0 and <strong>Highlights</strong> at 1, <strong>Midtone</strong> 0.50 leaves intermediate values alone. Lower it to lift them or raise it to darken them. Studio shifts the input by the two endpoint controls before applying the midtone curve. Moving Shadows up and Highlights down by equal amounts cancels the shifts.</dd>
+    <dt>Histogram transformation</dt><dd>Use this when you want exact endpoints as well as a midtone lift. The interval from <strong>Shadows</strong> to <strong>Highlights</strong> expands to the full range before the <strong>Midtone</strong> curve. For example, with shadows 0.20, highlights 0.80 and midtone 0.50, input 0.20 becomes black and 0.80 becomes white. The same numbers in <strong>Midtones</strong> leave those two values at 0.20 and 0.80.</dd>
+    <dt>Generalized hyperbolic</dt><dd>Choose a <strong>Symmetry point</strong> near the brightness where you want more separation, such as a faint filament. <strong>Stretch factor</strong> sets the strength and <strong>Local intensity</strong> changes how concentrated the effect is around that point. Set <strong>Protect below</strong> and <strong>Protect above</strong> for linear transitions toward the shadows and highlights. The controls refer to brightness between the <strong>Black point</strong> and <strong>White point</strong>. Compare two nearby strands at the same zoom as you tune the curve.</dd>
+    <dt>None</dt><dd>Use this as a comparison with no brightness curve. When inspecting a linear row, check <strong>View stretch</strong> as well. A preview stretch can still make faint structure visible on the screen.</dd>
+  </dl>
+  <p>On input stretches, <strong>Sky floor</strong> sends stretched values up to the chosen level to black and spreads the remaining range back toward white. Start at zero when working on dark dust. On a first, non-layered input stretch, <strong>Core compression</strong> can bring down a broad glow before the curve. <strong>Threshold</strong> sets where it starts in noise sigmas and <strong>Size</strong> sets the scale in pixels. Fine structure smaller than that scale retains its contrast.</p>
+
+  <h2 id="color">Keep luminance and color in balance</h2>
+  <p>In LRGB, R, G and B supply color and a separate L stack supplies lightness. Start with the three color layers visible, then show <strong>L as luminance</strong> above them. Compare the dark lane and the color around a bright star. If L reveals the lane but the blue core becomes too pale, lower the L layer’s <strong>Opacity</strong> to blend more of the RGB lightness back in. If only the brightest folds lose separation, revisit the bright end of the L stretch. Opacity changes L’s contribution everywhere. Changing the curve lets you target a brightness range.</p>
+  <p>For an <strong>Output stretch</strong>, <strong>Linked</strong> applies a common curve to R, G and B. A strong nonlinear curve can still change the balance between bright and faint channels within a single pixel. <strong>Each channel</strong> fits an image-dependent curve to each channel independently. This can neutralize a tinted sky, but a field dominated by one emission line can shift color too. <strong>Luminance</strong> stretches the brightness computed from the RGB picture and scales the channels together. This option also works in a picture with only RGB stacks.</p>
+  <p>For an HDR picture, a first <strong>Generalized hyperbolic</strong> input stretch has <strong>Headroom from</strong> and <strong>Headroom amount</strong>. The first sets the input brightness at which the curve starts using headroom. The second sets what fraction of the available stops the brightest sample reaches. With two stops available, 0.50 uses one stop. Check <strong>In HDR range</strong> on the final picture to see where those values occur.</p>
+
+  <h2 id="narrowband">Stretch a weak emission line</h2>
+  <p>In <a href="walkthroughs.html#gulf">Gulf of Mexico</a>, select OIII and press <kbd>D</kbd>. Find a boundary in the gray oxygen input, then locate it in the teal HOO picture. Lift the OIII midtones slightly and watch both panes. If that boundary separates from the surrounding gas, the added contrast is helping. If the whole sky turns teal before you can see a feature, undo the lift and inspect the background extraction and noise in OIII at 100%.</p>
+  <p>In <a href="walkthroughs.html#snr">SNR G132</a>, follow one bend in a filament across OIII, Ha and SII. Compare each line at the same zoom. A wiggle that follows the rim in several adjacent pixels is easier to judge than an isolated bright speck. Stretch the input that contains the structure you want to show, then check the final shell for its assigned color. The brightness in a stretched palette depends on both the stretch and the layer mix.</p>
+  <nav class="next" aria-label="Other chapters"><a href="walkthroughs.html#iris">Balance Iris with luminance</a><a href="processing.html#hdr">Inspect HDR highlights</a></nav>
+  </article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSF Studio · Deep-sky image processing</title>
+  <meta name="description" content="Develop deep-sky images from FITS or XISF stacks. Process the nebula and stars separately, compare each edit and export the finished picture on macOS or Windows.">
+  <link rel="canonical" href="https://psf.studio/">
+  <meta property="og:title" content="PSF Studio">
+  <meta property="og:description" content="A native image editor for your astrophotography stacks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://psf.studio/">
+  <meta property="og:image" content="https://psf.studio/assets/nebula.webp">
+  <link rel="icon" href="assets/studio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-inner">
+  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
+  <nav aria-label="Studio manual">
+      <a href="guide.html">First picture</a>
+      <a href="walkthroughs.html">Walkthroughs</a>
+      <a href="stretches.html">Stretches</a>
+      <a href="workspace.html">Workspace</a>
+      <a href="processing.html">Processing</a>
+      <a href="pixel-math.html">Pixel math</a>
+  </nav>
+</div></header>
+<!-- studio-header:end -->
+<main id="main">
+  <section class="cover" aria-labelledby="cover-title">
+    <img class="cover-photo" src="assets/nebula.webp" width="1898" height="1260" alt="Dark dust cuts across a bright emission nebula edged with orange and blue light." fetchpriority="high">
+    <div class="cover-copy">
+      <h1 id="cover-title">Develop your<br><em>deep-sky</em> images.</h1>
+      <p>Open your stacked FITS or XISF channels as inputs. Layers mix them into a picture that updates as you stretch the nebula or change the brightness of its stars.</p>
+      <div class="actions">
+        <a class="button primary" href="guide.html#install">Get PSF Studio</a>
+        <a class="button ghost" href="guide.html">Process your first picture</a>
+      </div>
+    </div>
+    <div class="credit"><strong>Gulf of Mexico region</strong><span>Narrowband with RGB stars</span></div>
+  </section>
+
+  <section class="section tour" aria-labelledby="tour-title">
+    <div class="intro">
+      <h2 id="tour-title">How inputs become a picture</h2>
+      <p>An input is a channel with its processing steps. A layer uses that channel in the picture. Change an input and every layer that uses it updates. Adjust a layer’s opacity and the final picture updates as you drag. Slower tools run automatically by default. Their results appear on the canvas when they are ready.</p>
+    </div>
+    <dl class="model-flow">
+      <div><dt>Input</dt><dd>Stretch the grayscale L stack to separate faint dust from the sky.</dd></div>
+      <div><dt>Layers</dt><dd>L as luminance gives the dust its lightness. The red, green and blue layers underneath supply its color.</dd></div>
+      <div><dt>Final picture</dt><dd>A separate RGB stars group returns the stars. Lower its opacity and watch them fade over the dust.</dd></div>
+    </dl>
+    <figure class="model-picture">
+      <a href="guide.html#luminance-layer"><img src="assets/model-luminance-layer.webp" width="1472" height="808" alt="The Iris layer tree with L as luminance above the red, green and blue layers." loading="lazy"></a>
+    </figure>
+    <p class="model-link"><a class="text-link" href="guide.html#input-layer-model">Follow an edit from input to final picture</a></p>
+    <fieldset class="explore">
+      <legend>Explore the Studio window</legend>
+      <input type="radio" name="detail" id="show-editor" checked><label for="show-editor">Whole editor</label>
+      <input type="radio" name="detail" id="show-layers"><label for="show-layers">Layers</label>
+      <input type="radio" name="detail" id="show-export"><label for="show-export">Export</label>
+      <div class="panels">
+        <figure class="panel editor">
+          <a href="assets/studio-picture.webp"><img src="assets/studio-picture.webp" loading="lazy" alt="PSF Studio with Final picture selected, the layer tree on the left and export controls on the right." width="2200" height="1317"></a>
+          <figcaption>Select a row to inspect that point in the edit. Select <strong>Final picture</strong> to see every visible layer and adjustment.</figcaption>
+        </figure>
+        <figure class="panel layers">
+          <a href="assets/layers.webp"><img src="assets/layers.webp" loading="lazy" alt="The RGB stars group sits above the Nebula group and below three adjustments that affect every layer beneath them." width="754" height="1374"></a>
+          <figcaption>The <strong>Tone curve</strong> here changes both nebula and stars. An adjustment inside <strong>RGB stars</strong> changes just that group.</figcaption>
+        </figure>
+        <figure class="panel output">
+          <a href="assets/export.webp"><img src="assets/export.webp" loading="lazy" alt="Final picture controls with 16-bit TIFF and the drawn crop selected." width="630" height="1262"></a>
+          <figcaption>The drawn crop covers 7,585 × 5,038 pixels. <strong>Export…</strong> writes the rendered image. <strong>Export workspace…</strong> keeps the sources and editable layers together.</figcaption>
+        </figure>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="section hdr-feature" aria-labelledby="hdr-title">
+    <div>
+      <h2 id="hdr-title">Inspect the brightest stars</h2>
+      <p>For the SDR Iris image, a finishing layer gently compresses the highlights. For a true HDR display, hide that layer and keep the two stops of headroom. Compare the finished histograms from the same cropped picture.</p>
+      <a class="text-link" href="assets/iris-display-hdr.avif">Open Iris in HDR (AVIF, 13 MB)</a>
+      <p><a href="processing.html#hdr">Compare the SDR and HDR finishes</a></p>
+    </div>
+    <figure>
+      <a href="processing.html#hdr"><img src="assets/iris-hdr-open.webp" width="1467" height="660" loading="lazy" alt="The finished Iris Nebula beside its histogram with the SDR compression layer hidden."></a>
+      <figcaption>Cropped LRGB picture · HDR on, Compress highlights off</figcaption>
+    </figure>
+  </section>
+
+  <section class="section examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Follow a picture from stack to color</h2>
+    <nav class="case-gallery" aria-label="Choose a processing example">
+      <a href="walkthroughs.html#iris"><img src="assets/iris-full.webp" width="951" height="637" alt="Blue reflection nebula in a wide field of stars and dark dust." loading="lazy"><strong>Iris Nebula</strong><span>LRGB with RGB stars</span></a>
+      <a href="walkthroughs.html#gulf"><img src="assets/gulf-full.webp" width="951" height="631" alt="Red and teal emission around a dark gulf-shaped dust lane." loading="lazy"><strong>Gulf of Mexico</strong><span>HOO with RGB stars</span></a>
+      <a href="walkthroughs.html#snr"><img src="assets/snr-full.webp" width="951" height="629" alt="Green and gold emission inside a shell edged with blue and violet filaments." loading="lazy"><strong>SNR G132</strong><span>SHO</span></a>
+    </nav>
+  </section>
+
+  <section class="manual-band" aria-labelledby="manual-title">
+    <div class="section manual-links">
+      <div><h2 id="manual-title">Studio manual</h2><p>For PSF Studio 0.15 on macOS and Windows.</p>
+        <a class="text-link" href="psf-studio-manual.pdf">Download the complete manual (PDF)</a></div>
+      <div class="chapters">
+        <a href="guide.html"><strong>Process your first picture</strong><span>Install Studio, open your stacks, compare an exposure change and export a TIFF.</span></a>
+        <a href="walkthroughs.html#assistant"><strong>Process a variant with an MCP assistant</strong><span>Connect Studio to an assistant and give it a brief for balancing luminance and returning the stars.</span></a>
+        <a href="workspace.html"><strong>Workspace reference</strong><span>Find a canvas tool, arrange layers, save a variant or move a picture between computers.</span></a>
+        <a href="stretches.html"><strong>Stretch a channel or a picture</strong><span>Compare three renderings of the same dust, choose a curve and check the highlights.</span></a>
+        <a href="pixel-math.html"><strong>Pixel math reference</strong><span>Look up an operator or function and try expressions for color, narrowband and masks.</span></a>
+        <a href="processing.html"><strong>Processing reference</strong><span>Choose a background model, calibrate color, stretch a channel or limit an adjustment with a mask.</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="section paired">
+    <img src="assets/studio.svg" alt="" width="72" height="72">
+    <div><h2>Already using PSF Guard?</h2><p>Open a target from <strong>Stacks</strong>. Studio reads the channel stacks and, when your account can edit the project, saves the picture alongside them.</p>
+      <a class="text-link" href="https://psf-guard.com/studio/">Open a project in PSF Studio</a></div>
+  </section>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

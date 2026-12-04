@@ -2871,3 +2871,339 @@ The machine-readable [capture manifest](captures-release-014-2026-11-17.json) re
 - **Reshoot:** Open Heart Mosaic > Framing. Expand Sky in view, select Season, keep 30 minutes, zoom out twice from 110-degree input, and scroll the right panel to the sky controls.
 - **Screenshot API clip:** `{"x": 85, "y": 210, "width": 1760, "height": 960}`.
 - **File:** 1956 × 1067 JPEG; SHA-256 `1eeef5752e98add06c084b9b292b92ce669c1b1a82132ffc68c16721c4bc1d24`.
+
+### Shared capture for PSF Studio 0.15
+
+On December 3, 2026 at 13:09 Pacific, Computer Use captured the running macOS
+window titled **Golf of Mexico — PSF Studio**. The app bundle reported
+`0.15.0-dev`. Its executable had SHA-256
+`e7f70eac6987bcd0a3c61e96feb01b35af3f499ccb1989ac39a85cb9b8e03719`.
+The installed binary's commit is unknown. The manual uses the controls at
+`theatrus/psf-guard@e9697599` as the 0.15 reference.
+
+- **Environment.** Native dark interface in English on macOS 27.2.1. Window
+  capture at 3420 × 2046 physical pixels. Browser URL and browser zoom do not
+  apply. The canvas reported 1902 × 1765 pixels, Fit at 25.1%, and no tiles
+  still loading. The saved captures omit window tooltips and private file paths.
+- **Source.** The saved server document titled **Golf of Mexico**. The public
+  caption uses the name of the Gulf of Mexico region. The recipe was
+  **Narrowband with RGB stars**, with **RGB stars** above **Nebula**. The stable
+  RGB stars layer ID in this document was `d5f7033f-82f5-4f04-874b-ec5c4fa02654`.
+  The catalog ID, rig and exposure totals were not verified.
+- **Reshoot.** Open the existing document, select **Final picture**, choose
+  **Selected row and final picture** and **Fit**, then select **Pan**. Scroll
+  the layer tree to its top and expand both groups. Wait for the image and
+  histogram to settle. The **Tone and color**, **Tone curve** and **Unsharp mask**
+  adjustments were visible above the groups. HDR was off. The **Drawn** crop
+  was 7585 × 5038 at (855, 143) with no rotation. The inspector showed TIFF,
+  16-bit, and **Also save to the project**. The histogram reported 0.00% clipped
+  to black and 0.01% to white. Capture the window with the menus closed.
+  Reuse the saved edit to reproduce the appearance. No export or document edit
+  was needed for this capture.
+
+### psf-studio/assets/nebula.webp
+
+#### 2026-12-03 13:09 Pacific — initial capture
+
+Cropped the image itself from the shared capture at (870, 534), 1898 × 1260
+physical pixels. Encoded at that size with cwebp quality 90. Used on the Studio
+landing page and manual cover. Verified that the crop contains only the picture.
+SHA-256 `fb7d94272d3beb6999e35abc3aa7239fa3559a4e4b2e8fe316a6d23a98a1a7a7`.
+
+### psf-studio/assets/studio-picture.webp
+
+#### 2026-12-03 13:09 Pacific — initial capture
+
+Resized the full shared capture to 2200 × 1317, cwebp quality 88. Used on
+the Guard product page, in Studio's editor tour and in the first-picture
+walkthrough. Verified the selected row, rendered picture and export controls.
+SHA-256 `24db1ed99292f968e03cc283ff678f6f71a3eb13be938592cbdc699e6c76435b`.
+
+### psf-studio/assets/layers.webp
+
+#### 2026-12-03 13:09 Pacific — initial capture
+
+Cropped the layer tree at (10, 410), 754 × 1374 physical pixels, cwebp quality
+90 at original size. Used in the editor tour and workspace reference. Checked
+the order of the three adjustments, the RGB stars group and the nebula group.
+SHA-256 `52b41f180ea9bd7f9aafdcb1c46b2566eefc999eebcf0a0f414c40eb63205f23`.
+
+### psf-studio/assets/export.webp
+
+#### 2026-12-03 13:09 Pacific — initial capture
+
+Cropped the inspector at (2780, 246), 630 × 1262 physical pixels, cwebp
+quality 90 at original size. Used in the editor tour and workspace reference.
+Checked the histogram, file type, bit depth, crop dimensions and workspace
+buttons. SHA-256 `9c529ffc8b9fbf90a6b08229bbdfb2a25ab4fa556d07e5f6655fdb879216aeaf`.
+
+### psf-studio/assets/iris-hdr.webp
+
+#### 2026-12-03 13:21 Pacific — initial capture
+
+- **File and use.** WebP, 1467 × 660, SHA-256
+  `d152e933ac368ae296c49f74ae2bad3ad76528b899554d7132ac9a9dc1da0d97`.
+  Used in the Studio landing page's HDR section and in the processing reference.
+- **Source.** Computer Use captured the **NGC 7023 — PSF Studio** window in
+  the same macOS 0.15.0-dev build and environment as the narrowband capture.
+  The open LRGB document showed L as gray and R, G and B as separate layers.
+  The project ID, rig, exposures and saved revision were not verified.
+  No browser route applies.
+- **State and reshoot.** Open the saved NGC 7023 picture and select
+  **Final picture**. The captured setup had HDR on, **Headroom** at 2.0
+  stops, **Knee** at 0.75 and **Above white** at **Clip**. The histogram was
+  on its linear scale and showed 0.00% clipped to black, 0.13% clipped to white
+  and 1.45% above SDR white. The picture used the automatic crop at 9400 ×
+  6293 pixels. Tool results for luminance and red were updating. The zoom
+  was not recorded. A completed run can produce a different histogram.
+- **Composition and verification.** From the 3420 × 2046 window capture,
+  crop the nebula at (1730, 722), 900 × 700 physical pixels. Resize that
+  crop to 849 × 660 with Lanczos resampling. Place the inspector crop from
+  (2790, 250), 618 × 660, to its right. Encode with Pillow WebP quality 91.
+  Verified the two stops, clipping values and displayed subject. The website
+  figure reproduces the display capture as an SDR illustration.
+
+### PSF Studio recipe walkthroughs, December 3, 2026
+
+These nine images come from the three named server variants in
+`psf-studio/walkthroughs.html`. The Studio home page also uses the full views.
+The running macOS app was PSF Studio 0.15.0-dev, executable SHA-256
+`e7f70eac6987bcd0a3c61e96feb01b35af3f499ccb1989ac39a85cb9b8e03719`.
+All captures were made between 13:31 and 13:34 Pacific with the native Studio
+control interface. The source is the rendered picture. No browser URL applies.
+
+| Target and saved variant | Source revision | Recipe and capture state |
+|---|---:|---|
+| NGC 7023 · Iris Nebula — RGB walkthrough | NGC 7023 rev. 15, variant rev. 3 | RGB using the first R, G and B. Color calibration and Stretch on. Sharpening, Noise reduction, Star removal and the shared Background extraction off for those inputs. Green reduction 0.50 and Saturation 1.15. Two stops of headroom. A separate input-tool job was running. Studio listed no omitted steps in either captured pane. |
+| Gulf of Mexico · Gulf of Mexico — HOO and RGB stars | Original rev. 134, variant rev. 3 at capture | Narrowband with RGB stars, HOO nebula, RGB stars group at 65%. Tone and color, Tone curve and Unsharp mask above the group. |
+| SNR G132 · SNR G132 — SHO filaments | SNR G132 rev. 209, variant rev. 2 | Narrowband, SHO, separated stars excluded. Tone and color, Unsharp mask and HDR to SDR on. Color grading off. |
+
+The Gulf of Mexico variant was renamed after capture to correct the spelling.
+The original server record and earlier window captures used “Golf of Mexico.”
+The images contain only the picture.
+
+**Reshoot the full views.** Open the named variant on its target. Choose
+**Final picture only** and **Fit**. Capture pane 0 with Studio's `capture`
+method, `max_width` 1600 and `divide` 1. The 1902 × 1765 physical-pixel canvas
+produced a 951 × 883 PNG. Keep the full 951-pixel width and crop the vertical
+bounds listed below to remove the canvas margin. Encode with Pillow WebP,
+quality 91, method 6.
+
+**Reshoot the comparisons.** Use Studio's `sample` method with the listed
+document-pixel region and `divide` 1 for each pane. Keep the same coordinates
+in each pair. These SDR illustrations do not reproduce above-white HDR
+brightness. Encode with the same WebP settings as the full views.
+
+- **Iris.** Select the processed **R** input and press **D**. Sample panes 0
+  and 1 at (4580, 2300), 1600 × 960. Resize each to 1200 × 720 with Lanczos.
+  Check for the central dust and warm field stars at the same locations.
+- **Gulf of Mexico.** Select **RGB stars** and press **Y**. Sample panes 0
+  and 1 at (3840, 2150), 1600 × 960. Within each sample, crop at (425, 596),
+  600 × 360, with no resizing. The first pane ends at the nebula. The second
+  includes RGB stars at 65%. Both precede the picture-wide adjustments.
+- **SNR G132.** Select the processed **OIII** input and press **D**. Sample
+  panes 0 and 1 at (7020, 3580), 1600 × 960. Resize each to 1200 × 720 with
+  Lanczos. Check the narrow OIII strands against the blue and violet rim.
+
+| File under `psf-studio/assets/` | Output pixels | View or crop | SHA-256 |
+|---|---|---|---|
+| `iris-full.webp` | 951 × 637 | Full, y=123 through 759 | `e0818ad32f7eb5160ab1988a64964f494a83e4169dac37b21e55ab4935176786` |
+| `iris-before.webp` | 1200 × 720 | R after its steps | `01e110b6dd34d143bb838ffb4b5767efc830b692bfc9b76e2d980b5ccd7e6c65` |
+| `iris-after.webp` | 1200 × 720 | Final RGB | `797815ea2b69367e9e0d8818460d2b1b90dec09e88f4ae6985478850c73775fc` |
+| `gulf-full.webp` | 951 × 631 | Full, y=126 through 756 | `96a1d854ea9f05b4dcd57cbacebd658b559988d59a4d09029701d0d56b8b86f5` |
+| `gulf-before.webp` | 600 × 360 | Layers up to Nebula | `2c678486e50d14f2d875ee6671bd068af0e64f8bbd6609d7f10b5b5ce8f6ecc9` |
+| `gulf-after.webp` | 600 × 360 | Layers up to RGB stars | `bf922480db76e76be15ab024365b35d8f23bab99e7540af5782f3f0f0b04e70d` |
+| `snr-full.webp` | 951 × 629 | Full, y=127 through 755 | `494dc4ed5f84fd167e0c27c274c2a5a971d2b97d54a38315f1e234b6144694ae` |
+| `snr-before.webp` | 1200 × 720 | OIII after its steps | `d1000e32416224a890e6a25c73b0e18550d60e8548e84be5741de3d2cdc497a3` |
+| `snr-after.webp` | 1200 × 720 | Final SHO | `84f3c6f42706f9250a2fb410b2a38bdeca8a83ea187d1ae02650d74613d8b44c` |
+
+### Iris Nebula RGB walkthrough, reshot after the tools finished
+
+December 3, 2026, 13:56–13:57 Pacific. Same PSF Studio 0.15.0-dev binary
+and macOS environment as the recipe walkthroughs. These images replace the
+initial Iris comparison and add the isolated RGB stars. Open **Iris Nebula —
+RGB walkthrough** on the NGC 7023 target (saved revision 12).
+The source is the processed native document. No browser URL applies.
+
+- **Input state.** The R, G and B channels had completed BlurXTerminator,
+  NoiseXTerminator and StarXTerminator, followed by their configured background
+  extraction, color calibration and stretch. The Studio MCP reported no
+  remaining tool steps, pending inputs or omitted steps in the final pane.
+- **Composition.** RGB with RGB stars. Color has Tone and color at +0.15 stop.
+  RGB stars uses screen blending, Star stretch Amount 5.0 and displayed
+  opacity 60%. Above the groups, Green reduction Amount 0.50, Saturation
+  Amount 0.95 and Compress highlights with ceiling 1.00 and knee 0.72.
+- **Reshoot details.** Select Final picture only. For the starless view,
+  hide RGB stars. For stars alone, show RGB stars and hide Color. For the
+  combined view, show both. With the same finishing adjustments visible,
+  run `studio_sample` on pane 0 at (4580, 2300), 1600 × 960 document
+  pixels, divide 1. Resize each PNG to 1200 × 720 with Lanczos.
+- **Reshoot the full frame.** Show both groups, choose Fit and wait for idle.
+  Run `studio_capture` on pane 0 with max_width 2100. The captured canvas
+  was 1902 × 1931. From that PNG keep (0, 329), 1902 × 1273, then resize
+  to 951 × 637 with Lanczos. The document's automatic crop was 9400 ×
+  6293. Encode all four files with Pillow WebP quality 91, method 6.
+
+| File under `psf-studio/assets/` | Output pixels | SHA-256 |
+|---|---|---|
+| `iris-before.webp` | 1200 × 720 | `b1c522256410141d5dd767939d81d47e98e1a7d706a623f259872cc6c30dddf5` |
+| `iris-stars.webp` | 1200 × 720 | `660644d11de14b3bb2050566f12cff07eca3081fa44d5015f59a5085f3e1e5bf` |
+| `iris-after.webp` | 1200 × 720 | `00d0b43aa7c19b192ba1159cac8395331e348ae0e887a378646ef715342c6962` |
+| `iris-full.webp` | 951 × 637 | `82b91bd6f43f09ac520402b0d09769f0cd0a3adbf9f38cfe7a2be7784b933b32` |
+
+### How RGB layers build the Iris picture, December 3, 2026
+
+`psf-studio/assets/model-rgb-layers.webp` shows two regions of one native
+PSF Studio window. The three visible additive layers each contribute one
+channel at 100%. The picture detail includes the Color group's adjustments
+and the separate RGB stars group at 60%.
+
+- **Source.** Iris Nebula — RGB walkthrough, server revision 20. Capture
+  time 16:28 Pacific. macOS displayed PSF Studio 0.15.0-dev, executable
+  SHA-256 `e7f70eac6987bcd0a3c61e96feb01b35af3f499ccb1989ac39a85cb9b8e03719`.
+  The window showed Final picture only. The native Up to date indicator
+  confirmed that the canvas matched the document. No tool steps, omitted
+  steps or tile loads were pending. The screenshot was read-only.
+- **Crop.** From the 3420 × 2148 physical-pixel window, take the RGB layer
+  rows at (14, 1712), 749 × 341, and the picture at (1692, 690), 831 × 341.
+  Put the rows on the left and the picture on the right at their original
+  scale. Encode as WebP, quality 94, method 6. The figure has no overlays.
+- **Verification.** Native window JPEG SHA-256
+  `6c1612b3b667078bfa17f02821e8511e9fa705f09d51f578115fa56fd5436b25`.
+  Published 1580 × 341 WebP SHA-256
+  `6a7837782c6819839498668c692a15fbfe45c5474093d3c08795403d69f260b5`.
+
+### Iris luminance stretch comparison · 2026-12-03
+
+- `psf-studio/assets/stretch-iris-linear.webp`, `stretch-iris-midtones.webp` and `stretch-iris-asinh.webp` are calculated SDR illustrations of the same NGC 7023 L (300 s) channel stack in the 0.15 walkthrough. They show the input before document processing. The 9,576 × 6,388 stack was oriented with its recorded 180° sky transform. Each image uses the same rectangle, x 2,400, y 2,240, 4,200 × 2,600 pixels.
+- Black = 760 and white = 4,000 in stack sample units. After common linear normalization and clipping, the three renderings apply the identity, Midtones (0.22, endpoints 0 and 1), and Asinh (strength 80). Formulas are from seiza-stretch at `d3a71106`, pinned for Studio 0.15. All three received the same sRGB encoding and Lanczos downsampling to 1,008 × 624. No color, sharpening, denoising or local contrast has been added.
+
+### Follow one Iris input into the picture, December 3, 2026
+
+These examples use a stand-alone copy of the RGB walkthrough at revision 20
+with its prepared channel stacks and tool results. They show the RGB stage
+before the luminance layer was added. Studio reported no pending tool steps,
+omitted steps, failed samples, or tile loads in the captured views. The
+application and system version match the December 3 RGB-layer capture.
+The separate capture window used a temporary bundle identifier. The
+installed app and both capture bundles had the same executable
+`__TEXT,__text` SHA-256
+`d0beb668c67ef89c6e8db7b9704f108767cfe8f43d578cbcee03fe33dc2fc781`.
+
+- **The input and the picture.** Expand R, select its Stretch row, choose
+  **Selected row and final picture**, and center the view on (5290, 2820)
+  at 41% zoom. Scroll the tree until the R input and its Stack row are both
+  visible. The Layered, HDR stretch has Background 0.15 and Sky floor 0.08.
+  The native window showed **Up to date** and **No problems**. On the left
+  are the tool and stretch rows. Studio draws the stretched R input in
+  monochrome and returns the extracted stars through a separate group
+  in the final color picture.
+- **Native crops.** From the 3420 × 2046 window JPEG, keep the tree at
+  (22, 217), 726 × 856. Keep the first pane label at (877, 285), 647 × 70,
+  and its field at (962, 782), 647 × 786. The second pane uses those same
+  coordinates shifted right by 951 pixels. Place each field below its
+  own native label and the two panes beside the tree. Resize the 2020 × 856
+  figure to 1616 × 685 with Lanczos. Encode at WebP quality 94, method 6.
+- **Layer opacity.** Select Final picture only. Sample document region
+  (4580, 2300), 1600 × 960, at divide 1. Reduce only **R as red** from 100%
+  to 50%, wait for the updated picture and sample the same region. From
+  each CPU-rendered PNG, keep (268, 120), 1060 × 840 and resize to
+  700 × 555. Put 100% on the left and 50% on the right. Encode with WebP
+  quality 91, method 6. Restore the layer to 100%.
+
+| File under `psf-studio/assets/` | Output pixels | SHA-256 |
+|---|---|---|
+| `model-red-input.webp` | 1616 × 685 | `2f3bbbecca63d96482d1cb13a56b7967f601d6a273141fba15437240f16a7541` |
+| `model-red-opacity.webp` | 1400 × 555 | `eecb8984a34997bfbe9e014162f9c91ac1c0a467ca1fa6e26d63848e5617c47a` |
+
+### Full-resolution HDR export of Iris · 2026-12-03
+
+`psf-studio/assets/iris-display-hdr.avif` is a native PSF Studio 0.15 export of the same 8,560 × 5,731 LRGB crop used for the final display comparison. The export uses Final picture with HDR on, two stops of headroom and only the Compress highlights layer hidden. Format: AVIF, HDR. The local file was copied byte for byte for viewing on a compatible HDR display. ffprobe reports 10-bit full-range 4:4:4 AV1, Rec. 2020 primaries and matrix, and SMPTE ST 2084 (PQ). Length: 13,438,618 bytes. SHA-256: `6d1e9c4fcf88764bec752af53ac8fdb8a7567a53f633fa7d552fe5b959d83890`.
+
+### Cropped Iris LRGB walkthrough and HDR comparison, December 3, 2026
+
+The following files supersede the earlier Iris walkthrough images. The
+photographer finished the picture with a drawn crop of 8560 × 5731 at
+document position (133, 618), without rotation. **Color** contains four
+visible input layers, in order from top to bottom: **L as luminance** at
+100% with luminance blending, then R, G and B at 100% with additive
+blending. The picture includes the separate **RGB stars** group at a
+displayed 60% opacity with screen blending. Above the groups, **Saturation**
+is 0.95, **Compress highlights** uses a ceiling of 1.00 and a knee of
+0.72, and **Unsharp mask** uses amount 0.50 and radius 1.00. The picture
+has two stops of HDR headroom.
+
+- **Source.** NGC 7023. Captured on macOS 27.2.1 from a frozen stand-alone
+  copy of the photographer's completed LRGB document and prepared tool
+  results, 16:37–16:47 Pacific. The capture application used the installed
+  0.15.0-dev executable with a distinct temporary bundle identifier and
+  signature. Its executable text matches the installed build recorded above.
+  The complete copy's 1600 × 960 sample was byte-for-byte identical to the
+  corresponding read-only sample from the photographer's document,
+  SHA-256 `737750935ef64ee01726128dbdf9b49c1e6941fe431d4be83dbb5abfd1072954`.
+- **Walkthrough details.** Select **Final picture** and **Final picture only**.
+  Wait until the tools and tiles finish, the drawn pane matches the
+  requested pane, and Studio reports no omitted steps or failed samples.
+  With **Compress highlights** on, sample (4580, 2300), 1600 × 960
+  document pixels, divide 1. Hide **RGB stars** for the starless view.
+  To isolate the stars, show **RGB stars** and hide the **Color** group
+  with all four of its layers. For the matched RGB view, show both groups
+  and hide only **L as luminance**. Restore L to show the finished picture.
+  Resize each CPU-rendered PNG to 1200 × 720 with Lanczos.
+- **Whole picture.** With both groups and L visible, choose **Fit**. The
+  native `studio_capture` for pane 0 at `max_width` 2100 produced a
+  1902 × 1765 canvas. Keep (0, 246), 1902 × 1273, to remove the black
+  margins. Resize to 951 × 637 with Lanczos.
+- **L in the Color group.** Scroll the tree to the expanded **Color** group
+  so its four adjustments and four layer names are visible. From the
+  3420 × 2046 native window JPEG keep the tree at (16, 280), 744 × 1010,
+  and the adjacent picture detail at (1504, 614), 1096 × 1010. Put the tree
+  on the left and resize the combined image to 1472 × 808 with Lanczos.
+  The same window had **Final picture** selected, both groups visible,
+  and **Compress highlights** on. Native window JPEG SHA-256
+  `b2a229c8180806e381b373994615fd2aab09cd588518b1e70263017fe4e0a8ac`.
+- **Compare highlight compression.** Capture one native window with
+  **Compress highlights** visible, and another after hiding just that
+  adjustment. Keep HDR on, two stops of headroom, the same drawn crop,
+  Unsharp mask on, both groups visible, and Final picture selected. The
+  native **Up to date** and **No problems** indicators were present when
+  each screenshot was captured. Both views had no pending tools, tiles,
+  omitted steps, failed samples or exports. Take (1595, 677), 900 × 700,
+  from each 3420 × 2046 native window JPEG and resize the field to 849 ×
+  660 with Lanczos. Put the histogram and controls at (2790, 249), 618 ×
+  660, to its right at native scale. Both figures are SDR representations
+  of the display.
+- **Histogram readings.** Studio drew **Histogram · Final picture** on
+  a linear scale. The histogram sampled 1,048,576 pixels in each state.
+  With compression on, zero samples were clipped to black or white and
+  zero were above SDR white. With compression off, zero were clipped to
+  black or white and one was above SDR white (0.0000954%). The native
+  inspector rounded the latter to 0.00%. Mean luminance was 0.134618923
+  with compression on and 0.134619147 with it off. Median luminance was
+  0.122959897 in both. The on/off source JPEGs have SHA-256
+  `2bd2eee74aafe33c189feb17ca119b624e13fb4940793f1a0ffc07b949ba7916`
+  and `0901cde1c25ed0d563fde993e17fafc0555a63aa71df175fbf214d2c7104ce39`.
+- **HDR image.** With compression hidden, Studio exported the full drawn
+  crop via **AVIF, HDR**. The exported 8560 × 5731 file is 10-bit 4:4:4,
+  with BT.2020 primaries, a BT.2020 non-constant-luminance matrix and the
+  SMPTE ST 2084 (PQ) transfer function. Restore **Compress highlights**
+  after the comparison.
+
+Use WebP quality 91, method 6, except for the small UI type in
+`model-luminance-layer.webp`, which uses quality 94 and method 6.
+
+| File under `psf-studio/assets/` | Output pixels | SHA-256 |
+|---|---|---|
+| `iris-before.webp` | 1200 × 720 | `b1418256030d073e38674c6c98ae7cb57bb56517c81acb22cdb0b8d32966f132` |
+| `iris-stars.webp` | 1200 × 720 | `5830baf9d6c14a1405c539a3a4e3139879e2f2cdb6f954003f105434e0d3e637` |
+| `iris-after.webp` | 1200 × 720 | `125980cf8102ef5139871af57a7d3e40b8aaf224b5d649ca121d7d8c9080bdd3` |
+| `iris-rgb.webp` | 1200 × 720 | `318bed56623ed2378e80e4aca87ffd7e57b34911492f0b85e715b5442dc02400` |
+| `iris-full.webp` | 951 × 637 | `56eda84f23e3fc1387d0ba83f5b45ac38fbad2d9118a5282d928ebd84d9a2e1e` |
+| `iris-hdr.webp` | 1467 × 660 | `9cdb5b66096b5c9469a8bf09cd8b0dd3b3f4dad93783ec8928d75528c3ff8dc9` |
+| `iris-hdr-open.webp` | 1467 × 660 | `83e36b168f3f5029dc2e943d9614ada726b3613cc9c5cc388d44f67b07ebab02` |
+| `model-luminance-layer.webp` | 1472 × 808 | `6010c8c8d13136de704c5f89c20d3ac89761b97fe7fa8316c0f87ce0e6afdb26` |
+
+The saved document for reshooting the final series is **Iris Nebula — LRGB
+walkthrough** on the NGC 7023 target. The full-size, uncompressed-highlight
+AVIF source for the HDR example has SHA-256
+`6d1e9c4fcf88764bec752af53ac8fdb8a7567a53f633fa7d552fe5b959d83890`.

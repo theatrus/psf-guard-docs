@@ -1,7 +1,8 @@
 # psf-guard-docs
 
-The website for [PSF Guard](https://github.com/theatrus/psf-guard), served at
-**[psf-guard.com](https://psf-guard.com)**.
+The websites for [PSF Guard](https://psf-guard.com) and its desktop image
+editor, [PSF Studio](https://psf.studio). Both products are developed in
+[the PSF Guard repository](https://github.com/theatrus/psf-guard).
 
 ## Structure
 
@@ -10,7 +11,16 @@ Node build for shared website elements. The generated HTML is checked in, and
 what is in the repository is exactly what is served.
 
 ```
-index.html          Splash / landing page
+index.html          PSF Guard landing page
+studio/             PSF Studio product page for PSF Guard users
+psf-studio/         Independent static root for psf.studio
+psf-studio/guide.html       Step-by-step first-picture walkthrough
+psf-studio/walkthroughs.html  Three target walkthroughs and an MCP-assisted edit
+psf-studio/stretches.html   Stretch models, channel choices and worked comparisons
+psf-studio/pixel-math.html  Expression syntax, functions, templates and worked examples
+psf-studio/workspace.html   Workspace, file, canvas and keyboard reference
+psf-studio/processing.html  Processing steps and adjustments
+psf-studio/psf-studio-manual.pdf  All chapters as a printable manual
 docs/               Documentation pages (shared sidebar nav)
 docs/importing.html  FITS/XISF import, automatic import, quality backfill, and sync
 docs/stacking.html   Stacks view, stacking method, automatic refresh
@@ -22,7 +32,7 @@ docs/wbpp.html       PixInsight WBPP runs from the server
 docs/planning.html   Plans and the plan workspace; framing, activation, rigs and
                      collaboration have pages of their own
 docs/storage.html    Storage folders, disk limits, processor shares, job queue
-css/site.css        The one stylesheet (dark astro theme)
+css/site.css        PSF Guard site theme
 assets/             Logo/favicon (hand-authored SVG) + screenshots
 scripts/build.mjs   Shared top bar and docs navigation generator
 404.html            Not-found page (uses root-absolute paths)
@@ -32,15 +42,37 @@ scripts/build.mjs   Shared top bar and docs navigation generator
 
 The `main` branch contains the deployed content. The checked-in static files
 are served as-is from the repository root and published to psf-guard.com by
-external infrastructure. The deployment process does not require Node or a
-build step.
+external infrastructure. Configure the second hostname, psf.studio, to serve the
+`psf-studio/` directory as its document root. Each hostname serves its own
+`robots.txt` and `sitemap.xml`. Both sites can be served directly from the
+checked-in files.
+
+To preview each hostname locally, run these commands from the repository root
+in separate terminals. Links between the sites point to their public domains.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+python3 -m http.server 8001 --bind 127.0.0.1 --directory psf-studio
+```
+
+Open [the Guard product page](http://127.0.0.1:8000/studio/) and
+[the Studio site](http://127.0.0.1:8001/).
 
 ## Updating content
 
 Follow the [documentation writing guide](CONTRIBUTING.md). It covers direct
 instructions, natural wording, technical accuracy and checks before committing.
 
-- Screenshots come from a live PSF Guard server or the main repository's
+- Edit the Studio chapters in `psf-studio/*.html`. Run `npm run build` to
+  refresh navigation and tables of contents. After changing the manual or
+  its figures, run `npm run manual` and check the resulting PDF. This command
+  prints from the same HTML chapters with headless Chrome. It uses Google
+  Chrome on macOS or `chromium` on PATH elsewhere. Set `CHROME_BIN` to use
+  a different Chrome or Chromium executable.
+- Capture Studio figures from the native app and save them in
+  `psf-studio/assets/`. Record the source window, build, view and crop in the
+  [capture record](assets/screenshot-captures.md).
+- Guard screenshots come from a live PSF Guard server or the main repository's
   `docs/` folder. Refresh one by replacing its file in `assets/`. Record each
   capture's source, UI state and reshoot steps in the
   [capture record](assets/screenshot-captures.md), alongside the image change.
