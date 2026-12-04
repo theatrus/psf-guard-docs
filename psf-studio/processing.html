@@ -38,7 +38,8 @@
       <a href="#recipes">Compose with recipes, palettes and layers</a>
       <a href="#adjustments">Adjust brightness, color and detail</a>
       <a href="#masks">Limit an edit to part of the image</a>
-      <a href="#hdr">Inspect HDR highlights before export</a>
+      <a href="#hdr">Understand SDR white and HDR headroom</a>
+      <a href="#hdr-display">View highlights on an HDR display</a>
     </nav>
   </details>
   <!-- contents:end -->
@@ -151,7 +152,7 @@
   <h3 id="pixel-math">Write a pixel math expression</h3>
   <p>The <a href="pixel-math.html">Pixel math reference</a> covers every operator, function and template, plus worked examples for color and masks.</p>
   <ol>
-    <li>Choose <strong>Adjustment</strong>, then <strong>Pixel math</strong>. Choose <strong>One for RGB</strong> to apply one expression to each channel in turn. Here <code>t</code> is the current channel. For a half-stop lift, enter <code>t * 2 ^ 0.5</code>. To build separate channels, choose <strong>Split</strong>. In a picture with H-alpha, try <code>max(r, Ha)</code> for red, <code>g</code> for green and <code>b</code> for blue.</li>
+    <li>Choose <strong>Adjustment</strong>, then <strong>Pixel math</strong>. Choose <strong>One for RGB</strong> to apply one expression to each channel in turn. Here <code>t</code> is the current channel. To multiply each channel value by about 1.41, enter <code>t * 2 ^ 0.5</code>. To build separate channels, choose <strong>Split</strong>. In a picture with H-alpha, try <code>max(r, Ha)</code> for red, <code>g</code> for green and <code>b</code> for blue.</li>
     <li>Click a field to edit. <code>r</code>, <code>g</code>, <code>b</code> and <code>l</code> read the picture beneath the layer, with <code>l</code> for luminance. Input names such as <code>Ha</code> and <code>OIII</code> read their stretched channels. A layer can read up to eight inputs. Press <kbd>Tab</kbd> to accept a suggestion, <kbd>Shift</kbd>+<kbd>Return</kbd> for a new line and <kbd>Return</kbd> to apply. <kbd>Esc</kbd> cancels the edit. A template replaces the displayed expressions with a working example.</li>
     <li>Under <strong>Result</strong>, <strong>As computed</strong> keeps intermediate values, including HDR values above white. The final picture limits values at its peak. Choose <strong>Rescale</strong> to fit an out-of-range result proportionally into the picture's range. Wait for Studio to measure the whole image before judging the change.</li>
   </ol>
@@ -169,24 +170,70 @@
   <h3 id="heal">Heal a local defect</h3>
   <p>Select the input, image layer or <strong>Final picture</strong> you want to retouch. Choose <strong>Heal</strong> and paint the defect. For a chosen source, select <strong>Pick a point</strong> and click where the stroke should copy from. On a layer or the picture, <strong>Matched</strong> adjusts the copied pixels to the brightness and color around the stroke. <strong>Exact</strong> copies the source values directly. A heal on an input always copies the source directly. Select the heal row later to inspect its source or change the match.</p>
 
-  <h2 id="hdr">Inspect HDR highlights before export</h2>
-  <p>Select <strong>Final picture</strong> and turn on <strong>HDR</strong>. Each stop of <strong>Headroom</strong> doubles the light available above SDR white. Use <strong>In HDR range</strong> to see which pixels use that range. Amber marks pixels just above white and magenta marks the top of the range. Use <strong>Clipping</strong> to locate pixels at black or at the picture's peak.</p>
-  <p>Under <strong>Above white</strong>, <strong>Clip</strong> caps each channel at the peak. <strong>Roll off</strong> compresses the bright end and scales the three channels together, which helps retain star color. Set its <strong>Knee</strong> closer to the peak to limit the effect to the very brightest areas. Use a gain-map JPEG, HDR AVIF or a floating-point export to carry HDR highlights into a file.</p>
-  <h3>Choose the Iris finish for your display</h3>
-  <p>Open the cropped <strong>Iris Nebula — LRGB walkthrough</strong>. Its saved <strong>Compress highlights</strong> layer brings the brightest values toward a ceiling of 1.00, with a <strong>Knee</strong> of 0.72. This is the SDR finish. The picture itself has two stops of HDR headroom, so you can also use those same stacks and layers to prepare an HDR export.</p>
-  <ol>
-    <li>For a true HDR display, leave picture <strong>HDR</strong> on and hide <strong>Compress highlights</strong> using its visibility control. Select <strong>Final picture</strong> and choose <strong>Fit</strong>. Wait for the canvas and histogram to finish. Toggle <strong>In HDR range</strong> to find the highlights above SDR white. Then turn the overlay off and judge the bright core on the HDR display.</li>
-    <li>Choose <strong>AVIF, HDR</strong> for a Rec. 2020 image with the PQ transfer function. For a JPEG with an SDR rendition and extra highlight information, choose <strong>JPEG</strong> and <strong>With a gain map</strong>. Click <strong>Export…</strong>. If you want both finishes as editable server documents, save a variant before hiding the compression layer.</li>
-  </ol>
-  <p><a href="assets/iris-display-hdr.avif">Open the full-resolution HDR Iris image (AVIF, 13 MB)</a> on a compatible HDR display. This is the 8,560 × 5,731 export with compression disabled. The two screenshots below show Studio’s controls and sampled histograms in SDR.</p>
+  <h2 id="hdr">Understand SDR white and HDR headroom</h2>
+  <p>In a stretched picture, <strong>0 is black and 1 is SDR reference white</strong>. The range from 0 to 1 can carry the sky, faint dust, and most of a bright nebula. Turn on <strong>HDR</strong> to give brighter details room above 1. Two neighboring highlights that would both end at white in SDR can then keep different brightnesses. A red, green or blue channel can cross 1 before the others, so a colored star can use headroom too.</p>
+  <p>These numbers describe the picture after stretching. An input stretch maps the signal measured in the linear stack into this range. The layers above it can change the result. A bright core that still has structure in the stack can benefit from HDR. If every contributing stack recorded the same featureless, saturated patch, raising the picture peak cannot recover its texture.</p>
+
+  <h3 id="hdr-stops">Translate stops into light and pixel values</h3>
+  <p>Select <strong>Final picture</strong> and turn on <strong>HDR</strong>. Adjust <strong>Headroom</strong> in half stops from 0.5 to 4. Each stop doubles the <em>light</em> available at the picture’s peak. Studio uses an extended sRGB curve for stretched channel values, so doubling the light changes the channel number by a different amount. For example, a neutral value of 0.50 represents about 21% of reference-white light.</p>
+  <table class="hdr-scale">
+    <caption>Peak of a neutral highlight, with red, green and blue equal</caption>
+    <thead><tr><th scope="col">Picture headroom</th><th scope="col">Light relative to SDR white</th><th scope="col">Stretched channel value</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">HDR off</th><td>1×</td><td>1.00</td></tr>
+      <tr><th scope="row">0.5 stop</th><td>1.41×</td><td>1.16</td></tr>
+      <tr><th scope="row">1 stop</th><td>2×</td><td>1.35</td></tr>
+      <tr><th scope="row">2 stops · Iris</th><td>4×</td><td>1.82</td></tr>
+      <tr><th scope="row">3 stops</th><td>8×</td><td>2.45</td></tr>
+      <tr><th scope="row">4 stops</th><td>16×</td><td>3.29</td></tr>
+    </tbody>
+  </table>
+  <p>Set the peak for the feature you want to keep. The picture’s HDR <strong>Knee</strong> sets where a stretch starts extending into headroom. Lower it to include more of a bright core. A first <strong>Generalized hyperbolic</strong> input stretch can use its own <strong>Headroom from</strong> and <strong>Headroom amount</strong>. With two stops available, an amount of 0.50 uses one stop at the bright end of that stretch. The layers above it still determine the final brightness. <a href="stretches.html#models">Compare the input stretch models</a>.</p>
+  <p>At the end of the layer stack, <strong>Above white</strong> controls the finish. <strong>Clip</strong> stops each channel at the picture peak. If the center of a colored star flattens or loses color, try <strong>Roll off</strong>. It eases the brightest values toward the peak and scales the channels together to preserve their proportions. Its own <strong>Knee</strong> is a fraction of that peak. Raising this knee confines the change to brighter pixels.</p>
+
+  <h2 id="hdr-display">View highlights on an HDR display</h2>
+  <p>The picture has a peak you choose. The screen has a peak it can show at its current settings. To see a two-stop highlight at its intended brightness, the screen must be able to put four times as much light into that highlight as it puts into SDR white beside it. A display with one stop available can show some of the effect. The viewer or display may compress or clip the rest. A 4K label tells you the resolution, P3 describes a color gamut, and 10-bit describes the number of available code values. Check the display’s HDR capability to find out whether it can produce light above SDR white.</p>
+  <figure class="hdr-reference">
+    <a href="assets/hdr-reference-pq.avif"><picture><source media="screen and (dynamic-range: high)" type="image/avif" srcset="assets/hdr-reference-pq.avif"><img src="assets/hdr-reference-sdr.png" width="1100" height="234" alt="Five neutral patches with labels for black, 18% gray, SDR white, one stop above white and two stops above white."></picture></a>
+    <figcaption>Keep your eye on <strong>SDR white</strong>. On an HDR screen with two stops available, the two patches to its right should get successively brighter. The page shows a PQ image when the browser reports HDR support. In the SDR illustration and printed manual, all three white patches reach the same ceiling. <a href="assets/hdr-reference-pq.avif">Open the HDR test image in a compatible viewer</a>.</figcaption>
+  </figure>
+  <p>If the last two patches merge but both appear brighter than SDR white, your setup is showing some headroom. If all three look alike, try the PQ test image in an HDR-capable viewer on the same screen before changing your stretch.</p>
+  <p><strong>On a Mac,</strong> move Studio to a display with extended dynamic range (EDR), such as a MacBook Pro with Liquid Retina XDR or a compatible external HDR10 monitor. For an external monitor, select it in <strong>System Settings → Displays</strong> and enable HDR if the option appears. The available headroom can change with the brightness setting. Raising SDR white can leave less room for highlights. If Studio shows <strong>Shown in SDR</strong>, hover over the message for the reason. The picture still keeps its above-white values. <a href="https://support.apple.com/en-gb/102205">Apple’s HDR display setup</a> · <a href="https://developer.apple.com/videos/play/wwdc2021/10161/">How EDR headroom changes with brightness</a>.</p>
+  <p><strong>On Windows,</strong> the Studio 0.15 canvas shows SDR, including on an HDR monitor. Use the overlay in Studio to locate the highlights. To judge their brightness, select the HDR-capable screen in <strong>Settings → System → Display → HDR</strong> and turn on HDR. Open the exported HDR AVIF in a viewer that supports PQ HDR still images on that screen. An SDR viewer can render a tone-mapped version of the same file. <a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/hdr-settings-in-windows">Windows HDR display settings</a>.</p>
+
+  <h3 id="iris-hdr">Choose the Iris finish and inspect the core</h3>
+  <p>The saved <strong>Iris Nebula — LRGB walkthrough</strong> has two stops of headroom. For the SDR finish, <strong>Compress highlights</strong> eases bright detail toward its ceiling of 1.00, starting at a layer <strong>Knee</strong> of 0.72. To keep both versions, <a href="walkthroughs.html#save">save a variant</a> before changing the layer.</p>
+  <figure class="hdr-layer">
+    <a href="assets/iris-hdr-layer.webp"><img src="assets/iris-hdr-layer.webp" width="780" height="226" loading="lazy" alt="Two native Compress highlights rows. The eye is open for the SDR finish and crossed out for the HDR finish."></a>
+    <figcaption>For the HDR finish, click the eye beside <strong>Compress highlights</strong> to hide the layer. Keep the luminance layer, returned RGB stars, crop and picture HDR settings as saved. Studio recomputes the visible layers above the change.</figcaption>
+  </figure>
+  <p>Select <strong>Final picture</strong> and choose <strong>Fit</strong> to find the bright core within the dust. Zoom into the marked region and turn on <strong>In HDR range</strong>. The overlay works on an SDR screen. Studio draws a pixel in color when its brightest channel exceeds 1. Amber is just above SDR white. Magenta is near the chosen picture peak. The gray surroundings show where all channels are at or below SDR white.</p>
+  <div class="study-links">
+    <figure><a href="assets/iris-hdr-locator.webp"><img src="assets/iris-hdr-locator.webp" width="850" height="570" loading="lazy" alt="The cropped Iris field with a ring around the bright core to the right of center."></a><figcaption>Find the circled core with the overlay off. The surrounding dark dust gives you a reference for the rest of the picture.</figcaption></figure>
+    <figure><a href="assets/iris-hdr-range.webp"><img src="assets/iris-hdr-range.webp" width="850" height="646" loading="lazy" alt="Studio’s In HDR range overlay on the enlarged Iris core. Markers identify the amber rim and magenta interior."></a><figcaption>The amber rim and magenta center occupy different parts of the available range. Turn off the overlay to judge the core’s actual color on an HDR display.</figcaption></figure>
+  </div>
+  <p>Switch to <strong>Clipping</strong> to check for lost separation. Red marks pixels where a channel reaches or nearly reaches the picture peak. Blue marks pixels at black. A broad red patch across a core is a reason to inspect the stretch or try <strong>Roll off</strong>. An isolated star center may be an acceptable trade for the surrounding faint detail.</p>
+  <h3 id="hdr-histogram">Read the sampled histogram</h3>
+  <p>Select <strong>Final picture</strong> and wait for the histogram to finish. Studio counts pixels with a channel above SDR white separately from pixels at the picture peak. The cropped Iris contains both faint dust and a small bright core, so the percentage alone can be easy to miss.</p>
   <fieldset class="explore pair hdr-stages"><legend>Compare the settled Iris histograms</legend>
     <input type="radio" name="hdr-compare" class="view-before" id="sdr-view" checked><label for="sdr-view">SDR finish</label>
     <input type="radio" name="hdr-compare" class="view-after" id="hdr-view"><label for="hdr-view">HDR finish</label>
     <div class="pair-views">
       <figure class="view-before"><a href="assets/iris-hdr.webp"><img src="assets/iris-hdr.webp" width="1467" height="660" alt="The cropped Iris final picture and histogram with Compress highlights enabled." loading="lazy"></a><figcaption><strong>Compression on.</strong> The finished histogram sampled 1,048,576 pixels within the crop. None of the samples exceeded SDR white or clipped to black or peak white.</figcaption></figure>
-      <figure class="view-after"><a href="assets/iris-hdr-open.webp"><img src="assets/iris-hdr-open.webp" width="1467" height="660" alt="The same Iris field with Compress highlights hidden and two stops of HDR headroom." loading="lazy"></a><figcaption><strong>Compression off.</strong> One sample exceeded SDR white and none clipped to the picture’s peak. Studio rounds this fraction to 0.00%. The change is concentrated in the brightest pixels.</figcaption></figure>
+      <figure class="view-after"><a href="assets/iris-hdr-open.webp"><img src="assets/iris-hdr-open.webp" width="1467" height="660" alt="The same Iris field with Compress highlights hidden and two stops of HDR headroom." loading="lazy"></a><figcaption><strong>Compression off.</strong> One sample exceeded SDR white and none clipped to the picture’s peak. Studio rounds this fraction to 0.00%. The histogram samples part of the image. Zoom in and inspect the core even when the rounded percentage reads zero.</figcaption></figure>
     </div>
   </fieldset>
+  <h3 id="hdr-export">Export the brightness you intend to share</h3>
+  <div class="hdr-delivery">
+    <figure>
+      <a href="assets/iris-hdr-export.webp"><img src="assets/iris-hdr-export.webp" width="618" height="636" loading="lazy" alt="Iris Final picture inspector with HDR on, Headroom 2.0 stops, Knee 0.75, Above white set to Clip, AVIF, HDR selected and Drawn crop."></a>
+      <figcaption>Choose <strong>AVIF, HDR</strong> and <strong>Drawn</strong>, then click <strong>Export…</strong>. These are the settings for the 8,560 × 5,731 Iris image. The inspector’s 0.75 knee belongs to the picture’s HDR stretch. The hidden compression layer has its own knee.</figcaption>
+    </figure>
+    <div>
+      <p>Studio writes the AVIF in 10-bit Rec. 2020 with PQ, an encoding for absolute display luminance. Its encoder maps SDR white to 203 nits. Four times that light is 812 nits, the peak light level recorded in this Iris file. The number describes the file. The brightness you see depends on your viewer, screen and settings. <a href="assets/iris-display-hdr.avif">View the full-resolution HDR Iris export (AVIF, 13 MB)</a>.</p>
+      <p>For one JPEG that works on both kinds of screen, choose <strong>JPEG</strong> and <strong>With a gain map</strong>. An SDR viewer shows the base rendition. A compatible HDR viewer uses the gain map to restore highlight brightness. For more processing, choose 32-bit float TIFF, FITS or XISF to keep above-white values. Use the compressed Iris variant for a separate SDR finish. <a href="workspace.html#export">Compare export formats</a>.</p>
+    </div>
+  </div>
 <nav class="next" aria-label="Other chapters"><a href="guide.html">Process your first picture</a><a href="workspace.html">Workspace reference</a></nav>
 </article>
 </main>

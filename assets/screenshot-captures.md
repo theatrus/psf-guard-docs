@@ -3514,3 +3514,20 @@ These captures accompany the numbered steps in *Process your first picture*, *Pr
 | `step-variant.webp` | save-menu, 3420 × 2046 | 290, 72, 1190, 221 | Save mark beside the Gulf picture title and the open Save as a variant menu. | 900 × 149 |
 | `step-workflow.webp` | assets/model-red-input.webp, 1616 × 685 | 0, 0, 582, 685 | Red input tree with Star removal, Noise reduction and Sharpening outlined above Stack. Read from the bottom up. | 582 × 685 |
 | `step-y-example.webp` | Iris / quarter, 3420 × 2046 | 686, 925, 2770, 1412 | Three registered views at +0.25 stop, with the Iris core outlined in the middle pane. | 1150 × 269 |
+
+## Find the above-white part of the Iris core · December 3, 2026
+
+Capture the saved **Iris Nebula — LRGB walkthrough** in PSF Studio 0.15.0-dev for Apple silicon, psf-guard commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b`. The native executable has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. The source was a detached copy of the cropped Iris workspace documented in “Cropped Iris LRGB walkthrough and HDR comparison.” Keep its LRGB layers, saved stars opacity, drawn 8560 × 5731 crop, two stops of headroom, picture Knee 0.75 and Above white set to Clip.
+
+Use a 1710 × 1023 pt native window at 2× scale. Choose the single **Final picture** pane and **Fit**. Wait for both the histogram and picture to finish. Capture the window, hide only **Compress highlights** using its visibility control, wait again and capture it a second time. The native Fit captures had no pending tools, missing steps, failed samples or work in progress. Both histograms sampled 1,048,576 pixels. With the layer visible, zero samples exceeded SDR white. With it hidden, one sample exceeded SDR white and none were clipped. Native Fit PNG hashes, visible then hidden: `b01e5e2cdee6ad1234375f49f4c8b2267d2feb30c7960a51da340eb496a7fc0f`, `590ee1e4605fd93c95c664ee044e58c0fd84570dbfae0deb7a37f003cb2b78af`.
+
+Enlarge the bright core with center (5498, 2805) in document pixels and zoom 3.0. Turn on **In HDR range** and wait for the same readiness checks. The false-color capture uses Studio’s native overlay. The PNG hash is `db91949f346bdf04da038244137482d1560df22b625d3ff601f4e14f6754ecd8`. Crop rectangles below are left, top, right and bottom of the 3420 × 2046 native window PNGs. Resize with Lanczos and keep annotations outside the marked samples.
+
+| Site image | Source and crop | Annotation and output |
+| --- | --- | --- |
+| `iris-hdr-layer.webp` | Both Fit captures, (21, 648, 585, 752) from each | Arrange the visible row above the hidden row on a 780 × 226 canvas. Label SDR and HDR in the margin and circle each visibility icon. WebP quality 94. |
+| `iris-hdr-locator.webp` | Fit, compression hidden, (697, 468, 2760, 1852) | Resize to 850 × 570. Draw the ring at (530, 216) on the resized image, around the core enlarged in the next view. WebP quality 92. |
+| `iris-hdr-range.webp` | Zoom 3.0, compression hidden, overlay on, (745, 380, 2575, 1770) | Resize to 850 × 646. Mark the amber rim at native (1430, 499) and the magenta center at (1450, 1240). WebP quality 92. |
+| `iris-hdr-export.webp` | Fit, compression hidden, (2790, 612, 3408, 1248) | Keep the inspector at 618 × 636, from HDR through the selected AVIF format and drawn crop dimensions. WebP quality 95. |
+
+The neutral reference patches are generated test images. Rebuild the SDR PNG and 10-bit PQ AVIF with `scripts/studio-hdr-reference.py`. Their neutral linear-light levels are 0, 0.18, 1, 2 and 4 times reference white. The PQ image uses the same 203-nit white as Studio’s HDR AVIF writer.

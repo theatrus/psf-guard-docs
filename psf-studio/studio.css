@@ -206,3 +206,9 @@ input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 @media (max-width: 42rem) {
   .step-views { grid-auto-flow: row; }
 }
+
+.hdr-scale caption { text-align: left; margin-bottom: .4rem; font-weight: 600; }
+.reader .hdr-scale th[scope="row"] { color: inherit; font-weight: 500; }
+.hdr-delivery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: start; }
+.reader .hdr-delivery figure { margin: .7rem 0; }
+@media (max-width: 44rem) { .hdr-delivery { display: block; } }
