@@ -158,6 +158,110 @@
   </ol>
 
   <h2 id="masks">Limit an edit to part of the image</h2>
+  <p>A mask controls how much of an adjustment reaches each pixel. Choose a <a href="#paint-iris">brush for a single dust fold</a>, a <a href="#radial-gulf">radial gradient for a soft fade</a>, a <a href="#brightness-iris">brightness range for midtones across the frame</a>, or an <a href="#oxygen-snr">input mask for an emission line</a>.</p>
+  <p>Start each edit on a <a href="workspace.html#save">variant</a>. Add the adjustment at the top of <strong>Combine</strong>. Each pair marks the same pixels before and after the edit.</p>
+
+  <section class="mask-study" aria-labelledby="paint-iris">
+    <h3 id="paint-iris">Paint one dust fold in Iris</h3>
+    <p>Use a brush when the feature you want to lift sits beside another patch of similar brightness. You can follow the fold by hand and keep the adjoining dark pocket out of the edit.</p>
+    <ol class="illustrated-steps">
+      <li>Add <strong>Tone and color</strong> and set <strong>Exposure</strong> to +0.80. With the adjustment selected, press <kbd>K</kbd> for <strong>Mask brush</strong>. Choose <strong>Paint</strong>, set <strong>Feather</strong> to 75% and brush <strong>Opacity</strong> to 80%. Paint one stroke along the marked fold. Under <strong>Masks</strong>, select the adjustment’s mask row and choose <strong>Mask</strong> to check its edge.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/mask-iris-brush-controls.webp"><span>Set a soft brush</span><img src="assets/mask-iris-brush-controls.webp" width="628" height="340" alt="Mask brush toolbar with Feather at 75%, Paint selected and brush Opacity at 80%." loading="lazy"></a>
+            <a href="assets/mask-iris-brush-coverage.jpg"><span>Inspect the painted stroke</span><img src="assets/mask-iris-brush-coverage.jpg" width="880" height="567" alt="Gray stroke over the marked dust fold, fading to black before the dark pocket." loading="lazy"></a>
+          </div>
+          <figcaption>The stroke is gray even at its center because the brush paints at 80%. The soft edge lets the lift taper into the surrounding dust.</figcaption>
+        </figure>
+      </li>
+      <li>Select the <strong>Tone and color</strong> adjustment again and press <kbd>Y</kbd>. Compare the fold before the adjustment with the same fold in the selected row’s result. If you see a bright border, soften the brush edge or lower the adjustment’s opacity.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/mask-iris-brush-before.jpg"><span>Before · Iris</span><img src="assets/mask-iris-brush-before.jpg" width="880" height="567" alt="Iris dust fold and adjacent dark pocket before the painted adjustment." loading="lazy"></a>
+            <a href="assets/mask-iris-brush-after.jpg"><span>After · painted exposure</span><img src="assets/mask-iris-brush-after.jpg" width="880" height="567" alt="The marked fold is brighter and the marked dark pocket keeps the same depth." loading="lazy"></a>
+          </div>
+          <figcaption>Follow the fold toward the core. Only the painted stretch of dust brightens. The dark pocket at the second mark stays at its original brightness.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mask-study" aria-labelledby="radial-gulf">
+    <h3 id="radial-gulf">Tone down the bright rim in Gulf of Mexico</h3>
+    <p>The pale bank beside the dark inlet covers a broad area. A radial gradient gives the exposure change a gradual edge without tracing every wisp.</p>
+    <ol class="illustrated-steps">
+      <li>Add <strong>Tone and color</strong> and set <strong>Exposure</strong> to −0.25. Press <kbd>M</kbd> for <strong>Mask gradient</strong>. Choose <strong>Radial</strong> and <strong>Add</strong>. Start at the bright rim mark and drag outward to size the ellipse. Under <strong>Gradients</strong>, set <strong>Feather</strong> to 50%. Select the adjustment’s mask row under <strong>Masks</strong> to inspect the coverage.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/mask-gulf-radial-controls.webp"><span>Choose the radial gradient</span><img src="assets/mask-gulf-radial-controls.webp" width="626" height="238" alt="Studio gradient controls with Radial, Add and the 50% Feather setting outlined." loading="lazy"></a>
+            <a href="assets/mask-gulf-radial-coverage.jpg"><span>Check the ellipse</span><img src="assets/mask-gulf-radial-coverage.jpg" width="880" height="567" alt="The bright rim mark is inside the white ellipse. The dark inlet mark lies outside in black." loading="lazy"></a>
+          </div>
+          <figcaption>White applies the full exposure change to the rim. The gray band applies progressively less toward the edge. The inlet lies beyond the ellipse.</figcaption>
+        </figure>
+      </li>
+      <li>Select <strong>Tone and color</strong> and press <kbd>Y</kbd>. Compare the pale rim and the inlet at the same zoom. If you can trace the ellipse in the picture, increase <strong>Feather</strong> or move <strong>Exposure</strong> closer to zero.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/mask-gulf-radial-before.jpg"><span>Before · Gulf of Mexico</span><img src="assets/mask-gulf-radial-before.jpg" width="880" height="567" alt="Pale emission at the bright rim next to a dark inlet, both marked." loading="lazy"></a>
+            <a href="assets/mask-gulf-radial-after.jpg"><span>After · radial exposure</span><img src="assets/mask-gulf-radial-after.jpg" width="880" height="567" alt="The rim is dimmer and the dark inlet keeps its original tone." loading="lazy"></a>
+          </div>
+          <figcaption>The pale rim draws less attention after the quarter-stop reduction. Compare the dark inlet at lower right in both pictures to check how far the adjustment reaches.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mask-study" aria-labelledby="brightness-iris">
+    <h3 id="brightness-iris">Strengthen color in the Iris midtones</h3>
+    <p>Use brightness to select warm dust across the frame while protecting the bright blue core. This mask also reaches any other pixel in the same brightness range.</p>
+    <ol class="illustrated-steps">
+      <li>Add <strong>Saturation</strong> and set it to 1.60. In the layer inspector, choose <strong>Mask by brightness</strong>. Set <strong>From</strong> to 0.22, <strong>To</strong> to 0.48 and <strong>Softness</strong> to 0.09.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/mask-iris-brightness-button.webp"><span>Add the brightness mask</span><img src="assets/mask-iris-brightness-button.webp" width="613" height="236" alt="Saturation at 1.60 and the Mask by brightness button outlined in the Iris inspector." loading="lazy"></a>
+            <a href="assets/mask-iris-brightness-range.webp"><span>Set the interval</span><img src="assets/mask-iris-brightness-range.webp" width="613" height="193" alt="The From, To and Softness sliders show 0.22, 0.48 and 0.09." loading="lazy"></a>
+          </div>
+          <figcaption>Pixels between 0.22 and 0.48 receive the full saturation change. Coverage fades over the next 0.09 on either side of that interval.</figcaption>
+        </figure>
+      </li>
+      <li>Leave <strong>Saturation</strong> selected and press <kbd>Y</kbd>. Check the warm dust and the blue core in the picture. Studio evaluates the brightness range against the incoming picture and omits that range from the grayscale mask preview.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/mask-iris-brightness-before.jpg"><span>Before · Iris</span><img src="assets/mask-iris-brightness-before.jpg" width="880" height="567" alt="Warm dust and blue core marked before adding saturation in the midtones." loading="lazy"></a>
+            <a href="assets/mask-iris-brightness-after.jpg"><span>After · saturation by brightness</span><img src="assets/mask-iris-brightness-after.jpg" width="880" height="567" alt="The marked dust becomes warmer while the marked blue core keeps its color." loading="lazy"></a>
+          </div>
+          <figcaption>The brown at the dust mark becomes richer. The blue core is already brighter than the selected interval and its mark keeps the same color. If the dust looks too orange, bring <strong>Saturation</strong> back toward 1.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mask-study" aria-labelledby="oxygen-snr">
+    <h3 id="oxygen-snr">Lift an oxygen filament in SNR G132</h3>
+    <p>Use the stretched OIII input when an adjustment should follow an emission line through several bends. The input supplies the shape of the mask, including its faint edges.</p>
+    <ol class="illustrated-steps">
+      <li>Add a <strong>Pixel math</strong> adjustment above the picture. In <strong>One for RGB</strong>, enter <code>mtf(0.25, t)</code> to lift the midtones. Under <strong>Computed from inputs</strong>, choose <strong>New mask for this layer</strong>. Enter <code>rescale(OIII, 0.1, 0.5)</code> in the mask’s <strong>Pixel math</strong> field and choose <strong>Mask</strong>. Use <strong>Reach</strong> 1.00 and <strong>Smoothing</strong> 0.0 px for this comparison.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/math-mask-field.webp"><span>Set the oxygen mask</span><img src="assets/math-mask-field.webp" width="617" height="386" alt="The SNR G132 mask inspector shows Mask selected and the OIII expression." loading="lazy"></a>
+            <a href="assets/math-snr-mask-marked.jpg"><span>Read the coverage</span><img src="assets/math-snr-mask-marked.jpg" width="840" height="560" alt="A bright oxygen strand marked Filament and a black patch marked Sky." loading="lazy"></a>
+          </div>
+          <figcaption>An OIII value of 0.1 gives black, 0.3 gives half coverage and 0.5 gives white. Look for a continuous strand with darker sky beside it. Raise the low bound if sky noise also shows up in gray.</figcaption>
+        </figure>
+      </li>
+      <li>On the adjustment, use the <strong>Strong</strong> side of the computed mask. Select the adjustment and press <kbd>Y</kbd>. Follow the marked filament through the bend and compare the nearby sky. If the sky brightens too, return to the mask and check its coverage at that spot.
+        <figure class="step-shot">
+          <div class="step-views">
+            <a href="assets/math-snr-masked-picture-0-marked.jpg"><span>Before · SNR G132</span><img src="assets/math-snr-masked-picture-0-marked.jpg" width="840" height="560" alt="Oxygen filament and nearby dark sky before the midtone adjustment." loading="lazy"></a>
+            <a href="assets/math-snr-masked-picture-1-marked.jpg"><span>After · oxygen-masked midtones</span><img src="assets/math-snr-masked-picture-1-marked.jpg" width="840" height="560" alt="The filament is brighter at the same bend and the sky mark stays dark." loading="lazy"></a>
+          </div>
+          <figcaption>The mask lets the midtone lift reach the filament while the sky mark keeps its previous brightness. Changing the OIII input stretch updates both the mask and the color picture. <a href="pixel-math.html#oxygen-mask">Follow the oxygen mask expression</a>.</figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <h3 id="mask-options">Refine, share or invert a mask</h3>
   <dl>
     <dt><strong>Mask brush</strong> and <strong>Mask gradient</strong></dt><dd>Select a layer or adjustment and paint where it should apply. For a gradual fade, drag a linear gradient from the start of the transition to full strength, or choose <strong>Radial</strong> and drag out from the center. Use <strong>Feather</strong> to soften the radial transition. Gradients sit beneath brush strokes. <strong>Invert</strong> reverses a gradient. To relocate it, choose <strong>Remove</strong> and draw it again.</dd>
     <dt><strong>Input tool mask</strong></dt><dd>On an input's processing tool or deconvolution step, paint the region you want to <em>protect</em>. Inside that mask, the input keeps its pixels from before the step. For example, paint over a small planetary nebula that sharpening mistakes for a star. Put down the brush and let Studio prepare the result, or click <strong>Run tools</strong>. Studio can reuse the tool result when only the mask changes.</dd>

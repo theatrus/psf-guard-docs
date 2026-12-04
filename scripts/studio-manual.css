@@ -135,3 +135,8 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 .math-edit .math-control img, .math-picker img { width: 100%; max-height: none; }
 .math-template .step-views img { width: 100%; max-height: none; }
 .math-example { break-inside: avoid; }
+
+.mask-study { break-inside: avoid; }
+.mask-study h3 { font-size: 16pt; }
+.mask-study .step-views img { width: 100%; max-height: none; }
+#processing-mask-options { break-before: page; }
