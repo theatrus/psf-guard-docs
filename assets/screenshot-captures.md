@@ -3607,3 +3607,20 @@ All control boxes below are in native screenshot pixels, given as (left, top, ri
 | `mask-iris-brightness-before.jpg` | `iris-range/sat-result-0.png` | `[('Warm dust', 0.295, 0.19, -54, 65), ('Blue core', 0.68, 0.22, 54, 54)]` | 880 × 567 |
 | `mask-iris-brightness-after.jpg` | `iris-range/sat-result-1.png` | `[('Warm dust', 0.295, 0.19, -54, 65), ('Blue core', 0.68, 0.22, 54, 54)]` | 880 × 567 |
 | `mask-gulf-radial-controls.webp` | `gulf/gradient-dim-controls-ui.png` | `[((610, 213, 1236, 292), [(493, 3, 621, 71)]), ((1240, 213, 1604, 292), [(108, 3, 221, 71)]), ((2793, 773, 3406, 837), [(3, 7, 596, 59)])]` | 626 × 238 |
+
+## Start a picture with a built-in recipe
+
+Captured December 3, 2026, in PSF Studio 0.15 on macOS. The native executable from `theatrus/psf-guard` commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b` has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. The window measured 1710 × 1023 pt and produced a 3420 × 2046 px Retina capture. Source windows were saved in `/tmp/studio-start-recipes.L7ohSp/first/`. All coordinates below are native window pixels in (left, top, right, bottom) order, including the gold outlines.
+
+For the first three images, open the four 9576 × 6388 mono stacks `Iris_L.fits`, `Iris_R.fits`, `Iris_G.fits` and `Iris_B.fits` together from `/tmp/studio-walk-steps.QN91Jn/Iris channel stacks/` in a new local document. Keep the initial stretches, SDR display and Fit framing. Choose **RGB**. Close **Picture setup** with **Show the canvas**, expand **Color** and capture the settled window. Switch to **LRGB**, open **Picture setup** and capture the selected recipe card. Return to the canvas, expand **Luminance** and **Color**, and capture the matching window. Check that all four inputs are present and each pane has drawn the requested result.
+
+For the last image, open a detached copy of **Iris Nebula — LRGB walkthrough**, store `db-93617230-p1-t1-c0428e86-new-4c5f8e76`, with its prepared inputs and separated stars. Apply **RGB with RGB stars** to the copy. Open **Picture setup** and expand the two groups under **Combine**. Capture their initial arrangement before adding L inside Color. This capture reuses the previously separated stars.
+
+| Published image | Source window | Crop and annotation | Output pixels |
+| --- | --- | --- | --- |
+| `start-recipe-choices.webp` | `LRGB-setup.png` | Crop the Recipe heading (712,470,1148,524) and the three card titles in their displayed order (716,535,1152,616), (1152,535,1588,616) and (1588,535,2024,616). Stack the four crops at native scale with 7 px gaps. Outline the selected LRGB title (1155,537,1583,613). | 436 × 318 |
+| `start-recipe-rgb-mix.jpg` | `RGB-canvas.png` | Crop the tree (12,518,583,995) and mark Color (23,535,577,632). Pair it with the Iris core (1485,765,2285,1485). | 990 × 517 |
+| `start-recipe-lrgb-mix.jpg` | `LRGB-canvas.png` | Crop the tree (12,518,583,1233). Mark Luminance (23,535,577,632) and Color (23,766,577,864). Use the same core crop (1485,765,2285,1485). | 990 × 517 |
+| `start-recipe-iris-groups.webp` | `iris-stars-setup.png` | Crop (15,867,582,1801). Mark RGB stars (25,877,574,983) and Color (25,1350,574,1450). | 567 × 934 |
+
+Use a 4 px gold outline on the original window crops. For each tree and canvas pair, align the crops at the top with an 8 px gap on a dark background. Scale the joined image with Lanczos and export JPEG quality 93, 4:4:4. Export the two control crops as WebP quality 95.

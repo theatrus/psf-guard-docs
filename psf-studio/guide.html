@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Process your first picture · PSF Studio 0.15</title>
-  <meta name="description" content="Open local stacks or a PSF Guard target, adjust exposure and export a full-resolution image.">
+  <meta name="description" content="Install PSF Studio, open your stacks and choose a built-in recipe. Follow a channel into the picture, adjust its stretch and export the result.">
   <link rel="canonical" href="https://psf.studio/guide.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
   <link rel="stylesheet" href="studio.css">
@@ -34,6 +34,7 @@
       <a href="#input-layer-model">How inputs and layers build the picture</a>
       <a href="#open-files">Open your stack files</a>
       <a href="#open-guard">Start from a PSF Guard project</a>
+      <a href="#choose-recipe">Choose a starting recipe</a>
       <a href="#inspect">Compare a channel with the picture</a>
       <a href="#edit">Brighten the picture and compare the edit</a>
       <a href="#export">Export the finished image</a>
@@ -43,7 +44,7 @@
   <!-- contents:end -->
   <article>
   <h1>Process your first picture</h1>
-  <p>Install Studio and follow a channel from its stack into the finished picture. Start with red, green and blue stacks of one target. If you have a luminance stack, you can use it for detail in the same picture. You can also use a single three-plane stack from a color camera. You’ll compare an edit and export a full-resolution image.</p>
+  <p>Install Studio, open your stacks and <a href="#choose-recipe">choose a built-in recipe</a> to make your first color picture. Start with red, green and blue stacks of one target. If you have a luminance stack, you can use it for detail in the same picture. You can also use a single three-plane stack from a color camera. You’ll compare an edit and export a full-resolution image.</p>
 
   <h2 id="install">Install PSF Studio</h2>
   <p>Get the installer for your computer from the <a href="https://github.com/theatrus/psf-guard/releases">PSF Guard releases</a>.</p>
@@ -68,46 +69,13 @@
 
   <h2 id="input-layer-model">How inputs and layers build the picture</h2>
   <p>An <strong>input</strong> starts with a channel from your stacked images, such as R, L or Ha. Under <strong>Inputs</strong>, read from the bottom up. <strong>Stack</strong> is the channel before processing. The steps above it prepare that channel. Selecting the input shows the result after its enabled steps.</p>
-  <p>A <strong>layer</strong> controls how that result appears in the picture. It can give an input a color, blend it with the layers below, or apply an adjustment. Layers stay connected to their inputs. Several layers can use the same channel. A <strong>recipe</strong> sets up layers and groups for the inputs you have.</p>
+  <p>A <strong>layer</strong> controls how that result appears in the picture. It can give an input a color, blend it with the layers below, or apply an adjustment. Layers stay connected to their inputs. Several layers can use the same channel. A built-in <a href="#choose-recipe">recipe</a> connects those inputs to a starting set of layers and groups. You can change the stretch, color or opacity after you see the first picture.</p>
   <figure class="model-overview">
     <a href="assets/model-luminance-layer.webp"><img src="assets/model-luminance-layer.webp" width="1472" height="808" alt="The final Iris Color group expanded, with L as luminance above R as red, G as green and B as blue."></a>
     <figcaption>The finished Iris picture. Read <strong>Color</strong> from the bottom up. B, G and R add the three colors. <strong>L as luminance</strong> supplies their lightness at 100%. The adjustments above those four layers act on that group. The separate RGB stars appear in the finished field at right.</figcaption>
   </figure>
   <p>Studio uses your computer’s graphics processor (GPU) to combine the visible layers. Change an input stretch, color or layer opacity and the canvas updates as you edit. <a href="index.html#live-stretch">Watch one stretch update the Iris layer stack</a>.</p>
   <p>Tools such as star removal need time to calculate. With <strong>Runs</strong> set to <strong>Automatically</strong>, Studio starts that work after you pause and updates the picture when the result is ready. The activity indicator in the top bar shows what is running. If you choose <strong>When I click</strong>, click <strong>Run tools</strong> to calculate pending results. Studio saves your editable document as you work. Choose <strong>Export…</strong> when you want an image file.</p>
-  <h3>Follow the red input into the picture</h3>
-  <figure>
-    <a href="assets/model-red-input.webp"><img src="assets/model-red-input.webp" width="1616" height="685" alt="The R input's Stretch row is selected. The left pane shows the processed grayscale channel and the right pane shows the color picture." loading="lazy"></a>
-    <figcaption>Press <kbd>D</kbd> and select <strong>Stretch</strong> under R. Read the input steps upward from <strong>Stack</strong>. The pane labeled <strong>R · after Stretch</strong> shows what the color layer will receive. The stars visible at right come from another group.</figcaption>
-  </figure>
-
-  <p>The next two views show the RGB stage of the edit. First follow the red input into its layer, then change just that layer’s opacity.</p>
-  <figure>
-    <a href="assets/model-rgb-layers.webp"><img src="assets/model-rgb-layers.webp" width="1580" height="341" alt="The expanded Color group shows R as red, G as green and B as blue beside the blue core and brown dust of the Iris Nebula." loading="lazy"></a>
-    <figcaption>In this RGB stage of the Iris edit, each of the three rows adds one channel to <strong>Color</strong>. Follow the names from input to layer. The picture also includes a separate group for the stars.</figcaption>
-  </figure>
-  <dl class="model-example">
-    <dt>Change an input</dt><dd>In an RGB picture, brighten the <strong>Stretch</strong> on <strong>R</strong>. <strong>R as red</strong> immediately uses the brighter red channel. Every other layer using that processed R input updates too.</dd>
-    <dt>Change a layer</dt><dd>Lower <strong>Opacity</strong> on <strong>R as red</strong>. That layer contributes less red to the mix. The R input still has the stretch you set.</dd>
-    <dt>Watch the result</dt><dd>Select the R input and press <kbd>D</kbd>. The left pane shows R after its steps. The right pane shows <strong>Final picture</strong>, with the visible layers combined from the bottom up. Both panes follow your edits.</dd>
-  </dl>
-  <figure>
-    <a href="assets/model-red-opacity.webp"><img src="assets/model-red-opacity.webp" width="1400" height="555" alt="The same RGB nebula with the R as red layer at full and half opacity." loading="lazy"></a>
-    <figcaption><strong>R as red</strong> at 100% on the left and 50% on the right. The mix shifts toward green and blue as the layer contributes less red. Both views use the same processed R input.</figcaption>
-  </figure>
-  <h3 id="luminance-layer">Add detail from the L stack</h3>
-  <p>The <strong>L</strong> input is a grayscale stack with its own processing and stretch. To use it in the color picture, select the <strong>Color</strong> group, click <strong>Layer</strong> and choose <strong>L</strong>. Studio adds <strong>L as luminance</strong> above the three color layers. With its <strong>Blend</strong> set to <strong>luminance</strong>, that layer takes brightness from L and preserves the hue of the RGB mixture beneath. <strong>RGB stars</strong> above the group returns the separated stars.</p>
-
-  <fieldset class="explore pair"><legend>Compare the contribution of the luminance layer</legend>
-    <input type="radio" name="model-l" class="view-before" id="model-l-off"><label for="model-l-off">L hidden</label>
-    <input type="radio" name="model-l" class="view-after" id="model-l-on" checked><label for="model-l-on">L visible</label>
-    <div class="pair-views">
-      <figure class="view-before"><img src="assets/iris-rgb.webp" width="1200" height="720" alt="Iris core with brightness from the RGB channels." loading="lazy"><figcaption><strong>L hidden.</strong> The three color channels provide both hue and brightness. Find the dark notch just below the blue core.</figcaption></figure>
-      <figure class="view-after"><img src="assets/iris-after.webp" width="1200" height="720" alt="The identical Iris core with lightness from the L stack." loading="lazy"><figcaption><strong>L visible.</strong> The faint dust around the core is brighter and the rim of the notch is easier to trace. The blue center and brown outer dust keep their color. Only the L layer’s visibility changed.</figcaption></figure>
-    </div>
-  </fieldset>
-  <p>Try both edits. Adjust the <strong>Stretch</strong> on the L input to change the relationship between bright folds and faint dust. Adjust <strong>Opacity</strong> on <strong>L as luminance</strong> to mix that result with the original RGB brightness. At 0% the picture has the underlying RGB lightness. At 100% it uses L at that point in the group.</p>
-
 
   <h2 id="open-files">Open your stack files</h2>
   <ol class="illustrated-steps">
@@ -134,6 +102,7 @@
         <figcaption>Select the four files together. Open becomes available with the selection in place.</figcaption>
       </figure></li>
   </ol>
+  <p>Once the picture opens, continue to <a href="#choose-recipe">Choose a starting recipe</a>.</p>
   <p>If Studio cannot identify a mono channel, give the file a filter suffix or set its <code>FILTER</code> header, then choose the files again. If two files identify the same channel, choose one stack for that filter.</p>
 
   <h2 id="open-guard">Start from a PSF Guard project</h2>
@@ -163,6 +132,42 @@
   </ol>
 
   <p>To try an edit in a separate version of a saved server picture, click the cloud icon beside the picture name and choose <strong>Save as a variant</strong>. Studio opens a new document on the same target for your edits.</p>
+
+  <h2 id="choose-recipe">Choose a starting recipe</h2>
+  <p>Once your stacks open, choose how their light should build the picture. Use <strong>RGB</strong> for a first color image, or <strong>LRGB</strong> if you also have a luminance stack for detail. Studio offers the recipes your inputs can fill. With R, G and B plus lines that fit a narrowband palette, a new picture already starts with <strong>Narrowband with RGB stars</strong>.</p>
+  <ol class="illustrated-steps">
+    <li>Click <strong>Recipe</strong> beside <strong>Combine</strong> and choose your starting arrangement. You can also choose it in <strong>Picture setup</strong> at the foot of the tree. In a saved picture, check the existing groups first. Choosing a recipe again replaces its groups and input layers. Studio removes steps attached to those rows and moves separate adjustment layers above the new groups. Your input stretches stay in place. <strong>Undo</strong> restores the previous arrangement.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/step-recipe.webp"><span>Open the Recipe menu</span><img src="assets/step-recipe.webp" width="582" height="601" alt="Recipe outlined beside Combine, above the available recipes in a picture with broadband and emission-line inputs." loading="lazy"></a>
+          <a href="assets/start-recipe-choices.webp"><span>Choose with four broadband stacks</span><img src="assets/start-recipe-choices.webp" width="436" height="318" alt="The three recipe card titles for the Iris stacks. RGB with RGB stars, LRGB and RGB are available. LRGB is selected." loading="lazy"></a>
+        </div>
+        <figcaption>The menu on a mixed target includes narrowband recipes. With only the four Iris broadband stacks open, Picture setup offers the three choices shown in the second screenshot. The marked card is LRGB.</figcaption>
+      </figure></li>
+    <li>If <strong>Picture setup</strong> is open, click <strong>Show the canvas</strong>. Expand the groups under <strong>Combine</strong>. With <strong>RGB</strong>, follow R, G and B into <strong>Color</strong>. With <strong>LRGB</strong>, find <strong>L as gray</strong> inside <strong>Luminance</strong> above <strong>Color</strong>. That group supplies lightness while the RGB channels supply hue. Now select an input’s <strong>Stretch</strong> to begin shaping it.
+      <figure class="step-shot">
+        <div class="step-views">
+          <a href="assets/start-recipe-rgb-mix.jpg"><span>RGB · one Color group</span><img src="assets/start-recipe-rgb-mix.jpg" width="990" height="517" alt="The Color group contains R as red, G as green and B as blue beside the first RGB view of the Iris core." loading="lazy"></a>
+          <a href="assets/start-recipe-lrgb-mix.jpg"><span>LRGB · Luminance above Color</span><img src="assets/start-recipe-lrgb-mix.jpg" width="990" height="517" alt="The Luminance and Color groups outlined beside the same Iris crop after applying LRGB." loading="lazy"></a>
+        </div>
+        <figcaption>Both pictures use the same fresh Iris stacks and starting stretches. Switching to LRGB adds a route from L to the picture. Look for the added group before adjusting L.</figcaption>
+      </figure></li>
+  </ol>
+  <h3 id="recipe-choices">Match the recipe to the picture you want</h3>
+  <table class="recipe-options">
+    <thead><tr><th scope="col">Starting recipe</th><th scope="col">When to choose it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RGB</th><td>Develop R, G and B as one color picture. A broadband color-camera stack can supply all three channels.</td></tr>
+      <tr><th scope="row">LRGB</th><td>Use a separate L stack for lightness over the RGB color.</td></tr>
+      <tr><th scope="row">RGB with RGB stars</th><td>Stretch the starless color and return broadband stars at their own brightness. The <a href="walkthroughs.html#iris">Iris walkthrough</a> adds L inside Color afterward.</td></tr>
+      <tr><th scope="row">Narrowband</th><td>Build a Nebula group from emission lines. Use HOO for Ha and OIII or SHO for SII, Ha and OIII. <a href="walkthroughs.html#snr">See the SHO layers in SNR G132</a>.</td></tr>
+      <tr><th scope="row">Narrowband with RGB stars</th><td>Use the line stacks for the nebula and separated R, G and B stars for their color. <a href="walkthroughs.html#gulf">See the HOO nebula and stars in Gulf of Mexico</a>.</td></tr>
+      <tr><th scope="row">Narrowband with its own stars</th><td>Return the stars separated from a single line input over the narrowband nebula. This works without a broadband RGB set.</td></tr>
+      <tr><th scope="row">RGB with emission lines</th><td>Add line emission to a broadband color picture. The <strong>Emission lines</strong> group lets you adjust the contribution from each line.</td></tr>
+      <tr><th scope="row">LRGB with emission lines</th><td>Combine broadband color with line emission and use a separate L stack for the lightness of the result.</td></tr>
+    </tbody>
+  </table>
+  <p>A recipe with a separate stars group needs a star-removal tool. Studio sets up separation when a provider is available. Check <strong>Stars and lines</strong> for the results before judging the group’s brightness. If all three RGB star inputs already exist, Studio also returns them when you apply a recipe with a <strong>Color</strong> group. <a href="processing.html#recipes">See how palettes and layers work within a recipe</a>.</p>
 
   <h2 id="inspect">Compare a channel with the picture</h2>
   <ol class="illustrated-steps">
@@ -195,7 +200,38 @@
     <a href="assets/studio-picture.webp"><img src="assets/studio-picture.webp" alt="Final picture selected in a real narrowband edit, with the layer tree on the left and histogram on the right." width="2200" height="1317" loading="lazy"></a>
     <figcaption>In this narrowband picture, the RGB stars sit above the nebula. Select a different row to inspect its contribution.</figcaption>
   </figure>
-  <p>With both narrowband and RGB stacks, open <strong>Picture setup</strong> at the foot of the tree to see how the picture is composed. The <strong>Narrowband with RGB stars</strong> recipe uses narrowband inputs for the nebula and the stars separated from the RGB inputs for star color. If the stars part is empty, check the star removal tool on the RGB inputs. Click <strong>Show the canvas</strong> to return.</p>
+  <h3>Follow the red input into the picture</h3>
+  <figure>
+    <a href="assets/model-red-input.webp"><img src="assets/model-red-input.webp" width="1616" height="685" alt="The R input's Stretch row is selected. The left pane shows the processed grayscale channel and the right pane shows the color picture." loading="lazy"></a>
+    <figcaption>Press <kbd>D</kbd> and select <strong>Stretch</strong> under R. Read the input steps upward from <strong>Stack</strong>. The pane labeled <strong>R · after Stretch</strong> shows what the color layer will receive. The stars visible at right come from another group.</figcaption>
+  </figure>
+
+  <p>The next two views show the RGB stage of the edit. First follow the red input into its layer, then change just that layer’s opacity.</p>
+  <figure>
+    <a href="assets/model-rgb-layers.webp"><img src="assets/model-rgb-layers.webp" width="1580" height="341" alt="The expanded Color group shows R as red, G as green and B as blue beside the blue core and brown dust of the Iris Nebula." loading="lazy"></a>
+    <figcaption>In this RGB stage of the Iris edit, each of the three rows adds one channel to <strong>Color</strong>. Follow the names from input to layer. The picture also includes a separate group for the stars.</figcaption>
+  </figure>
+  <dl class="model-example">
+    <dt>Change an input</dt><dd>In an RGB picture, brighten the <strong>Stretch</strong> on <strong>R</strong>. <strong>R as red</strong> immediately uses the brighter red channel. Every other layer using that processed R input updates too.</dd>
+    <dt>Change a layer</dt><dd>Lower <strong>Opacity</strong> on <strong>R as red</strong>. That layer contributes less red to the mix. The R input still has the stretch you set.</dd>
+    <dt>Watch the result</dt><dd>Select the R input and press <kbd>D</kbd>. The left pane shows R after its steps. The right pane shows <strong>Final picture</strong>, with the visible layers combined from the bottom up. Both panes follow your edits.</dd>
+  </dl>
+  <figure>
+    <a href="assets/model-red-opacity.webp"><img src="assets/model-red-opacity.webp" width="1400" height="555" alt="The same RGB nebula with the R as red layer at full and half opacity." loading="lazy"></a>
+    <figcaption><strong>R as red</strong> at 100% on the left and 50% on the right. The mix shifts toward green and blue as the layer contributes less red. Both views use the same processed R input.</figcaption>
+  </figure>
+  <h3 id="luminance-layer">Add detail from the L stack</h3>
+  <p>The <strong>L</strong> input is a grayscale stack with its own processing and stretch. The <strong>LRGB</strong> recipe already uses L in a <strong>Luminance</strong> group. In the Iris walkthrough, <strong>RGB with RGB stars</strong> starts with just the color and stars groups. To put L inside <strong>Color</strong> in that arrangement, select the group, click <strong>Layer</strong> and choose <strong>L</strong>. Studio adds <strong>L as luminance</strong> above the three color layers. With its <strong>Blend</strong> set to <strong>luminance</strong>, that layer takes brightness from L and preserves the hue of the RGB mixture beneath. <strong>RGB stars</strong> above the group returns the separated stars.</p>
+
+  <fieldset class="explore pair"><legend>Compare the contribution of the luminance layer</legend>
+    <input type="radio" name="model-l" class="view-before" id="model-l-off"><label for="model-l-off">L hidden</label>
+    <input type="radio" name="model-l" class="view-after" id="model-l-on" checked><label for="model-l-on">L visible</label>
+    <div class="pair-views">
+      <figure class="view-before"><img src="assets/iris-rgb.webp" width="1200" height="720" alt="Iris core with brightness from the RGB channels." loading="lazy"><figcaption><strong>L hidden.</strong> The three color channels provide both hue and brightness. Find the dark notch just below the blue core.</figcaption></figure>
+      <figure class="view-after"><img src="assets/iris-after.webp" width="1200" height="720" alt="The identical Iris core with lightness from the L stack." loading="lazy"><figcaption><strong>L visible.</strong> The faint dust around the core is brighter and the rim of the notch is easier to trace. The blue center and brown outer dust keep their color. Only the L layer’s visibility changed.</figcaption></figure>
+    </div>
+  </fieldset>
+  <p>Try both edits. Adjust the <strong>Stretch</strong> on the L input to change the relationship between bright folds and faint dust. Adjust <strong>Opacity</strong> on <strong>L as luminance</strong> to mix that result with the original RGB brightness. At 0% the picture has the underlying RGB lightness. At 100% it uses L at that point in the group.</p>
 
   <h2 id="edit">Brighten the picture and compare the edit</h2>
   <ol class="illustrated-steps">
