@@ -212,3 +212,15 @@ input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 .hdr-delivery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem; align-items: start; }
 .reader .hdr-delivery figure { margin: .7rem 0; }
 @media (max-width: 44rem) { .hdr-delivery { display: block; } }
+
+.math-jump { margin-block: 1rem; }
+.math-jump summary { cursor: pointer; }
+.math-jump nav { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .65rem 0; }
+.reader .math-control { max-width: 27rem; }
+.reader .math-detail { max-width: 37rem; }
+.reader .math-template { margin-block: 2rem; }
+.math-channels { margin: .6rem 0; }
+.math-channels > div { display: grid; grid-template-columns: 4rem 1fr; align-items: baseline; gap: .4rem; }
+.reader .math-channels :is(dt, dd) { margin: 0; }
+.math-template code { overflow-wrap: anywhere; }
+.math-expression strong { margin-inline-end: .5rem; }

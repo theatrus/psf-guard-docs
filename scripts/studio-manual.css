@@ -120,3 +120,18 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 .hdr-delivery img { max-height: 2.2in; }
 
 #processing-hdr, #processing-hdr-display, #processing-iris-hdr, #processing-hdr-histogram { break-before: page; margin-top: 0; }
+
+.math-jump { display: none; }
+.math-template, .math-edit li { break-inside: avoid; }
+.math-expression strong { margin-inline-end: 6pt; }
+.math-channels { margin: 3pt 0; }
+.math-channels > div { display: grid; grid-template-columns: 36pt 1fr; gap: 4pt; }
+.math-channels :is(dt, dd) { margin: 0; }
+.math-figure { margin: 6pt 0 10pt; }
+.math-figure img { width: auto; max-height: 1.9in; }
+.math-control img { max-height: 1.45in; }
+#pixel-math-templates, #pixel-math-examples { break-before: page; margin-top: 0; }
+.math-edit .math-control, .math-picker { display: grid; grid-template-columns: 2.75in 1fr; gap: 10pt; align-items: center; }
+.math-edit .math-control img, .math-picker img { width: 100%; max-height: none; }
+.math-template .step-views img { width: 100%; max-height: none; }
+.math-example { break-inside: avoid; }

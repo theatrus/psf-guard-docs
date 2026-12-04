@@ -3531,3 +3531,51 @@ Enlarge the bright core with center (5498, 2805) in document pixels and zoom 3.0
 | `iris-hdr-export.webp` | Fit, compression hidden, (2790, 612, 3408, 1248) | Keep the inspector at 618 × 636, from HDR through the selected AVIF format and drawn crop dimensions. WebP quality 95. |
 
 The neutral reference patches are generated test images. Rebuild the SDR PNG and 10-bit PQ AVIF with `scripts/studio-hdr-reference.py`. Their neutral linear-light levels are 0, 0.18, 1, 2 and 4 times reference white. The PQ image uses the same 203-nit white as Studio’s HDR AVIF writer.
+
+## Pixel math templates, results and oxygen coverage · December 3, 2026
+
+Use PSF Studio 0.15.0-dev for Apple silicon from psf-guard commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b`. The native executable has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. These captures used detached copies of the saved walkthroughs. Keep the prepared stacks, registered tool outputs, input stretches and layer order. The examples are local working states.
+
+| Source picture | Comparison and framing in document pixels (left, top, width, height) |
+| --- | --- |
+| Iris Nebula — LRGB walkthrough, `db-93617230-p1-t1-c0428e86-new-4c5f8e76` | Set picture HDR off. Append Pixel math to the Color group, above its Color mixer. The group uses luminance and excludes the returned RGB stars. Compare the group before and after this step at (4090, 2350, 2048, 1320). |
+| Gulf of Mexico — HOO and RGB stars, `db-e075b4ec-p12-t12-215c00a1-new-c1324781` | Append Pixel math to the HOO Nebula group for Foraxx, HOO. For the broadband examples, add a Color part using the same document’s R, G and B inputs and append Pixel math to that group. Compare the selected group at (3420, 2250, 2020, 1320). |
+| SNR G132 — SHO filaments, `db-93617230-p6-t6-c0428e86-0a05b391` | Append Pixel math to the Nebula group. Use SII/red, Ha/green, OIII/blue for Foraxx, SHO. For the separate Green reduction example, set the three input colors to Ha/red, OIII/green, SII/blue. Keep the saved group opacity and input stretches. Compare at (7140, 3510, 1680, 1120). |
+
+For each template, use the exact mode and expressions in the Studio 0.15 template of that name. Keep the same registration and scale on both sides. Use the Before, selected row and final picture layout, center the canvas on the region at zoom 0.32 and wait for Studio to finish updating. Check the requested and drawn rows agree and the status has no failed samples, missing tool results or omitted steps. Read pane 0 before the step and pane 1 after it with the bundled MCP’s `studio_sample`, using display divisor 1. Use the same before sample for repeated comparisons of the same group and framing. The native CPU-rendered sample is at full document resolution. Resize it to 840 pixels wide using Lanczos and save the result plates as JPEG quality 92 with 4:4:4 chroma. This lets the PDF embed the photographic images directly. The site and PDF supply the before/after labels. Each template replaces the previous formula on the same step.
+
+For the range comparison on Iris, use `t * 2` in One for RGB. Sample the selected step first with As computed, then with Rescale after the full-picture measurement finishes. The median red value in this crop was 0.56164 and 0.26800 respectively. For the SNR mask, start with the saved SHO picture and disable the test Pixel math step on Nebula. Add a top Pixel math adjustment with `mtf(0.25, t)` and assign a new shared mask to it, Strong. Set the mask expression to `rescale(OIII, 0.1, 0.5)`, Reach 1.00, Smoothing 0.0 px, without touch-ups. Capture Before and selected row on the adjustment. For the gray field select the shared mask and use its Mask view in the single pane. The marked sky had zero coverage.
+
+Native UI crops use a 1710 × 1023 pt Retina window captured at 3420 × 2046 pixels. Crop coordinates in the table are left, top, right and bottom. The menu is a fresh crop of the Gulf menu source from “Illustrated Studio walkthroughs” in this record. The new-mask control uses the SNR Unsharp mask layer’s inspector. The single field shows Midtones in Iris. Capture the complete template list with a one-expression Pixel math row selected on SNR, the Split fields with Ha into red on Gulf, and the mask inspector with OIII filament selected. Use WebP quality 95, method 6, for controls. Source names in the table identify the image that was captured. For result rows, `-0` denotes the preceding pane and `-1` the selected step. Mark positions use fractions of the source width and height, with label offsets in final image pixels.
+
+| Published asset | Native source | Crop or annotation | Output (px) |
+| --- | --- | --- | --- |
+| `math-menu.webp` | `adjustment-menu.jpg` | Native crops (15,466,588,527) and (15,1338,588,1476), joined with a 6 px gap; mark Adjustment and Pixel math. | 573 × 205 |
+| `math-new-mask.webp` | `snr/new-mask-ui.png` | Native crop (2798, 1349, 3409, 1556), outlined [(139, 129, 595, 192)] | 611 × 207 |
+| `math-single-field.webp` | `iris/midtones-ui.png` | Native crop (2795, 568, 3409, 894), outlined [(3, 248, 605, 312)] | 614 × 326 |
+| `math-templates.webp` | `snr/templates-ui.png` | Native crop (2795, 892, 3409, 1303), outlined [] | 614 × 411 |
+| `math-split-fields.webp` | `gulf/ha-red-ui.png` | Native crop (2795, 689, 3409, 1112), outlined [(195, 5, 294, 65)] | 614 × 423 |
+| `math-mask-field.webp` | `snr/mask-preview-ui.png` | Native crop (2792, 233, 3409, 619), outlined [] | 617 × 386 |
+| `math-iris-midtones-0.jpg` | `iris/midtones-0.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-exposure-1.jpg` | `iris/exposure-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-midtones-1.jpg` | `iris/midtones-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-contrast-1.jpg` | `iris/contrast-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-saturation-1.jpg` | `iris/saturation-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-white-balance-1.jpg` | `iris/white-balance-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-invert-1.jpg` | `iris/invert-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-gulf-foraxx-hoo-0.jpg` | `gulf/foraxx-hoo-0.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-foraxx-hoo-1.jpg` | `gulf/foraxx-hoo-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-ha-red-0.jpg` | `gulf/ha-red-0.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-ha-red-1.jpg` | `gulf/ha-red-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-oxygen-gb-1.jpg` | `gulf/oxygen-gb-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-snr-green-reduction-0.jpg` | `snr/green-reduction-0.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-snr-green-reduction-1.jpg` | `snr/green-reduction-1.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-snr-foraxx-sho-0.jpg` | `snr/foraxx-sho-0.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-snr-foraxx-sho-1.jpg` | `snr/foraxx-sho-1.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-iris-midtones-1-marked.jpg` | `iris/midtones-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide; markers [('Dust', 0.49, 0.53, -63, 57), ('Dark pocket', 0.255, 0.39, -57, -63)] | 840 × 541 |
+| `math-gulf-ha-red-1-marked.jpg` | `gulf/ha-red-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide; markers [('Bright rim', 0.125, 0.3, 47, -65), ('Dark lane', 0.49, 0.65, 77, 60)] | 840 × 549 |
+| `math-snr-mask-marked.jpg` | `snr/mask.png` | Native sample 1680 × 1120, full field resized to 840 px wide; markers [('Filament', 0.19, 0.37, 50, 78), ('Sky', 0.82, 0.69, -46, 63)] | 840 × 560 |
+| `math-snr-masked-picture-0-marked.jpg` | `snr/masked-picture-0.png` | Native sample 1680 × 1120, full field resized to 840 px wide; markers [('Filament', 0.19, 0.37, 50, 78), ('Sky', 0.82, 0.69, -46, 63)] | 840 × 560 |
+| `math-snr-masked-picture-1-marked.jpg` | `snr/masked-picture-1.png` | Native sample 1680 × 1120, full field resized to 840 px wide; markers [('Filament', 0.19, 0.37, 50, 78), ('Sky', 0.82, 0.69, -46, 63)] | 840 × 560 |
+| `math-iris-as-computed.jpg` | `iris/as-computed.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-rescale.jpg` | `iris/rescale.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
