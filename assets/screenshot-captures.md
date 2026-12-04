@@ -3207,3 +3207,420 @@ The saved document for reshooting the final series is **Iris Nebula — LRGB
 walkthrough** on the NGC 7023 target. The full-size, uncompressed-highlight
 AVIF source for the HDR example has SHA-256
 `6d1e9c4fcf88764bec752af53ac8fdb8a7567a53f633fa7d552fe5b959d83890`.
+
+### Iris luminance with two GHS passes · 2026-12-03
+
+The three views in **Stack two GHS passes on Iris** use the same 300 s NGC
+7023 L stack and crop as the Iris luminance stretch comparison. These are
+calculated grayscale SDR images before the picture’s color mix. The example
+uses the Studio 0.15 curve implementation from `seiza-stretch` 0.7.0, as
+pinned on PSF Guard main at `0e503bcd`.
+
+1. Apply the stack’s recorded 180° sky orientation. From the 9,576 × 6,388
+   plane take the rectangle starting at (2,400, 2,240), 4,200 × 2,600.
+   Normalize stack values 760 through 4,000 to 0 through 1 and clip at both
+   ends. Use one f32 gray channel throughout all three stages.
+2. Apply Midtones with Shadows 0, Midtone 0.22 and Highlights 1. The first
+   figure reuses `stretch-iris-midtones.webp` from the original comparison.
+3. Apply Generalized hyperbolic to that result with Stretch factor 1.05,
+   Local intensity 4, Symmetry point 0.08, Protect below 0.04, Protect above
+   0.48, Black point 0 and White point 1. Use this result for
+   `stretch-iris-ghs-dust.webp`.
+4. Apply another Generalized hyperbolic stretch to the previous floating-point
+   result with Stretch factor 0.75, Local intensity 4, Symmetry point 0.55,
+   Protect below 0.25, Protect above 0.78 and endpoints 0 and 1. Use this
+   result for `stretch-iris-ghs-folds.webp`. Sky floor is zero for all stages.
+5. For each web figure, encode the output light as sRGB, round to 8 bits,
+   resize to 1,008 × 624 using Lanczos and save as WebP at quality 90,
+   method 6. For the numerical example, average 5 × 5 pixels centered at
+   (1,785, 1,236) and (1,785, 1,259) in the full-resolution crop before
+   display encoding or resizing. The first GHS pass gives 0.4925 and 0.6067.
+   The second gives 0.4217 and 0.6213.
+
+### Marked OIII and luminance stretch studies · 2026-12-03
+
+These are native PSF Studio 0.15 SDR renders from the local Gulf of Mexico,
+SNR G132 and Iris stacks. Build from PSF Guard main at `0e503bcd` with the
+macOS MCP packaging change. Native executable SHA-256
+`7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`.
+Each exercise used a detached copy of the prepared local document, tile
+store, sources and tool results. No server variant was overwritten. Iris
+used L. The narrowband studies used the prepared OIII input with the
+star-removal result present. The Gulf stack contained 21 × 300 s and SNR
+G132 contained 240 × 600 s.
+
+**Reshoot the marked field and passes.** Select the first Stretch on that
+input and use the single selected-row view. Set picture HDR off. Leave
+additional core compression and Sky floor at zero. Use Studio’s own input
+domain. Record the native `studio_sample` of pane 0 at divide 1 for each
+pass, at the document rectangle below. Wait for each row to finish drawing
+with no omitted steps, pending tools or failed samples. A single fit-view
+`studio_capture` after the first curve supplies each locator. The fitted
+canvas image was 1040 × 883. Remove the vertical margins listed below,
+resize to width 800 and box the sampled document region in gold.
+
+| Input | Document rectangle (left, top, width, height) | Fit canvas rows kept (inclusive) | A, B and C centers relative to the rectangle |
+|---|---|---|---|
+| gulf | 3410, 2180, 1632, 1000 | 96–786 | (1207, 631) / (1207, 646) / (811, 884) |
+| snr | 7020, 3580, 1600, 960 | 98–784 | (590, 519) / (590, 543) / (1225, 728) |
+| iris | 4640, 2220, 1800, 1120 | 93–789 | (1420, 652) / (780, 757) / (780, 816) |
+
+In the narrowband figures A and B mark 5 × 5 pixel patches and C outlines a
+32 × 32 comparison patch. Use Studio’s eyedropper at A for Symmetry point and
+at the center of C for Protect below. The native eyedropper averages 5 × 5
+pixels. The A–B differences quoted in the lessons use the medians of the two
+small native samples. They measure separation on the displayed channel.
+
+| Target | First input curve | Following GHS settings (factor, local intensity, picked symmetry point, protect below, protect above) |
+|---|---|---|
+| Gulf of Mexico | Asinh, strength 10, endpoints 0 and 1 | 0.72, 3, 0.3207921, 0.0207376, 0.68 |
+| SNR G132 | Median anchor, Background 0.10, Black point σ 4, Curves boost and Highlight compression 0 | 0.95, 5, 0.3987817, 0.0682567, 0.72 |
+| Iris Nebula | Midtones, 0 / 0.22 / 1 | Dust at A: 0.88, 4, 0.2841473, 0.055, 0.72. Fold at B in the result: 0.60, 3, 0.8481566, 0.23, 0.96. |
+
+Use GHS endpoints 0 and 1 throughout. For each narrowband starting view,
+switch the first model to None. For each rejected example replace the second
+row with factor 4, local intensity 8, Symmetry point picked on C, Protect
+below 0.005 and Protect above 0.70. It is an alternative to the second
+pass. In each control comparison, crop 200 × 86 original pixels around A
+and C, enlarge each patch identically to 440 × 189 with nearest-neighbor
+sampling and keep the displayed brightness unchanged. The ticks at A and
+the box at C mark the sampling region in both columns.
+
+| Target and stage | Median A | Median B | Median C (32 × 32) | 99th percentile C |
+|---|---:|---:|---:|---:|
+| gulf linear | 0.1231 | 0.0734 | 0.0076 | 0.0197 |
+| gulf first | 0.3455 | 0.2270 | 0.0254 | 0.0653 |
+| gulf ghs | 0.4204 | 0.2262 | 0.0199 | 0.0528 |
+| gulf strong | 0.9056 | 0.8661 | 0.4837 | 0.7177 |
+| snr linear | 0.1163 | 0.0448 | 0.0081 | 0.0096 |
+| snr first | 0.4020 | 0.2072 | 0.0684 | 0.0748 |
+| snr ghs | 0.4467 | 0.1424 | 0.0406 | 0.0444 |
+| snr strong | 0.9201 | 0.8503 | 0.4026 | 0.5698 |
+
+**Native controls.** Capture the target’s macOS window by window ID with the
+relevant input row selected and the same crop centered. Each original window
+was 3420 × 2046 physical pixels (1710 × 1023 points). Crop the inspector
+from x 2792 to 3412 and y 560 to 1316. For the first row stop at y 1127 for
+Iris and Gulf and y 1221 for SNR. Outline Add stretch on the first row and
+circle the native eyedropper for each measured value on the later rows.
+All labels, values, buttons and icons are from the captured inspector.
+
+**Model examples.** Compare native samples in the same documents at the
+same zoom, with all other input steps held fixed. For Gulf take the native
+field-relative rectangle (755, 360, 840, 420), for SNR (245, 310, 840,
+420), and for Iris (400, 490, 930, 465). Resize each half to 508 × 254
+with Lanczos. Keep slider values in the corresponding model caption.
+Additional native first-row settings are Automatic midtones 0.17 / −2.8,
+Layered background 0.15 and contrast 0.45, Layered HDR background 0.15
+and core compression 0.70, percentile Asinh 0.001 / 0.999 / strength 10,
+Linear 0.015 / 0.82 and Histogram transformation 0.005 / 0.36 / 0.38
+(shadows, midtone, highlights). Other model settings use Studio defaults.
+The paired ticks mark A in the oxygen fields and B in Iris.
+
+**Other annotations.** For the saved Iris color view, use the existing native
+`iris-after.webp` and mark A (1110, 429), B (630, 508) and C (630, 552).
+These map to the same document locations as the marks on the new L input
+figures. The original three-curve Iris illustration, recorded separately
+above, keeps its original rendering. Add leaders on each 1008 × 624 WebP
+at (585, 322), (411, 273) and (412, 330) for the faint dust, dark notch
+and bright core. The later GHS sequence uses the native prepared L input
+and replaces the earlier calculated crop. Resize each new marked native
+pass to width 1280, preserving aspect ratio. Sample and mark before
+publishing. Encode native pass and locator WebPs at quality 92, inspectors
+and control strips at 96, and the model pairs at 93 (Pillow, method 6).
+
+| File under `psf-studio/assets/` | Dimensions | SHA-256 |
+|---|---|---|
+| `model-example-asinh.webp` | 1032 × 293 | `dc1dabac7c11f1f4c0aa2af0ffa389ce865153c28d64d37ece72fbd6b878806a` |
+| `model-example-automatic-midtones.webp` | 1032 × 293 | `c5c4a94e1eba70c06ad24698bac79083a275769e82e2c1bfb9b787bd294f535d` |
+| `model-example-ghs.webp` | 1032 × 293 | `9bb6208ad99855956e17626d3115f3b9dc0e191eef7a9a5f1b9af23b829d43cd` |
+| `model-example-histogram-transformation.webp` | 1032 × 293 | `e78e085c5ce18bece4668cc44c37eb6bbe7b8c791fcb06ce992a482d8805c681` |
+| `model-example-layered-hdr.webp` | 1032 × 293 | `174103f798552f5fc7a2ea925646564db93935ff2bf474181fd1ce6a5de3036e` |
+| `model-example-layered.webp` | 1032 × 293 | `6db570eb5b903ba1c142a87f9656bd4da6c3755f2ba12e1e041262063951f814` |
+| `model-example-linear.webp` | 1032 × 293 | `37aec48a008751e0925a911b837e45a580ab52bdeb7f60e3730af1ecd12a2a0d` |
+| `model-example-median-anchor.webp` | 1032 × 293 | `d41b31cf57d46476f685e99564d6d59e6b1d9c24b2ae659e73a1cae147b71281` |
+| `model-example-midtones.webp` | 1032 × 293 | `4406f40eb8eed8f264d5716896dda4731198cb414ef69995bec251742085dc95` |
+| `model-example-none.webp` | 1032 × 293 | `4343db38befe4b0c1f02e30a889da431c13c1e4d6211112d9a2b9345522bc59c` |
+| `model-example-percentile-asinh.webp` | 1032 × 293 | `9014cf56cb16f38a5e240535fe042afc8ab4346a9eebc54655d9b99bc63f22aa` |
+| `stretch-iris-asinh.webp` | 1008 × 624 | `3677e8890d92e5b55fa537ee6db52ed988bb5bc6c0e830288714831e675a881e` |
+| `stretch-iris-ghs-base.webp` | 1280 × 796 | `06bcf9ae3f3ea7f2993ce18334a9eb20fee7e4fdde1ff31cd0edd7f3d1499446` |
+| `stretch-iris-ghs-dust.webp` | 1280 × 796 | `9c94d4590a45c27d84e731ae9b02e76379c2e0ebfb9f63c063885d0e6771e245` |
+| `stretch-iris-ghs-folds.webp` | 1280 × 796 | `b7cebc6ac43d63ce89dd44a7b9c06b6ef645a35b50f3c77aac63ce798e891d0e` |
+| `stretch-iris-linear.webp` | 1008 × 624 | `462f5303edaabf99080df26f80d7c473b8491258364129407226d6de4cac206b` |
+| `stretch-iris-midtones.webp` | 1008 × 624 | `67bb6704d2a06d5181fc207336f870573058bbf8fc2f5408fb038b31f5b6d443` |
+| `study-gulf-controls-first.webp` | 620 × 567 | `9c81ab1cdf3b5e48d3ce43c826cc8f0ce7d9466422e3d988278adf39ba43de21` |
+| `study-gulf-controls-ghs.webp` | 620 × 756 | `6302a594f8c22dedb9f94e4bbb4242c8086242af85675fedc11d477a5584d7d3` |
+| `study-gulf-first.webp` | 1280 × 784 | `0bee623e529e0008c8155a54aae02bea29d2d515432d3660c4869f8b1f17211b` |
+| `study-gulf-ghs.webp` | 1280 × 784 | `242d47173c056421794c9cf94e8d2b9942540caa3a6068b1879f46122a221086` |
+| `study-gulf-limit.webp` | 940 × 470 | `d03267d44fb8886675e39eb20a2d550a36b160d5101a935008026ce0a187f0b8` |
+| `study-gulf-linear.webp` | 1280 × 784 | `7f0cfc67229b380467cb3d625fdcb178385abb07540e9d8a077f2bcce02d3e3a` |
+| `study-gulf-locator.webp` | 800 × 532 | `72150658eaf27ef5e4f3b9db08048e1b74387d8e4a901be10129d1510fca3b43` |
+| `study-iris-color-marks.webp` | 1200 × 720 | `282937c15d29bee12fe0209d35d92c0d8836858b8f4a668da156f0031ca82c19` |
+| `study-iris-controls-first.webp` | 620 × 567 | `7fef9ac3974216679cd0d42b6db6fbf5509cd2d1754812d19864ed6005ae1e21` |
+| `study-iris-controls-folds.webp` | 620 × 756 | `0f60c3c33543ed62be3e2d8ec136fd0f679cccbae16386b6eac2b03de2d013a2` |
+| `study-iris-controls-ghs.webp` | 620 × 756 | `0c0e8abb41f03ad65af2bba9065334d728fe953918a723f2be6beb769b7b403f` |
+| `study-iris-locator.webp` | 800 × 536 | `31dd03bc326ca77aac4e4a8d3510dc94d27bfd49f5d8d3dfbea43700995c7e3e` |
+| `study-snr-controls-first.webp` | 620 × 661 | `bd5966d56d90a03326738e6a0d72efd78ea44106bce56f8bad1736710aa114aa` |
+| `study-snr-controls-ghs.webp` | 620 × 756 | `2b95c3d130b224bdcaec65ed8029946be834430704a345b73d07ca5d382a3677` |
+| `study-snr-first.webp` | 1280 × 768 | `7416ff6486dae0ba85f5d038c4aefe9877b973bcbd517194c2221df5dee7cca7` |
+| `study-snr-ghs.webp` | 1280 × 768 | `d6950b6ccb62e4c6dd2e6a849a480aa7d9a67dd400ece2ccdd0fba956e8d83bd` |
+| `study-snr-limit.webp` | 940 × 470 | `3bb26be5372d4a7201735b52aabbd50b68131505a06e28b850c08b3231a2f9b4` |
+| `study-snr-linear.webp` | 1280 × 768 | `6900d5bf54ca4d42be3c94e2611d4cac15ea6dabb38b9b90bff83b9a60aedc98` |
+| `study-snr-locator.webp` | 800 × 528 | `a99dec77347e7dd9d5a8e20e5a358244b8d4ba1609630c67cda13f301e64e74f` |
+
+## Iris luminance in the final picture and edit history · December 3, 2026
+
+Source and build. The cropped, processed Iris LRGB workspace and PSF Studio 0.15 native build are the same ones identified in the stretch studies above. Work in a detached copy with its prepared sources. Keep the starless L input, the L as luminance layer at 100%, the separate RGB stars group at 60% and the SDR finish. Use the two GHS settings from the Iris study. Leave the two later GHS steps on while revisiting the first Midtones step.
+
+Playback capture. Select the first Stretch on L. Press D for Selected row and final picture. Use a 1710 × 1023 pt window at 2×, centered on document pixel (5540, 2780) at zoom 0.26. In Midtones keep Shadows 0, Highlights 1 and Sky floor 0. Start Midtone at 0.50. Set it to 0.48, then continue in increments of –0.02 down to 0.22 through the native control connection. For each of the 15 values, wait for both panes to finish and check that no processing steps were omitted. Capture the native inspector and selected luminance view and sample the exact same 1800 × 1120 document rectangle at (4640, 2220) on the Final picture pane with divide 1.
+
+Assembly. The movie uses the corresponding native color sample on the left. On the right, crop the 3420 × 2046 px window at (875, 980) to (1545, 1300) for the grayscale view and at (2792, 566) to (3412, 960) for the inspector. The enlarged pointer, click ring and instructions are annotations over these real states. Hold the start and finish for comparison. Encode 180 frames at 24 fps, H.264, 1440 × 810, with no audio. The poster uses the 0.22 state. The print comparison shows matching final-picture crops at 0.50 and 0.22.
+
+History capture. In the same practice window, scroll down the left tree until History appears. Click the first symmetry-point change from 0.26 to 0.28. Wait until the selected-row and Final picture panes are up to date. Capture the Retina window. Place its History crop (8, 435) to (592, 840) alongside its Final picture crop (1780, 772) to (2680, 1554). The selected row and dimmed later edits are native UI. Preserve their order and highlighting.
+
+| File in `psf-studio/assets` | Dimensions | SHA-256 |
+| --- | --- | --- |
+| `iris-live-stretch.mp4` | 1440 × 810 | `3c94b16c6b41a78eb3e5da412dc6842eef8ae572e0549137377845c26780c0e3` |
+| `iris-live-stretch-poster.webp` | 1440 × 810 | `96a95beaec7d4c84f3653dc1c4ac7a28350cfa5c333f282ade856cc2c31ad2bd` |
+| `iris-live-stretch-endpoints.webp` | 1440 × 530 | `98f525115d2b27c89e108a3b36b5c585ee0367f43f4d4e92f9dc2d91e6db0673` |
+| `iris-edit-history.webp` | 1312 × 592 | `e01a48b98abaf79821f5ac27388f5da2f180d28b0da68d3482430ad14195f925` |
+
+### Iris landmarks for the first stretch
+
+Use the cropped, finished LRGB canvas in `iris-full.webp` from the Iris SDR reshoot above (951 × 637 px, SHA-256 `56eda84f23e3fc1387d0ba83f5b45ac38fbad2d9118a5282d928ebd84d9a2e1e`). Preserve its full framing. On that capture, mark the faint brown dust at (278, 253), the bright reflection core at (587, 240) and the relatively quiet field between stars at (844, 379). The dots and their leader lines identify the three landmarks. The finished `iris-stretch-landmarks.webp` is 951 × 637 px, SHA-256 `71843243eee2244f539eb13dfddb786314996a81149296fa2e47537cc59b47d6`.
+
+## Iris layer outputs during one Midtone drag · December 3, 2026
+
+This cut replaces the first Iris animation with a view of the contributing layers. Use the same detached cropped Iris workspace, native build, 1710 × 1023 pt Retina window and first L stretch described above. Keep both later GHS passes enabled, L as luminance at 100%, RGB stars at its saved opacity (60% in the UI) and the SDR finishing adjustments on.
+
+At all 15 Midtone settings from 0.50 to 0.22, select **L as luminance**, **Color** and **RGB stars** in turn. With each selected, wait for Studio to finish and check the pane reports **Layers up to** the requested row with no missing tools or steps omitted from the render. Sample the same 1800 × 1120 document pixels from (4640, 2220) at divide 1. Keep the Final picture samples and native inspector states from the first playback capture. Sample the result through Unsharp mask at both endpoints and compare it to Final picture. They match pixel for pixel.
+
+The layer diagram follows the document’s actual grouping and top-first order. Its thumbnails show the cumulative output through each row. Group the three whole-picture adjustments under one heading and the four Color-only adjustments under Color. For the moving L thumbnail, crop the native selected-row pane of each original split-window capture from (975, 1018) to (1443, 1309). For the numeric controls crop the actual window from (2792, 687) to (3412, 906). The portrait player uses the Midtone line from that inspector. For the **Stars alone** inset, hide Color temporarily, select RGB stars and sample the same rectangle at both L settings. The two isolated star images match pixel for pixel. Enlarge the 250 × 150 px rectangle at (1480, 360) within that sample for the inset. Show Color again afterward.
+
+Lay out the diagram, cumulative thumbnails, final picture and native slider in landscape and portrait. Animate the annotated click and drag using the 15 measured states. Hold Midtone at 0.22 while highlighting the contributing rows in bottom-to-top order. Encode each 17-second cut as 408 frames at 24 fps, H.264 with no audio. The posters use the 0.22 state. For the print sheet compare the five rows at both endpoints, using the native document-resolution samples of the first L row in the bottom pair.
+
+| File in `psf-studio/assets` | Dimensions | SHA-256 |
+| --- | --- | --- |
+| `iris-live-stretch.mp4` | 1600 × 900 | `3ee4f1b301a2979fa21b29608fbfce282d978ab4866cd06328f2e35c9951ef49` |
+| `iris-live-stretch-mobile.mp4` | 800 × 1240 | `c772f4b44d5563dfa35b839ec11a06d43d798fa08cb95601f18abcd1b409a8ae` |
+| `iris-live-stretch-poster.webp` | 1600 × 900 | `653a4caaadc1ce95adb38f9c6b23467b19eae6c60a8ee78fd5e50427289065e4` |
+| `iris-live-stretch-mobile-poster.webp` | 800 × 1240 | `844633fcac13d6c0b61a7becdc2cd84dfe10107ec9c67142ae6153aadc4b4cf8` |
+| `iris-live-layer-path.webp` | 1456 × 1150 | `d83ee01f994dddd2de3df3e1a714ae15b46e41ba39931b5771da3ce55f2fde6a` |
+
+## Illustrated Studio walkthroughs · December 3, 2026
+
+These captures accompany the numbered steps in *Process your first picture*, *Process a picture with a recipe* and *Stretch a channel or a picture*. Each row below records the source view, crop in source pixels, finished WebP size and the control or feature to mark. Coordinates in this record start at the top left. The guides mark controls and sample areas directly on the image.
+
+### Source pictures and capture conditions
+
+- PSF Studio 0.15.0-dev for Apple silicon, psf-guard commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b`. The main capture executable had SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. The separately identifiable window used for native dialogs had the same code with a local bundle ID and ad hoc signature, SHA-256 `002beea09476bc1693fa350c0c4e91754008b6889550f4b31cdd746dbbce248d`.
+- Native document windows were 1710 × 1023 points, captured at 3420 × 2046 physical pixels. Menus and file dialogs came from Computer Use. Canvas samples came directly from the bundled `psf-studio-mcp` helper. For processing captures, wait for `studio_wait_idle`, then check `studio_state` for completed tool steps, matching wanted and drawn panes and no omitted results. Capture the selected native window. For a registered sample, call `studio_sample` with divide 1.
+- **Iris** uses a local copy of **Iris Nebula — LRGB walkthrough** with the user's saved L/R/G/B mix, separated RGB stars, finishing adjustments and drawn 8560 × 5731 crop. **Gulf** uses **Gulf of Mexico — HOO and RGB stars** at saved 65% group opacity. **SNR** uses **SNR G132 — SHO filaments**. The processing examples ran on separate local document copies. The server picker and save popover used an existing linked document.
+- For the Iris opacity comparison, select Final picture and sample document rectangle (5550, 3070, 720, 420) with RGB stars first at 100%, then at the saved 60% (underlying opacity 0.6015625). Use the exact same sample and callout for both. In Gulf select RGB stars and press Y. The three samples use (4265, 2746, 600, 360), in pane order from the nebula to the final picture. For the SNR line comparison, select OIII, Ha and SII in turn in the D layout. The gray inputs and the final SHO pane use (7020, 3580, 1600, 960). The callout brackets the same filament bend in all four sources.
+- To repeat the first-picture edit, add a **Tone and color** adjustment above the whole Iris picture in a local practice copy. Set Exposure to +0.25, select that row and press Y. Compare Undo after changing the value and Redo after undoing it. For the mixed-stretch exercise, add **Output stretch** inside **Color** and choose **All of Color** and **Luminance**. The demonstration used GHS, factor 0.45, local intensity 3, symmetry 0.29 and protection 0.06 to 0.75. Open the mask brush on this row. For the edge close-up, paint a stroke through (5160, 2890), (5375, 3075) and (5510, 3270) with radius 510, hardness 0.25 and opacity 0.65. Choose **Overlay** then **On**, use the D layout at zoom 0.38, centered at (5350, 3050), and capture the fade on the left of the core. This overlay, the L menu on Color and the editable title came from the separately signed local Iris window (executable SHA-256 `360e6c7a6b09b6f17cec1d6985c8cdf8b9d081f7570c8c9294ec463c4abfbe89`). Other Iris processing screenshots reproduce the published variant.
+- In the server picker choose the Iris Nebula project, NGC 7023 target and **Iris Nebula — LRGB walkthrough** document. For the variant popover and the Gulf export controls, open the HOO document, return to Final picture and wait for the full rendering. Click its save mark to reveal **Save as a variant**. The completed-export status came from actually exporting the unlinked Gulf copy as a 16-bit TIFF with the drawn 7585 × 5038 crop.
+- File chooser captures use the four first L/R/G/B stacked FITS inputs of the Iris document. Stage copies with readable `Iris_L.fits`, `Iris_R.fits`, `Iris_G.fits` and `Iris_B.fits` names. Choose **Choose stack files…**. Capture once before selecting, then Shift-select all four in list view. To repeat the Mac installation capture, mount the read-only 0.15 disk image built from the source revision above and open its Finder window. For the Windows file choices, show both installer filenames from the matching Windows x64 Actions build, artifact `15810096820`. That screenshot identifies the two packaged Windows installers in a file listing.
+- The PSF Guard link was captured from the actual **StackColorPreviewPanel** React component and normal site styles at the same source revision, using its M31 component-test data (three completed RGB stacks). Render it at 1210 × 880 in Chrome 158.0.8127.108. The first-use dialog was captured from Studio by opening a test link for an unconnected local Guard origin at `http://localhost:3000`. Capture the address and **Add and open**. The demonstration stopped at the confirmation.
+- Terminal screenshots use real zsh/tmux transcripts displayed in xterm.js (94 columns, Menlo 21 px, line height 1.2). For registration, type the documented two-line `codex mcp add` command and capture before Return. For configuration, inspect `codex mcp get psf-studio` with the documented path supplied as a temporary CLI configuration value. Capture the transport, command and argument fields. For the instance list, run `studio_list` through the bundled helper, project the actual instance and title fields for the three example windows, and mark the Iris row. This session used codex-cli 0.170.0. Instance numbers change on relaunch.
+- Sources beginning with `assets/` are earlier published Studio captures. Their original build, native sampling and registration are recorded earlier in this file. The new WebPs crop and annotate those pixels. The per-step links to an existing stretch study use its original marked image. To repeat the new callouts, apply thin rounded outlines to the listed regions and encode WebP at quality 91 with the indicated aspect ratio.
+
+### Screenshot crops and reshoot states
+
+| Image under `psf-studio/assets/` | Source view and pixels | Crop (left, top, right, bottom) | Mark on reshoot | WebP |
+|---|---|---|---|---|
+| `step-add-l.webp` | l-menu, 3420 × 2046 | 13, 457, 590, 796 | Layer menu opened on Color, with L marked above the RGB inputs. | 577 × 339 |
+| `step-add-server.webp` | new-server, 3420 × 2046 | 1238, 850, 2186, 1269 | Studio’s first-time connection dialog with the server address and Add and open marked. | 948 × 419 |
+| `step-adjustment.webp` | adjustment-menu, 3420 × 2046 | 13, 456, 588, 1022 | The Adjustment menu open, with Tone and color marked. | 575 × 566 |
+| `step-background.webp` | Iris / stretch-l, 3420 × 2046 | 2786, 684, 3412, 977 | Layered, HDR with the Background control marked. | 626 × 293 |
+| `step-brush-canvas.webp` | mask-overlay, 3420 × 2046 | 847, 770, 1562, 1496 | Studio’s red painted-mask overlay fades into the unpainted dust at the marked edge, left of the bright core. | 715 × 726 |
+| `step-brush-feather.webp` | Iris / brush, 3420 × 2046 | 605, 189, 2491, 291 | Mask brush toolbar with the Feather control marked. | 1150 × 62 |
+| `step-choose-files.webp` | open-page, 3420 × 2046 | 1029, 534, 1700, 713 | Choose stack files under New picture from stack files. | 671 × 179 |
+| `step-clipped.webp` | Iris / clip, 3420 × 2046 | 1690, 542, 2246, 912 | Blue clipping overlay at the marked dark pixels in Iris. Most nearby dust remains gray. | 556 × 370 |
+| `step-core.webp` | Iris / stretch-l, 3420 × 2046 | 2786, 820, 3412, 1146 | Core compression marked above Core from, σ and Core size, px. | 626 × 326 |
+| `step-crop.webp` | Iris / crop, 3420 × 2046 | 682, 257, 2700, 1910 | The saved Iris crop in the Crop tool. The outlined upper-left handle and the thirds grid locate the frame. | 1150 × 942 |
+| `step-crop-size.webp` | Iris / crop, 3420 × 2046 | 1515, 198, 2781, 299 | Crop toolbar with the frame dimensions 8560 × 5731 px at the right. | 1150 × 92 |
+| `step-d-layout.webp` | Iris / l-split, 3420 × 2046 | 1125, 61, 1494, 150 | Selected row and final picture selected in the canvas layout controls. | 369 × 89 |
+| `step-document.webp` | iris-target, 3420 × 2046 | 1974, 551, 2813, 924 | NGC 7023 selected in Targets, its Iris Nebula LRGB walkthrough document selected in the adjacent column. | 839 × 373 |
+| `step-export-crop.webp` | export-gulf, 3420 × 2046 | 2784, 1116, 3406, 1251 | Crop choices Auto, Whole and Drawn above the dimensions used for export. | 622 × 135 |
+| `step-export-status.webp` | Gulf / export-done, 3420 × 2046 | 2789, 975, 3389, 1229 | The actual completed export status reads Exported Gulf of Mexico.tif. | 600 × 254 |
+| `step-export-workspace.webp` | export-gulf, 3420 × 2046 | 2785, 1374, 3413, 1518 | Export workspace in the Workspace section of Final picture. | 628 × 144 |
+| `step-file-names.webp` | file-names, 1760 × 896 | 379, 134, 708, 369 | Four FITS filenames ending in B, G, L and R identify the channels of the same Iris field. | 329 × 235 |
+| `step-file-save.webp` | save-file, 740 × 408 | 24, 45, 720, 387 | The macOS Save dialog with the output filename entered and the Save button marked. | 696 × 342 |
+| `step-files-open.webp` | files, 1760 × 896 | 1366, 764, 1750, 884 | The Open button enabled after selecting the four channel files. | 384 × 120 |
+| `step-files-selected.webp` | files, 1760 × 896 | 365, 145, 1350, 375 | Four Iris FITS files selected together in Studio’s file chooser. | 985 × 230 |
+| `step-fit.webp` | Iris / l-split, 3420 × 2046 | 1456, 66, 1691, 148 | Fit near the 1:1 control for 100% zoom. | 235 × 82 |
+| `step-floor-l.webp` | Iris / stretch-l, 3420 × 2046 | 2786, 681, 3412, 1157 | Luminance Layered, HDR controls with Background and Sky floor marked. | 626 × 476 |
+| `step-floor-r.webp` | Iris / stretch-r, 3420 × 2046 | 2786, 681, 3412, 1157 | Red Layered, HDR controls with Background and Sky floor marked. | 626 × 476 |
+| `step-guard-link.webp` | guard-link, 1210 × 880 | 0, 19, 687, 139 | Combine channel stacks in PSF Guard with the Open M31 in PSF Studio link outlined. | 687 × 120 |
+| `step-gulf-opacity.webp` | Gulf / stars, 3420 × 2046 | 2786, 554, 3412, 910 | Opacity 65% on the RGB stars group, above its Star stretch controls. | 626 × 356 |
+| `step-gulf-pane-0.webp` | Gulf / three-0, 600 × 360 | 0, 0, 600, 360 | Layers up to Nebula at the same position in the Gulf. The outline marks a comparison patch in the dust. | 600 × 360 |
+| `step-gulf-pane-1.webp` | Gulf / three-1, 600 × 360 | 0, 0, 600, 360 | Layers up to RGB stars at the same position in the Gulf. The outline marks a comparison patch in the dust. | 600 × 360 |
+| `step-gulf-pane-2.webp` | Gulf / three-2, 600 × 360 | 0, 0, 600, 360 | Final picture at the same position in the Gulf. The outline marks a comparison patch in the dust. | 600 × 360 |
+| `step-gulf-rgb.webp` | Gulf / stars, 3420 × 2046 | 2786, 1180, 3412, 1559 | RGB stars group uses Screen blending and the separated B, G and R star inputs. | 626 × 379 |
+| `step-gulf-sxt.webp` | Gulf / removal, 3420 × 2046 | 2786, 555, 3412, 1104 | RC-Astro StarXTerminator set to run on R, G, B together. | 626 × 549 |
+| `step-histogram.webp` | Iris / hist, 3420 × 2046 | 2786, 224, 3412, 587 | The final Iris histogram peaks at the left. Its clipping readout is marked beneath the chart. | 626 × 363 |
+| `step-import-workspace.webp` | open-page, 3420 × 2046 | 1031, 936, 1832, 1069 | Import workspace on the Studio start page. | 801 × 133 |
+| `step-installer-mac.webp` | installer, 1840 × 872 | 72, 63, 665, 257 | The PSF Studio app in its disk image, beside the Applications shortcut. | 593 × 194 |
+| `step-installer-win.webp` | win-installers, 1840 × 872 | 389, 103, 1000, 262 | The Windows build includes a Setup EXE and an en-US MSI. The filenames pictured come from the 0.15 development build. | 611 × 159 |
+| `step-iris-starless.webp` | assets/iris-before.webp, 1200 × 720 | 0, 0, 1200, 720 | Starless Iris with the blue fold and adjoining dark notch outlined. | 1150 × 690 |
+| `step-iris-stars.webp` | Iris / stars, 3420 × 2046 | 2786, 556, 3412, 962 | RGB stars group with its saved opacity marked. | 626 × 406 |
+| `step-iris-stars-full.webp` | Iris / dark-full, 720 × 420 | 0, 0, 720, 420 | The same Iris star field at 100% group opacity. The box encloses the same comparison patch. | 720 × 420 |
+| `step-iris-stars-saved.webp` | Iris / dark-saved, 720 × 420 | 0, 0, 720, 420 | The same Iris star field at 60% group opacity. The box encloses the same comparison patch. | 720 × 420 |
+| `step-iris-title.webp` | Iris / stars, 3420 × 2046 | 260, 64, 922, 155 | The window title identifies the Iris Nebula LRGB walkthrough variant. | 662 × 91 |
+| `step-layers-gulf.webp` | Gulf / palette, 3420 × 2046 | 8, 1348, 593, 1708 | Nebula with Ha as red and OIII as teal. | 585 × 360 |
+| `step-layers-snr.webp` | SNR G132 / palette, 3420 × 2046 | 8, 987, 593, 1481 | The expanded SHO Nebula group with SII as red, Ha as green and OIII as blue. | 585 × 494 |
+| `step-luminance.webp` | assets/model-luminance-layer.webp, 1472 × 808 | 0, 0, 1472, 808 | L as luminance at 100% above the additive red, green and blue layers, beside the finished Iris. | 1150 × 631 |
+| `step-mixer.webp` | Iris / mixer, 3420 × 2046 | 2786, 564, 3412, 1200 | Color mixer with the saved red, green and magenta channel changes marked. | 626 × 636 |
+| `step-models.webp` | settings, 3420 × 2046 | 989, 1268, 2433, 1397 | Seiza noise model in Settings, with its installed status at the right. | 1150 × 103 |
+| `step-open-document.webp` | iris-target, 3420 × 2046 | 2622, 1566, 2811, 1674 | Open enabled after selecting the saved server document. | 189 × 108 |
+| `step-open-server.webp` | open-page, 3420 × 2046 | 1033, 1260, 1850, 1439 | Choose a server and target on the Studio start page. | 817 × 179 |
+| `step-output.webp` | Iris / output, 3420 × 2046 | 2786, 655, 3412, 1240 | GHS Output stretch on Color with the Luminance channel strategy and Symmetry point marked. | 626 × 585 |
+| `step-output-scope.webp` | Iris / output, 3420 × 2046 | 2786, 1585, 3412, 1783 | All of Color highlighted under Applies to for the selected Output stretch. | 626 × 198 |
+| `step-palette-gulf.webp` | Gulf / palette, 3420 × 2046 | 2786, 557, 3412, 1069 | Nebula inspector with HOO selected and the contributing input channels below. | 626 × 512 |
+| `step-palette-snr.webp` | SNR G132 / palette, 3420 × 2046 | 2786, 594, 3412, 1106 | Nebula inspector with SHO selected and the contributing input channels below. | 626 × 512 |
+| `step-pass-gulf.webp` | assets/study-gulf-controls-ghs.webp, 620 × 756 | 0, 120, 620, 531 | GHS inspector with Stretch factor and Local intensity marked for Gulf of Mexico. | 620 × 411 |
+| `step-pass-snr.webp` | assets/study-snr-controls-ghs.webp, 620 × 756 | 0, 120, 620, 531 | GHS inspector with Stretch factor and Local intensity marked for SNR G132. | 620 × 411 |
+| `step-presence.webp` | Iris / tone, 3420 × 2046 | 2786, 993, 3412, 1303 | Texture, Clarity, Dehaze, Vibrance and Saturation for the Iris Color group. | 626 × 310 |
+| `step-problems.webp` | problems, 3420 × 2046 | 2630, 66, 3414, 468 | The Problems popover reports None for this completed picture. | 784 × 402 |
+| `step-quarter.webp` | Iris / quarter, 3420 × 2046 | 2786, 585, 3412, 918 | The selected Tone and color adjustment shows Exposure at +0.25 stop. | 626 × 333 |
+| `step-recipe.webp` | recipe-menu, 3420 × 2046 | 8, 389, 590, 990 | Recipe above the menu of broadband and narrowband choices. | 582 × 601 |
+| `step-recipe-gulf.webp` | recipe-menu, 3420 × 2046 | 10, 387, 590, 990 | Narrowband with RGB stars highlighted in the Recipe menu. | 580 × 603 |
+| `step-recipe-iris.webp` | recipe-menu, 3420 × 2046 | 10, 387, 590, 990 | RGB with RGB stars highlighted in the Recipe menu. | 580 × 603 |
+| `step-recipe-snr.webp` | recipe-menu, 3420 × 2046 | 10, 387, 590, 990 | Narrowband highlighted in the Recipe menu. | 580 × 603 |
+| `step-redo.webp` | Iris / undone, 3420 × 2046 | 951, 65, 1154, 154 | Redo enabled after undoing the exposure change. | 203 × 89 |
+| `step-register.webp` | term-register, 1300 × 128 | 0, 1, 849, 86 | Terminal command with the quoted path to the MCP helper inside PSF Studio.app. | 849 × 85 |
+| `step-remove-iris.webp` | Iris / tools, 3420 × 2046 | 2786, 552, 3412, 1330 | Star removal is on. The selected L step uses RC-Astro StarXTerminator. | 626 × 778 |
+| `step-rename.webp` | edit-title, 3420 × 2046 | 279, 68, 1289, 149 | Iris variant title in edit mode beside the Return and Escape instructions. | 1010 × 81 |
+| `step-run-tools.webp` | Iris / tools, 3420 × 2046 | 2786, 972, 3405, 1157 | Run tools in the Star removal inspector. | 619 × 185 |
+| `step-runtime.webp` | settings, 3420 × 2046 | 989, 1647, 2433, 1772 | ONNX Runtime below the Seiza models in Settings. | 1150 × 100 |
+| `step-scope.webp` | Iris / tone, 3420 × 2046 | 2786, 1474, 3412, 1626 | All of Color selected under Applies to. | 626 × 152 |
+| `step-sdr.webp` | Iris / sdr, 3420 × 2046 | 2786, 555, 3412, 872 | Compress highlights with Compress to and Knee marked. | 626 × 317 |
+| `step-server-picture.webp` | export-gulf, 3420 × 2046 | 294, 67, 893, 148 | Gulf of Mexico document open in Studio with the cloud mark beside its title. | 599 × 81 |
+| `step-sharp.webp` | Iris / unsharp, 3420 × 2046 | 2786, 552, 3412, 960 | Final Unsharp mask with Amount and Radius marked. | 626 × 408 |
+| `step-snr-ha-0.webp` | SNR G132 / ha-0, 1600 × 960 | 330, 320, 998, 740 | The same bend marked in the Ha channel. | 668 × 420 |
+| `step-snr-oiii-0.webp` | SNR G132 / oiii-0, 1600 × 960 | 330, 320, 998, 740 | The same bend marked in the OIII channel. | 668 × 420 |
+| `step-snr-oiii-1.webp` | SNR G132 / oiii-1, 1600 × 960 | 330, 320, 998, 740 | The same bend marked in the final SHO picture. | 668 × 420 |
+| `step-snr-sii-0.webp` | SNR G132 / sii-0, 1600 × 960 | 330, 320, 998, 740 | The same bend marked in the SII channel. | 668 × 420 |
+| `step-snr-sxt.webp` | SNR G132 / removal, 3420 × 2046 | 2786, 579, 3412, 1085 | StarXTerminator selected for SII, Ha and OIII together. | 626 × 506 |
+| `step-stack-panes.webp` | Iris / stack, 3420 × 2046 | 687, 800, 2769, 1513 | The linear red stack with a view stretch at left and the same dust and bright core in the finished image at right. | 1150 × 394 |
+| `step-stack-row.webp` | assets/model-red-input.webp, 1616 × 685 | 0, 0, 581, 684 | Stack at the bottom of the expanded red input, below sharpening and the other input steps. | 581 × 684 |
+| `step-stdio.webp` | term-config, 1300 × 128 | 0, 0, 914, 111 | MCP configuration output showing the stdio transport, the helper command and an empty argument list. | 914 × 111 |
+| `step-stretch-panes.webp` | Iris / l-split, 3420 × 2046 | 685, 805, 2772, 1514 | Processed luminance at left, final color at right, with the Iris reflection core marked in the selected input. | 1150 × 391 |
+| `step-stretch-row.webp` | assets/model-red-input.webp, 1616 × 685 | 0, 0, 581, 401 | The selected Stretch row near the top of the red input steps. | 581 × 401 |
+| `step-tiff.webp` | export-gulf, 3420 × 2046 | 2784, 842, 3406, 1128 | TIFF format and 16-bit depth selected in Final picture. | 622 × 286 |
+| `step-titles.webp` | term-titles, 1300 × 128 | 0, 0, 772, 104 | Live studio_list titles with the Iris Nebula LRGB walkthrough instance marked. | 772 × 104 |
+| `step-tone.webp` | Iris / tone, 3420 × 2046 | 2786, 561, 3412, 1001 | Tone and color with Exposure and Contrast marked above Whites and Blacks. | 626 × 440 |
+| `step-undo.webp` | Iris / lift, 3420 × 2046 | 951, 65, 1154, 154 | Undo enabled after changing Exposure. | 203 × 89 |
+| `step-variant.webp` | save-menu, 3420 × 2046 | 290, 72, 1190, 221 | Save mark beside the Gulf picture title and the open Save as a variant menu. | 900 × 149 |
+| `step-workflow.webp` | assets/model-red-input.webp, 1616 × 685 | 0, 0, 582, 685 | Red input tree with Star removal, Noise reduction and Sharpening outlined above Stack. Read from the bottom up. | 582 × 685 |
+| `step-y-example.webp` | Iris / quarter, 3420 × 2046 | 686, 925, 2770, 1412 | Three registered views at +0.25 stop, with the Iris core outlined in the middle pane. | 1150 × 269 |
+
+## Find the above-white part of the Iris core · December 3, 2026
+
+Capture the saved **Iris Nebula — LRGB walkthrough** in PSF Studio 0.15.0-dev for Apple silicon, psf-guard commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b`. The native executable has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. The source was a detached copy of the cropped Iris workspace documented in “Cropped Iris LRGB walkthrough and HDR comparison.” Keep its LRGB layers, saved stars opacity, drawn 8560 × 5731 crop, two stops of headroom, picture Knee 0.75 and Above white set to Clip.
+
+Use a 1710 × 1023 pt native window at 2× scale. Choose the single **Final picture** pane and **Fit**. Wait for both the histogram and picture to finish. Capture the window, hide only **Compress highlights** using its visibility control, wait again and capture it a second time. The native Fit captures had no pending tools, missing steps, failed samples or work in progress. Both histograms sampled 1,048,576 pixels. With the layer visible, zero samples exceeded SDR white. With it hidden, one sample exceeded SDR white and none were clipped. Native Fit PNG hashes, visible then hidden: `b01e5e2cdee6ad1234375f49f4c8b2267d2feb30c7960a51da340eb496a7fc0f`, `590ee1e4605fd93c95c664ee044e58c0fd84570dbfae0deb7a37f003cb2b78af`.
+
+Enlarge the bright core with center (5498, 2805) in document pixels and zoom 3.0. Turn on **In HDR range** and wait for the same readiness checks. The false-color capture uses Studio’s native overlay. The PNG hash is `db91949f346bdf04da038244137482d1560df22b625d3ff601f4e14f6754ecd8`. Crop rectangles below are left, top, right and bottom of the 3420 × 2046 native window PNGs. Resize with Lanczos and keep annotations outside the marked samples.
+
+| Site image | Source and crop | Annotation and output |
+| --- | --- | --- |
+| `iris-hdr-layer.webp` | Both Fit captures, (21, 648, 585, 752) from each | Arrange the visible row above the hidden row on a 780 × 226 canvas. Label SDR and HDR in the margin and circle each visibility icon. WebP quality 94. |
+| `iris-hdr-locator.webp` | Fit, compression hidden, (697, 468, 2760, 1852) | Resize to 850 × 570. Draw the ring at (530, 216) on the resized image, around the core enlarged in the next view. WebP quality 92. |
+| `iris-hdr-range.webp` | Zoom 3.0, compression hidden, overlay on, (745, 380, 2575, 1770) | Resize to 850 × 646. Mark the amber rim at native (1430, 499) and the magenta center at (1450, 1240). WebP quality 92. |
+| `iris-hdr-export.webp` | Fit, compression hidden, (2790, 612, 3408, 1248) | Keep the inspector at 618 × 636, from HDR through the selected AVIF format and drawn crop dimensions. WebP quality 95. |
+
+The neutral reference patches are generated test images. Rebuild the SDR PNG and 10-bit PQ AVIF with `scripts/studio-hdr-reference.py`. Their neutral linear-light levels are 0, 0.18, 1, 2 and 4 times reference white. The PQ image uses the same 203-nit white as Studio’s HDR AVIF writer.
+
+## Pixel math templates, results and oxygen coverage · December 3, 2026
+
+Use PSF Studio 0.15.0-dev for Apple silicon from psf-guard commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b`. The native executable has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. These captures used detached copies of the saved walkthroughs. Keep the prepared stacks, registered tool outputs, input stretches and layer order. The examples are local working states.
+
+| Source picture | Comparison and framing in document pixels (left, top, width, height) |
+| --- | --- |
+| Iris Nebula — LRGB walkthrough, `db-93617230-p1-t1-c0428e86-new-4c5f8e76` | Set picture HDR off. Append Pixel math to the Color group, above its Color mixer. The group uses luminance and excludes the returned RGB stars. Compare the group before and after this step at (4090, 2350, 2048, 1320). |
+| Gulf of Mexico — HOO and RGB stars, `db-e075b4ec-p12-t12-215c00a1-new-c1324781` | Append Pixel math to the HOO Nebula group for Foraxx, HOO. For the broadband examples, add a Color part using the same document’s R, G and B inputs and append Pixel math to that group. Compare the selected group at (3420, 2250, 2020, 1320). |
+| SNR G132 — SHO filaments, `db-93617230-p6-t6-c0428e86-0a05b391` | Append Pixel math to the Nebula group. Use SII/red, Ha/green, OIII/blue for Foraxx, SHO. For the separate Green reduction example, set the three input colors to Ha/red, OIII/green, SII/blue. Keep the saved group opacity and input stretches. Compare at (7140, 3510, 1680, 1120). |
+
+For each template, use the exact mode and expressions in the Studio 0.15 template of that name. Keep the same registration and scale on both sides. Use the Before, selected row and final picture layout, center the canvas on the region at zoom 0.32 and wait for Studio to finish updating. Check the requested and drawn rows agree and the status has no failed samples, missing tool results or omitted steps. Read pane 0 before the step and pane 1 after it with the bundled MCP’s `studio_sample`, using display divisor 1. Use the same before sample for repeated comparisons of the same group and framing. The native CPU-rendered sample is at full document resolution. Resize it to 840 pixels wide using Lanczos and save the result plates as JPEG quality 92 with 4:4:4 chroma. This lets the PDF embed the photographic images directly. The site and PDF supply the before/after labels. Each template replaces the previous formula on the same step.
+
+For the range comparison on Iris, use `t * 2` in One for RGB. Sample the selected step first with As computed, then with Rescale after the full-picture measurement finishes. The median red value in this crop was 0.56164 and 0.26800 respectively. For the SNR mask, start with the saved SHO picture and disable the test Pixel math step on Nebula. Add a top Pixel math adjustment with `mtf(0.25, t)` and assign a new shared mask to it, Strong. Set the mask expression to `rescale(OIII, 0.1, 0.5)`, Reach 1.00, Smoothing 0.0 px, without touch-ups. Capture Before and selected row on the adjustment. For the gray field select the shared mask and use its Mask view in the single pane. The marked sky had zero coverage.
+
+Native UI crops use a 1710 × 1023 pt Retina window captured at 3420 × 2046 pixels. Crop coordinates in the table are left, top, right and bottom. The menu is a fresh crop of the Gulf menu source from “Illustrated Studio walkthroughs” in this record. The new-mask control uses the SNR Unsharp mask layer’s inspector. The single field shows Midtones in Iris. Capture the complete template list with a one-expression Pixel math row selected on SNR, the Split fields with Ha into red on Gulf, and the mask inspector with OIII filament selected. Use WebP quality 95, method 6, for controls. Source names in the table identify the image that was captured. For result rows, `-0` denotes the preceding pane and `-1` the selected step. Mark positions use fractions of the source width and height, with label offsets in final image pixels.
+
+| Published asset | Native source | Crop or annotation | Output (px) |
+| --- | --- | --- | --- |
+| `math-menu.webp` | `adjustment-menu.jpg` | Native crops (15,466,588,527) and (15,1338,588,1476), joined with a 6 px gap; mark Adjustment and Pixel math. | 573 × 205 |
+| `math-new-mask.webp` | `snr/new-mask-ui.png` | Native crop (2798, 1349, 3409, 1556), outlined [(139, 129, 595, 192)] | 611 × 207 |
+| `math-single-field.webp` | `iris/midtones-ui.png` | Native crop (2795, 568, 3409, 894), outlined [(3, 248, 605, 312)] | 614 × 326 |
+| `math-templates.webp` | `snr/templates-ui.png` | Native crop (2795, 892, 3409, 1303), outlined [] | 614 × 411 |
+| `math-split-fields.webp` | `gulf/ha-red-ui.png` | Native crop (2795, 689, 3409, 1112), outlined [(195, 5, 294, 65)] | 614 × 423 |
+| `math-mask-field.webp` | `snr/mask-preview-ui.png` | Native crop (2792, 233, 3409, 619), outlined [] | 617 × 386 |
+| `math-iris-midtones-0.jpg` | `iris/midtones-0.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-exposure-1.jpg` | `iris/exposure-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-midtones-1.jpg` | `iris/midtones-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-contrast-1.jpg` | `iris/contrast-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-saturation-1.jpg` | `iris/saturation-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-white-balance-1.jpg` | `iris/white-balance-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-invert-1.jpg` | `iris/invert-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-gulf-foraxx-hoo-0.jpg` | `gulf/foraxx-hoo-0.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-foraxx-hoo-1.jpg` | `gulf/foraxx-hoo-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-ha-red-0.jpg` | `gulf/ha-red-0.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-ha-red-1.jpg` | `gulf/ha-red-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-gulf-oxygen-gb-1.jpg` | `gulf/oxygen-gb-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide | 840 × 549 |
+| `math-snr-green-reduction-0.jpg` | `snr/green-reduction-0.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-snr-green-reduction-1.jpg` | `snr/green-reduction-1.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-snr-foraxx-sho-0.jpg` | `snr/foraxx-sho-0.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-snr-foraxx-sho-1.jpg` | `snr/foraxx-sho-1.png` | Native sample 1680 × 1120, full field resized to 840 px wide | 840 × 560 |
+| `math-iris-midtones-1-marked.jpg` | `iris/midtones-1.png` | Native sample 2048 × 1320, full field resized to 840 px wide; markers [('Dust', 0.49, 0.53, -63, 57), ('Dark pocket', 0.255, 0.39, -57, -63)] | 840 × 541 |
+| `math-gulf-ha-red-1-marked.jpg` | `gulf/ha-red-1.png` | Native sample 2020 × 1320, full field resized to 840 px wide; markers [('Bright rim', 0.125, 0.3, 47, -65), ('Dark lane', 0.49, 0.65, 77, 60)] | 840 × 549 |
+| `math-snr-mask-marked.jpg` | `snr/mask.png` | Native sample 1680 × 1120, full field resized to 840 px wide; markers [('Filament', 0.19, 0.37, 50, 78), ('Sky', 0.82, 0.69, -46, 63)] | 840 × 560 |
+| `math-snr-masked-picture-0-marked.jpg` | `snr/masked-picture-0.png` | Native sample 1680 × 1120, full field resized to 840 px wide; markers [('Filament', 0.19, 0.37, 50, 78), ('Sky', 0.82, 0.69, -46, 63)] | 840 × 560 |
+| `math-snr-masked-picture-1-marked.jpg` | `snr/masked-picture-1.png` | Native sample 1680 × 1120, full field resized to 840 px wide; markers [('Filament', 0.19, 0.37, 50, 78), ('Sky', 0.82, 0.69, -46, 63)] | 840 × 560 |
+| `math-iris-as-computed.jpg` | `iris/as-computed.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+| `math-iris-rescale.jpg` | `iris/rescale.png` | Native sample 2048 × 1320, full field resized to 840 px wide | 840 × 541 |
+
+## Paint, gradient and brightness masks in Studio
+
+Captured December 3, 2026, in PSF Studio 0.15 on macOS. The native executable from `theatrus/psf-guard` commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b` has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. The 1710 × 1023 pt Retina window produced screenshots at 3420 × 2046 px. The control images below use crops of these windows. The picture and mask images are settled region captures from Studio’s bundled MCP helper, using `studio_sample` at display divisor 1. These are SDR renderings.
+
+Use detached local copies of **Iris Nebula — LRGB walkthrough** (the cropped, luminance-balanced document, store `db-93617230-p1-t1-c0428e86-new-4c5f8e76`) and **Gulf of Mexico — HOO and RGB stars** (store `db-e075b4ec-p12-t12-215c00a1-new-c1324781`). Keep each saved layer stack and use a separate copy for each example. Set the picture to SDR. Add the new adjustment above the whole composition at full layer opacity. For the result, select that row, press **Y** and wait for each pane to draw the requested row with no tools or steps missing. Capture Before and the selected adjustment’s result at the same region. For a painted or radial mask, select the adjustment’s mask row under **Masks**, use a single pane and **Mask**, wait for the grayscale mask and sample that pane. Studio omits a brightness range from its grayscale mask preview, so use the Saturation inspector and the two picture panes for this example.
+
+- **Painted Iris dust.** Set Tone and color Exposure to +0.80. At zoom 0.32, use a stroke through document pixels (4935, 2880), (5100, 3050) and (5000, 3260). Radius is 250 document pixels, hardness 0.25 and brush opacity 0.80. For the toolbar shot, select the same adjustment in one pane, choose Mask brush, Paint and Size 40 px, Feather 75%, Opacity 80%. Studio reports 250 document pixels for this brush radius at the captured zoom and Retina scale. Capture the toolbar and sample document region (4090, 2350), size 2048 × 1320, for the mask and both picture panes.
+- **Radial Gulf rim.** Set Tone and color Exposure to −0.25. Draw a radial, adding gradient from (3670, 2646) to (4210, 3010). The ellipse has radii 540 and 364 pixels, zero rotation, Feather 50% and 100% gradient opacity. Select Mask gradient on the adjustment for the Radial, Add and Feather controls. Sample (2820, 1950), size 2048 × 1320, for the mask and both picture panes. The grayscale source was captured with exactly this gradient before lowering Exposure to the published value. Exposure changes the picture inside the gradient and leaves its geometric coverage intact.
+- **Iris midtones by brightness.** From the same Iris picture add Saturation, set it to 1.60, then capture the inspector before adding a range. Choose Mask by brightness. Set From 0.22, To 0.48 and Softness 0.09 and capture the inspector again. Use the same Iris region and paired panes as the painted example. The only new enabled adjustment in this comparison is Saturation.
+- The SNR G132 computed mask example reuses the four original `math-*` figures in the Pixel math capture record. That record gives the SHO document, OIII expression, grayscale mask, masked result and the positions of the two marks.
+
+All control boxes below are in native screenshot pixels, given as (left, top, right, bottom). Outline boxes are relative to their crop. Where several areas are joined, keep their native scale, align them at the left with an 8 px gap, mark the controls and encode as WebP quality 95. For each paired or grayscale region, resize the complete 2048 × 1320 image to 880 × 567 and export JPEG quality 92, 4:4:4. Marks list their label, fractional x and y in that region, then the label offset in output pixels.
+
+| Published image | Captured source | Crops and outlines, or marks | Output pixels |
+| --- | --- | --- | --- |
+| `mask-iris-brush-controls.webp` | `iris/paint-toolbar-ui.png` | `[((610, 213, 1238, 292), []), ((1242, 213, 1635, 292), [(4, 7, 389, 72)]), ((1644, 213, 1946, 292), [(84, 4, 200, 71)]), ((1963, 213, 2361, 292), [(7, 7, 391, 72)])]` | 628 × 340 |
+| `mask-iris-brightness-button.webp` | `iris-range/sat-new-ui.png` | `[((2793, 572, 3406, 676), [(3, 45, 597, 100)]), ((2793, 1174, 3406, 1298), [(5, 53, 601, 115)])]` | 613 × 236 |
+| `mask-iris-brightness-range.webp` | `iris-range/sat-controls-ui.png` | `[((2793, 1174, 3406, 1367), [(4, 43, 600, 186)])]` | 613 × 193 |
+| `mask-iris-brush-before.jpg` | `iris/paint-result-0.png` | `[('Dust fold', 0.49, 0.53, 67, 63), ('Dark pocket', 0.255, 0.39, -40, -59)]` | 880 × 567 |
+| `mask-iris-brush-after.jpg` | `iris/paint-result-1.png` | `[('Dust fold', 0.49, 0.53, 67, 63), ('Dark pocket', 0.255, 0.39, -40, -59)]` | 880 × 567 |
+| `mask-iris-brush-coverage.jpg` | `iris/paint-mask.png` | `[('Dust fold', 0.49, 0.53, 67, 63), ('Dark pocket', 0.255, 0.39, -40, -59)]` | 880 × 567 |
+| `mask-gulf-radial-before.jpg` | `gulf/gradient-dim-0.png` | `[('Bright rim', 0.415, 0.527, -66, 65), ('Dark inlet', 0.79, 0.79, 32, -58)]` | 880 × 567 |
+| `mask-gulf-radial-after.jpg` | `gulf/gradient-dim-1.png` | `[('Bright rim', 0.415, 0.527, -66, 65), ('Dark inlet', 0.79, 0.79, 32, -58)]` | 880 × 567 |
+| `mask-gulf-radial-coverage.jpg` | `gulf/gradient-mask.png` | `[('Bright rim', 0.415, 0.527, -66, 65), ('Dark inlet', 0.79, 0.79, 32, -58)]` | 880 × 567 |
+| `mask-iris-brightness-before.jpg` | `iris-range/sat-result-0.png` | `[('Warm dust', 0.295, 0.19, -54, 65), ('Blue core', 0.68, 0.22, 54, 54)]` | 880 × 567 |
+| `mask-iris-brightness-after.jpg` | `iris-range/sat-result-1.png` | `[('Warm dust', 0.295, 0.19, -54, 65), ('Blue core', 0.68, 0.22, 54, 54)]` | 880 × 567 |
+| `mask-gulf-radial-controls.webp` | `gulf/gradient-dim-controls-ui.png` | `[((610, 213, 1236, 292), [(493, 3, 621, 71)]), ((1240, 213, 1604, 292), [(108, 3, 221, 71)]), ((2793, 773, 3406, 837), [(3, 7, 596, 59)])]` | 626 × 238 |
+
+## Start a picture with a built-in recipe
+
+Captured December 3, 2026, in PSF Studio 0.15 on macOS. The native executable from `theatrus/psf-guard` commit `0e503bcda5e33a52054d82a4f8c6ceb4a18e101b` has SHA-256 `7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`. The window measured 1710 × 1023 pt and produced a 3420 × 2046 px Retina capture. Source windows were saved in `/tmp/studio-start-recipes.L7ohSp/first/`. All coordinates below are native window pixels in (left, top, right, bottom) order, including the gold outlines.
+
+For the first three images, open the four 9576 × 6388 mono stacks `Iris_L.fits`, `Iris_R.fits`, `Iris_G.fits` and `Iris_B.fits` together from `/tmp/studio-walk-steps.QN91Jn/Iris channel stacks/` in a new local document. Keep the initial stretches, SDR display and Fit framing. Choose **RGB**. Close **Picture setup** with **Show the canvas**, expand **Color** and capture the settled window. Switch to **LRGB**, open **Picture setup** and capture the selected recipe card. Return to the canvas, expand **Luminance** and **Color**, and capture the matching window. Check that all four inputs are present and each pane has drawn the requested result.
+
+For the last image, open a detached copy of **Iris Nebula — LRGB walkthrough**, store `db-93617230-p1-t1-c0428e86-new-4c5f8e76`, with its prepared inputs and separated stars. Apply **RGB with RGB stars** to the copy. Open **Picture setup** and expand the two groups under **Combine**. Capture their initial arrangement before adding L inside Color. This capture reuses the previously separated stars.
+
+| Published image | Source window | Crop and annotation | Output pixels |
+| --- | --- | --- | --- |
+| `start-recipe-choices.webp` | `LRGB-setup.png` | Crop the Recipe heading (712,470,1148,524) and the three card titles in their displayed order (716,535,1152,616), (1152,535,1588,616) and (1588,535,2024,616). Stack the four crops at native scale with 7 px gaps. Outline the selected LRGB title (1155,537,1583,613). | 436 × 318 |
+| `start-recipe-rgb-mix.jpg` | `RGB-canvas.png` | Crop the tree (12,518,583,995) and mark Color (23,535,577,632). Pair it with the Iris core (1485,765,2285,1485). | 990 × 517 |
+| `start-recipe-lrgb-mix.jpg` | `LRGB-canvas.png` | Crop the tree (12,518,583,1233). Mark Luminance (23,535,577,632) and Color (23,766,577,864). Use the same core crop (1485,765,2285,1485). | 990 × 517 |
+| `start-recipe-iris-groups.webp` | `iris-stars-setup.png` | Crop (15,867,582,1801). Mark RGB stars (25,877,574,983) and Color (25,1350,574,1450). | 567 × 934 |
+
+Use a 4 px gold outline on the original window crops. For each tree and canvas pair, align the crops at the top with an 8 px gap on a dark background. Scale the joined image with Lanczos and export JPEG quality 93, 4:4:4. Export the two control crops as WebP quality 95.

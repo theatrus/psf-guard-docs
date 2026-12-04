@@ -20,6 +20,8 @@ try {
       .replace(/<details class="function-index">[\s\S]*?<\/details>/, "")
       .replace(/ id="([^"]+)"/g, ` id="${slug}-$1"`)
       .replace(/href="#([^"]+)"/g, `href="#${slug}-$1"`)
+      .replace(/href="index\.html(?:#([^"]+))?"/g, (_, section) =>
+        `href="https://psf.studio/${section ? "#" + section : ""}"`)
       .replace(/href="([a-z-]+)\.html(?:#([^"]+))?"/g, (href, chapter, section) =>
         studioPages.includes(chapter + ".html") ? `href="#${chapter}${section ? "-" + section : ""}"` : href)
       .replace(/href="(assets\/[^"]+)"/g, 'href="https://psf.studio/$1"')
@@ -34,7 +36,7 @@ try {
     <title>PSF Studio 0.15 · User manual</title><style>${style}</style></head><body>
     <section class="cover">
       <p class="edition">PSF Studio 0.15</p><h1>User manual</h1>
-      <p class="lead">Open channel stacks as inputs. Combine them in layers and watch the picture update as you edit.</p>
+      <p class="lead">Open channel stacks as inputs. Combine them in layers and watch the GPU-accelerated canvas update as you edit.</p>
       <img src="${coverImage}" alt="The Gulf of Mexico region in narrowband color with RGB stars.">
       <p class="caption">Gulf of Mexico region · Narrowband with RGB stars</p>
       <h2>Contents</h2>

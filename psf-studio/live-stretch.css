@@ -1,0 +1,7 @@
+.live-stretch video { display: block; width: 100%; height: auto; border-radius: .55rem; }
+.live-stretch .stretch-narrow { display: none; }
+
+@media (max-width: 40rem) {
+  .live-stretch .stretch-narrow { display: block; }
+  .live-stretch .stretch-wide { display: none; }
+}

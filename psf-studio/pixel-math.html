@@ -42,13 +42,31 @@
   <!-- contents:end -->
   <article>
   <h1>Pixel math reference</h1>
-  <p>Use <strong>Pixel math</strong> to calculate a new color or decide where a layer applies. For each pixel, Studio can read the stretched value of a named input such as <code>Ha</code>. An adjustment can also read the color already assembled beneath it. Once you apply an expression, changing an input stretch or a contributing layer automatically updates the result.</p>
+  <p>Use <strong>Pixel math</strong> to calculate a new color or decide where a layer applies. For each pixel, Studio can read the stretched value of a named input such as <code>Ha</code>. An adjustment can also read the color already assembled beneath it. Once you apply an expression, changing an input stretch or a contributing layer automatically updates the result. <a href="#templates">Compare all eleven templates</a> or <a href="#examples">follow a worked edit</a>.</p>
 
   <h2 id="edit">Apply an expression</h2>
-  <ol>
-    <li>For a color change, select a layer under <strong>Combine</strong> and choose <strong>Adjustment</strong>, then <strong>Pixel math</strong>. The new layer starts with <strong>One for RGB</strong> and the expression <code>t</code>, which passes each channel through. Choose <strong>Split</strong> when red, green and blue need different calculations. Studio keeps the expressions you enter in each mode.</li>
-    <li>For a mask, select the layer you want to limit. Under <strong>Computed from inputs</strong>, choose <strong>New mask for this layer</strong>. Studio assigns the mask and opens its inspector. Select <strong>Mask</strong> to inspect the coverage or <strong>Picture</strong> to see its effect.</li>
-    <li>Click the expression in the inspector. Enter a formula or select a suggested name as you type. Apply the expression to refresh the canvas. If Studio finds an error, the editor stays open with the reason and the picture keeps its last applied expression.</li>
+  <ol class="math-edit">
+    <li>For a color change, select a layer under <strong>Combine</strong> and choose <strong>Adjustment</strong>, then <strong>Pixel math</strong>. The new layer starts with <strong>One for RGB</strong> and the expression <code>t</code>, which passes each channel through. Choose <strong>Split</strong> when red, green and blue need different calculations. Studio keeps the expressions you enter in each mode.
+    <figure class="math-figure math-control">
+      <div class="step-views">
+        <a href="assets/math-menu.webp"><img src="assets/math-menu.webp" width="573" height="205" loading="lazy" alt="Adjustment menu with Adjustment and Pixel math outlined."></a>
+      </div>
+      <figcaption>Open <strong>Adjustment</strong>. <strong>Pixel math</strong> is the last item in the menu.</figcaption>
+    </figure></li>
+    <li>For a mask, select the layer you want to limit. Under <strong>Computed from inputs</strong>, choose <strong>New mask for this layer</strong>. Studio assigns the mask and opens its inspector. Select <strong>Mask</strong> to inspect the coverage or <strong>Picture</strong> to see its effect.
+    <figure class="math-figure math-control">
+      <div class="step-views">
+        <a href="assets/math-new-mask.webp"><img src="assets/math-new-mask.webp" width="611" height="207" loading="lazy" alt="Computed from inputs controls with New mask for this layer outlined."></a>
+      </div>
+      <figcaption>Choose the marked button on the layer you want the mask to control.</figcaption>
+    </figure></li>
+    <li>Click the expression in the inspector. Enter a formula or select a suggested name as you type. Apply the expression to refresh the canvas. If Studio finds an error, the editor stays open with the reason and the picture keeps its last applied expression.
+    <figure class="math-figure math-control">
+      <div class="step-views">
+        <a href="assets/math-single-field.webp"><img src="assets/math-single-field.webp" width="614" height="326" loading="lazy" alt="Iris Pixel math inspector in One for RGB mode with the applied expression mtf(0.4, t) marked."></a>
+      </div>
+      <figcaption>This applied expression lifts each channel’s midtones. Click the marked field to edit it.</figcaption>
+    </figure></li>
   </ol>
   <table class="shortcuts">
     <caption>Keys in the expression editor</caption>
@@ -130,35 +148,202 @@ weight * Ha + ~weight * OIII</code></pre>
   </table>
 
   <h2 id="range">Keep or fit the result</h2>
-  <p><strong>As computed</strong> passes the adjustment’s result on to the layers above it. In SDR, 1 is white. In HDR, a result above 1 can use the available headroom. Use <strong>Clipping</strong> in <strong>Final picture</strong> to check the finished output. A function such as <code>mtf</code> that caps its own output at 1 will already have discarded values above white.</p>
+  <p><strong>As computed</strong> passes the adjustment’s result on to the layers above it. In SDR, 1 is white. In HDR, a result above 1 can use the available headroom. In a stretched picture, a neutral result of about 1.35 corresponds to twice the light of SDR white. <a href="processing.html#hdr-stops">Compare pixel values and stops of headroom</a>. Use <strong>Clipping</strong> in <strong>Final picture</strong> to check the finished output. A function such as <code>mtf</code> that caps its own output at 1 will already have discarded values above white.</p>
   <p>Choose <strong>Rescale</strong> under <strong>Result</strong> to fit out-of-range colors into the picture. Studio measures the lowest and highest values across all three channels at full resolution in the area the inputs cover together. Studio measures the expression at full opacity before this layer’s mask and uses one linear scale for all three channels. In SDR, if the minimum is 0.1 and the maximum is 2, Studio halves the values, including the minimum. If the result already fits between black and the picture’s peak, it stays as computed. Edits to the layer or the picture beneath trigger a new measurement. The canvas shows the unscaled result until the measurement finishes.</p>
+  <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-as-computed.jpg"><span>As computed</span><img src="assets/math-iris-as-computed.jpg" width="840" height="541" loading="lazy" alt="Iris dust and core after doubling the stretched channel values."></a>
+        <a href="assets/math-iris-rescale.jpg"><span>Rescale</span><img src="assets/math-iris-rescale.jpg" width="840" height="541" loading="lazy" alt="The same field after Studio fits the doubled values into the SDR picture."></a>
+      </div>
+      <figcaption>The expression is <code>t * 2</code> in both views of the starless Iris group. In SDR, the doubled core reaches white. After Studio measures the full picture, <strong>Rescale</strong> brings the peak back into range. In this crop the median red value falls from 0.562 to 0.268.</figcaption>
+    </figure>
   <p>The <code>rescale(x, low, high)</code> function uses the two bounds you supply at each pixel. Use it when a particular input brightness should always map to a particular amount of coverage. A computed mask always limits its expression result to 0–1 before applying <strong>Reach</strong>, <strong>Smoothing</strong> and touch-ups. With <strong>Strong</strong> selected on the layer, white applies the layer fully, gray partly and black leaves it out. <strong>Weak</strong> reverses that coverage.</p>
   <p>Calculations use floating-point values. A final result that is NaN, for example from <code>sqrt(-1)</code>, becomes 0. Division by zero or a log of zero can produce an infinite value. Keep denominators away from zero and logs positive. For a nonnegative input such as oxygen, <code>Ha / max(OIII, 0.01)</code> limits the denominator to at least 0.01. The ratio may still exceed 1.</p>
 
   <h2 id="templates">Start with a template</h2>
-  <p>In a <strong>Pixel math</strong> adjustment, click a name under <strong>Templates</strong>. Studio selects the template’s mode and replaces the expression or expressions in that mode. Hover over a name for its description. Templates that need particular inputs appear when the document contains them.</p>
-  <dl>
-    <dt>Exposure</dt><dd>Add half a stop with <code>t * 2 ^ 0.5</code>. Change 0.5 to the number of stops you want.</dd>
-    <dt>Midtones</dt><dd>Lift SDR midtones with <code>mtf(0.4, t)</code>. Move 0.4 closer to 0.5 for a gentler lift.</dd>
-    <dt>Contrast curve</dt><dd>Apply an S curve over 0–1. Values below 0.5 darken and values above 0.5 brighten.</dd>
-    <dt>Saturation</dt><dd>Move each channel away from the working-space luminance by a factor of 1.4. Set the factor to 1 to preserve color or 0 for gray.</dd>
-    <dt>White balance</dt><dd>Increase red by 10%, preserve green and reduce blue by 10%. Adjust the multipliers to suit the color cast.</dd>
-    <dt>Green reduction</dt><dd>Cap green at the brighter of red and blue. Inspect areas with real green signal before increasing the effect.</dd>
-    <dt>Invert</dt><dd>Apply <code>~t</code> to every channel. Black and SDR white exchange places.</dd>
-    <dt>Foraxx, SHO</dt><dd>Requires <code>SII</code>, <code>Ha</code> and <code>OIII</code>. Strong oxygen shifts red from H-alpha toward sulfur. Where hydrogen and oxygen overlap, green shifts from oxygen toward hydrogen. Blue comes from oxygen.</dd>
-    <dt>Foraxx, HOO</dt><dd>Requires <code>Ha</code> and <code>OIII</code>. Use H-alpha for red, the same overlap-dependent blend for green, and oxygen for blue. Both Foraxx templates build the color directly from the named inputs.</dd>
-    <dt>Ha into red</dt><dd>Requires <code>Ha</code>. Where H-alpha exceeds the composite red, use the H-alpha value.</dd>
-    <dt>OIII into green and blue</dt><dd>Requires <code>OIII</code>. Compare oxygen with green and blue separately and keep the brighter value in each.</dd>
-  </dl>
+  <p>Select a <strong>Pixel math</strong> adjustment. Under <strong>Templates</strong>, click a name to apply it. Studio selects <strong>One for RGB</strong> or <strong>Split</strong> and replaces the expressions in that mode. Hover over a button for its description.</p>
+  <figure class="math-figure math-control math-picker">
+      <div class="step-views">
+        <a href="assets/math-templates.webp"><img src="assets/math-templates.webp" width="614" height="411" loading="lazy" alt="Studio’s Templates section with eleven buttons, from Exposure through OIII into green and blue."></a>
+      </div>
+      <figcaption>SNR G132 has H-alpha, OIII and SII, so all eleven templates appear. Iris has the seven general templates. Gulf of Mexico also offers the three line templates that use H-alpha or OIII.</figcaption>
+    </figure>
+  <details class="math-jump"><summary>Jump to a template</summary><nav aria-label="Find a Pixel math template"><a href="#template-exposure">Exposure</a><a href="#template-midtones">Midtones</a><a href="#template-contrast">Contrast curve</a><a href="#template-saturation">Saturation</a><a href="#template-white-balance">White balance</a><a href="#template-green-reduction">Green reduction</a><a href="#template-invert">Invert</a><a href="#template-foraxx-sho">Foraxx, SHO</a><a href="#template-foraxx-hoo">Foraxx, HOO</a><a href="#template-ha-red">Ha into red</a><a href="#template-oxygen-gb">OIII into green and blue</a></nav></details>
+  <p>Each pair follows the same document pixels through one adjustment at full opacity. You can try any template independently. On Iris, the adjustment sits in the starless <strong>Color</strong> group below the returned stars.</p>
+  <section class="math-template">
+    <h3 id="template-exposure">Exposure</h3>
+    <p>Increase every stretched channel by a factor of about 1.41. Change 0.5 to set the exponent.</p>
+    <p class="math-expression"><strong>One for RGB</strong> <code>t * 2 ^ 0.5</code></p>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-0.jpg"><span>Before · Iris · starless color</span><img src="assets/math-iris-midtones-0.jpg" width="840" height="541" loading="lazy" alt="Starless Iris reflection and dark dust below the bright core."></a>
+        <a href="assets/math-iris-exposure-1.jpg"><span>After · Exposure</span><img src="assets/math-iris-exposure-1.jpg" width="840" height="541" loading="lazy" alt="Brighter brown dust and a pale central reflection."></a>
+      </div>
+      <figcaption>The dust and the dark sky both brighten. Check the pale core as well as the faint folds when raising all three channels.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-midtones">Midtones</h3>
+    <p>A channel value of 0.4 moves to 0.5. Move the first argument toward 0.5 for a gentler lift.</p>
+    <p class="math-expression"><strong>One for RGB</strong> <code>mtf(0.4, t)</code></p>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-0.jpg"><span>Before · Iris · starless color</span><img src="assets/math-iris-midtones-0.jpg" width="840" height="541" loading="lazy" alt="Starless Iris reflection and dark dust below the bright core."></a>
+        <a href="assets/math-iris-midtones-1.jpg"><span>After · Midtones</span><img src="assets/math-iris-midtones-1.jpg" width="840" height="541" loading="lazy" alt="Brown folds beneath the bright core lift out of the dark dust."></a>
+      </div>
+      <figcaption>The brown folds below the core become easier to follow. Black and SDR white stay fixed. <a href="#rgb-midtones">Compare a dust fold with a nearby dark pocket</a>.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-contrast">Contrast curve</h3>
+    <p>This S curve darkens values below 0.5 and brightens values above 0.5. The first assignment limits the input to 0–1.</p>
+    <p class="math-expression"><strong>One for RGB</strong> <code>x = range(t, 0, 1); iif(x &lt; 0.5, 2 * x ^ 2, 1 - 2 * (1 - x) ^ 2)</code></p>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-0.jpg"><span>Before · Iris · starless color</span><img src="assets/math-iris-midtones-0.jpg" width="840" height="541" loading="lazy" alt="Starless Iris reflection and dark dust below the bright core."></a>
+        <a href="assets/math-iris-contrast-1.jpg"><span>After · Contrast curve</span><img src="assets/math-iris-contrast-1.jpg" width="840" height="541" loading="lazy" alt="Darker surrounding lanes against the bright reflection in the core."></a>
+      </div>
+      <figcaption>The dark lanes deepen and the bright core stands out. Inspect the faint outer dust before keeping the full effect.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-saturation">Saturation</h3>
+    <p>Each channel moves away from the working-space luminance. Use a factor of 1 to keep the incoming color or 0 for gray.</p>
+    <p class="math-expression"><strong>One for RGB</strong> <code>max(l + (t - l) * 1.4, 0)</code></p>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-0.jpg"><span>Before · Iris · starless color</span><img src="assets/math-iris-midtones-0.jpg" width="840" height="541" loading="lazy" alt="Starless Iris reflection and dark dust below the bright core."></a>
+        <a href="assets/math-iris-saturation-1.jpg"><span>After · Saturation</span><img src="assets/math-iris-saturation-1.jpg" width="840" height="541" loading="lazy" alt="Stronger blue in the reflection and warmer brown in the surrounding dust."></a>
+      </div>
+      <figcaption>Compare the cool reflection around the core with the warm dust below it. The factor of 1.4 increases their color difference.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-white-balance">White balance</h3>
+    <p>Raise red by 10%, keep green and lower blue by 10%. Adjust the gains to suit the cast you see.</p>
+    <dl class="math-channels"><div><dt>Red</dt><dd><code>r * 1.1</code></dd></div><div><dt>Green</dt><dd><code>g</code></dd></div><div><dt>Blue</dt><dd><code>b * 0.9</code></dd></div></dl>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-0.jpg"><span>Before · Iris · starless color</span><img src="assets/math-iris-midtones-0.jpg" width="840" height="541" loading="lazy" alt="Starless Iris reflection and dark dust below the bright core."></a>
+        <a href="assets/math-iris-white-balance-1.jpg"><span>After · White balance</span><img src="assets/math-iris-white-balance-1.jpg" width="840" height="541" loading="lazy" alt="A warmer dust field and a change in the color of the blue core."></a>
+      </div>
+      <figcaption>The dust warms across the frame. Check the blue reflection too, since these gains affect the whole group.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-green-reduction">Green reduction</h3>
+    <p>Cap green at whichever is brighter, red or blue. Red and blue pass through.</p>
+    <dl class="math-channels"><div><dt>Red</dt><dd><code>r</code></dd></div><div><dt>Green</dt><dd><code>min(g, max(r, b))</code></dd></div><div><dt>Blue</dt><dd><code>b</code></dd></div></dl>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-snr-green-reduction-0.jpg"><span>Before · SNR G132 · HOS</span><img src="assets/math-snr-green-reduction-0.jpg" width="840" height="560" loading="lazy" alt="Green oxygen filaments in SNR G132 with an HOS color assignment."></a>
+        <a href="assets/math-snr-green-reduction-1.jpg"><span>After · Green reduction</span><img src="assets/math-snr-green-reduction-1.jpg" width="840" height="560" loading="lazy" alt="The green filament fades to gray-blue while the violet region remains visible."></a>
+      </div>
+      <figcaption>For this comparison, H-alpha supplies red, oxygen green and sulfur blue. The green filament loses much of its color. Leave this template off when green represents oxygen you want to show.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-invert">Invert</h3>
+    <p>Subtract each channel from 1. Black and SDR white exchange places.</p>
+    <p class="math-expression"><strong>One for RGB</strong> <code>~t</code></p>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-0.jpg"><span>Before · Iris · starless color</span><img src="assets/math-iris-midtones-0.jpg" width="840" height="541" loading="lazy" alt="Starless Iris reflection and dark dust below the bright core."></a>
+        <a href="assets/math-iris-invert-1.jpg"><span>After · Invert</span><img src="assets/math-iris-invert-1.jpg" width="840" height="541" loading="lazy" alt="A pale negative of the dust field with a dark central core."></a>
+      </div>
+      <figcaption>The dark dust appears light and the bright core becomes dark. Follow a lane in the negative view, then toggle the adjustment off to return to the original tones.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-foraxx-sho">Foraxx, SHO</h3>
+    <p>Requires <code>SII</code>, <code>Ha</code> and <code>OIII</code>. Oxygen sets the red mix between sulfur and hydrogen. The overlap between hydrogen and oxygen sets the green mix. Blue comes from oxygen.</p>
+    <dl class="math-channels"><div><dt>Red</dt><dd><code>m = OIII ^ ~OIII; m * SII + ~m * Ha</code></dd></div><div><dt>Green</dt><dd><code>p = Ha * OIII; m = p ^ ~p; m * Ha + ~m * OIII</code></dd></div><div><dt>Blue</dt><dd><code>OIII</code></dd></div></dl>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-snr-foraxx-sho-0.jpg"><span>Before · SNR G132 · SHO</span><img src="assets/math-snr-foraxx-sho-0.jpg" width="840" height="560" loading="lazy" alt="Blue and violet filaments and amber detail in the starting SHO mix."></a>
+        <a href="assets/math-snr-foraxx-sho-1.jpg"><span>After · Foraxx, SHO</span><img src="assets/math-snr-foraxx-sho-1.jpg" width="840" height="560" loading="lazy" alt="A teal oxygen rim surrounds red and dark patches in the remnant."></a>
+      </div>
+      <figcaption>The blue-violet rim in the SHO starting picture becomes teal, while patches inside turn red. Each output channel reads the named inputs, so this template replaces the incoming color.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-foraxx-hoo">Foraxx, HOO</h3>
+    <p>Requires <code>Ha</code> and <code>OIII</code>. Red comes from hydrogen and blue from oxygen. Where both lines are strong, more hydrogen contributes to green.</p>
+    <dl class="math-channels"><div><dt>Red</dt><dd><code>Ha</code></dd></div><div><dt>Green</dt><dd><code>p = Ha * OIII; m = p ^ ~p; m * Ha + ~m * OIII</code></dd></div><div><dt>Blue</dt><dd><code>OIII</code></dd></div></dl>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-gulf-foraxx-hoo-0.jpg"><span>Before · Gulf of Mexico · HOO</span><img src="assets/math-gulf-foraxx-hoo-0.jpg" width="840" height="549" loading="lazy" alt="Cyan and pink HOO emission along a dark inlet."></a>
+        <a href="assets/math-gulf-foraxx-hoo-1.jpg"><span>After · Foraxx, HOO</span><img src="assets/math-gulf-foraxx-hoo-1.jpg" width="840" height="549" loading="lazy" alt="A warmer pale bank at the left edge of the dark inlet."></a>
+      </div>
+      <figcaption>The pale bank left of the dark inlet shifts from cyan toward a paler, warmer tone. Compare the same bank in both views to see the smaller change from an existing HOO mix.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-ha-red">Ha into red</h3>
+    <p>Requires <code>Ha</code>. Only the red expression changes. A pixel takes the brighter of broadband red and stretched H-alpha.</p>
+    <dl class="math-channels"><div><dt>Red</dt><dd><code>max(r, Ha)</code></dd></div><div><dt>Green</dt><dd><code>g</code></dd></div><div><dt>Blue</dt><dd><code>b</code></dd></div></dl>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-gulf-ha-red-0.jpg"><span>Before · Gulf of Mexico · broadband RGB</span><img src="assets/math-gulf-ha-red-0.jpg" width="840" height="549" loading="lazy" alt="A pink rim and dark inlet in the broadband RGB group."></a>
+        <a href="assets/math-gulf-ha-red-1.jpg"><span>After · Ha into red</span><img src="assets/math-gulf-ha-red-1.jpg" width="840" height="549" loading="lazy" alt="The rim is redder while the dark inlet remains visible."></a>
+      </div>
+      <figcaption>The bright rim turns red while the center of the dark lane changes very little. <a href="#ha-red">See the Split fields and the marked rim</a>.</figcaption>
+    </figure>
+  </section>
+  <section class="math-template">
+    <h3 id="template-oxygen-gb">OIII into green and blue</h3>
+    <p>Requires <code>OIII</code>. Compare oxygen independently with green and blue and keep the brighter value in each. Red passes through.</p>
+    <dl class="math-channels"><div><dt>Red</dt><dd><code>r</code></dd></div><div><dt>Green</dt><dd><code>max(g, OIII)</code></dd></div><div><dt>Blue</dt><dd><code>max(b, OIII)</code></dd></div></dl>
+    <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-gulf-ha-red-0.jpg"><span>Before · Gulf of Mexico · broadband RGB</span><img src="assets/math-gulf-ha-red-0.jpg" width="840" height="549" loading="lazy" alt="A pink rim and dark inlet in the broadband RGB group."></a>
+        <a href="assets/math-gulf-oxygen-gb-1.jpg"><span>After · OIII into green and blue</span><img src="assets/math-gulf-oxygen-gb-1.jpg" width="840" height="549" loading="lazy" alt="A cyan wall of emission around a dark cavity."></a>
+      </div>
+      <figcaption>From exactly the same broadband starting picture as <strong>Ha into red</strong>, the oxygen-rich bank now turns cyan. The dark cavity shows much less change.</figcaption>
+    </figure>
+  </section>
 
   <h2 id="examples">Work through three edits</h2>
+  <section class="math-example">
   <h3 id="rgb-midtones">Lift faint RGB nebulosity</h3>
-  <p>On an SDR RGB composition such as the Iris Nebula, choose <strong>One for RGB</strong> and enter <code>mtf(0.4, t)</code>. A channel value of 0.4 moves to 0.5 while black and white stay fixed. This gives the dust more separation from a dark background. Compare the dust with an adjacent patch of sky. If the sky brightens too much, move 0.4 toward 0.5 or lower the layer’s opacity. If you separated stars, put the adjustment above the starless picture and below the returned stars to preserve their existing stretch.</p>
+  <p>On an SDR RGB composition such as the Iris Nebula, choose <strong>One for RGB</strong> and enter <code>mtf(0.4, t)</code>. A channel value of 0.4 moves to 0.5 while black and white stay fixed. This gives the dust more separation from a dark background. Compare the dust with an adjacent dark pocket. If the pocket brightens too much, move 0.4 toward 0.5 or lower the layer’s opacity. If you separated stars, put the adjustment above the starless picture and below the returned stars to preserve their existing stretch.</p>
+  <figure class="math-figure math-detail">
+      <div class="step-views">
+        <a href="assets/math-iris-midtones-1-marked.jpg"><img src="assets/math-iris-midtones-1-marked.jpg" width="840" height="541" loading="lazy" alt="Lifted Iris reflection with a fold marked Dust and a dark pocket marked beside it."></a>
+      </div>
+      <figcaption>Compare the two marks after applying <code>mtf(0.4, t)</code>. The fold brightens enough to trace toward the core. The dark pocket also lifts slightly. If it starts competing with the dust, reduce the lift.</figcaption>
+    </figure>
+  </section>
+  <section class="math-example">
   <h3 id="ha-red">Add H-alpha to broadband red</h3>
   <p>With a broadband picture and a stretched H-alpha input, choose <strong>Split</strong>. Enter <code>max(r, Ha)</code> for <strong>Red</strong>, <code>g</code> for <strong>Green</strong> and <code>b</code> for <strong>Blue</strong>. At a pixel with red 0.30 and H-alpha 0.55, red becomes 0.55. Where H-alpha is weaker, the broadband red passes through. Compare the nebula with nearby sky. If both turn red, review the H-alpha background and stretch before raising its contribution.</p>
+  <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-split-fields.webp"><span>Set the channels</span><img src="assets/math-split-fields.webp" width="614" height="423" loading="lazy" alt="Studio’s Split fields containing max(r, Ha), g and b."></a>
+        <a href="assets/math-gulf-ha-red-1-marked.jpg"><span>Inspect the result</span><img src="assets/math-gulf-ha-red-1-marked.jpg" width="840" height="549" loading="lazy" alt="Gulf broadband color with the H-alpha rim and the dark lane marked."></a>
+      </div>
+      <figcaption>The marked rim gains red from H-alpha. The dark lane stays close to the broadband starting color. <a href="#template-ha-red">Compare the unmarked broadband and H-alpha views</a>.</figcaption>
+    </figure>
+  </section>
+  <section class="math-example">
   <h3 id="oxygen-mask">Limit an adjustment to oxygen emission</h3>
   <p>In a narrowband document with <code>OIII</code>, select the adjustment you want to limit. Choose <strong>New mask for this layer</strong> and enter <code>rescale(OIII, 0.1, 0.5)</code> in the mask’s <strong>Pixel math</strong> field. Choose <strong>Mask</strong> to inspect it. An oxygen value of 0.1 gives black, 0.3 gives half coverage and 0.5 gives white. The gradual transition lets a color adjustment follow a filament without a hard edge. These bounds are starting values. Raise the low bound if the sky appears gray, or lower the high bound if the filament receives too little of the adjustment.</p>
+  <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-mask-field.webp"><span>Enter the mask expression</span><img src="assets/math-mask-field.webp" width="617" height="386" loading="lazy" alt="SNR mask inspector with Mask selected and rescale(OIII, 0.1, 0.5) in Pixel math."></a>
+        <a href="assets/math-snr-mask-marked.jpg"><span>Read the mask</span><img src="assets/math-snr-mask-marked.jpg" width="840" height="560" loading="lazy" alt="Grayscale oxygen mask with a bright strand marked Filament and a black area marked Sky."></a>
+      </div>
+      <figcaption>In SNR G132 the strand is bright in this mask and the marked sky is black. The gray edges give the adjustment partial coverage. This capture uses <strong>Reach</strong> 1.00 and <strong>Smoothing</strong> 0.0 px.</figcaption>
+    </figure>
   <p>Choose <strong>Picture</strong> and compare the filament and the surrounding background. An edit to the oxygen input’s stretch also changes this mask. Adjust <strong>Reach</strong> to extend coverage into fainter signal and <strong>Smoothing</strong> to soften visible speckle. Choosing another <strong>Shape</strong> or changing the mask’s input shortcuts replaces its custom expression.</p>
+  <figure class="math-figure math-pair">
+      <div class="step-views">
+        <a href="assets/math-snr-masked-picture-0-marked.jpg"><span>Before · SNR G132</span><img src="assets/math-snr-masked-picture-0-marked.jpg" width="840" height="560" loading="lazy" alt="SNR filament and sky before the masked adjustment."></a>
+        <a href="assets/math-snr-masked-picture-1-marked.jpg"><span>After · masked midtone lift</span><img src="assets/math-snr-masked-picture-1-marked.jpg" width="840" height="560" loading="lazy" alt="The same strand brightens while the marked sky keeps its dark color."></a>
+      </div>
+      <figcaption>For this example, the top adjustment uses <code>mtf(0.25, t)</code> in <strong>One for RGB</strong>. White and gray in the oxygen mask let it brighten the strand. The black mask at the sky mark keeps the sky at its previous level.</figcaption>
+    </figure>
+  </section>
   <nav class="next" aria-label="Other chapters"><a href="processing.html#adjustments">Processing reference</a><a href="walkthroughs.html">Image walkthroughs</a></nav>
   </article>
 </main>
