@@ -36,7 +36,7 @@ try {
     <title>PSF Studio 0.15 · User manual</title><style>${style}</style></head><body>
     <section class="cover">
       <p class="edition">PSF Studio 0.15</p><h1>User manual</h1>
-      <p class="lead">Open channel stacks as inputs. Combine them in layers and watch the picture update as you edit.</p>
+      <p class="lead">Open channel stacks as inputs. Combine them in layers and watch the GPU-accelerated canvas update as you edit.</p>
       <img src="${coverImage}" alt="The Gulf of Mexico region in narrowband color with RGB stars.">
       <p class="caption">Gulf of Mexico region · Narrowband with RGB stars</p>
       <h2>Contents</h2>
