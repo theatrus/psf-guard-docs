@@ -20,6 +20,8 @@ try {
       .replace(/<details class="function-index">[\s\S]*?<\/details>/, "")
       .replace(/ id="([^"]+)"/g, ` id="${slug}-$1"`)
       .replace(/href="#([^"]+)"/g, `href="#${slug}-$1"`)
+      .replace(/href="index\.html(?:#([^"]+))?"/g, (_, section) =>
+        `href="https://psf.studio/${section ? "#" + section : ""}"`)
       .replace(/href="([a-z-]+)\.html(?:#([^"]+))?"/g, (href, chapter, section) =>
         studioPages.includes(chapter + ".html") ? `href="#${chapter}${section ? "-" + section : ""}"` : href)
       .replace(/href="(assets\/[^"]+)"/g, 'href="https://psf.studio/$1"')

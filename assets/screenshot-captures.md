@@ -3236,3 +3236,173 @@ pinned on PSF Guard main at `0e503bcd`.
    (1,785, 1,236) and (1,785, 1,259) in the full-resolution crop before
    display encoding or resizing. The first GHS pass gives 0.4925 and 0.6067.
    The second gives 0.4217 and 0.6213.
+
+### Marked OIII and luminance stretch studies · 2026-12-03
+
+These are native PSF Studio 0.15 SDR renders from the local Gulf of Mexico,
+SNR G132 and Iris stacks. Build from PSF Guard main at `0e503bcd` with the
+macOS MCP packaging change. Native executable SHA-256
+`7c5f79c541882e82e96683ac737d6cda35f26aa548b49df3f15b86c1c86bfd32`.
+Each exercise used a detached copy of the prepared local document, tile
+store, sources and tool results. No server variant was overwritten. Iris
+used L. The narrowband studies used the prepared OIII input with the
+star-removal result present. The Gulf stack contained 21 × 300 s and SNR
+G132 contained 240 × 600 s.
+
+**Reshoot the marked field and passes.** Select the first Stretch on that
+input and use the single selected-row view. Set picture HDR off. Leave
+additional core compression and Sky floor at zero. Use Studio’s own input
+domain. Record the native `studio_sample` of pane 0 at divide 1 for each
+pass, at the document rectangle below. Wait for each row to finish drawing
+with no omitted steps, pending tools or failed samples. A single fit-view
+`studio_capture` after the first curve supplies each locator. The fitted
+canvas image was 1040 × 883. Remove the vertical margins listed below,
+resize to width 800 and box the sampled document region in gold.
+
+| Input | Document rectangle (left, top, width, height) | Fit canvas rows kept (inclusive) | A, B and C centers relative to the rectangle |
+|---|---|---|---|
+| gulf | 3410, 2180, 1632, 1000 | 96–786 | (1207, 631) / (1207, 646) / (811, 884) |
+| snr | 7020, 3580, 1600, 960 | 98–784 | (590, 519) / (590, 543) / (1225, 728) |
+| iris | 4640, 2220, 1800, 1120 | 93–789 | (1420, 652) / (780, 757) / (780, 816) |
+
+In the narrowband figures A and B mark 5 × 5 pixel patches and C outlines a
+32 × 32 comparison patch. Use Studio’s eyedropper at A for Symmetry point and
+at the center of C for Protect below. The native eyedropper averages 5 × 5
+pixels. The A–B differences quoted in the lessons use the medians of the two
+small native samples. They measure separation on the displayed channel.
+
+| Target | First input curve | Following GHS settings (factor, local intensity, picked symmetry point, protect below, protect above) |
+|---|---|---|
+| Gulf of Mexico | Asinh, strength 10, endpoints 0 and 1 | 0.72, 3, 0.3207921, 0.0207376, 0.68 |
+| SNR G132 | Median anchor, Background 0.10, Black point σ 4, Curves boost and Highlight compression 0 | 0.95, 5, 0.3987817, 0.0682567, 0.72 |
+| Iris Nebula | Midtones, 0 / 0.22 / 1 | Dust at A: 0.88, 4, 0.2841473, 0.055, 0.72. Fold at B in the result: 0.60, 3, 0.8481566, 0.23, 0.96. |
+
+Use GHS endpoints 0 and 1 throughout. For each narrowband starting view,
+switch the first model to None. For each rejected example replace the second
+row with factor 4, local intensity 8, Symmetry point picked on C, Protect
+below 0.005 and Protect above 0.70. It is an alternative to the second
+pass. In each control comparison, crop 200 × 86 original pixels around A
+and C, enlarge each patch identically to 440 × 189 with nearest-neighbor
+sampling and keep the displayed brightness unchanged. The ticks at A and
+the box at C mark the sampling region in both columns.
+
+| Target and stage | Median A | Median B | Median C (32 × 32) | 99th percentile C |
+|---|---:|---:|---:|---:|
+| gulf linear | 0.1231 | 0.0734 | 0.0076 | 0.0197 |
+| gulf first | 0.3455 | 0.2270 | 0.0254 | 0.0653 |
+| gulf ghs | 0.4204 | 0.2262 | 0.0199 | 0.0528 |
+| gulf strong | 0.9056 | 0.8661 | 0.4837 | 0.7177 |
+| snr linear | 0.1163 | 0.0448 | 0.0081 | 0.0096 |
+| snr first | 0.4020 | 0.2072 | 0.0684 | 0.0748 |
+| snr ghs | 0.4467 | 0.1424 | 0.0406 | 0.0444 |
+| snr strong | 0.9201 | 0.8503 | 0.4026 | 0.5698 |
+
+**Native controls.** Capture the target’s macOS window by window ID with the
+relevant input row selected and the same crop centered. Each original window
+was 3420 × 2046 physical pixels (1710 × 1023 points). Crop the inspector
+from x 2792 to 3412 and y 560 to 1316. For the first row stop at y 1127 for
+Iris and Gulf and y 1221 for SNR. Outline Add stretch on the first row and
+circle the native eyedropper for each measured value on the later rows.
+All labels, values, buttons and icons are from the captured inspector.
+
+**Model examples.** Compare native samples in the same documents at the
+same zoom, with all other input steps held fixed. For Gulf take the native
+field-relative rectangle (755, 360, 840, 420), for SNR (245, 310, 840,
+420), and for Iris (400, 490, 930, 465). Resize each half to 508 × 254
+with Lanczos. Keep slider values in the corresponding model caption.
+Additional native first-row settings are Automatic midtones 0.17 / −2.8,
+Layered background 0.15 and contrast 0.45, Layered HDR background 0.15
+and core compression 0.70, percentile Asinh 0.001 / 0.999 / strength 10,
+Linear 0.015 / 0.82 and Histogram transformation 0.005 / 0.36 / 0.38
+(shadows, midtone, highlights). Other model settings use Studio defaults.
+The paired ticks mark A in the oxygen fields and B in Iris.
+
+**Other annotations.** For the saved Iris color view, use the existing native
+`iris-after.webp` and mark A (1110, 429), B (630, 508) and C (630, 552).
+These map to the same document locations as the marks on the new L input
+figures. The original three-curve Iris illustration, recorded separately
+above, keeps its original rendering. Add leaders on each 1008 × 624 WebP
+at (585, 322), (411, 273) and (412, 330) for the faint dust, dark notch
+and bright core. The later GHS sequence uses the native prepared L input
+and replaces the earlier calculated crop. Resize each new marked native
+pass to width 1280, preserving aspect ratio. Sample and mark before
+publishing. Encode native pass and locator WebPs at quality 92, inspectors
+and control strips at 96, and the model pairs at 93 (Pillow, method 6).
+
+| File under `psf-studio/assets/` | Dimensions | SHA-256 |
+|---|---|---|
+| `model-example-asinh.webp` | 1032 × 293 | `dc1dabac7c11f1f4c0aa2af0ffa389ce865153c28d64d37ece72fbd6b878806a` |
+| `model-example-automatic-midtones.webp` | 1032 × 293 | `c5c4a94e1eba70c06ad24698bac79083a275769e82e2c1bfb9b787bd294f535d` |
+| `model-example-ghs.webp` | 1032 × 293 | `9bb6208ad99855956e17626d3115f3b9dc0e191eef7a9a5f1b9af23b829d43cd` |
+| `model-example-histogram-transformation.webp` | 1032 × 293 | `e78e085c5ce18bece4668cc44c37eb6bbe7b8c791fcb06ce992a482d8805c681` |
+| `model-example-layered-hdr.webp` | 1032 × 293 | `174103f798552f5fc7a2ea925646564db93935ff2bf474181fd1ce6a5de3036e` |
+| `model-example-layered.webp` | 1032 × 293 | `6db570eb5b903ba1c142a87f9656bd4da6c3755f2ba12e1e041262063951f814` |
+| `model-example-linear.webp` | 1032 × 293 | `37aec48a008751e0925a911b837e45a580ab52bdeb7f60e3730af1ecd12a2a0d` |
+| `model-example-median-anchor.webp` | 1032 × 293 | `d41b31cf57d46476f685e99564d6d59e6b1d9c24b2ae659e73a1cae147b71281` |
+| `model-example-midtones.webp` | 1032 × 293 | `4406f40eb8eed8f264d5716896dda4731198cb414ef69995bec251742085dc95` |
+| `model-example-none.webp` | 1032 × 293 | `4343db38befe4b0c1f02e30a889da431c13c1e4d6211112d9a2b9345522bc59c` |
+| `model-example-percentile-asinh.webp` | 1032 × 293 | `9014cf56cb16f38a5e240535fe042afc8ab4346a9eebc54655d9b99bc63f22aa` |
+| `stretch-iris-asinh.webp` | 1008 × 624 | `3677e8890d92e5b55fa537ee6db52ed988bb5bc6c0e830288714831e675a881e` |
+| `stretch-iris-ghs-base.webp` | 1280 × 796 | `06bcf9ae3f3ea7f2993ce18334a9eb20fee7e4fdde1ff31cd0edd7f3d1499446` |
+| `stretch-iris-ghs-dust.webp` | 1280 × 796 | `9c94d4590a45c27d84e731ae9b02e76379c2e0ebfb9f63c063885d0e6771e245` |
+| `stretch-iris-ghs-folds.webp` | 1280 × 796 | `b7cebc6ac43d63ce89dd44a7b9c06b6ef645a35b50f3c77aac63ce798e891d0e` |
+| `stretch-iris-linear.webp` | 1008 × 624 | `462f5303edaabf99080df26f80d7c473b8491258364129407226d6de4cac206b` |
+| `stretch-iris-midtones.webp` | 1008 × 624 | `67bb6704d2a06d5181fc207336f870573058bbf8fc2f5408fb038b31f5b6d443` |
+| `study-gulf-controls-first.webp` | 620 × 567 | `9c81ab1cdf3b5e48d3ce43c826cc8f0ce7d9466422e3d988278adf39ba43de21` |
+| `study-gulf-controls-ghs.webp` | 620 × 756 | `6302a594f8c22dedb9f94e4bbb4242c8086242af85675fedc11d477a5584d7d3` |
+| `study-gulf-first.webp` | 1280 × 784 | `0bee623e529e0008c8155a54aae02bea29d2d515432d3660c4869f8b1f17211b` |
+| `study-gulf-ghs.webp` | 1280 × 784 | `242d47173c056421794c9cf94e8d2b9942540caa3a6068b1879f46122a221086` |
+| `study-gulf-limit.webp` | 940 × 470 | `d03267d44fb8886675e39eb20a2d550a36b160d5101a935008026ce0a187f0b8` |
+| `study-gulf-linear.webp` | 1280 × 784 | `7f0cfc67229b380467cb3d625fdcb178385abb07540e9d8a077f2bcce02d3e3a` |
+| `study-gulf-locator.webp` | 800 × 532 | `72150658eaf27ef5e4f3b9db08048e1b74387d8e4a901be10129d1510fca3b43` |
+| `study-iris-color-marks.webp` | 1200 × 720 | `282937c15d29bee12fe0209d35d92c0d8836858b8f4a668da156f0031ca82c19` |
+| `study-iris-controls-first.webp` | 620 × 567 | `7fef9ac3974216679cd0d42b6db6fbf5509cd2d1754812d19864ed6005ae1e21` |
+| `study-iris-controls-folds.webp` | 620 × 756 | `0f60c3c33543ed62be3e2d8ec136fd0f679cccbae16386b6eac2b03de2d013a2` |
+| `study-iris-controls-ghs.webp` | 620 × 756 | `0c0e8abb41f03ad65af2bba9065334d728fe953918a723f2be6beb769b7b403f` |
+| `study-iris-locator.webp` | 800 × 536 | `31dd03bc326ca77aac4e4a8d3510dc94d27bfd49f5d8d3dfbea43700995c7e3e` |
+| `study-snr-controls-first.webp` | 620 × 661 | `bd5966d56d90a03326738e6a0d72efd78ea44106bce56f8bad1736710aa114aa` |
+| `study-snr-controls-ghs.webp` | 620 × 756 | `2b95c3d130b224bdcaec65ed8029946be834430704a345b73d07ca5d382a3677` |
+| `study-snr-first.webp` | 1280 × 768 | `7416ff6486dae0ba85f5d038c4aefe9877b973bcbd517194c2221df5dee7cca7` |
+| `study-snr-ghs.webp` | 1280 × 768 | `d6950b6ccb62e4c6dd2e6a849a480aa7d9a67dd400ece2ccdd0fba956e8d83bd` |
+| `study-snr-limit.webp` | 940 × 470 | `3bb26be5372d4a7201735b52aabbd50b68131505a06e28b850c08b3231a2f9b4` |
+| `study-snr-linear.webp` | 1280 × 768 | `6900d5bf54ca4d42be3c94e2611d4cac15ea6dabb38b9b90bff83b9a60aedc98` |
+| `study-snr-locator.webp` | 800 × 528 | `a99dec77347e7dd9d5a8e20e5a358244b8d4ba1609630c67cda13f301e64e74f` |
+
+## Iris luminance in the final picture and edit history · December 3, 2026
+
+Source and build. The cropped, processed Iris LRGB workspace and PSF Studio 0.15 native build are the same ones identified in the stretch studies above. Work in a detached copy with its prepared sources. Keep the starless L input, the L as luminance layer at 100%, the separate RGB stars group at 60% and the SDR finish. Use the two GHS settings from the Iris study. Leave the two later GHS steps on while revisiting the first Midtones step.
+
+Playback capture. Select the first Stretch on L. Press D for Selected row and final picture. Use a 1710 × 1023 pt window at 2×, centered on document pixel (5540, 2780) at zoom 0.26. In Midtones keep Shadows 0, Highlights 1 and Sky floor 0. Start Midtone at 0.50. Set it to 0.48, then continue in increments of –0.02 down to 0.22 through the native control connection. For each of the 15 values, wait for both panes to finish and check that no processing steps were omitted. Capture the native inspector and selected luminance view and sample the exact same 1800 × 1120 document rectangle at (4640, 2220) on the Final picture pane with divide 1.
+
+Assembly. The movie uses the corresponding native color sample on the left. On the right, crop the 3420 × 2046 px window at (875, 980) to (1545, 1300) for the grayscale view and at (2792, 566) to (3412, 960) for the inspector. The enlarged pointer, click ring and instructions are annotations over these real states. Hold the start and finish for comparison. Encode 180 frames at 24 fps, H.264, 1440 × 810, with no audio. The poster uses the 0.22 state. The print comparison shows matching final-picture crops at 0.50 and 0.22.
+
+History capture. In the same practice window, scroll down the left tree until History appears. Click the first symmetry-point change from 0.26 to 0.28. Wait until the selected-row and Final picture panes are up to date. Capture the Retina window. Place its History crop (8, 435) to (592, 840) alongside its Final picture crop (1780, 772) to (2680, 1554). The selected row and dimmed later edits are native UI. Preserve their order and highlighting.
+
+| File in `psf-studio/assets` | Dimensions | SHA-256 |
+| --- | --- | --- |
+| `iris-live-stretch.mp4` | 1440 × 810 | `3c94b16c6b41a78eb3e5da412dc6842eef8ae572e0549137377845c26780c0e3` |
+| `iris-live-stretch-poster.webp` | 1440 × 810 | `96a95beaec7d4c84f3653dc1c4ac7a28350cfa5c333f282ade856cc2c31ad2bd` |
+| `iris-live-stretch-endpoints.webp` | 1440 × 530 | `98f525115d2b27c89e108a3b36b5c585ee0367f43f4d4e92f9dc2d91e6db0673` |
+| `iris-edit-history.webp` | 1312 × 592 | `e01a48b98abaf79821f5ac27388f5da2f180d28b0da68d3482430ad14195f925` |
+
+### Iris landmarks for the first stretch
+
+Use the cropped, finished LRGB canvas in `iris-full.webp` from the Iris SDR reshoot above (951 × 637 px, SHA-256 `56eda84f23e3fc1387d0ba83f5b45ac38fbad2d9118a5282d928ebd84d9a2e1e`). Preserve its full framing. On that capture, mark the faint brown dust at (278, 253), the bright reflection core at (587, 240) and the relatively quiet field between stars at (844, 379). The dots and their leader lines identify the three landmarks. The finished `iris-stretch-landmarks.webp` is 951 × 637 px, SHA-256 `71843243eee2244f539eb13dfddb786314996a81149296fa2e47537cc59b47d6`.
+
+## Iris layer outputs during one Midtone drag · December 3, 2026
+
+This cut replaces the first Iris animation with a view of the contributing layers. Use the same detached cropped Iris workspace, native build, 1710 × 1023 pt Retina window and first L stretch described above. Keep both later GHS passes enabled, L as luminance at 100%, RGB stars at its saved opacity (60% in the UI) and the SDR finishing adjustments on.
+
+At all 15 Midtone settings from 0.50 to 0.22, select **L as luminance**, **Color** and **RGB stars** in turn. With each selected, wait for Studio to finish and check the pane reports **Layers up to** the requested row with no missing tools or steps omitted from the render. Sample the same 1800 × 1120 document pixels from (4640, 2220) at divide 1. Keep the Final picture samples and native inspector states from the first playback capture. Sample the result through Unsharp mask at both endpoints and compare it to Final picture. They match pixel for pixel.
+
+The layer diagram follows the document’s actual grouping and top-first order. Its thumbnails show the cumulative output through each row. Group the three whole-picture adjustments under one heading and the four Color-only adjustments under Color. For the moving L thumbnail, crop the native selected-row pane of each original split-window capture from (975, 1018) to (1443, 1309). For the numeric controls crop the actual window from (2792, 687) to (3412, 906). The portrait player uses the Midtone line from that inspector. For the **Stars alone** inset, hide Color temporarily, select RGB stars and sample the same rectangle at both L settings. The two isolated star images match pixel for pixel. Enlarge the 250 × 150 px rectangle at (1480, 360) within that sample for the inset. Show Color again afterward.
+
+Lay out the diagram, cumulative thumbnails, final picture and native slider in landscape and portrait. Animate the annotated click and drag using the 15 measured states. Hold Midtone at 0.22 while highlighting the contributing rows in bottom-to-top order. Encode each 17-second cut as 408 frames at 24 fps, H.264 with no audio. The posters use the 0.22 state. For the print sheet compare the five rows at both endpoints, using the native document-resolution samples of the first L row in the bottom pair.
+
+| File in `psf-studio/assets` | Dimensions | SHA-256 |
+| --- | --- | --- |
+| `iris-live-stretch.mp4` | 1600 × 900 | `3ee4f1b301a2979fa21b29608fbfce282d978ab4866cd06328f2e35c9951ef49` |
+| `iris-live-stretch-mobile.mp4` | 800 × 1240 | `c772f4b44d5563dfa35b839ec11a06d43d798fa08cb95601f18abcd1b409a8ae` |
+| `iris-live-stretch-poster.webp` | 1600 × 900 | `653a4caaadc1ce95adb38f9c6b23467b19eae6c60a8ee78fd5e50427289065e4` |
+| `iris-live-stretch-mobile-poster.webp` | 800 × 1240 | `844633fcac13d6c0b61a7becdc2cd84dfe10107ec9c67142ae6153aadc4b4cf8` |
+| `iris-live-layer-path.webp` | 1456 × 1150 | `d83ee01f994dddd2de3df3e1a714ae15b46e41ba39931b5771da3ce55f2fde6a` |

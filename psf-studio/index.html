@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PSF Studio · Deep-sky image processing</title>
-  <meta name="description" content="Develop deep-sky images from FITS or XISF stacks. Process the nebula and stars separately, compare each edit and export the finished picture on macOS or Windows.">
+  <meta name="description" content="Develop FITS and XISF stacks with live layers. Watch a stretch change the finished nebula, adjust the stars separately and revisit an earlier edit in History.">
   <link rel="canonical" href="https://psf.studio/">
   <meta property="og:title" content="PSF Studio">
-  <meta property="og:description" content="A native image editor for your astrophotography stacks.">
+  <meta property="og:description" content="Live layers and a visual edit history for your deep-sky images.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://psf.studio/">
   <meta property="og:image" content="https://psf.studio/assets/nebula.webp">
   <link rel="icon" href="assets/studio.svg" type="image/svg+xml">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="live-stretch.css">
 </head>
 <body>
 <!-- studio-header:start -->
@@ -33,11 +34,11 @@
   <section class="cover" aria-labelledby="cover-title">
     <img class="cover-photo" src="assets/nebula.webp" width="1898" height="1260" alt="Dark dust cuts across a bright emission nebula edged with orange and blue light." fetchpriority="high">
     <div class="cover-copy">
-      <h1 id="cover-title">Develop your<br><em>deep-sky</em> images.</h1>
-      <p>Open your stacked FITS or XISF channels as inputs. Layers mix them into a picture that updates as you stretch the nebula or change the brightness of its stars.</p>
+      <h1 id="cover-title">Bring faint dust<br><em>into view.</em></h1>
+      <p>Develop your deep-sky images with live layers. Stretch faint dust while you watch the finished color picture, give the stars their own settings and return to an earlier edit in History.</p>
       <div class="actions">
         <a class="button primary" href="guide.html#install">Get PSF Studio</a>
-        <a class="button ghost" href="guide.html">Process your first picture</a>
+        <a class="button ghost" href="#live-stretch">Watch the live layers update</a>
       </div>
     </div>
     <div class="credit"><strong>Gulf of Mexico region</strong><span>Narrowband with RGB stars</span></div>
@@ -46,17 +47,34 @@
   <section class="section tour" aria-labelledby="tour-title">
     <div class="intro">
       <h2 id="tour-title">How inputs become a picture</h2>
-      <p>An input is a channel with its processing steps. A layer uses that channel in the picture. Change an input and every layer that uses it updates. Adjust a layer’s opacity and the final picture updates as you drag. Slower tools run automatically by default. Their results appear on the canvas when they are ready.</p>
+      <p>Open a stacked FITS or XISF channel as an input. Its processing steps determine what that channel looks like. A layer determines how the channel contributes to the picture. Edit an input and Studio updates every layer that uses it. Slower tools run automatically by default and their results appear when ready.</p>
     </div>
-    <dl class="model-flow">
-      <div><dt>Input</dt><dd>Stretch the grayscale L stack to separate faint dust from the sky.</dd></div>
-      <div><dt>Layers</dt><dd>L as luminance gives the dust its lightness. The red, green and blue layers underneath supply its color.</dd></div>
-      <div><dt>Final picture</dt><dd>A separate RGB stars group returns the stars. Lower its opacity and watch them fade over the dust.</dd></div>
-    </dl>
-    <figure class="model-picture">
-      <a href="guide.html#luminance-layer"><img src="assets/model-luminance-layer.webp" width="1472" height="808" alt="The Iris layer tree with L as luminance above the red, green and blue layers." loading="lazy"></a>
+    <figure class="live-stretch" id="live-stretch" aria-labelledby="live-caption">
+      <video class="stretch-wide" controls playsinline preload="none" width="1600" height="900" poster="assets/iris-live-stretch-poster.webp" aria-label="Follow an Iris stretch through the live layer stack" aria-describedby="live-caption">
+        <source src="assets/iris-live-stretch.mp4" type="video/mp4">
+        <a href="assets/iris-live-stretch.mp4">Play the layer demonstration (MP4)</a>
+      </video>
+      <video class="stretch-narrow" controls playsinline preload="none" width="800" height="1240" poster="assets/iris-live-stretch-mobile-poster.webp" aria-label="Follow an Iris stretch through the live layer stack" aria-describedby="live-caption">
+        <source src="assets/iris-live-stretch-mobile.mp4" type="video/mp4">
+        <a href="assets/iris-live-stretch-mobile.mp4">Play the portrait layer demonstration (MP4)</a>
+      </video>
+      <figcaption id="live-caption"><strong>Follow the edit upward from L.</strong> Dragging <strong>Midtone</strong> from 0.50 to 0.22 brightens the starless input. The thumbnails line up the views you can inspect by selecting each row in Studio. Two later GHS passes on L also update. <strong>L as luminance</strong> gives the RGB nebula its lightness. <strong>Color</strong> applies the group’s adjustments. <strong>RGB stars</strong> blends the stars back at 60%. Compare the enlarged <strong>Stars alone</strong> inset with that row’s composite. The stars keep their own brightness as the dust beneath them changes. The three adjustments above finish the picture.</figcaption>
     </figure>
-    <p class="model-link"><a class="text-link" href="guide.html#input-layer-model">Follow an edit from input to final picture</a></p>
+    <p class="model-link"><a class="text-link" href="stretches.html#live-midtone">Compare both settings at each layer</a></p>
+    <div class="familiar-tools">
+      <section>
+        <h3>Revisit an edit as you would in Lightroom Classic</h3>
+        <p>If you use Develop in Lightroom Classic, you can approach a Studio input the same way. The original stack stays intact as you adjust its settings. Open <strong>History</strong> and click an earlier edit to see the picture you had then. In this Iris edit, you can go back to the first dust stretch and see what the second pass added.</p>
+        <figure><a href="workspace.html#history"><img src="assets/iris-edit-history.webp" width="1312" height="592" alt="Iris edit history with the dust stretch selected and the later bright-fold stretch dimmed, beside the resulting nebula." loading="lazy"></a></figure>
+        <a class="text-link" href="workspace.html#history">Revisit a point in History</a>
+      </section>
+      <section>
+        <h3>Build the picture with layers as you would in Photoshop</h3>
+        <p>Use the layer stack, masks and opacity to decide where an adjustment applies. In Iris, the L layer supplies lightness over the three color channels. The RGB stars sit in their own group above them. Lower that group’s opacity to draw attention back to the dust.</p>
+        <figure><a href="guide.html#luminance-layer"><img src="assets/model-luminance-layer.webp" width="1472" height="808" alt="Iris with L as luminance above the red, green and blue layers and a separate RGB stars group." loading="lazy"></a></figure>
+        <a class="text-link" href="guide.html#input-layer-model">Follow an input through the layer stack</a>
+      </section>
+    </div>
     <fieldset class="explore">
       <legend>Explore the Studio window</legend>
       <input type="radio" name="detail" id="show-editor" checked><label for="show-editor">Whole editor</label>
@@ -109,7 +127,7 @@
         <a href="guide.html"><strong>Process your first picture</strong><span>Install Studio, open your stacks, compare an exposure change and export a TIFF.</span></a>
         <a href="walkthroughs.html#assistant"><strong>Process a variant with an MCP assistant</strong><span>Connect Studio to an assistant and give it a brief for balancing luminance and returning the stars.</span></a>
         <a href="workspace.html"><strong>Workspace reference</strong><span>Find a canvas tool, arrange layers, save a variant or move a picture between computers.</span></a>
-        <a href="stretches.html"><strong>Stretch a channel or a picture</strong><span>Choose among 11 stretch models and work through two GHS passes on the Iris dust and bright core.</span></a>
+        <a href="stretches.html"><strong>Stretch a channel or a picture</strong><span>Compare 11 stretch models and work through GHS passes on Iris dust and narrowband oxygen filaments.</span></a>
         <a href="pixel-math.html"><strong>Pixel math reference</strong><span>Look up an operator or function and try expressions for color, narrowband and masks.</span></a>
         <a href="processing.html"><strong>Processing reference</strong><span>Choose a background model, calibrate color, stretch a channel or limit an adjustment with a mask.</span></a>
       </div>

@@ -13,6 +13,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="../psf-studio/assets/studio.svg">
   <link rel="stylesheet" href="../css/site.css?v=7">
+  <link rel="stylesheet" href="../psf-studio/live-stretch.css">
 <!-- google-tag:start -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
@@ -74,7 +75,7 @@ function gtag_report_demo() {
     <div>
       <img class="hero-logo" src="../psf-studio/assets/studio.svg" alt="" width="64" height="64">
       <h1>Finish your stacks in <span class="grad">PSF Studio</span></h1>
-      <p class="lede">Open your PSF Guard 0.15 channel stacks as inputs in Studio. Layers combine the processed channels into a picture. When you change an input’s stretch, every layer using that input updates on the canvas. Studio saves the editable picture with the project when you have permission to write.</p>
+      <p class="lede">Bring faint structure out of your PSF Guard channel stacks with live layers. Stretch one channel and see the color nebula update while its stars keep their own settings. With write access, Studio saves the editable picture with your project.</p>
       <div class="btn-row">
         <a class="btn primary" href="https://psf.studio/">Explore PSF Studio</a>
         <a class="btn" href="#open-target">Open a target</a>
@@ -86,6 +87,21 @@ function gtag_report_demo() {
     </figure>
   </section>
 
+  <section class="section compact">
+    <h2>See a stretch change the finished nebula</h2>
+    <p>If you use Lightroom Classic, Studio’s input settings and <strong>History</strong> will feel familiar. Revisit the point where the dust first appeared and compare it with your next edit. If you use Photoshop, use the same idea of groups, masks and opacity to control the nebula and stars separately.</p>
+    <figure class="hero-shot live-stretch">
+      <video class="stretch-wide" controls playsinline preload="none" width="1600" height="900" poster="../psf-studio/assets/iris-live-stretch-poster.webp" aria-label="Follow the Iris luminance stretch up the layer stack" aria-describedby="stretch-caption">
+        <source src="../psf-studio/assets/iris-live-stretch.mp4" type="video/mp4">
+        <a href="../psf-studio/assets/iris-live-stretch.mp4">Play the Iris example (MP4)</a>
+      </video>
+      <video class="stretch-narrow" controls playsinline preload="none" width="800" height="1240" poster="../psf-studio/assets/iris-live-stretch-mobile-poster.webp" aria-label="Follow the Iris luminance stretch up the layer stack" aria-describedby="stretch-caption">
+        <source src="../psf-studio/assets/iris-live-stretch-mobile.mp4" type="video/mp4">
+        <a href="../psf-studio/assets/iris-live-stretch-mobile.mp4">Play the portrait Iris example (MP4)</a>
+      </video>
+      <figcaption id="stretch-caption">Watch the brown dust brighten from the L input through the Color group. RGB stars blends the stars back before the finishing adjustments. <a href="https://psf.studio/stretches.html#live-midtone">Compare both settings at each layer</a>.</figcaption>
+    </figure>
+  </section>
   <section class="section compact" id="open-target">
     <h2>Open a target from Stacks</h2>
     <ol>

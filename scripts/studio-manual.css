@@ -80,3 +80,25 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 
 #guide figure.model-overview img { max-height: 2.9in; }
 #workspace-shortcuts + p { break-after: avoid; }
+
+.study-map { display: grid; grid-template-columns: 1.8in 1fr; align-items: center; gap: 10pt; margin: 8pt 0; }
+.study-map img { width: 100%; height: auto; }
+.study-stages .pair-views { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.study-controls, .study-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10pt; align-items: start; margin: 10pt 0; break-inside: avoid; }
+.study-controls:has(figure:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.study-controls figure, .study-links figure { margin: 0; }
+.study-controls img { display: block; width: auto; max-width: 100%; max-height: 3.15in; }
+.study-controls figcaption, .study-map figcaption { font-size: 9pt; }
+.study-proof img { display: block; width: auto; max-height: 2.65in; max-width: 100%; }
+.study-color img { display: block; width: auto; max-height: 2.5in; max-width: 100%; }
+.oxygen-study, #stretches-stack-ghs { break-before: page; }
+.oxygen-study h3 { font-size: 17pt; margin-top: 0; }
+.oxygen-study h4 { font-size: 12pt; margin: 12pt 0 4pt; break-after: avoid; }
+.model-pair { margin: 5pt 0 8pt; }
+.model-pair img { width: auto; max-width: 100%; max-height: 1.22in; }
+.model-pair figcaption { margin-top: 2pt; }
+
+.live-endpoints img, .history-example img { width: auto; max-width: 100%; max-height: 2.5in; }
+
+.layer-path { break-inside: avoid; }
+.layer-path img { width: 100%; height: auto; max-height: none; }
