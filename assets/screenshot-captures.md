@@ -3207,3 +3207,32 @@ The saved document for reshooting the final series is **Iris Nebula — LRGB
 walkthrough** on the NGC 7023 target. The full-size, uncompressed-highlight
 AVIF source for the HDR example has SHA-256
 `6d1e9c4fcf88764bec752af53ac8fdb8a7567a53f633fa7d552fe5b959d83890`.
+
+### Iris luminance with two GHS passes · 2026-12-03
+
+The three views in **Stack two GHS passes on Iris** use the same 300 s NGC
+7023 L stack and crop as the Iris luminance stretch comparison. These are
+calculated grayscale SDR images before the picture’s color mix. The example
+uses the Studio 0.15 curve implementation from `seiza-stretch` 0.7.0, as
+pinned on PSF Guard main at `0e503bcd`.
+
+1. Apply the stack’s recorded 180° sky orientation. From the 9,576 × 6,388
+   plane take the rectangle starting at (2,400, 2,240), 4,200 × 2,600.
+   Normalize stack values 760 through 4,000 to 0 through 1 and clip at both
+   ends. Use one f32 gray channel throughout all three stages.
+2. Apply Midtones with Shadows 0, Midtone 0.22 and Highlights 1. The first
+   figure reuses `stretch-iris-midtones.webp` from the original comparison.
+3. Apply Generalized hyperbolic to that result with Stretch factor 1.05,
+   Local intensity 4, Symmetry point 0.08, Protect below 0.04, Protect above
+   0.48, Black point 0 and White point 1. Use this result for
+   `stretch-iris-ghs-dust.webp`.
+4. Apply another Generalized hyperbolic stretch to the previous floating-point
+   result with Stretch factor 0.75, Local intensity 4, Symmetry point 0.55,
+   Protect below 0.25, Protect above 0.78 and endpoints 0 and 1. Use this
+   result for `stretch-iris-ghs-folds.webp`. Sky floor is zero for all stages.
+5. For each web figure, encode the output light as sRGB, round to 8 bits,
+   resize to 1,008 × 624 using Lanczos and save as WebP at quality 90,
+   method 6. For the numerical example, average 5 × 5 pixels centered at
+   (1,785, 1,236) and (1,785, 1,259) in the full-resolution crop before
+   display encoding or resizing. The first GHS pass gives 0.4925 and 0.6067.
+   The second gives 0.4217 and 0.6213.

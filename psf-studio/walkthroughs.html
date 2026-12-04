@@ -63,7 +63,7 @@
   <ol>
     <li>Start a variant with the L, R, G and B stacks. Under <strong>Inputs</strong>, the example uses the first set of broadband color stacks, labeled <strong>R</strong>, <strong>G</strong> and <strong>B</strong>. On these channels and L, the order is BlurXTerminator for <strong>Sharpening</strong>, NoiseXTerminator for <strong>Noise reduction</strong>, then StarXTerminator for <strong>Star removal</strong>. Sharpening can use the stars before they are separated. Denoising here helps keep a later lift of the faint dust from amplifying sky noise. These providers require a licensed local RC-Astro command-line installation. Wait for the tools to finish and look for the separated star inputs under <strong>Stars and lines</strong>.</li>
     <li>Choose <strong>Recipe</strong>, then <strong>RGB with RGB stars</strong>. Studio makes a <strong>Color</strong> group from the starless R, G and B inputs. <strong>RGB stars</strong> above it uses the separated broadband stars with the <strong>screen</strong> blend. Hide <strong>RGB stars</strong> while you judge the nebula. This gives you two independent decisions about the same field.</li>
-    <li>Select the first <strong>Stretch</strong> on each of the four inputs. This edit uses <strong>Layered, HDR</strong> with <strong>Background</strong> at 0.15. <strong>Sky floor</strong> is 0.08 for R, 0.07 for G and 0.05 for B. It is zero for L, preserving low-level changes in the dust for the luminance layer. Use the notch and the outer dust to judge a new stack before adopting those values. <a href="stretches.html#compare">See three curves on this L stack</a>.</li>
+    <li>Select the first <strong>Stretch</strong> on each of the four inputs. This edit uses <strong>Layered, HDR</strong> with <strong>Background</strong> at 0.15. <strong>Sky floor</strong> is 0.08 for R, 0.07 for G and 0.05 for B. It is zero for L, preserving low-level changes in the dust for the luminance layer. Use the notch and the outer dust to judge a new stack before adopting those values. <a href="stretches.html#compare">Compare three curves on this L stack</a>. To try a different finish in a variant, <a href="stretches.html#stack-ghs">build separate GHS passes for the outer dust and the bright folds</a>.</li>
   </ol>
   <h3>Add luminance and balance it against the color</h3>
   <ol>
@@ -123,6 +123,8 @@
       <figure class="view-after"><img src="assets/snr-after.webp" width="1200" height="720" alt="The same filaments cross the final SHO picture in blue and violet." loading="lazy"><figcaption><strong>Final SHO.</strong> The same filaments cross the final SHO picture in blue and violet.</figcaption></figure>
     </div>
   </fieldset>
+  <p>On your own narrowband stacks, <a href="stretches.html#narrowband">use the oxygen rim and adjacent sky to set a GHS stretch</a>.</p>
+
   <section class="assistant-walkthrough">
   <h2 id="assistant">Process a variant with an MCP assistant</h2>
   <p>On macOS, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server gives the assistant access to the inputs, layers and canvas. You can watch each edit and use <strong>Undo</strong>.</p>

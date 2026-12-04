@@ -74,6 +74,7 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 #pixel-math tr { break-inside: avoid; }
 #stretches { font-size: 10.25pt; line-height: 1.38; }
 #stretches dt { margin-top: 5pt; }
+#stretches dd { break-inside: avoid; }
 .hdr-stages .pair-views { grid-template-columns: 1fr; gap: 8pt; }
 .hdr-stages .pair-views img { width: auto; max-height: 1.75in; }
 
