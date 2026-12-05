@@ -31,6 +31,7 @@
     <summary>On this page</summary>
     <nav aria-label="On this page">
       <a href="#install">Install PSF Studio</a>
+      <a href="#first-run">Download the Seiza models and Gaia data</a>
       <a href="#input-layer-model">How inputs and layers build the picture</a>
       <a href="#open-files">Open your stack files</a>
       <a href="#open-guard">Start from a PSF Guard project</a>
@@ -48,16 +49,16 @@
   <p>Install Studio, open your stacks and <a href="#choose-recipe">choose a built-in recipe</a> to make your first color picture. Start with red, green and blue stacks of one target. If you have a luminance stack, you can use it for detail in the same picture. You can also use a single three-plane stack from a color camera. You’ll compare an edit and export a full-resolution image.</p>
 
   <h2 id="install">Install PSF Studio</h2>
-  <p>Get the installer for your computer from the <a href="https://github.com/theatrus/psf-guard/releases">PSF Guard releases</a>.</p>
+  <p>Download PSF Studio 0.15 for your computer from GitHub. You can find other versions in the <a href="https://github.com/theatrus/psf-guard/releases">PSF Guard releases</a>.</p>
   <ul>
-    <li><strong>Apple silicon Mac.</strong> Open the PSF Studio disk image. Drag <strong>PSF Studio</strong> to <strong>Applications</strong> and open it from there. This also lets links from PSF Guard open the app.
+    <li><strong>Apple silicon Mac.</strong> Download and open the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Studio_0.15.0_aarch64.dmg">PSF Studio disk image</a>. Drag <strong>PSF Studio</strong> to <strong>Applications</strong> and open it from there. This also lets links from PSF Guard open the app.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-installer-mac.webp"><span>Install on a Mac</span><img src="assets/step-installer-mac.webp" width="593" height="194" alt="The PSF Studio app in its disk image, beside the Applications shortcut." loading="lazy"></a>
         </div>
         <figcaption>Drag the PSF Studio icon onto the Applications shortcut in the disk image.</figcaption>
       </figure></li>
-    <li><strong>Windows.</strong> Run the PSF Guard Setup EXE or MSI. Both install Studio. Open <strong>PSF Studio</strong> from the Start menu.
+    <li><strong>Windows.</strong> Download and run the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF-Guard-0.15.0-windows-x64-setup.exe">PSF Guard x64 setup EXE</a> or the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_x64_en-US.msi">Windows x64 MSI</a>. Both install Studio. Open <strong>PSF Studio</strong> from the Start menu.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-installer-win.webp"><span>Choose the Windows installer</span><img src="assets/step-installer-win.webp" width="611" height="159" alt="The Windows build includes a Setup EXE and an en-US MSI. The filenames pictured come from the 0.15 development build." loading="lazy"></a>
@@ -65,6 +66,23 @@
         <figcaption>Choose either the Setup EXE or the MSI for Windows. These are the two x64 packages from the 0.15 development build.</figcaption>
       </figure></li>
   </ul>
+
+  <p>Browse the source on GitHub for <a href="https://github.com/theatrus/psf-guard/tree/main/studio">PSF Studio</a>, <a href="https://github.com/theatrus/psf-guard">PSF Guard</a> and <a href="https://github.com/theatrus/seiza">Seiza</a>.</p>
+
+  <h2 id="first-run">Download the Seiza models and Gaia data</h2>
+  <p>On the Studio start page, under <strong>Catalogs and models</strong>, click <strong>Settings…</strong>. If a picture is open, click <strong>Settings</strong> at the right of the top bar. Under <strong>Catalogs and models</strong>, click <strong>Install</strong> beside each item you need.</p>
+  <ul>
+    <li>To reduce noise or sharpen detail, install <strong>Seiza noise model</strong> or <strong>Seiza sharpen model</strong>, or both. Install <strong>ONNX Runtime</strong> once to run either model.</li>
+    <li>To calibrate star colors, install <strong>Gaia photometry</strong>. For pictures you open from stack files, install <strong>Star catalog</strong> so Studio can identify the field. Add <strong>Blind index</strong> if the header lacks pointing coordinates.</li>
+    <li>If you calibrate with filter and sensor curves, you can also install <strong>Gaia spectra</strong>. Studio then uses measured spectra for reference stars down to magnitude 13.</li>
+  </ul>
+  <figure class="step-shot">
+    <div class="step-views">
+      <a href="assets/step-models.webp"><span>Check the model in Settings</span><img src="assets/step-models.webp" width="1150" height="103" alt="The Seiza noise model label is outlined on the left. Its status on the right is Installed." loading="lazy"></a>
+    </div>
+    <figcaption>Each row shows download progress, then the installed status. Check the model and ONNX Runtime before running the tool.</figcaption>
+  </figure>
+  <p>If your connected PSF Guard server already has an item, Studio reads it directly when the server is on this computer. For a remote server, click <strong>Download from <em>server name</em></strong> on the item’s row. After installing a catalog for an open picture, select an input and click <strong>Run tools</strong> to apply color calibration.</p>
 
   <p>To try the examples as you read, <a href="#open-files">open your stack files</a> or <a href="#open-guard">open a PSF Guard target</a>.</p>
 
