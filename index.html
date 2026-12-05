@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PSF Guard — astrophotography image catalog, grading, and quality control</title>
-  <meta name="description" content="Plan framing and exposure plans for every rig, shoot them with N.I.N.A. and Target Scheduler, grade every frame from its pixels, then stack and export what passes. FITS and XISF folders work without Target Scheduler too.">
+  <meta name="description" content="Plan captures with N.I.N.A., grade and stack your FITS or XISF frames in PSF Guard, then finish the picture in PSF Studio on Mac or Windows.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/site.css?v=7">
   <meta property="og:title" content="PSF Guard">
-  <meta property="og:description" content="An astrophotography image catalog, grader, and quality workbench. Import FITS or XISF folders, or receive captures from N.I.N.A. with PSF Guard Sync.">
+  <meta property="og:description" content="Plan, grade and stack your astrophotography in PSF Guard. Open the stacked channels in PSF Studio to stretch the nebula and blend the stars back in.">
   <meta property="og:image" content="https://psf-guard.com/assets/sky-context.jpg">
   <meta property="og:url" content="https://psf-guard.com/">
   <meta property="og:type" content="website">
@@ -79,27 +79,40 @@ function gtag_report_demo() {
 </header>
 <!-- site-header:end -->
 
-<section class="hero hero-flow">
+<section class="hero">
   <div>
     <img class="hero-logo" src="assets/logo.svg" alt="PSF Guard logo">
     <h1>Plan it, shoot it with N.I.N.A.,<br><span class="grad">keep the frames that matter, and stack them.</span></h1>
-    <p class="lede"> <strong>Plan</strong> the framing, mosaic and exposure plans for
-    every rig. <strong>Shoot with N.I.N.A.</strong>: activation writes Target Scheduler
-    projects. The <a href="docs/sync-plugin.html">PSF Guard Sync plugin</a> sends plans
-    and reviewed grades to the rig and uploads capture records and image files to PSF
-    Guard. <strong>Grade</strong> every frame from its pixels and reject the clouded,
-    blocked, soft and off-target ones. <strong>Stack and export</strong>: calibrated
-    stacks, color previews, WBPP runs and AstroBin exports. </p>
+    <p class="lede">Plan each rig’s exposures and send them to N.I.N.A. Target Scheduler with
+    <a href="docs/sync-plugin.html">PSF Guard Sync</a>. Review the frames, stack the keepers,
+    then open the stacked channels in <a href="#studio">PSF Studio</a> to finish the picture.</p>
     <div class="btn-row">
       <a class="btn primary" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>
       <a class="btn" href="docs/">Get started</a>
-      <a class="btn" href="studio/">PSF Studio in 0.15</a>
+      <a class="btn" href="studio/">Explore PSF Studio</a>
       <a class="btn" href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
     </div>
   </div>
   <figure class="hero-shot">
     <img src="assets/hero-flow.jpg" alt="California Nebula workflow: frame and preview the plan, capture at the telescope with N.I.N.A., then repeat image review and stacking" width="2400" height="1860">
     <figcaption>Plan California Nebula, capture with N.I.N.A., then review and rebuild the stack. Repeat as you refine grades and processing.</figcaption>
+  </figure>
+</section>
+
+<section class="section compact" id="studio" aria-labelledby="studio-title">
+  <h2 id="studio-title">Finish your stacks in PSF Studio</h2>
+  <p class="sub">Open a target from <strong>Stacks</strong> in PSF Guard, or start with FITS or XISF
+  stacks on your Mac or Windows PC. Stretch the nebula to bring out faint detail, then blend the
+  stars back in on their own layer. Take a snapshot before trying a different stretch so you can
+  return to the picture and its edit history.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="https://psf.studio/guide.html">Process your first picture</a>
+    <a class="btn" href="https://psf.studio/#live-stretch">Watch a stretch change the picture</a>
+  </div>
+  <figure class="feature-shot">
+    <img src="psf-studio/assets/studio-picture.webp" width="2200" height="1317" loading="lazy"
+         alt="PSF Studio shows a narrowband nebula beside its layer tree, with RGB stars in a separate group.">
+    <figcaption>The RGB stars group sits above the nebula. Adjust its opacity to change how much starlight appears in the finished picture.</figcaption>
   </figure>
 </section>
 
@@ -110,14 +123,6 @@ function gtag_report_demo() {
     <a href="docs/sync-plugin.html">PSF Guard Sync plugin</a> to receive captures
     from N.I.N.A. Target Scheduler is optional.
   </div>
-</section>
-
-<section class="section compact" id="studio">
-  <h2>Finish your stacks in PSF Studio</h2>
-  <p class="sub">Open a target from <strong>Stacks</strong> to develop its channels in PSF Studio.
-  Adjust the nebula and stars separately on a GPU-accelerated canvas, compare a step with the finished picture,
-  and keep the editable document with its project.</p>
-  <p><a class="btn" href="studio/">Explore PSF Studio</a></p>
 </section>
 
 <section class="section compact" id="more">
