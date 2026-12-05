@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>0.15 Release Notes (preview) — PSF Guard</title>
-  <meta name="description" content="Prepare for PSF Guard 0.15 with upgrade notes for workers and N.I.N.A., plus changes to PSF Studio, image stacking, calibration and export.">
+  <title>0.15 Release Notes — PSF Guard</title>
+  <meta name="description" content="Install PSF Guard 0.15, update remote workers and explore PSF Studio, color-camera stacks, overscan calibration and lights-only export.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/site.css?v=7">
   <link rel="stylesheet" href="../css/release-notes.css?v=1">
@@ -75,8 +75,8 @@ function gtag_report_demo() {
   <h4>Start</h4>
   <ul>
     <li><a href="./">Getting Started</a></li>
-    <li><a href="new-in-0.15.html">New in 0.15 (preview)</a></li>
-    <li><a href="release-notes-0.15.html" class="active" aria-current="page">0.15 Release Notes (preview)</a></li>
+    <li><a href="new-in-0.15.html">New in 0.15</a></li>
+    <li><a href="release-notes-0.15.html" class="active" aria-current="page">0.15 Release Notes</a></li>
     <li><a href="new-in-0.14.html">New in 0.14</a></li>
     <li><a href="release-notes-0.14.html">0.14 Release Notes</a></li>
     <li><a href="new-in-0.13.html">New in 0.13</a></li>
@@ -162,14 +162,19 @@ function gtag_report_demo() {
 <!-- docs-nav:end -->
 
 <main class="docs-main">
-<h1>0.15 Release Notes (preview)</h1>
-<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates. These notes cover the development build ahead of the 0.15 release.</p>
+<h1>0.15 Release Notes</h1>
+<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates.</p>
 <p><a href="new-in-0.15.html">0.15 highlights</a> · <a href="release-notes-0.14.html">0.14 release notes and downloads</a></p>
+
+<h2 id="download">Download PSF Guard 0.15</h2>
+<p><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF-Guard-0.15.0-windows-x64-setup.exe">Windows setup EXE</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_x64_en-US.msi">Windows MSI</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_aarch64.dmg">macOS DMG</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF-Guard-0.15.0-linux-x86_64.AppImage">Linux AppImage</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_amd64.deb">Debian/Ubuntu package</a></p>
+<p>To update an installed desktop app, choose <strong>Install update</strong> when prompted. If you only need Studio on an Apple silicon Mac, download the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Studio_0.15.0_aarch64.dmg">standalone Studio disk image</a>.</p>
 
 <h2 id="upgrading">Before upgrading</h2>
 <ul>
 <li><strong>Update remote stack workers with the server.</strong> An older worker can still run processing tools. It can claim stacking work again after you update it to the server’s release.</li>
 <li><strong>Allow time to rebuild stacks.</strong> PSF Guard rebuilds older stacks and color previews when they are next needed. Registration keeps small stars sharper, and reintegrating an expanded mosaic matches the panel backgrounds. PSF Guard also regenerates processing results affected by the change to how tools receive bright star cores.</li>
+<li><strong>Check the stretch when adding a step.</strong> New stretches start at <strong>Layered, HDR</strong>. Existing setups keep their saved stretch.</li>
 <li><strong>Update the N.I.N.A. Sync plugin if you delete exposure templates.</strong> The updated plugin removes deleted templates from Target Scheduler on the next <strong>Pull planning</strong>.</li>
 </ul>
 
@@ -179,13 +184,14 @@ function gtag_report_demo() {
 <ul>
 <li>Keep <strong>Final picture only</strong> on screen while you edit another row, or open a second window to compare views. To see every layer blended before the final output settings, select the top layer.</li>
 <li>Use a painted mask, a gradient, a brightness range or pixel math to limit where an adjustment applies. For HDR output, you can select highlights above SDR white with a brightness mask or use <strong>Compress highlights</strong> to bring them under a chosen level.</li>
-<li>Use <strong>Snapshots</strong> to keep a picture and its undo and redo history before trying another edit. A <code>.psfstudio</code> workspace carries the sources, edits and snapshots to another computer. Opening a workspace with snapshots requires a version of Studio that supports them.</li>
+<li>Choose <strong>Take snapshot</strong> above <strong>History</strong> before trying another edit. Click the snapshot’s name to restore the picture and its undo and redo history. See the <a href="https://psf.studio/workspace.html#snapshots">illustrated snapshot reference</a>. A <code>.psfstudio</code> workspace carries the sources, edits and snapshots to another computer. Opening a workspace with snapshots requires a version of Studio that supports them.</li>
 <li>Connect a local assistant on macOS or Windows to inspect the open picture, sample a region or adjust a named variant. See the <a href="https://psf.studio/walkthroughs.html#assistant">assistant setup walkthrough</a>.</li>
 </ul>
 <p>Follow the <a href="https://psf.studio/guide.html">illustrated first-picture guide</a> or look up individual controls in the <a href="https://psf.studio/workspace.html">Studio workspace reference</a>.</p>
 
 <h2 id="project">Review and edit a Studio picture in PSF Guard</h2>
 <p>Under <strong>Stacks</strong>, choose <strong>Open in PSF Guard</strong> beside a saved document. Select a row to see the server’s rendering at that point. With editor access you can adjust steps, opacity, blend, recipe and HDR settings, then choose <strong>Save</strong> to create a revision. Use the desktop Studio canvas for cropping, healing and painting masks.</p>
+<figure><a href="../assets/studio-browser-015.webp"><img src="../assets/studio-browser-015.webp" width="1360" height="760" loading="lazy" alt="The browser shows the saved Praesepe picture, the blue layer and B input on the left, and Final picture settings on the right."></a><figcaption>Select <strong>Final picture</strong> to see the server’s render and the export settings for this revision.</figcaption></figure>
 <p>Studio saves a connected picture to its project after you pause editing. If another editor saves a newer revision, Studio shows who changed it. Choose <strong>Open the newer version</strong> to use that revision, or <strong>Save as a copy</strong> when your save conflicts and you want to keep your edits.</p>
 
 <h2 id="osc">Build channels from one-shot-color exposures</h2>
@@ -199,14 +205,17 @@ function gtag_report_demo() {
 <p>Open <strong>Settings › Processing › Processing tools</strong> to check installed tools. Under <strong>Sharpening</strong>, you can use the optional <strong>Seiza sharpen model</strong> without an RC-Astro license. Download the model on the machine that will run it. On a desktop worker, use <strong>Worker on this computer › Seiza models › Download sharpen model</strong>, then restart the worker.</p>
 <p>If a tool is installed only on the server and processing is set to <strong>Workers only</strong>, its status is <strong>Not used</strong>. Choose <strong>Open Workers</strong> to review where processing is allowed. The same status applies to a worker-only installation when processing is set to <strong>This server only</strong>.</p>
 
+<figure><a href="../assets/processing-tools-015.webp"><img src="../assets/processing-tools-015.webp" width="990" height="391" alt="The Seiza sharpen and noise models and the RC-Astro tools are ready on this server." loading="lazy"></a><figcaption>The model rows show the installed version and where processing can run. On this server both Seiza models are ready.</figcaption></figure>
 <h2 id="calibration">Calibrate overscan and check missing flats</h2>
 <p>In <strong>Settings › Processing › Calibration › Rigs</strong>, use <strong>Overscan</strong> to set the optical area and overscan regions. PSF Guard can measure the overscan level per frame, row or column and keeps the optical area in masters and stacks. Frames with <code>TRIMSEC</code> and <code>BIASSEC</code> headers are trimmed automatically. Turn on <strong>Hide overscan in the viewer</strong> to see the optical area in Grid, Detail and Comparison.</p>
+<figure><a href="../assets/overscan-015.webp"><img src="../assets/overscan-015.webp" width="976" height="551" alt="Rig overscan settings for a 9576 by 6388 sensor, with fields for the optical area and overscan regions." loading="lazy"></a><figcaption>Open the rig to enter its sensor regions in FITS coordinates. This rig has no saved overscan setting.</figcaption></figure>
 <p>Export summaries, the CLI and WBPP runs distinguish <strong>No matching flat</strong> from <strong>Flat files not found</strong>. Downloads list the affected lights in <code>MISSING-CALIBRATION.txt</code>. With <strong>Leave out lights that can't be calibrated</strong> enabled, the export omits a light if it has no matching flat or all its matched flat files are missing.</p>
 <p>To calibrate elsewhere with your own masters, turn off <strong>Include calibration frames</strong> or run <code>psf-guard export</code> with <code>--no-calibration</code>. The exported lights keep their usual folder layout.</p>
 
 <h2 id="templates">Manage Target Scheduler exposure templates</h2>
 <p>Open <strong>Rig setup › Target Scheduler templates</strong> to edit gain, offset, binning, readout mode, default exposure, twilight, humidity limit, dither interval and Moon avoidance. You can delete a template once no exposure plan uses it. Other PSF Guard catalogs remove their copies when they sync.</p>
-<p>For individual fixes and processing changes, see the <a href="https://github.com/theatrus/psf-guard/blob/b865417998faf4a52c2128bae6329727317603c8/docs/releases/unreleased.md">development changelog used for this preview</a>.</p>
+<figure><a href="../assets/templates-015.webp"><img src="../assets/templates-015.webp" width="756" height="162" alt="A B-filter exposure template with gain 100, offset 30, binning 1 and a 60-second exposure." loading="lazy"></a><figcaption>One plan uses this template, so its delete control is disabled.</figcaption></figure>
+<p>See the <a href="https://github.com/theatrus/psf-guard/releases/tag/v0.15.0">0.15.0 release on GitHub</a> for the full change list and release files.</p>
 </main>
 </div>
 

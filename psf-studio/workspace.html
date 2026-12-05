@@ -32,6 +32,7 @@
     <nav aria-label="On this page">
       <a href="#open">Open a picture</a>
       <a href="#tree">Read and edit the layer tree</a>
+      <a href="#snapshots">Snapshots and History</a>
       <a href="#views">Compare a step with the finished picture</a>
       <a href="#canvas-tools">Use the canvas tools</a>
       <a href="#settings">Set up catalogs, models and display options</a>
@@ -94,10 +95,15 @@
   <figure class="history-example"><a href="assets/iris-edit-history.webp"><img src="assets/iris-edit-history.webp" width="1312" height="592" alt="The selected Iris dust-stretch edit in History beside the final picture at that point. Later edits are dimmed." loading="lazy"></a><figcaption>The selected symmetry-point edit targets the outer dust. Select the later change to 0.85 to see the second stretch on the bright fold.</figcaption></figure>
   <p>Making a new edit at an earlier point replaces the dimmed edits. To keep the later edits, take a snapshot before you try a different treatment. To work in a separate project document, choose <strong>Save as a variant</strong>.</p>
 
-  <h3 id="snapshots">Keep a picture and its history in a snapshot</h3>
-  <p>Before changing a stretch or trying another recipe, scroll to <strong>Snapshots</strong> above <strong>History</strong> in the left pane. Click <strong>Take snapshot</strong>, enter a name and press Return. Press Return with the field empty to keep the numbered name. A snapshot includes the edits ahead of you in History if you have already undone some steps.</p>
-  <p>Click a snapshot to restore the picture and its undo and redo history. Studio first saves your current edit in a snapshot named <strong>Before “…”</strong> unless an identical snapshot already exists. Use <strong>Rename</strong> to change a name. To delete a snapshot permanently, click its <strong>×</strong> and confirm with <strong>Delete</strong>.</p>
-  <p>A linked picture sends its snapshots to the project on the next save. An exported workspace includes them too. To open a workspace that contains snapshots on another computer, use a version of Studio that supports snapshots.</p>
+  <h2 id="snapshots">Snapshots and History</h2>
+  <p>Take a snapshot when you want to compare two treatments of the same picture. History lets you undo one edit at a time. A snapshot keeps the whole picture and its history, so you can return to a treatment even after making new edits from an earlier point.</p>
+  <dl>
+    <dt>Take a snapshot</dt><dd>In the left pane, scroll to <strong>Snapshots</strong>, just above <strong>History</strong>. Click <strong>Take snapshot</strong>, type a name and press Return. Press Return with an empty field to keep Studio’s numbered name. If you have undone some edits, the snapshot also keeps the edits available under <strong>Redo</strong>.</dd>
+    <dt>Restore a snapshot</dt><dd>Click its name. Studio restores the picture and its history together. Before switching, Studio saves the edit you are leaving as <strong>Before “…”</strong> unless a snapshot already contains that exact history. Click the <strong>Before</strong> entry to return to that edit.</dd>
+    <dt>Rename or delete</dt><dd>Click <strong>Rename</strong>, type the new name and press Return. To delete a snapshot permanently, click its <strong>×</strong> and confirm with <strong>Delete</strong>. A picture keeps up to 100 snapshots. When it needs room, Studio removes the oldest automatic snapshot first, or the oldest named snapshot if all were taken by hand.</dd>
+    <dt>Open snapshots on another computer</dt><dd>A linked picture sends its snapshots to the project on its next save. An exported <code>.psfstudio</code> workspace includes them too. The receiving copy of Studio must support snapshots to open a workspace that contains them.</dd>
+  </dl>
+  <figure><a href="assets/snapshot-restore.webp"><img src="assets/snapshot-restore.webp" width="585" height="470" alt="The automatic Before “Full nebula” snapshot is selected. History shows the H-alpha layer opacity changing from 100% to 65%." loading="lazy"></a><figcaption>In Sh2 157, <strong>Full nebula</strong> keeps the H-alpha layer at 100%. Restoring the automatic snapshot returns the layer to 65% and puts the opacity edit back in History.</figcaption></figure>
 
   <h2 id="views">Compare a step with the finished picture</h2>
   <p>Select a row, then choose a layout in the top bar. Pan and zoom stay together across the panes in the main window. Click <strong>Pin</strong> on a pane to keep that view while selecting another row. Click <strong>Pinned</strong> to release it. Changing layouts clears the pins.</p>
@@ -125,6 +131,7 @@
   <p>Choose <strong>Pan</strong> and drag the picture. Hold <kbd>Space</kbd> to pan while using another tool, then release it to resume. Pinch on a Mac trackpad or use the mouse wheel on Windows to zoom.</p>
   <h3 id="highlight">Highlight a region for an assistant</h3>
   <p>Choose <strong>Highlight</strong> and drag from the center of the feature you want to discuss. Ask your connected assistant to sample that numbered region. The highlight marks the canvas and leaves the image pixels unchanged.</p>
+  <figure><a href="assets/highlight-region.webp"><img src="assets/highlight-region.webp" width="720" height="528" alt="A yellow ellipse numbered 1 marks a patch of emission in Sh2 157." loading="lazy"></a><figcaption>Either you or the assistant can mark a feature. In this example, the assistant marked region 1 on the H-alpha image.</figcaption></figure>
   <h3 id="mask-brush">Mask brush</h3>
   <p>Select the layer, step or mask you want to change. Choose <strong>Mask brush</strong>. Use <strong>Paint</strong> to raise the mask and <strong>Erase</strong> to lower it. Set <strong>Size</strong> for the brush radius on screen, <strong>Feather</strong> for the width of its soft edge, and <strong>Opacity</strong> for the level a stroke paints. Another pass at the same opacity over the same area does not build up extra coverage.</p>
   <p>Turn on <strong>Overlay</strong> to see where you painted. <strong>Blur</strong> softens the strokes by a radius in image pixels. To see a layer’s mask in grayscale, select its mask row and choose <strong>Mask</strong>. White applies the layer in full. Black hides it. Choose <strong>Picture</strong> there to see the composite as you paint. <a href="processing.html#paint-iris">Compare the painted Iris fold with the dark dust beside it</a>.</p>

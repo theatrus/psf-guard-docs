@@ -373,7 +373,7 @@
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
       If you installed Studio with PSF Guard on macOS, use the bundled copy.
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Guard.app/Contents/Helpers/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
-      On Windows, find <code>psf-studio-mcp.exe</code> beside <code>psf-studio.exe</code> in the PSF Guard installation folder. In PowerShell, run <code>codex mcp add psf-studio --</code> followed by the full path to <code>psf-studio-mcp.exe</code> in double quotes. Both Windows installers include the helper.
+      On Windows, find <code>psf-studio-mcp.exe</code> beside <code>psf-studio.exe</code> in the PSF Guard installation folder. In PowerShell, type <code>codex mcp add psf-studio --</code>, add a space and the full path to the executable in double quotes, then press Enter. Both Windows installers include the helper.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-register.webp"><span>Register the bundled helper</span><img src="assets/step-register.webp" width="849" height="85" alt="Terminal command with the quoted path to the MCP helper inside PSF Studio.app." loading="lazy"></a>
@@ -396,7 +396,7 @@
       </figure></li>
   </ol>
   <h3>Give the assistant an image-processing brief</h3>
-  <p>Replace the bracketed title in the prompt with the name you gave your variant. Studio saves edits as they happen, so identifying the window first protects the picture you started from. Describe a visible feature the assistant can use to judge the result.</p>
+  <p>Replace the bracketed title in the prompt with the name you gave your variant. Check the window title before you start. To compare the assistant’s result with the current edit, <a href="workspace.html#snapshots">take a snapshot</a> in the variant. Describe a visible feature the assistant can use to judge the result.</p>
   <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open variant named [your variant title]. List the windows and match that title before editing. If several windows match, ask me which to use. Use that instance for every edit. Read its inputs, layers and tool status. For this Iris edit, look for L, R, G and B. On fresh stacks, start with the built-in RGB with RGB stars recipe. If the variant already has Color and RGB stars, keep those groups and their settings. Show me where the RGB inputs and their separated stars go. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
     <p>Show me the starless color and compare the dust with the L input. Use L as luminance inside Color, above the three color layers. Add it if the group lacks that layer. Compare two luminance opacities and keep the one that reveals texture while retaining the blue around the core. Keep the dark dust distinct around the blue core. Bring back the separated RGB stars on their own group. Compare two star opacities over the same patch, keep the subtler one that still shows the small stars, and check the brightest cores. Show the same crop before and after, list the settings you kept and verify the variant has saved.</p></blockquote>
   <figure class="step-shot">
