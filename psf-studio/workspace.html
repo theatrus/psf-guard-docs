@@ -37,7 +37,7 @@
       <a href="#settings">Set up catalogs, models and display options</a>
       <a href="#save">Save a document, a variant or a workspace</a>
       <a href="#export">Export an image or edit it in another app</a>
-      <a href="#assistant">Use a local assistant on macOS</a>
+      <a href="#assistant">Use a local assistant on macOS or Windows</a>
       <a href="#shortcuts">Keyboard shortcuts</a>
     </nav>
   </details>
@@ -92,7 +92,12 @@
   <h3 id="history">Revisit an edit in History</h3>
   <p>Scroll to <strong>History</strong> at the bottom of the tree. Select an edit to see the whole document as it was after that change. The selected entry is highlighted. Later entries appear dimmed. Click a later entry to move forward again, or use <strong>Undo</strong> and <strong>Redo</strong> in the top bar to move one edit at a time.</p>
   <figure class="history-example"><a href="assets/iris-edit-history.webp"><img src="assets/iris-edit-history.webp" width="1312" height="592" alt="The selected Iris dust-stretch edit in History beside the final picture at that point. Later edits are dimmed." loading="lazy"></a><figcaption>The selected symmetry-point edit targets the outer dust. Select the later change to 0.85 to see the second stretch on the bright fold.</figcaption></figure>
-  <p>Making a new edit at an earlier point replaces the dimmed edits. To keep both treatments in a linked project, <strong>Save as a variant</strong> before exploring the earlier edit.</p>
+  <p>Making a new edit at an earlier point replaces the dimmed edits. To keep the later edits, take a snapshot before you try a different treatment. To work in a separate project document, choose <strong>Save as a variant</strong>.</p>
+
+  <h3 id="snapshots">Keep a picture and its history in a snapshot</h3>
+  <p>Before changing a stretch or trying another recipe, scroll to <strong>Snapshots</strong> above <strong>History</strong> in the left pane. Click <strong>Take snapshot</strong>, enter a name and press Return. Press Return with the field empty to keep the numbered name. A snapshot includes the edits ahead of you in History if you have already undone some steps.</p>
+  <p>Click a snapshot to restore the picture and its undo and redo history. Studio first saves your current edit in a snapshot named <strong>Before “…”</strong> unless an identical snapshot already exists. Use <strong>Rename</strong> to change a name. To delete a snapshot permanently, click its <strong>×</strong> and confirm with <strong>Delete</strong>.</p>
+  <p>A linked picture sends its snapshots to the project on the next save. An exported workspace includes them too. To open a workspace that contains snapshots on another computer, use a version of Studio that supports snapshots.</p>
 
   <h2 id="views">Compare a step with the finished picture</h2>
   <p>Select a row, then choose a layout in the top bar. Pan and zoom stay together across the panes in the main window. Click <strong>Pin</strong> on a pane to keep that view while selecting another row. Click <strong>Pinned</strong> to release it. Changing layouts clears the pins.</p>
@@ -118,11 +123,13 @@
   <p>Choose a tool from the strip to the left of the canvas. Its controls appear above the picture. To read the name of an icon, hover over it. Click <strong>Help</strong> for descriptions under the controls.</p>
   <h3 id="pan">Pan</h3>
   <p>Choose <strong>Pan</strong> and drag the picture. Hold <kbd>Space</kbd> to pan while using another tool, then release it to resume. Pinch on a Mac trackpad or use the mouse wheel on Windows to zoom.</p>
+  <h3 id="highlight">Highlight a region for an assistant</h3>
+  <p>Choose <strong>Highlight</strong> and drag from the center of the feature you want to discuss. Ask your connected assistant to sample that numbered region. The highlight marks the canvas and leaves the image pixels unchanged.</p>
   <h3 id="mask-brush">Mask brush</h3>
   <p>Select the layer, step or mask you want to change. Choose <strong>Mask brush</strong>. Use <strong>Paint</strong> to raise the mask and <strong>Erase</strong> to lower it. Set <strong>Size</strong> for the brush radius on screen, <strong>Feather</strong> for the width of its soft edge, and <strong>Opacity</strong> for the level a stroke paints. Another pass at the same opacity over the same area does not build up extra coverage.</p>
   <p>Turn on <strong>Overlay</strong> to see where you painted. <strong>Blur</strong> softens the strokes by a radius in image pixels. To see a layer’s mask in grayscale, select its mask row and choose <strong>Mask</strong>. White applies the layer in full. Black hides it. Choose <strong>Picture</strong> there to see the composite as you paint. <a href="processing.html#paint-iris">Compare the painted Iris fold with the dark dust beside it</a>.</p>
   <h3 id="mask-gradient">Mask gradient</h3>
-  <p>Select a row that accepts a gradient and choose <strong>Mask gradient</strong>. For <strong>Linear</strong>, drag from where the effect starts to where it should reach full strength. For <strong>Radial</strong>, drag out from the center to size an ellipse. Choose <strong>Add</strong> or <strong>Subtract</strong> to raise or lower the mask. Under <strong>Gradients</strong> in the inspector, invert or remove a gradient. Paint over the gradient to refine its edge. <a href="processing.html#radial-gulf">See the radial mask on the Gulf of Mexico rim</a>.</p>
+  <p>Select a row that accepts a gradient and choose <strong>Mask gradient</strong>. For <strong>Linear</strong>, drag from where the effect starts to where it should reach full strength. For <strong>Radial</strong>, drag out from the center to size an ellipse. Choose <strong>Add</strong> or <strong>Subtract</strong> to raise or lower the mask. Under <strong>Gradients</strong> in the inspector, change an individual gradient’s <strong>Strength</strong>, invert it or remove it. Paint over the gradient to refine its edge. <a href="processing.html#radial-gulf">See the radial mask on the Gulf of Mexico rim</a>.</p>
   <h3 id="heal">Heal</h3>
   <p>Choose <strong>Heal</strong>, set <strong>Size</strong> and <strong>Feather</strong>, then drag over a blemish. Studio adds a Heal step for the stroke. <strong>Automatic</strong> looks for a nearby source with similar surroundings. To choose the source yourself, click <strong>Pick a point</strong>, click the source in the image, then paint over the blemish. In <strong>Matched</strong> mode, Studio adjusts the copy to the brightness and color of the surrounding pixels. <strong>Exact</strong> copies the source directly. An input heal uses an exact copy.</p>
   <h3 id="crop">Crop and rotate</h3>
@@ -155,11 +162,11 @@
     <dt>Save to PSF Guard</dt><dd>Studio saves linked pictures to their project when your connection allows document edits. A read-only connection saves edits on this computer. To link a local picture, open <strong>PSF Guard</strong>, choose a target on a writable server and click <strong>Save this picture to the target</strong>.</dd>
     <dt>Try a different treatment</dt><dd>For a picture on a writable server, click the save mark beside its name and choose <strong>Save as a variant</strong>. Studio creates a new document on the same target and continues editing the variant. The original stays at its last saved server revision.</dd>
     <dt>Resolve competing edits</dt><dd>If another session saved a newer revision, <strong>Open the newer version</strong> discards local edits made since the last save and opens the server revision. To keep your edits, continue with the local picture. When the server refuses the conflicting save, choose <strong>Save as a copy</strong>.</dd>
-    <dt>Move an editable picture to another computer</dt><dd>Select <strong>Final picture</strong> and click <strong>Export workspace…</strong>. The <code>.psfstudio</code> file includes the document, history, channel stacks and files used by layers. On the other computer choose <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio verifies the files and prepares a new picture from the stacks. Install any missing tools there to reproduce their results. A picture linked to a server keeps that link.</dd>
+    <dt>Move an editable picture to another computer</dt><dd>Select <strong>Final picture</strong> and click <strong>Export workspace…</strong>. The <code>.psfstudio</code> file includes the document, history, snapshots, channel stacks and files used by layers. On the other computer choose <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio verifies the files and prepares a new picture from the stacks. Install any missing tools there to reproduce their results. A picture linked to a server keeps that link.</dd>
   </dl>
 
   <h2 id="export">Export an image or edit it in another app</h2>
-  <p>Select <strong>Final picture</strong> for the finished image, or select a row to export that stage at full resolution. Choose a file type under <strong>Format</strong>, set its options and click <strong>Export…</strong>. A filename extension you type overrides the selected format. When exporting <strong>Final picture</strong> from a server document, enable <strong>Also save to the project</strong> to attach a copy to the document revision in PSF Guard.</p>
+  <p>Select <strong>Final picture</strong> for the finished image, or select a row to export that stage at full resolution. Choose a file type under <strong>Format</strong>, set its options and click <strong>Export…</strong>. The export dialog opens in your Pictures folder the first time and remembers the last export folder after that. A filename extension you type overrides the selected format. When exporting <strong>Final picture</strong> from a server document, enable <strong>Also save to the project</strong> to attach a copy to the document revision in PSF Guard.</p>
   <dl>
     <dt>TIFF</dt><dd>Choose <strong>16-bit</strong> for an editor that accepts integer samples or <strong>32-bit float</strong> to retain values above SDR white. Studio embeds the working-space profile.</dd>
     <dt>PNG and JPEG</dt><dd>PNG writes 16-bit samples. JPEG writes an 8-bit SDR rendition. For an HDR picture, <strong>With a gain map</strong> adds the information compatible displays need to show brighter highlights. Choose <strong>SDR only</strong> for the SDR rendition alone. Both formats embed the profile chosen in Settings.</dd>
@@ -175,14 +182,14 @@
   <p>To retouch a picture, select the row to send and click <strong>Open in external editor</strong>. Studio writes a 16-bit TIFF of the full upright frame, adds it as a file layer and opens it in the default app. Save the TIFF there to update the layer. Hide the layer to see the underlying edits. To send a newer version of those edits, select <strong>Final picture</strong> and use the command again.</p>
   <p>To use an existing TIFF, PNG, FITS or XISF, choose <strong>Layer</strong>, then <strong>From a file…</strong>. Use the full frame size or the size of an upright crop. A rotated crop requires the full frame size. Studio interprets file-layer values in its working space, Rec. 2020 with the sRGB curve. It keeps a copy and follows the original file while that file is available.</p>
 
-  <h2 id="assistant">Use a local assistant on macOS</h2>
+  <h2 id="assistant">Use a local assistant on macOS or Windows</h2>
   <p>The <code>psf-studio-mcp</code> server lets an assistant inspect a running Studio window and operate its controls. For example, ask it to select a layer, wait for the canvas to finish drawing and sample the same patch before and after an adjustment.</p>
   <ol>
-    <li><a href="guide.html#install">Install PSF Studio 0.15</a> on the Mac where your assistant runs. The app includes <code>psf-studio-mcp</code>. Open your picture and leave its window open.</li>
-    <li>Connect your assistant to the executable inside the app as a local stdio server. Follow the <a href="walkthroughs.html#assistant">connection commands for the standalone and bundled Mac apps</a>. Use <code>studio_list</code> to find the window by title.</li>
+    <li><a href="guide.html#install">Install PSF Studio 0.15</a> on the computer where your assistant runs. Open your picture and leave its window open.</li>
+    <li>Connect your assistant to Studio’s helper as a local stdio server. On macOS the helper is inside the Studio app. On Windows use <code>psf-studio-mcp.exe</code> beside <code>psf-studio.exe</code> in the PSF Guard installation folder. Follow the <a href="walkthroughs.html#assistant">assistant connection walkthrough</a>. Use <code>studio_list</code> to find the window by title.</li>
     <li>Use <code>studio_state</code> to read the selected row and view. <code>studio_capture</code> returns the canvas, and <code>studio_sample</code> renders a region at full resolution. Commands that change a layer or step edit the selected picture. Use a separate document when you want to keep an experiment.</li>
   </ol>
-  <p>For client setup and the available commands, see <a href="https://github.com/theatrus/psf-guard/tree/main/studio#drive-studio-from-an-assistant-on-macos">Drive Studio from an assistant on macOS</a>.</p>
+  <p>For client setup and the available commands, see <a href="https://github.com/theatrus/psf-guard/tree/main/studio#drive-studio-from-an-assistant">Drive Studio from an assistant</a>.</p>
 
   <h2 id="shortcuts">Keyboard shortcuts</h2>
   <p>Use these keys outside a text field. Open a picture to use the canvas tools and compare rows. On macOS, <kbd>Cmd</kbd> means Command.</p>

@@ -358,7 +358,7 @@
 
   <section class="assistant-walkthrough">
   <h2 id="assistant">Process a variant with an MCP assistant</h2>
-  <p>On macOS, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server lets the assistant inspect the inputs, choose a built-in recipe and edit the layers in that window. You can watch each edit and use <strong>Undo</strong>.</p>
+  <p>On macOS or Windows, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server lets the assistant inspect the inputs, choose a built-in recipe and edit the layers in that window. You can watch each edit and use <strong>Undo</strong>.</p>
   <h3>Connect the running app</h3>
   <ol class="illustrated-steps">
     <li>Open the target in PSF Studio. To keep the source picture, choose <strong>Save as a variant</strong> and give the variant a distinct name. Leave its window open.
@@ -369,24 +369,25 @@
         </div>
         <figcaption>Choose Save as a variant. Read the new title in the window you want the assistant to edit. This example uses Iris Nebula — LRGB walkthrough.</figcaption>
       </figure></li>
-    <li>Register the helper inside your installed Mac app. For Studio in <strong>Applications</strong>, run this command in Terminal.
+    <li>Register the helper on the computer where you run Studio. On macOS, for standalone Studio in <strong>Applications</strong>, run this command in Terminal.
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
-      If you installed Studio with PSF Guard, use the bundled copy instead.
+      If you installed Studio with PSF Guard on macOS, use the bundled copy.
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Guard.app/Contents/Helpers/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
+      On Windows, find <code>psf-studio-mcp.exe</code> beside <code>psf-studio.exe</code> in the PSF Guard installation folder. In PowerShell, run <code>codex mcp add psf-studio --</code> followed by the full path to <code>psf-studio-mcp.exe</code> in double quotes. Both Windows installers include the helper.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-register.webp"><span>Register the bundled helper</span><img src="assets/step-register.webp" width="849" height="85" alt="Terminal command with the quoted path to the MCP helper inside PSF Studio.app." loading="lazy"></a>
         </div>
         <figcaption>The quoted command path ends with psf-studio-mcp inside the installed Studio app. The line break after the backslash continues the same command.</figcaption>
       </figure></li>
-    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 Mac package. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.
+    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 package for your computer. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-stdio.webp"><span>Check the transport and command</span><img src="assets/step-stdio.webp" width="914" height="111" alt="MCP configuration output showing the stdio transport, the helper command and an empty argument list." loading="lazy"></a>
         </div>
         <figcaption>These three lines show the settings for a local MCP client. Use stdio, the full executable path and an empty argument list.</figcaption>
       </figure></li>
-    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same Mac under the same user account. A window started with <code>--no-control</code> has no control socket.
+    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same computer under the same user account. A window started with <code>--no-control</code> has no control socket.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-titles.webp"><span>Match a live window</span><img src="assets/step-titles.webp" width="772" height="104" alt="Live studio_list titles with the Iris Nebula LRGB walkthrough instance marked." loading="lazy"></a>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0.15 Release Notes (preview) — PSF Guard</title>
+  <meta name="description" content="Prepare for PSF Guard 0.15 with upgrade notes for workers and N.I.N.A., plus changes to PSF Studio, image stacking, calibration and export.">
+  <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/site.css?v=7">
+  <link rel="stylesheet" href="../css/release-notes.css?v=1">
+<!-- google-tag:start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1059723840');
+  gtag('config', 'GT-WPLWLB7B');
+</script>
+<!-- Event snippets for Outbound click conversions (call from a link's onclick). -->
+<!-- gtag_report_conversion: Download + GitHub links (same-tab; navigates after the beacon). -->
+<!-- gtag_report_demo: the Live demo link (target=_blank; fire-and-forget so the new tab still opens). -->
+<script>
+function gtag_report_conversion(url) {
+  var done = false;
+  var go = function () {
+    if (done) return;
+    done = true;
+    if (typeof(url) !== 'undefined') { window.location = url; }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/lLNaCJjDgdccEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': go
+  });
+  setTimeout(go, 1000);
+  return false;
+}
+function gtag_report_demo() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/haZMCIXZ6dYcEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD'
+  });
+}
+</script>
+<!-- google-tag:end -->
+</head>
+<body>
+
+<!-- site-header:start -->
+<header class="site-header">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> PSF Guard</a>
+    <div class="nav-links">
+      <a href="./" class="keep">Docs</a>
+      <a href="install.html">Install</a>
+      <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+      <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
+      <a class="cta" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>
+    </div>
+  </nav>
+</header>
+<!-- site-header:end -->
+
+<div class="docs-wrap">
+<!-- docs-nav:start -->
+<aside class="docs-nav">
+<details class="docs-menu" open>
+  <summary>Browse documentation</summary>
+  <div class="docs-nav-sections">
+  <h4>Start</h4>
+  <ul>
+    <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.15.html">New in 0.15 (preview)</a></li>
+    <li><a href="release-notes-0.15.html" class="active" aria-current="page">0.15 Release Notes (preview)</a></li>
+    <li><a href="new-in-0.14.html">New in 0.14</a></li>
+    <li><a href="release-notes-0.14.html">0.14 Release Notes</a></li>
+    <li><a href="new-in-0.13.html">New in 0.13</a></li>
+    <li><a href="release-notes-0.13.html">0.13 Release Notes</a></li>
+    <li><a href="new-in-0.12.html">New in 0.12</a></li>
+    <li><a href="release-notes-0.12.html">0.12 Release Notes</a></li>
+    <li><a href="install.html">Installation</a></li>
+    <li><a href="grader.html">Library & Grader</a></li>
+    <li><a href="importing.html">Import Images</a></li>
+  </ul>
+  <h4>Review</h4>
+  <ul>
+    <li><a href="screening.html">Quality Screening</a></li>
+    <li><a href="astrometry.html">Sky Context & Solver</a></li>
+    <li><a href="astrometry-quality.html">Astrometry Quality</a></li>
+    <li><a href="satellites.html">Satellite Tracks</a></li>
+    <li><a href="sky.html">Sky Coverage</a></li>
+  </ul>
+  <h4>Stack</h4>
+  <ul>
+    <li><a href="stacking.html">Stacks</a></li>
+    <li><a href="wbpp.html">WBPP Runs</a></li>
+    <li><a href="calibration.html">Calibration Libraries</a></li>
+    <li><a href="calibration-grading.html">Calibration Grades & Coverage</a></li>
+    <li><a href="calibration-flats.html">Flats & Dust Changes</a></li>
+    <li><a href="calibration-masters.html">Calibration Masters & Settings</a></li>
+    <li><a href="exporting.html">Export & AstroBin</a></li>
+  </ul>
+  <h4>Plan</h4>
+  <ul>
+    <li><a href="planning.html">Planning</a></li>
+    <li><a href="framing.html">Framing</a></li>
+    <li><a href="activation.html">Exposures & Activation</a></li>
+    <li><a href="rigs.html">Rigs, Sites & Live</a></li>
+    <li><a href="collaboration.html">Collaboration</a></li>
+  </ul>
+  <h4>Operate</h4>
+  <ul>
+    <li><a href="storage.html">Storage & Performance</a></li>
+    <li><a href="workers.html">Workers</a></li>
+    <li><a href="backups.html">Backups</a></li>
+  </ul>
+  <h4>Server</h4>
+  <ul>
+    <li><a href="configuration.html">Configuration & API</a></li>
+    <li><a href="authentication.html">Server Accounts</a></li>
+    <li><a href="sync-plugin.html">Connect N.I.N.A.</a></li>
+    <li><a href="mcp.html">MCP for Agents</a></li>
+  </ul>
+  <h4>Advanced workflows</h4>
+  <ul>
+    <li><a href="workflows.html">Rejects & Database Transfer</a></li>
+    <li><a href="cli.html">CLI Reference</a></li>
+  </ul>
+  <h4>PixInsight</h4>
+  <ul>
+    <li><a href="pixinsight.html">PixInsight Scripts</a></li>
+  </ul>
+  <h4>Project</h4>
+  <ul>
+    <li><a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/releases" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases')">Releases</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/issues" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/issues')">Report an issue</a></li>
+    <li><a href="https://theatr.us/software">More at theatr.us</a></li>
+  </ul>
+  </div>
+</details>
+<script>
+  (() => {
+    const menu = document.currentScript.previousElementSibling;
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const sync = () => { menu.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+    const nav = menu.parentElement;
+    const active = menu.querySelector("a.active");
+    if (active && nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+    }
+  })();
+</script>
+</aside>
+<!-- docs-nav:end -->
+
+<main class="docs-main">
+<h1>0.15 Release Notes (preview)</h1>
+<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates. These notes cover the development build ahead of the 0.15 release.</p>
+<p><a href="new-in-0.15.html">0.15 highlights</a> · <a href="release-notes-0.14.html">0.14 release notes and downloads</a></p>
+
+<h2 id="upgrading">Before upgrading</h2>
+<ul>
+<li><strong>Update remote stack workers with the server.</strong> An older worker can still run processing tools. It can claim stacking work again after you update it to the server’s release.</li>
+<li><strong>Allow time to rebuild stacks.</strong> PSF Guard rebuilds older stacks and color previews when they are next needed. Registration keeps small stars sharper, and reintegrating an expanded mosaic matches the panel backgrounds. PSF Guard also regenerates processing results affected by the change to how tools receive bright star cores.</li>
+<li><strong>Update the N.I.N.A. Sync plugin if you delete exposure templates.</strong> The updated plugin removes deleted templates from Target Scheduler on the next <strong>Pull planning</strong>.</li>
+</ul>
+
+<h2 id="studio">Open a target in PSF Studio</h2>
+<p>Install Studio on the computer where you edit. The PSF Guard installers for Mac and Windows include Studio. The release also includes a standalone disk image for Apple silicon Macs. To start without a server, open registered or unregistered channel stacks from local FITS or XISF files. To start from a project, open the target from <strong>Stacks</strong> in PSF Guard. For a server that requires sign-in, approve the connection in your browser.</p>
+<p>Studio can open target or mosaic stacks, including stacks built by WBPP. In <strong>Picture setup</strong>, choose a recipe for the channels you have. Read the layer tree from the bottom up. Select an input to work on one channel, a group to inspect its contribution, or <strong>Final picture</strong> to check the crop and export.</p>
+<ul>
+<li>Keep <strong>Final picture only</strong> on screen while you edit another row, or open a second window to compare views. To see every layer blended before the final output settings, select the top layer.</li>
+<li>Use a painted mask, a gradient, a brightness range or pixel math to limit where an adjustment applies. For HDR output, you can select highlights above SDR white with a brightness mask or use <strong>Compress highlights</strong> to bring them under a chosen level.</li>
+<li>Use <strong>Snapshots</strong> to keep a picture and its undo and redo history before trying another edit. A <code>.psfstudio</code> workspace carries the sources, edits and snapshots to another computer. Opening a workspace with snapshots requires a version of Studio that supports them.</li>
+<li>Connect a local assistant on macOS or Windows to inspect the open picture, sample a region or adjust a named variant. See the <a href="https://psf.studio/walkthroughs.html#assistant">assistant setup walkthrough</a>.</li>
+</ul>
+<p>Follow the <a href="https://psf.studio/guide.html">illustrated first-picture guide</a> or look up individual controls in the <a href="https://psf.studio/workspace.html">Studio workspace reference</a>.</p>
+
+<h2 id="project">Review and edit a Studio picture in PSF Guard</h2>
+<p>Under <strong>Stacks</strong>, choose <strong>Open in PSF Guard</strong> beside a saved document. Select a row to see the server’s rendering at that point. With editor access you can adjust steps, opacity, blend, recipe and HDR settings, then choose <strong>Save</strong> to create a revision. Use the desktop Studio canvas for cropping, healing and painting masks.</p>
+<p>Studio saves a connected picture to its project after you pause editing. If another editor saves a newer revision, Studio shows who changed it. Choose <strong>Open the newer version</strong> to use that revision, or <strong>Save as a copy</strong> when your save conflicts and you want to keep your edits.</p>
+
+<h2 id="osc">Build channels from one-shot-color exposures</h2>
+<p>PSF Guard reads the Bayer pattern in N.I.N.A. color XISF lights and stacks them in color. On a color stack’s card, check <strong>Split into</strong>. PSF Guard suggests a split from the filter name. Use RGB for broadband data, or split dual-band data into its emission lines. With H-alpha and OIII channels you can choose HOO or Foraxx-HOO. A separate broadband stack can supply RGB stars.</p>
+
+<h2 id="background">Remove uneven sky glow and calibrate color</h2>
+<p>For a sky background that varies across the field, choose <strong>Multiscale</strong> in <strong>Background extraction</strong>. Protect faint structure such as a galaxy’s halo if it appears in the background model. You can also choose <strong>GraXpert</strong> after installing it and running its AI background extraction once to download the model.</p>
+<p>Under <strong>Color calibration</strong>, select your <strong>Filters</strong> and <strong>Sensor</strong> to predict how catalog stars should appear through your equipment. This lets stars set the relative channel levels even in a field with little variation in star color. Leave <strong>Filters</strong> at <strong>None</strong> to fit the observed star colors as before. See the <a href="https://psf.studio/processing.html#calibration">color calibration guide</a>.</p>
+
+<h2 id="processing">Choose where processing tools run</h2>
+<p>Open <strong>Settings › Processing › Processing tools</strong> to check installed tools. Under <strong>Sharpening</strong>, you can use the optional <strong>Seiza sharpen model</strong> without an RC-Astro license. Download the model on the machine that will run it. On a desktop worker, use <strong>Worker on this computer › Seiza models › Download sharpen model</strong>, then restart the worker.</p>
+<p>If a tool is installed only on the server and processing is set to <strong>Workers only</strong>, its status is <strong>Not used</strong>. Choose <strong>Open Workers</strong> to review where processing is allowed. The same status applies to a worker-only installation when processing is set to <strong>This server only</strong>.</p>
+
+<h2 id="calibration">Calibrate overscan and check missing flats</h2>
+<p>In <strong>Settings › Processing › Calibration › Rigs</strong>, use <strong>Overscan</strong> to set the optical area and overscan regions. PSF Guard can measure the overscan level per frame, row or column and keeps the optical area in masters and stacks. Frames with <code>TRIMSEC</code> and <code>BIASSEC</code> headers are trimmed automatically. Turn on <strong>Hide overscan in the viewer</strong> to see the optical area in Grid, Detail and Comparison.</p>
+<p>Export summaries, the CLI and WBPP runs distinguish <strong>No matching flat</strong> from <strong>Flat files not found</strong>. Downloads list the affected lights in <code>MISSING-CALIBRATION.txt</code>. With <strong>Leave out lights that can't be calibrated</strong> enabled, the export omits a light if it has no matching flat or all its matched flat files are missing.</p>
+<p>To calibrate elsewhere with your own masters, turn off <strong>Include calibration frames</strong> or run <code>psf-guard export</code> with <code>--no-calibration</code>. The exported lights keep their usual folder layout.</p>
+
+<h2 id="templates">Manage Target Scheduler exposure templates</h2>
+<p>Open <strong>Rig setup › Target Scheduler templates</strong> to edit gain, offset, binning, readout mode, default exposure, twilight, humidity limit, dither interval and Moon avoidance. You can delete a template once no exposure plan uses it. Other PSF Guard catalogs remove their copies when they sync.</p>
+<p>For individual fixes and processing changes, see the <a href="https://github.com/theatrus/psf-guard/blob/b865417998faf4a52c2128bae6329727317603c8/docs/releases/unreleased.md">development changelog used for this preview</a>.</p>
+</main>
+</div>
+
+<script src="../js/lightbox.js?v=1" defer></script>
+</body>
+</html>
