@@ -3624,3 +3624,31 @@ For the last image, open a detached copy of **Iris Nebula — LRGB walkthrough**
 | `start-recipe-iris-groups.webp` | `iris-stars-setup.png` | Crop (15,867,582,1801). Mark RGB stars (25,877,574,983) and Color (25,1350,574,1450). | 567 × 934 |
 
 Use a 4 px gold outline on the original window crops. For each tree and canvas pair, align the crops at the top with an 8 px gap on a dark background. Scale the joined image with Lanczos and export JPEG quality 93, 4:4:4. Export the two control crops as WebP quality 95.
+
+## PSF Guard 0.15 release and Studio snapshot guide · December 4, 2026
+
+### Studio on macOS
+
+Captured native Studio windows from commit `37188c01835d7e81e6d0c8940f163d37f200433f` (same source tree as `b8654179`). The executable’s SHA-256 is `6124553c13e4cb9e6cb0f5526086986799f634fcb2ca11f2601d22c0fcd429bb`. The window was 1220 × 1582 pt including the title bar, captured at 2440 × 3164 px. The source was a separate, local single-channel picture made from the real Sh2 157 H-alpha stack with `psf-guard-cli studio --channel ha=<stack.fits> --no-open`. The local input measured 6248 × 4176 px. These figures use no server connection.
+
+Start with the H-alpha layer at 100% opacity and no prior edits. Take a snapshot named **Full nebula**. Set the layer to 65%, then restore **Full nebula**. Studio adds **Before “Full nebula”**. The next table uses native screenshot pixels, measured from the top left. Gold rounded outlines are four pixels wide, relative to the crop. Save the control crops at WebP quality 96 and the image crop at quality 94.
+
+| Published file in psf-studio/assets | State and reshoot | Crop and annotation |
+| --- | --- | --- |
+| snapshot-take.webp | Select **Full nebula**. Show the two snapshot names, **Take snapshot** and the restored **Opened** entry in History. | From (12, 1038), 585 × 430. Outline (9, 57) to (239, 125). |
+| snapshot-restore.webp | Click **Before “Full nebula”**. The layer returns to 65% and History shows the opacity edit. | From (12, 1038), 585 × 470. Outline (8, 121) to (364, 213). |
+| highlight-region.webp | With **Full nebula** restored, use the local Studio helper to mark a picture region at (2550, 1120), 550 × 470 image pixels. Capture the native window with the yellow ellipse and number 1 visible. | From (780, 1080), 900 × 660. Scale to 720 × 528. The yellow mark is drawn by Studio. |
+| gradient-strength.webp | Return to the 65% treatment and clear the highlight. Select the H-alpha layer. Add a radial gradient from (2825, 1355) to (3350, 1800), strength 40%, feather 50%. Show its inspector. | From (1814, 2418), 602 × 103. |
+
+### PSF Guard in Chrome
+
+Captured in Google Chrome 158.0.8127.109 on macOS with Playwright 1.64.1, using a 1× device scale and 100% zoom. The server was a local 0.15.0 release-prep build from `b8654179` with its own registry and cache. The browser used the production frontend build. Files below are in `assets/`.
+
+| Published file | Source, state and reshoot | Viewport and crop |
+| --- | --- | --- |
+| lights-only-015.webp | Open the export dialog for Alpha M44 in the isolated end-to-end catalog. Leave **Include ungraded lights** on and turn **Include calibration frames** off. Capture the summary and both checkboxes before downloading. | 1480 × 1020. Capture the 482 × 750 dialog element and keep its upper 482 × 269 px. |
+| processing-tools-015.webp | Open **Settings › Processing › Processing tools**. This Mac has RC-Astro and both Seiza models ready on the server. Capture the installed tool rows. | 1480 × 1020. From (275, 402), 990 × 391 px. |
+| overscan-015.webp | Create an isolated catalog from the first B-filter M44 FITS frame in the end-to-end fixture. Open **Settings › Processing › Calibration › Rigs** and expand the Ultracat108 / ASI6200MM Pro rig. Capture its Overscan section with the default fields and disabled save button. | 1480 × 1020. Capture the entire Overscan section element, 976 × 551 px. |
+| templates-015.webp | In the same catalog, open **Rig setup › Target Scheduler templates**. Capture the B template and its one-plan usage count. The row shows gain 100, offset 30, binning 1 and exposure 60 s. | 1480 × 1020. Capture the templates section element, 756 × 162 px. |
+| studio-browser-015.webp | In the isolated imaging-rig fixture build a B stack from the three Project Alpha lights with calibration off and ungraded lights included. Prepare the picture from that server stack, save it as **Praesepe in blue** with its stack fingerprint and open its saved revision in PSF Guard. Select **Final picture** and wait for the server-rendered star field to load. | 1440 × 960. From (40, 84), 1360 × 760 px. |
+| osc-split-015.webp | Create an isolated catalog with three 60 s synthetic RGGB FITS lights, filter L-eXtreme, 768 × 512 pixels. Build the stack and let its suggested dual-narrowband split finish. Capture the selector and the list of produced channels on the project's Stacks page. This is a control illustration using generated test inputs. | 1440 × 960. Capture the **Split into** control and its explanatory text as one element, 1274 × 81 px. |

@@ -358,7 +358,7 @@
 
   <section class="assistant-walkthrough">
   <h2 id="assistant">Process a variant with an MCP assistant</h2>
-  <p>On macOS, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server lets the assistant inspect the inputs, choose a built-in recipe and edit the layers in that window. You can watch each edit and use <strong>Undo</strong>.</p>
+  <p>On macOS or Windows, an assistant can work in the same PSF Studio window as you. The Studio Model Context Protocol (MCP) server lets the assistant inspect the inputs, choose a built-in recipe and edit the layers in that window. You can watch each edit and use <strong>Undo</strong>.</p>
   <h3>Connect the running app</h3>
   <ol class="illustrated-steps">
     <li>Open the target in PSF Studio. To keep the source picture, choose <strong>Save as a variant</strong> and give the variant a distinct name. Leave its window open.
@@ -369,24 +369,25 @@
         </div>
         <figcaption>Choose Save as a variant. Read the new title in the window you want the assistant to edit. This example uses Iris Nebula — LRGB walkthrough.</figcaption>
       </figure></li>
-    <li>Register the helper inside your installed Mac app. For Studio in <strong>Applications</strong>, run this command in Terminal.
+    <li>Register the helper on the computer where you run Studio. On macOS, for standalone Studio in <strong>Applications</strong>, run this command in Terminal.
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
-      If you installed Studio with PSF Guard, use the bundled copy instead.
+      If you installed Studio with PSF Guard on macOS, use the bundled copy.
       <pre><code>codex mcp add psf-studio -- "/Applications/PSF Guard.app/Contents/Helpers/PSF Studio.app/Contents/MacOS/psf-studio-mcp"</code></pre>
+      On Windows, find <code>psf-studio-mcp.exe</code> beside <code>psf-studio.exe</code> in the PSF Guard installation folder. In PowerShell, type <code>codex mcp add psf-studio --</code>, add a space and the full path to the executable in double quotes, then press Enter. Both Windows installers include the helper.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-register.webp"><span>Register the bundled helper</span><img src="assets/step-register.webp" width="849" height="85" alt="Terminal command with the quoted path to the MCP helper inside PSF Studio.app." loading="lazy"></a>
         </div>
         <figcaption>The quoted command path ends with psf-studio-mcp inside the installed Studio app. The line break after the backslash continues the same command.</figcaption>
       </figure></li>
-    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 Mac package. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.
+    <li>For another assistant that supports local MCP servers, choose <strong>stdio</strong>, enter the full path to the same executable as the command and leave the arguments empty. If your older copy lacks the helper, install the 0.15 package for your computer. <a href="https://developers.openai.com/codex/mcp/">Codex MCP setup</a>.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-stdio.webp"><span>Check the transport and command</span><img src="assets/step-stdio.webp" width="914" height="111" alt="MCP configuration output showing the stdio transport, the helper command and an empty argument list." loading="lazy"></a>
         </div>
         <figcaption>These three lines show the settings for a local MCP client. Use stdio, the full executable path and an empty argument list.</figcaption>
       </figure></li>
-    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same Mac under the same user account. A window started with <code>--no-control</code> has no control socket.
+    <li>In a new conversation, ask the assistant to run <code>studio_list</code> and report the picture titles. Match the title of your variant before asking for an edit. If the list is empty, open Studio on the same computer under the same user account. A window started with <code>--no-control</code> has no control socket.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-titles.webp"><span>Match a live window</span><img src="assets/step-titles.webp" width="772" height="104" alt="Live studio_list titles with the Iris Nebula LRGB walkthrough instance marked." loading="lazy"></a>
@@ -395,7 +396,7 @@
       </figure></li>
   </ol>
   <h3>Give the assistant an image-processing brief</h3>
-  <p>Replace the bracketed title in the prompt with the name you gave your variant. Studio saves edits as they happen, so identifying the window first protects the picture you started from. Describe a visible feature the assistant can use to judge the result.</p>
+  <p>Replace the bracketed title in the prompt with the name you gave your variant. Check the window title before you start. To compare the assistant’s result with the current edit, <a href="workspace.html#snapshots">take a snapshot</a> in the variant. Describe a visible feature the assistant can use to judge the result.</p>
   <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open variant named [your variant title]. List the windows and match that title before editing. If several windows match, ask me which to use. Use that instance for every edit. Read its inputs, layers and tool status. For this Iris edit, look for L, R, G and B. On fresh stacks, start with the built-in RGB with RGB stars recipe. If the variant already has Color and RGB stars, keep those groups and their settings. Show me where the RGB inputs and their separated stars go. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
     <p>Show me the starless color and compare the dust with the L input. Use L as luminance inside Color, above the three color layers. Add it if the group lacks that layer. Compare two luminance opacities and keep the one that reveals texture while retaining the blue around the core. Keep the dark dust distinct around the blue core. Bring back the separated RGB stars on their own group. Compare two star opacities over the same patch, keep the subtler one that still shows the small stars, and check the brightest cores. Show the same crop before and after, list the settings you kept and verify the variant has saved.</p></blockquote>
   <figure class="step-shot">

@@ -37,6 +37,7 @@
       <a href="#choose-recipe">Choose a starting recipe</a>
       <a href="#inspect">Compare a channel with the picture</a>
       <a href="#edit">Brighten the picture and compare the edit</a>
+      <a href="#snapshot">Save a snapshot before trying a different edit</a>
       <a href="#export">Export the finished image</a>
       <a href="#resume">Return to the edit or move it to another computer</a>
     </nav>
@@ -267,6 +268,17 @@
       </figure></li>
   </ol>
 
+  <h2 id="snapshot">Save a snapshot before trying a different edit</h2>
+  <ol class="illustrated-steps">
+    <li>In the left pane, scroll to <strong>Snapshots</strong> above <strong>History</strong>. Click <strong>Take snapshot</strong>, name the treatment and press Return.
+      <figure class="step-shot"><div class="step-views"><a href="assets/snapshot-take.webp"><span>Take a named snapshot</span><img src="assets/snapshot-take.webp" width="585" height="430" alt="Take snapshot is outlined above the saved Full nebula snapshot." loading="lazy"></a></div>
+      <figcaption>In this Sh2 157 example, <strong>Full nebula</strong> keeps the H-alpha layer at 100% opacity.</figcaption></figure></li>
+    <li>Change a layer’s opacity, then click the snapshot name to restore the original picture. Click the automatic <strong>Before</strong> entry to return to the opacity you just tried.
+      <figure class="step-shot"><div class="step-views"><a href="assets/snapshot-restore.webp"><span>Return to the later edit</span><img src="assets/snapshot-restore.webp" width="585" height="470" alt="Before “Full nebula” is selected and History shows the edit to 65% opacity." loading="lazy"></a></div>
+      <figcaption>The highlighted snapshot restores the 65% treatment. You can undo or redo its opacity change again.</figcaption></figure></li>
+  </ol>
+  <p>For naming, deletion and moving snapshots to another computer, see <a href="workspace.html#snapshots">Snapshots and History</a>.</p>
+
   <h2 id="export">Export the finished image</h2>
   <ol class="illustrated-steps">
     <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration. Choose <strong>Whole</strong> if you want to keep the entire frame.
@@ -283,7 +295,7 @@
         </div>
         <figcaption>Choose TIFF and 16-bit. For a server picture, the project option beneath the format controls determines whether to upload a copy.</figcaption>
       </figure></li>
-    <li>Click <strong>Export…</strong>, choose a folder and filename, and save. Studio renders the selected crop at full resolution. Zooming the canvas has no effect on the file dimensions.
+    <li>Click <strong>Export…</strong>, choose a folder and filename, and save. The first export opens in your Pictures folder. Later exports open in the folder you last used. Studio renders the selected crop at full resolution. Zooming the canvas has no effect on the file dimensions.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-file-save.webp"><span>Save the full-resolution image</span><img src="assets/step-file-save.webp" width="696" height="342" alt="The macOS Save dialog with the output filename entered and the Save button marked." loading="lazy"></a>
@@ -310,7 +322,7 @@
         </div>
         <figcaption>Under Workspace, select Export workspace to save an editable copy with its source files.</figcaption>
       </figure></li>
-    <li>Copy the resulting <code>.psfstudio</code> file to the other computer. In Studio, click <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio checks the files and prepares a new local picture with the edits and history. A workspace from a server picture keeps its project link.
+    <li>Copy the resulting <code>.psfstudio</code> file to the other computer. In Studio, click <strong>Open</strong>, then <strong>Import workspace…</strong>. Studio checks the files and prepares a new local picture with the edits, history and any snapshots. A workspace from a server picture keeps its project link.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-import-workspace.webp"><span>Open the portable file</span><img src="assets/step-import-workspace.webp" width="801" height="133" alt="Import workspace on the Studio start page." loading="lazy"></a>
@@ -327,6 +339,7 @@
         <figcaption>Find the required model or runtime in Settings. After installation, return to its processing step and click Run tools.</figcaption>
       </figure></li>
   </ol>
+<p>Look up tools, processing controls and expressions in the <a href="index.html#reference">Studio reference</a>.</p>
 <nav class="next" aria-label="Other chapters"><a href="walkthroughs.html">Broadband and narrowband walkthroughs</a><a href="workspace.html">Workspace reference</a><a href="processing.html">Processing reference</a></nav>
 </article>
 </main>
