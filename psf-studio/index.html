@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PSF Studio · Deep-sky image processing</title>
-  <meta name="description" content="Develop FITS and XISF stacks on a GPU-accelerated canvas. Stretch the nebula, adjust the stars in their own layers and revisit an earlier edit in History.">
+  <title>PSF Studio · Live deep-sky image editing</title>
+  <meta name="description" content="Edit deep-sky images live on a GPU-accelerated canvas. PSF Studio is open source and works with your PSF Guard projects or local FITS and XISF stacks.">
   <link rel="canonical" href="https://psf.studio/">
-  <meta property="og:title" content="PSF Studio">
-  <meta property="og:description" content="Develop deep-sky images with a GPU-accelerated canvas, live layers and a visual edit history.">
+  <meta property="og:title" content="PSF Studio · Live deep-sky image editing">
+  <meta property="og:description" content="Stretch a nebula and blend in the stars as you edit. PSF Studio is an open-source, GPU-accelerated editor for PSF Guard projects and local stacks.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://psf.studio/">
   <meta property="og:image" content="https://psf.studio/assets/nebula.webp">
@@ -34,11 +34,11 @@
   <section class="cover" aria-labelledby="cover-title">
     <img class="cover-photo" src="assets/nebula.webp" width="1898" height="1260" alt="Dark dust cuts across a bright emission nebula edged with orange and blue light." fetchpriority="high">
     <div class="cover-copy">
-      <h1 id="cover-title">Bring faint dust<br><em>into view.</em></h1>
-      <p>Adjust the stretch to bring out faint dust. Give the nebula and stars their own layers, then take a snapshot to keep the treatment you like.</p>
+      <h1 id="cover-title">Edit deep-sky images<br><em>live.</em></h1>
+      <p>PSF Studio is an <a href="https://github.com/theatrus/psf-guard/tree/main/studio">open-source editor</a> for Mac and Windows. Drag a stretch control and watch faint dust emerge on the GPU-accelerated canvas. Open a target directly from PSF Guard, or start with your own FITS or XISF stacks.</p>
       <div class="actions">
         <a class="button primary" href="guide.html#install">Get PSF Studio</a>
-        <a class="button ghost" href="#live-stretch">Watch the live layers update</a>
+        <a class="button ghost" href="#live-stretch">Watch a live edit</a>
       </div>
     </div>
     <div class="credit"><strong>Gulf of Mexico region</strong><span>Narrowband with RGB stars</span></div>
@@ -46,8 +46,8 @@
 
   <section class="section tour" aria-labelledby="tour-title">
     <div class="intro">
-      <h2 id="tour-title">How inputs become a picture</h2>
-      <p>Open a stacked FITS or XISF channel as an input. Its processing steps determine what that channel looks like. A layer determines how the channel contributes to the picture. Edit an input and Studio updates every layer that uses it. Slower tools run automatically by default and their results appear when ready.</p>
+      <h2 id="tour-title">Stretch the nebula and keep the stars separate</h2>
+      <p>In this Iris Nebula edit, dragging the midtone slider brightens the dust in the luminance stack. Every layer that uses that stack updates as you drag. The RGB stars have their own layer, so you can adjust their brightness separately.</p>
     </div>
     <figure class="live-stretch" id="live-stretch" aria-labelledby="live-caption">
       <video class="stretch-wide" controls playsinline preload="none" width="1600" height="900" poster="assets/iris-live-stretch-poster.webp" aria-label="Follow an Iris stretch through the live layer stack" aria-describedby="live-caption">
@@ -144,7 +144,7 @@
   </section>
   <section class="section paired">
     <img src="assets/studio.svg" alt="" width="72" height="72">
-    <div><h2>Already using PSF Guard?</h2><p>Open a target from <strong>Stacks</strong>. Studio reads the channel stacks and, when your account can edit the project, saves the picture alongside them.</p>
+    <div><h2>Keep the editable picture with your PSF Guard project</h2><p>Open a target from <strong>Stacks</strong> in PSF Guard. Studio loads its channels for editing. If you have edit access, Studio saves the layered picture back to the project so you can reopen it from another computer.</p>
       <a class="text-link" href="https://psf-guard.com/studio/">Open a project in PSF Studio</a></div>
   </section>
 </main>
