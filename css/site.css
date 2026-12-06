@@ -439,7 +439,7 @@ th { background: rgba(148,163,184,.08); font-weight: 600; }
   .shot-pair { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .nav { gap: .7rem; padding-inline: .8rem; }
+  .nav { gap: .5rem; padding-inline: .65rem; flex-wrap: wrap; }
   .nav-links { gap: .45rem; }
   .nav-links a:not(.cta):not(.demo-link) { display: none; }
   .nav-links a.demo-link { padding: .32rem .55rem; }
@@ -509,3 +509,29 @@ th { background: rgba(148,163,184,.08); font-weight: 600; }
   cursor: pointer;
 }
 .lightbox .lb-close:hover { color: var(--text); }
+
+/* Platform downloads on the product homepage. */
+.download-section {
+  scroll-margin-top: 4.5rem;
+  padding-block: 2rem;
+  border-block: 1px solid var(--border);
+}
+.download-section h2 { margin-bottom: .25rem; }
+.download-version { color: var(--text-dim); margin: 0; }
+.platform-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  margin-block: 1.25rem;
+}
+.platform-links a {
+  display: grid;
+  padding: .9rem 1.15rem;
+  color: var(--text);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: .6rem;
+}
+.platform-links a:hover, .platform-links a:focus-visible { border-color: var(--teal); }
+.platform-links span { color: var(--text-dim); font-size: .9rem; }
+main .section[id], main .card[id] { scroll-margin-top: 4.5rem; }
