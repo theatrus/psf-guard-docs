@@ -6,7 +6,7 @@
   <title>Getting Started — PSF Guard</title>
   <meta name="description" content="Set up PSF Guard on your desktop or a server, import images, optionally connect N.I.N.A., and review your first project.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../css/site.css?v=7">
+  <link rel="stylesheet" href="../css/site.css?v=a11e47ee2fe39c26">
 <!-- google-tag:start -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
@@ -55,7 +55,8 @@ function gtag_report_demo() {
   <nav class="nav" aria-label="Primary navigation">
     <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> PSF Guard</a>
     <div class="nav-links">
-      <a href="./" class="keep">Docs</a>
+      <a href="./" class="keep">Guard docs</a>
+      <a href="https://psf.studio/guide.html" class="keep">Studio docs</a>
       <a href="install.html">Install</a>
       <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
       <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
@@ -164,7 +165,7 @@ function gtag_report_demo() {
   <h1>Getting Started</h1>
   <p class="lede">Use PSF Guard on your desktop, or run it on a server or NAS and
   open it in a browser. Both give you the same tools to review images, plan captures
-  and build calibrated stacks.</p>
+  and build calibrated stacks. Use <a href="#process-in-studio">PSF Studio</a> to process those stacks into a finished picture on your computer.</p>
 
   <p><strong>New in 0.15.</strong> Explore <a href="new-in-0.15.html">PSF Studio and the new stacking and calibration options</a>, or read the <a href="release-notes-0.15.html#upgrading">upgrade notes for workers and N.I.N.A.</a></p>
   <div class="callout info"><strong>New in 0.14.</strong> See <a href="new-in-0.14.html">New in 0.14</a> for Live with Sync, plugin setup, seasonal framing, offline maps and noise reduction. Read the <a href="release-notes-0.14.html#upgrading">upgrade notes</a> before installing.
@@ -266,15 +267,20 @@ function gtag_report_demo() {
     <strong>Check</strong> badge, click it to see the calibration findings.</li>
     <li>Open <strong>Stacks</strong> to stack the accepted frames per channel and
       combine them in color.</li>
-    <li>Export the accepted lights for PixInsight, or run WBPP on the server.</li>
+    <li><a href="#process-in-studio">Process the channel stacks in PSF Studio</a>. If you use PixInsight, you can also export the accepted lights or run WBPP on the server.</li>
   </ol>
   <p>Next: <a href="grader.html">Library &amp; Grader</a>,
   <a href="screening.html">Quality Screening</a>,
   <a href="calibration.html">Calibration</a>, <a href="stacking.html">Stacks</a>
   and <a href="exporting.html">Export</a>.</p>
 
-  <p>To develop the stacked channels into a finished picture, follow
-  <a href="../studio/">Open a project in PSF Studio</a>.</p>
+  <h2 id="process-in-studio">Process your stacks in PSF Studio</h2>
+  <p><a href="../#install">Install PSF Studio</a> on the computer you use for editing. On a Mac, use the Studio DMG for an app in Applications. On Linux, use the Studio installer to open links from Guard. Windows setup installs both apps.</p>
+  <p>Once your channel stacks are ready, open the target’s <strong>Stacks</strong> page in Guard.
+  Under <strong>Combine channel stacks</strong>, click <strong>Open <em>target name</em> in PSF Studio</strong>.
+  Choose a recipe, adjust the stretch and export your picture. If you have edit access to the project,
+  Studio saves your editable picture alongside its stacks. Follow the <a href="https://psf.studio/guide.html#open-guard">Studio processing guide</a>,
+  or <a href="https://psf.studio/guide.html#open-files">start from stacked FITS or XISF files</a>.</p>
 
   <h2 id="planning">Plan across rigs</h2>
   <p>PSF Guard creates rigs and plans from your registered databases and Target
