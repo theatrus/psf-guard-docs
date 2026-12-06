@@ -17,20 +17,17 @@ function dropdown(label, links) {
     </details>`;
 }
 
-export function productNavigation({ studio = false, home, logo, assets, explore, guides, download }) {
-  const current = studio ? "PSF Studio" : "PSF Guard";
+export function productNavigation({ studio = false, home, assets, explore, guides, download }) {
   const products = [
-    ["PSF Guard", studio ? "https://psf-guard.com/" : home, "Plan observations, grade frames, and build stacks."],
-    ["PSF Studio", studio ? home : "https://psf.studio/", "Stretch, blend, and export your stacks."],
+    ["PSF Guard", studio ? "https://psf-guard.com/" : home, "guard.svg", !studio],
+    ["PSF Studio", studio ? home : "https://psf.studio/", "studio.svg", studio],
   ];
-  const choices = products.map(([name, url, description]) => `<a href="${url}"${name === current ? ' aria-current="true"' : ""}>
-        <strong>${name}</strong>${name === current ? '<small>Current site</small>' : ""}
-        <span>${description}</span>
-      </a>`).join("\n      ");
+  const links = products.map(([name, href, icon, current]) =>
+    `<a href="${href}"${current ? ' aria-current="true"' : ""}><img src="${assets}assets/${icon}" width="24" height="24" alt="">${name}</a>`
+  ).join("\n      ");
   return `<nav class="product-nav" aria-label="Primary navigation">
-    <div class="product-brand">
-      <a href="${home}"><img src="${logo}" width="32" height="32" alt="">${current}</a>
-      <button type="button" class="switch-product" aria-label="Switch product" title="Switch product" aria-haspopup="dialog" aria-controls="product-picker" hidden><span aria-hidden="true">⇅</span> Switch</button>
+    <div class="product-links" role="group" aria-label="PSF products">
+      ${links}
     </div>
     <div class="nav-groups">
       ${dropdown("Explore", explore)}
@@ -38,13 +35,5 @@ export function productNavigation({ studio = false, home, logo, assets, explore,
     </div>
     <a class="nav-download" href="${download}">Download</a>
   </nav>
-  <dialog class="product-picker" id="product-picker" aria-labelledby="picker-title">
-    <div class="picker-heading"><h2 id="picker-title">Switch product</h2>
-      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
-    </div>
-    <div class="product-choices">
-      ${choices}
-    </div>
-  </dialog>
-  <script defer src="${assets}navigation.js"></script>`;
+  <script defer src="${assets}navigation-menus.js"></script>`;
 }

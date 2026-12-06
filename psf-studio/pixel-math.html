@@ -9,16 +9,16 @@
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
   <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
   <script src="contents.js" defer></script>
-  <link rel="stylesheet" href="navigation.css?v=3e89102b285b0922">
+  <link rel="stylesheet" href="navigation.css?v=d53df1b79b915be6">
 </head>
 <body>
 <!-- studio-header:start -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <nav class="product-nav" aria-label="Primary navigation">
-    <div class="product-brand">
-      <a href="./"><img src="assets/studio.svg" width="32" height="32" alt="">PSF Studio</a>
-      <button type="button" class="switch-product" aria-label="Switch product" title="Switch product" aria-haspopup="dialog" aria-controls="product-picker" hidden><span aria-hidden="true">⇅</span> Switch</button>
+    <div class="product-links" role="group" aria-label="PSF products">
+      <a href="https://psf-guard.com/"><img src="assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="./" aria-current="true"><img src="assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
     </div>
     <div class="nav-groups">
       <details class="nav-group" name="primary-menu">
@@ -45,22 +45,7 @@
     </div>
     <a class="nav-download" href="index.html#download">Download</a>
   </nav>
-  <dialog class="product-picker" id="product-picker" aria-labelledby="picker-title">
-    <div class="picker-heading"><h2 id="picker-title">Switch product</h2>
-      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
-    </div>
-    <div class="product-choices">
-      <a href="https://psf-guard.com/">
-        <strong>PSF Guard</strong>
-        <span>Plan observations, grade frames, and build stacks.</span>
-      </a>
-      <a href="./" aria-current="true">
-        <strong>PSF Studio</strong><small>Current site</small>
-        <span>Stretch, blend, and export your stacks.</span>
-      </a>
-    </div>
-  </dialog>
-  <script defer src="navigation.js"></script>
+  <script defer src="navigation-menus.js"></script>
 </header>
 <!-- studio-header:end -->
 <main class="reader" id="main">
