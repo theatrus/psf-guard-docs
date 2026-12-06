@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execSync } from "node:child_process";
 
+import { navigationLink, navigationStylesheet, productNavigation } from "./product-navigation.mjs";
 import { renderStudioPage, studioPages } from "./studio-site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -103,54 +104,39 @@ const docsNavigation = [
   },
 ];
 
-function pageLinks(file) {
-  if (file === "404.html") {
-    return {
-      home: "/",
-      logo: "/assets/logo.svg",
-      docs: "/docs/",
-      install: "/docs/install.html",
-    };
-  }
-  if (file === "studio/index.html") {
-    return {
-      home: "../",
-      logo: "../assets/logo.svg",
-      docs: "../docs/",
-      install: "../docs/install.html",
-    };
-  }
-  if (file.startsWith("docs/")) {
-    return {
-      home: "../",
-      logo: "../assets/logo.svg",
-      docs: "./",
-      install: "install.html",
-    };
-  }
-  return {
-    home: "./",
-    logo: "assets/logo.svg",
-    docs: "docs/",
-    install: "docs/install.html",
-  };
+function guardHome(file) {
+  if (file === "404.html") return "/";
+  return file.includes("/") ? "../" : "./";
 }
 
 function header(file) {
-  const links = pageLinks(file);
+  const home = guardHome(file);
+  const docs = home + "docs/";
+  const section = file === "index.html" ? "#" : home + "#";
+  const navigation = productNavigation({
+    home,
+    logo: home + "assets/logo.svg",
+    assets: home + "psf-studio/",
+    download: section + "install",
+    explore: [
+      navigationLink(section + "planning", "Plan observations"),
+      navigationLink(section + "screening", "Grade frames"),
+      navigationLink(section + "stacking", "Stack images"),
+      navigationLink("https://demo.psf-guard.com/", "Live demo", ' target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()"'),
+      navigationLink("https://github.com/theatrus/psf-guard", "Source on GitHub", ` onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')"`),
+    ],
+    guides: [
+      navigationLink(docs, "Guard getting started"),
+      navigationLink(docs + "install.html", "Installation"),
+      navigationLink(docs + "planning.html", "Planning"),
+      navigationLink(docs + "grader.html", "Library &amp; Grader"),
+      navigationLink(docs + "stacking.html", "Stacks"),
+      navigationLink("https://psf.studio/guide.html", "Studio getting started"),
+    ],
+  });
   return `<!-- site-header:start -->
 <header class="site-header">
-  <nav class="nav" aria-label="Primary navigation">
-    <a class="brand" href="${links.home}"><img src="${links.logo}" alt=""> PSF Guard</a>
-    <div class="nav-links">
-      <a href="${links.docs}" class="keep">Guard docs</a>
-      <a href="https://psf.studio/guide.html" class="keep">Studio docs</a>
-      <a href="${links.install}">Install</a>
-      <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
-      <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
-      ${file === "index.html" ? '<a class="cta" href="#install">Download</a>' : `<a class="cta" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>`}
-    </div>
-  </nav>
+  ${navigation}
 </header>
 <!-- site-header:end -->`;
 }
@@ -315,6 +301,7 @@ for (const file of trackedPages) {
   let generated = original;
 
   if (generatedPages.has(file)) {
+    generated = navigationStylesheet(generated, guardHome(file) + "psf-studio/");
     generated = replaceGeneratedBlock(
       generated,
       "site-header",

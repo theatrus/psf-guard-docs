@@ -7,23 +7,61 @@
   <meta name="description" content="Write Pixel math adjustments and masks with the complete PSF Studio 0.15 language, function signatures, templates and worked examples.">
   <link rel="canonical" href="https://psf.studio/pixel-math.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=e1957e25c0806567">
+  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
   <script src="contents.js" defer></script>
+  <link rel="stylesheet" href="navigation.css?v=3e89102b285b0922">
 </head>
 <body>
 <!-- studio-header:start -->
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="bar-inner">
-  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
-  <nav aria-label="Studio manual">
-      <a href="guide.html">First picture</a>
-      <a href="walkthroughs.html">Walkthroughs</a>
-      <a href="stretches.html">Stretches</a>
-      <a href="workspace.html">Workspace</a>
-      <a href="processing.html">Processing</a>
-      <a href="pixel-math.html" aria-current="page">Pixel math</a>
+<header class="bar">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-brand">
+      <a href="./"><img src="assets/studio.svg" width="32" height="32" alt="">PSF Studio</a>
+      <button type="button" class="switch-product" aria-label="Switch product" title="Switch product" aria-haspopup="dialog" aria-controls="product-picker" hidden><span aria-hidden="true">⇅</span> Switch</button>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="index.html#live-stretch">Watch a live edit</a>
+        <a href="index.html#examples-title">Processing gallery</a>
+        <a href="index.html#hdr-title">HDR output</a>
+        <a href="https://psf-guard.com/">PSF Guard</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="guide.html">First picture</a>
+        <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="stretches.html">Stretches</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="processing.html">Processing</a>
+        <a href="pixel-math.html" aria-current="page">Pixel math</a>
+        <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="index.html#download">Download</a>
   </nav>
-</div></header>
+  <dialog class="product-picker" id="product-picker" aria-labelledby="picker-title">
+    <div class="picker-heading"><h2 id="picker-title">Switch product</h2>
+      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    </div>
+    <div class="product-choices">
+      <a href="https://psf-guard.com/">
+        <strong>PSF Guard</strong>
+        <span>Plan observations, grade frames, and build stacks.</span>
+      </a>
+      <a href="./" aria-current="true">
+        <strong>PSF Studio</strong><small>Current site</small>
+        <span>Stretch, blend, and export your stacks.</span>
+      </a>
+    </div>
+  </dialog>
+  <script defer src="navigation.js"></script>
+</header>
 <!-- studio-header:end -->
 <main class="reader" id="main">
   <!-- contents:start -->
@@ -351,7 +389,7 @@ weight * Ha + ~weight * OIII</code></pre>
 <footer><div class="foot"><span>PSF Studio 0.15</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
-    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://psf-guard.com/">PSF Guard</a>
     <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
   </nav>
 </div></footer>
