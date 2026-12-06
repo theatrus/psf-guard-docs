@@ -17,7 +17,6 @@ export function renderStudioPage(file, html) {
     studio: true,
     home: "./",
     assets: "",
-    logo: "assets/studio.svg",
     download: section + "download",
     explore: [
       navigationLink(section + "live-stretch", "Watch a live edit"),

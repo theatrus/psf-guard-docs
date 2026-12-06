@@ -115,7 +115,6 @@ function header(file) {
   const section = file === "index.html" ? "#" : home + "#";
   const navigation = productNavigation({
     home,
-    logo: home + "assets/logo.svg",
     assets: home + "psf-studio/",
     download: section + "install",
     explore: [

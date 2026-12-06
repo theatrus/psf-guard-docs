@@ -485,6 +485,6 @@ th { background: rgba(148,163,184,.08); font-weight: 600; }
 .download-platforms li + li { margin-top: .5rem; }
 .download-platforms a { text-decoration: underline; text-underline-offset: .2em; }
 main .section[id], main .card[id] { scroll-margin-top: 4.5rem; }
-@media (max-width: 32rem) {
+@media (max-width: 38rem) {
   main .section[id], main .card[id], .download-section[id] { scroll-margin-top: 6.5rem; }
 }
