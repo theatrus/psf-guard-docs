@@ -79,6 +79,9 @@ instructions, natural wording, technical accuracy and checks before committing.
 - Run `npm run build` after modifying the shared top bar or documentation
   navigation, then commit the generated HTML files along with the template
   changes.
+- After editing a stylesheet, run `npm run build` and commit the updated HTML.
+  Both sites use a hash of the file contents in the stylesheet URL so browsers
+  fetch the new CSS when they load the updated page.
 - Run `npm run check` before publishing to verify that the checked-in HTML is
   in sync with the template and that local links and image references resolve.
 - Feature and CLI documentation tracks the main repository's `README.md`

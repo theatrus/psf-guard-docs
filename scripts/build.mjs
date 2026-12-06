@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,8 +8,8 @@ import { renderStudioPage, studioPages } from "./studio-site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
-const stylesheetVersion = 7;
 const siteUrl = "https://psf-guard.com";
+const studioUrl = "https://psf.studio";
 
 const docsPages = fs
   .readdirSync(path.join(root, "docs"))
@@ -291,6 +292,21 @@ function replaceOrInsertGeneratedBlock(html, name, generated, file) {
   throw new Error(`${file}: could not find </head> for ${name} block`);
 }
 
+function versionStylesheets(html, pageUrl, siteRoot) {
+  return html.replace(/<link\b[^>]*>/gi, (tag) => {
+    if (!/\srel=["']stylesheet["']/i.test(tag)) return tag;
+    return tag.replace(/(\shref=)(["'])(.*?)\2/i, (attribute, prefix, quote, href) => {
+      const url = new URL(href.replaceAll("&amp;", "&"), pageUrl);
+      if (url.origin !== pageUrl.origin) return attribute;
+      const css = fs.readFileSync(path.join(siteRoot, decodeURIComponent(url.pathname)));
+      const version = createHash("sha256").update(css).digest("hex").slice(0, 16);
+      url.searchParams.set("v", version);
+      const pathname = href.split(/[?#]/, 1)[0];
+      return prefix + quote + pathname + url.search.replaceAll("&", "&amp;") + url.hash + quote;
+    });
+  });
+}
+
 const stale = [];
 const generatedPages = new Set(pages);
 for (const file of trackedPages) {
@@ -325,10 +341,7 @@ for (const file of trackedPages) {
     file,
   );
 
-  generated = generated.replace(
-    /(css\/site\.css)\?v=\d+/g,
-    `$1?v=${stylesheetVersion}`,
-  );
+  generated = versionStylesheets(generated, new URL(file, siteUrl), root);
 
   if (generated !== original) {
     stale.push(file);
@@ -340,7 +353,7 @@ for (const file of studioPages) {
   const name = `psf-studio/${file}`;
   const fullPath = path.join(root, name);
   const html = fs.readFileSync(fullPath, "utf8");
-  const generated = renderStudioPage(file, html);
+  const generated = versionStylesheets(renderStudioPage(file, html), new URL(file, studioUrl), path.join(root, "psf-studio"));
   if (html !== generated) {
     stale.push(name);
     if (!checkOnly) fs.writeFileSync(fullPath, generated);
@@ -351,8 +364,8 @@ for (const file of studioPages) {
 for (const [name, content] of [
   ["sitemap.xml", sitemapXml(pages, siteUrl)],
   ["robots.txt", robotsTxt(siteUrl)],
-  ["psf-studio/sitemap.xml", sitemapXml(studioPages, "https://psf.studio", "psf-studio")],
-  ["psf-studio/robots.txt", robotsTxt("https://psf.studio")],
+  ["psf-studio/sitemap.xml", sitemapXml(studioPages, studioUrl, "psf-studio")],
+  ["psf-studio/robots.txt", robotsTxt(studioUrl)],
 ]) {
   const p = path.join(root, name);
   const current = fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null;
