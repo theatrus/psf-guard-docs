@@ -6,7 +6,7 @@
   <title>Collaboration — PSF Guard</title>
   <meta name="description" content="Join AstroCollab projects such as Starfront from a rig: pull tonight's work, activate it in Target Scheduler, report reviewed frames, and upload their files.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="stylesheet" href="../css/site.css?v=a11e47ee2fe39c26">
+  <link rel="stylesheet" href="../css/site.css?v=8992d5b3d715afcf">
 <!-- google-tag:start -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
@@ -47,22 +47,58 @@ function gtag_report_demo() {
 }
 </script>
 <!-- google-tag:end -->
+  <link rel="stylesheet" href="../psf-studio/navigation.css?v=3e89102b285b0922">
 </head>
 <body>
 
 <!-- site-header:start -->
 <header class="site-header">
-  <nav class="nav" aria-label="Primary navigation">
-    <a class="brand" href="../"><img src="../assets/logo.svg" alt=""> PSF Guard</a>
-    <div class="nav-links">
-      <a href="./" class="keep">Guard docs</a>
-      <a href="https://psf.studio/guide.html" class="keep">Studio docs</a>
-      <a href="install.html">Install</a>
-      <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
-      <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
-      <a class="cta" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-brand">
+      <a href="../"><img src="../assets/logo.svg" width="32" height="32" alt="">PSF Guard</a>
+      <button type="button" class="switch-product" aria-label="Switch product" title="Switch product" aria-haspopup="dialog" aria-controls="product-picker" hidden><span aria-hidden="true">⇅</span> Switch</button>
     </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="../#planning">Plan observations</a>
+        <a href="../#screening">Grade frames</a>
+        <a href="../#stacking">Stack images</a>
+        <a href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+        <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="../docs/">Guard getting started</a>
+        <a href="../docs/install.html">Installation</a>
+        <a href="../docs/planning.html">Planning</a>
+        <a href="../docs/grader.html">Library &amp; Grader</a>
+        <a href="../docs/stacking.html">Stacks</a>
+        <a href="https://psf.studio/guide.html">Studio getting started</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="../#install">Download</a>
   </nav>
+  <dialog class="product-picker" id="product-picker" aria-labelledby="picker-title">
+    <div class="picker-heading"><h2 id="picker-title">Switch product</h2>
+      <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    </div>
+    <div class="product-choices">
+      <a href="../" aria-current="true">
+        <strong>PSF Guard</strong><small>Current site</small>
+        <span>Plan observations, grade frames, and build stacks.</span>
+      </a>
+      <a href="https://psf.studio/">
+        <strong>PSF Studio</strong>
+        <span>Stretch, blend, and export your stacks.</span>
+      </a>
+    </div>
+  </dialog>
+  <script defer src="../psf-studio/navigation.js"></script>
 </header>
 <!-- site-header:end -->
 

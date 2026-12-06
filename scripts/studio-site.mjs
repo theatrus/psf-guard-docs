@@ -1,3 +1,5 @@
+import { navigationLink, navigationStylesheet, productNavigation } from "./product-navigation.mjs";
+
 const chapters = [
   ["guide.html", "First picture"],
   ["walkthroughs.html", "Walkthroughs"],
@@ -10,38 +12,44 @@ const chapters = [
 export const studioPages = ["index.html", ...chapters.map(([file]) => file)];
 
 export function renderStudioPage(file, html) {
-  const home = file === "index.html";
-  const navigation = home ? [
-    ["#live-stretch", "Live edit"],
-    ["#examples-title", "Gallery"],
-    ["guide.html", "Guide"],
-    ["#download", "Download"],
-  ] : chapters;
-  const links = navigation.map(([href, label]) =>
-    `      <a href="${href}"${href === file ? ' aria-current="page"' : ""}>${label}</a>`,
-  ).join("\n");
+  const section = file === "index.html" ? "#" : "index.html#";
+  const navigation = productNavigation({
+    studio: true,
+    home: "./",
+    assets: "",
+    logo: "assets/studio.svg",
+    download: section + "download",
+    explore: [
+      navigationLink(section + "live-stretch", "Watch a live edit"),
+      navigationLink(section + "examples-title", "Processing gallery"),
+      navigationLink(section + "hdr-title", "HDR output"),
+      navigationLink("https://psf-guard.com/", "PSF Guard"),
+    ],
+    guides: [
+      ...chapters.map(([href, label]) => navigationLink(href, label, href === file ? ' aria-current="page"' : "")),
+      navigationLink("psf-studio-manual.pdf", "Download manual (PDF)"),
+    ],
+  });
   const header = `<!-- studio-header:start -->
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="bar-inner">
-  <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
-  <nav aria-label="${home ? "Primary navigation" : "Studio manual"}">
-${links}
-  </nav>
-</div></header>
+<header class="bar">
+  ${navigation}
+</header>
 <!-- studio-header:end -->`;
   const footer = `<!-- studio-footer:start -->
 <footer><div class="foot"><span>PSF Studio 0.15</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
-    <a href="https://psf-guard.com/studio/">PSF Guard</a>
+    <a href="https://psf-guard.com/">PSF Guard</a>
     <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
   </nav>
 </div></footer>
 <!-- studio-footer:end -->`;
-  let page = html.replace(/<!-- studio-header:start -->[\s\S]*?<!-- studio-header:end -->/, header)
+  let page = navigationStylesheet(html, "").replace(/<!-- studio-header:start -->[\s\S]*?<!-- studio-header:end -->/, header)
     .replace(/<!-- studio-footer:start -->[\s\S]*?<!-- studio-footer:end -->/, footer);
   if (file !== "index.html") {
-    const headings = [...html.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)];
+    const article = html.match(/<article>[\s\S]*?<\/article>/)[0];
+    const headings = [...article.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)];
     const sections = headings.map(([, id, heading]) =>
       `      <a href="#${id}">${heading}</a>`,
     ).join("\n");
