@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PSF Guard — astrophotography image catalog, grading, and quality control</title>
-  <meta name="description" content="Plan captures with N.I.N.A., grade and stack your FITS or XISF frames in PSF Guard, then finish the picture in PSF Studio on Mac or Windows.">
+  <meta name="description" content="Plan captures with N.I.N.A., grade and stack your FITS or XISF frames in PSF Guard, then finish the picture in PSF Studio on Mac, Windows or Linux.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/site.css?v=7">
   <meta property="og:title" content="PSF Guard">
@@ -73,40 +73,107 @@ function gtag_report_demo() {
       <a href="docs/install.html">Install</a>
       <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
       <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
-      <a class="cta" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>
+      <a class="cta" href="#install">Download</a>
     </div>
   </nav>
 </header>
 <!-- site-header:end -->
 
+<main>
 <section class="hero">
   <div>
-    <img class="hero-logo" src="assets/logo.svg" alt="PSF Guard logo">
-    <h1>Plan it, shoot it with N.I.N.A.,<br><span class="grad">keep the frames that matter, and stack them.</span></h1>
-    <p class="lede">Plan each rig’s exposures and send them to N.I.N.A. Target Scheduler with
-    <a href="docs/sync-plugin.html">PSF Guard Sync</a>. Review the frames, stack the keepers,
-    then open the stacked channels in <a href="#studio">PSF Studio</a> to finish the picture.</p>
+    <h1>Plan your next session.<br><span class="grad">Stack your best frames.</span></h1>
+    <p class="lede">Frame targets for your N.I.N.A. rigs, compare exposures and build calibrated stacks with Seiza. Start with a folder of FITS or XISF files, or sync a telescope with PSF Guard.</p>
     <div class="btn-row">
-      <a class="btn primary" href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download</a>
-      <a class="btn" href="docs/">Get started</a>
-      <a class="btn" href="studio/">Explore PSF Studio</a>
-      <a class="btn" href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
+      <a class="btn primary" href="#install">Download PSF Guard</a>
+      <a class="btn" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" onclick="gtag_report_demo()">Try the live demo</a>
     </div>
   </div>
   <figure class="hero-shot">
-    <img src="assets/hero-flow.jpg" alt="California Nebula workflow: frame and preview the plan, capture at the telescope with N.I.N.A., then repeat image review and stacking" width="2400" height="1860">
-    <figcaption>Plan California Nebula, capture with N.I.N.A., then review and rebuild the stack. Repeat as you refine grades and processing.</figcaption>
+    <img src="assets/stack-foraxx-california.jpg" alt="Red and teal emission in the California Nebula, combined from three narrowband stacks in PSF Guard." width="2886" height="1806" fetchpriority="high">
+    <figcaption>California Nebula · 918 exposures · 76 hours 30 minutes</figcaption>
   </figure>
+</section>
+
+<section class="section download-section" id="install" aria-labelledby="download-title">
+    <h2 id="download-title">Download PSF Guard</h2>
+    <p class="download-version">Desktop release 0.15.1</p>
+    <div class="platform-links">
+      <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Guard-0.15.1-windows-x64-setup.exe" onclick="return gtag_report_conversion(this.href)"><strong>Windows</strong><span>64-bit · EXE</span></a>
+      <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF.Guard_0.15.1_aarch64.dmg" onclick="return gtag_report_conversion(this.href)"><strong>macOS</strong><span>Apple silicon · DMG</span></a>
+      <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Guard-0.15.1-linux-x86_64.AppImage" onclick="return gtag_report_conversion(this.href)"><strong>Linux</strong><span>x86-64 · AppImage</span></a>
+    </div>
+    <p>The Mac and Windows installers include PSF Studio. To run Guard on a server or NAS, use the Docker image.</p>
+    <p><a href="docs/importing.html">Import your first frames</a> · <a href="docs/install.html#server">Set up a server</a> · <a href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion(this.href)">All downloads</a></p>
+</section>
+
+<section class="section" id="features">
+  <h2>From a night’s plan to a finished stack</h2>
+  <div class="features">
+    <div class="card"><h3><a href="#planning">Plan your exposures</a></h3><p>Frame one target or a mosaic, set goals by filter and send the plan to N.I.N.A. Target Scheduler.</p></div>
+    <div class="card"><h3><a href="#screening">Choose which frames to keep</a></h3><p>Compare two exposures at the same zoom, or inspect a whole sequence for soft stars, cloud and obstructions.</p></div>
+    <div class="card"><h3><a href="#stacking">Build the channel stacks</a></h3><p>Match calibration frames, stack accepted lights and combine channels into a color preview.</p></div>
+  </div>
+</section>
+
+<section class="section" id="planning">
+  <h2>Plan the next nights across every rig</h2>
+  <p class="sub">Frame the target on a sky survey and check when it clears the horizon at each site. Assign panels and filter goals to your rigs, then preview the changes before activating the plan.</p>
+
+  <figure class="feature-shot">
+    <img src="assets/plan-workspace.jpg" loading="lazy" alt="Frame Heart Mosaic over the survey image. Its four captured panels remain locked." width="3138" height="2054">
+    <figcaption>Frame Heart Mosaic over the survey image. Its four captured panels remain locked.</figcaption>
+  </figure>
+  <p><a class="btn" href="docs/planning.html">Planning →</a></p>
+</section>
+
+<section class="section" id="screening">
+  <h2>See why a frame was flagged</h2>
+  <p class="sub">
+    Sequence scores a whole session at once and gives the cause of each low
+    score. Annotated diagnostics mark the cells where a frame broke its own baseline.
+  </p>
+
+  <figure class="feature-shot">
+    <img src="assets/sequence-session.jpg" loading="lazy" alt="Compare one capture session. These stored grades are Rejected; the scores still show the differences between frames." width="3138" height="1652">
+    <figcaption>Compare one capture session. These stored grades are Rejected; the scores still show the differences between frames.</figcaption>
+  </figure>
+  <div class="shot-pair">
+    <figure>
+      <img src="assets/screening-onset.jpg" alt="Annotated diagnostic: red cells trace a tree line moving into the field" loading="lazy">
+      <figcaption>A tree line moving in. The open sky still reads 1.01 transparency, so global metrics miss it.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/screening-veil.jpg" alt="Annotated diagnostic of a thin cloud veil found by photometry" loading="lazy">
+      <figcaption>A thin veil. Matched-star photometry reads 0.63 transparency, about half a magnitude lost.</figcaption>
+    </figure>
+  </div>
+  <p><a class="btn" href="docs/screening.html">How screening works →</a></p>
+</section>
+
+<section class="section" id="stacking">
+  <h2>Stack the frames you accepted</h2>
+  <p class="sub">
+    Stacks sits beside Images and Sequence. Each channel stacks from the frames you
+    accepted, with calibration from the library and a signal-to-noise curve that shows
+    whether more frames still pay. Combine channels in color, or hand the project to
+    WBPP on the server.
+  </p>
+  <p>
+    <a class="btn" href="docs/stacking.html">Stacks →</a>
+    <a class="btn" href="docs/wbpp.html">WBPP runs →</a>
+    <a class="btn" href="docs/exporting.html">Export →</a>
+  </p>
 </section>
 
 <section class="section compact" id="studio" aria-labelledby="studio-title">
   <h2 id="studio-title">Finish your stacks in PSF Studio</h2>
   <p class="sub">Open a target from <strong>Stacks</strong> in PSF Guard, or start with FITS or XISF
-  stacks on your Mac or Windows PC. Studio’s non-destructive layers let you stretch the nebula
+  stacks on your computer. Studio’s non-destructive layers let you stretch the nebula
   and blend the stars back in while preserving the original stacks. Take a snapshot before trying a different stretch so you can
   return to the picture and its edit history.</p>
   <div class="btn-row">
-    <a class="btn primary" href="https://psf.studio/guide.html">Process your first picture</a>
+    <a class="btn primary" href="https://psf.studio/#download">Download PSF Studio</a>
     <a class="btn" href="https://psf.studio/#live-stretch">Watch a stretch change the picture</a>
   </div>
   <figure class="feature-shot">
@@ -116,13 +183,15 @@ function gtag_report_demo() {
   </figure>
 </section>
 
-<section class="section compact">
-  <div class="callout info">
-    <strong>Like Lightroom Classic, for astrophotography data.</strong> PSF Guard
-    catalogs files where they are. Import your image folders, or use the
-    <a href="docs/sync-plugin.html">PSF Guard Sync plugin</a> to receive captures
-    from N.I.N.A. Target Scheduler is optional.
+<section class="section" id="tour">
+  <h2>Explore the guides</h2>
+  <div class="features">
+    <div class="card" id="calibration"><h3><a href="docs/calibration.html">Match calibration frames</a></h3><p>Check flat groups, darks and bias frames for each rig.</p></div>
+    <div class="card" id="sky-coverage"><h3><a href="docs/sky.html">Map your sky coverage</a></h3><p>See which fields you’ve imaged across all your rigs.</p></div>
+    <div class="card" id="sky-context"><h3><a href="docs/astrometry.html">Plate solve a frame</a></h3><p>Check where the telescope pointed and identify objects in the field.</p></div>
+    <div class="card" id="beta"><h3><a href="docs/rigs.html#director">Try Director acquisition</a></h3><p>Explore the early-beta N.I.N.A. plugin or <a href="docs/collaboration.html">set up a collaboration</a>.</p></div>
   </div>
+  <p><a href="docs/">Browse all PSF Guard guides</a></p>
 </section>
 
 <section class="section compact" id="more">
@@ -156,301 +225,7 @@ function gtag_report_demo() {
   </div>
 </section>
 
-<div class="strip">
-  <p class="strip-inner">
-    <strong>Star count and HFR miss bad frames.</strong> In one test session a tree
-    line crept into the field: star counts stayed within normal spread, and HFR held
-    flat until 60% of the frame was blocked. A thin veil cut star brightness by 37%
-    and still passed. PSF Guard checks each frame's local, photometric and temporal
-    statistics, tuned on real sessions, and says what it found.
-  </p>
-</div>
-
-<section class="section" id="features">
-  <h2>What PSF Guard does</h2>
-  <div class="features">
-    <div class="card">
-      <div class="icon">🗃️</div>
-      <h3>Catalog in place</h3>
-      <p>Build a catalog from FITS or XISF folders and check for new frames
-      on a schedule. Imported files stay in their folders.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🖼️</div>
-      <h3>Fast grading</h3>
-      <p>The same UI in the desktop app or a browser: stretched previews, linked
-      comparison, batch selection, keyboard grading, and undo.</p>
-    </div>
-    <div class="card">
-      <div class="icon">☁️</div>
-      <h3>Quality screening</h3>
-      <p>Spatial, photometric and SNR evidence, fresh plate solves and HFR against the
-      target's best night flag clouds, obstructions, soft stars, rotator slips and lost
-      pointing, with the reason on every card.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🔬</div>
-      <h3>Stacks</h3>
-      <p>Stack each channel with noise weighting and local normalization, calibrated
-      by the library's own masters, then compose LRGB or narrowband color. New frames
-      restack only what changed, and the library lists lights it cannot
-      calibrate.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🧪</div>
-      <h3>WBPP on the server</h3>
-      <p>Run PixInsight's WeightedBatchPreprocessing from Stacks, headless, with each
-      night's flats and darks matched. Its masters come back as stacks.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🧫</div>
-      <h3>Calibration you can check</h3>
-      <p>Every bias, dark and flat is graded. Flats are grouped by what they
-      measure, dust and vignetting are drawn, and each light says which
-      flats it takes and why. Projects the library serves poorly are
-      flagged.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🎯</div>
-      <h3>Planning across rigs</h3>
-      <p>Frame a target or mosaic on survey images, set goals per filter, check
-      tonight's visibility from each rig, and write the plan into every rig's Target
-      Scheduler database.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🗺️</div>
-      <h3>Sky coverage &amp; Live</h3>
-      <p>Every field from every rig on one sky, with your stacks in place and a
-      timeline of every night. Rigs on the Director plugin, an early beta, show
-      where they point.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🌌</div>
-      <h3>Plate solving</h3>
-      <p>Seiza solves frames on demand and overlays catalog objects, an RA/Dec grid and
-      the target offset. Satellite trails are checked against predictions.</p>
-    </div>
-    <div class="card">
-      <div class="icon">📤</div>
-      <h3>Export</h3>
-      <p>Export accepted lights with matched calibration, laid out for WBPP or by
-      target, and write AstroBin's acquisition CSV.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🔁</div>
-      <h3>Sync &amp; remote rigs</h3>
-      <p>Connect N.I.N.A. through the <a href="docs/sync-plugin.html">PSF Guard Sync
-      plugin</a>, the recommended setup with Target Scheduler. Sync capture records,
-      plans and grades, and optionally upload image files.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🤝</div>
-      <h3>Collaboration</h3>
-      <p>An early beta: join AstroCollab projects such as Starfront, pull tonight's
-      work into a rig, and report frames that pass review.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3>MCP for agents</h3>
-      <p>Connect Claude Code or Codex from Settings. An agent reads grades, stacks,
-      calibration and plans, and changes them as you would, with your
-      permissions.</p>
-    </div>
-    <div class="card">
-      <div class="icon">💾</div>
-      <h3>Backups</h3>
-      <p>Back up the settings and every catalog into one archive, now or on a
-      schedule, while N.I.N.A. keeps writing. <code>psf-guard backup</code>
-      does the same from cron or a timer.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="screening">
-  <h2>See why a frame failed</h2>
-  <p class="sub">
-    Sequence scores a whole session at once and gives the cause of each low
-    score. Annotated diagnostics mark the cells where a frame broke its own baseline.
-  </p>
-
-  <figure class="feature-shot">
-    <img src="assets/sequence-session.jpg" loading="lazy" alt="Compare one capture session. These stored grades are Rejected; the scores still show the differences between frames." width="3138" height="1652">
-    <figcaption>Compare one capture session. These stored grades are Rejected; the scores still show the differences between frames.</figcaption>
-  </figure>
-  <div class="shot-pair">
-    <figure>
-      <img src="assets/screening-onset.jpg" alt="Annotated diagnostic: red cells trace a tree line moving into the field" loading="lazy">
-      <figcaption>A tree line moving in. The open sky still reads 1.01 transparency, so global metrics miss it.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/screening-veil.jpg" alt="Annotated diagnostic of a thin cloud veil found by photometry" loading="lazy">
-      <figcaption>A thin veil. Matched-star photometry reads 0.63 transparency, about half a magnitude lost.</figcaption>
-    </figure>
-  </div>
-  <p><a class="btn" href="docs/screening.html">How screening works →</a></p>
-</section>
-
-<section class="section" id="stacking">
-  <h2>Stack and process without leaving the grader</h2>
-  <p class="sub">
-    Stacks sits beside Images and Sequence. Each channel stacks from the frames you
-    accepted, with calibration from the library and a signal-to-noise curve that says
-    whether more frames still pay. Combine channels in color, or hand the project to
-    WBPP on the server.
-  </p>
-  <figure class="feature-shot">
-    <img src="assets/stack-foraxx-california.jpg" alt="Foraxx SHO color preview of the California Nebula from 918 inputs and 76 hours 30 minutes of integration" width="2886" height="1806" loading="lazy">
-    <figcaption>Foraxx SHO of the California Nebula: 918 inputs, 76 hours 30 minutes of H-alpha, OIII and SII. Change the palette without restacking.</figcaption>
-  </figure>
-  <p>
-    <a class="btn" href="docs/stacking.html">Stacks →</a>
-    <a class="btn" href="docs/wbpp.html">WBPP runs →</a>
-    <a class="btn" href="docs/exporting.html">Export →</a>
-  </p>
-</section>
-
-<section class="section" id="calibration">
-  <h2>See the calibration each light gets</h2>
-  <p class="sub">
-    The Calibration page shows a rig's bias, darks and flats night by night, each
-    graded against the frames like it. Flats are grouped by what they measure, so new dust
-    or a moved camera starts a new group, and each light takes flats from its own
-    side of the change. Keep a frame out, use it anyway, or split a group by hand.
-  </p>
-  <figure>
-    <img src="assets/calibration-flat-groups.jpg" loading="lazy" alt="Measured changes in dust or illumination separate these O III flat groups." width="3052" height="1918">
-    <figcaption>Measured changes in dust or illumination separate these O III flat groups.</figcaption>
-  </figure>
-  <p><a class="btn" href="docs/calibration.html">Calibration Libraries →</a></p>
-</section>
-
-<section class="section" id="planning">
-  <h2>Plan the next nights across every rig</h2>
-  <p class="sub">
-    Every database is a rig and every project a plan. Frame a target or mosaic the way
-    N.I.N.A.'s framing assistant does, on online surveys or offline sky maps; give each
-    rig its panels and goals; see tonight's visibility from each site; then activate
-    to write Target Scheduler projects, targets and exposure plans, with a preview of
-    every row.
-  </p>
-
-  <figure class="feature-shot">
-    <img src="assets/plan-workspace.jpg" loading="lazy" alt="Frame Heart Mosaic over the survey image. Its four captured panels remain locked." width="3138" height="2054">
-    <figcaption>Frame Heart Mosaic over the survey image. Its four captured panels remain locked.</figcaption>
-  </figure>
-  <p><a class="btn" href="docs/planning.html">Planning →</a></p>
-</section>
-
-<section class="section" id="beta">
-  <h2>Early beta: Director and collaboration</h2>
-  <p class="sub">The upcoming <a href="docs/rigs.html#director">N.I.N.A. Director
-  plugin</a> connects activated plans with live rig status and capture reports. Direct
-  acquisition is still upcoming. Use Target Scheduler with PSF Guard Sync for imaging
-  today. <a href="docs/collaboration.html">Collaboration</a> is also in early beta, with
-  shared assignments and contribution uploads for services such as Starfront.</p>
-</section>
-
-<section class="section" id="sky-coverage">
-  <h2>Everything you have imaged, on one sky</h2>
-  <p class="sub">
-    The Sky view maps every target from every database, equatorial or galactic, flat or
-    as a globe. Zoom in to see each target's latest stack placed by its plate solve.
-    A timeline replays every night per rig, and Live shows where each rig on the
-    Director plugin points now.
-  </p>
-
-  <figure class="feature-shot">
-    <img src="assets/sky-live.jpg" loading="lazy" alt="Live lists the rigs and their latest reports. These five rigs have not reported yet." width="3138" height="1854">
-    <figcaption>Live lists the rigs and their latest reports. These five rigs have not reported yet.</figcaption>
-  </figure>
-  <p><a class="btn" href="docs/sky.html">Sky Coverage →</a></p>
-</section>
-
-<section class="section" id="sky-context">
-  <h2>Know where every frame landed</h2>
-  <p class="sub">
-    Headers give context at once. <strong>Solve field</strong>, or <kbd>O</kbd>, runs a
-    hinted Seiza solve, falls back to a local blind index when one is installed, caches
-    the result, and draws the overlay.
-  </p>
-  <figure class="feature-shot">
-    <img src="assets/sky-context.jpg" loading="lazy" alt="The solved frame places catalog objects over the image and lists the expected objects in its field." width="3066" height="1566">
-    <figcaption>The solved frame places catalog objects over the image and lists the expected objects in its field.</figcaption>
-  </figure>
-  <p><a class="btn" href="docs/astrometry.html">Catalogs and plate solving →</a></p>
-</section>
-
-<section class="section" id="tour">
-  <h2>A quick tour</h2>
-  <div class="gallery">
-
-    <figure>
-      <img src="assets/library-compact.jpg" loading="lazy" alt="The compact Library lists projects across all databases, with counts and review status." width="3138" height="1260">
-      <figcaption>The compact Library lists projects across all databases, with counts and review status.</figcaption>
-    </figure>
-
-    <figure>
-      <img src="assets/stacks-mosaic.jpg" loading="lazy" alt="Compare the four SHO panel stacks with their solved, north-up placement." width="3138" height="1584">
-      <figcaption>Compare the four SHO panel stacks with their solved, north-up placement.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/compare.jpg" alt="Side-by-side comparison with linked zoom" loading="lazy">
-      <figcaption>Compare two frames with linked zoom and pan.</figcaption>
-    </figure>
-
-    <figure>
-      <img src="assets/activation-preview.png" loading="lazy" alt="Review each rig&#x27;s changes before activating the saved plan." width="1642" height="1414">
-      <figcaption>Review each rig&#x27;s changes before activating the saved plan.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/annotated-stars.jpg" alt="Annotated star detection output" loading="lazy">
-      <figcaption>HocusFocus-style star detection.</figcaption>
-    </figure>
-    <figure>
-      <img src="assets/psf-visualization.jpg" alt="PSF fitting residual grids" loading="lazy">
-      <figcaption>Gaussian and Moffat PSF fits with residuals.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="section" id="install">
-  <h2>Install</h2>
-  <p class="sub">A desktop app, a Docker image, standalone binaries and a Fedora RPM.</p>
-  <div class="install-grid">
-    <div class="card">
-      <h3>🖥️ Desktop app</h3>
-      <p>Installers for Windows, macOS (Apple Silicon) and Linux (.deb or AppImage).</p>
-      <p><a href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases/latest')">Download the latest release →</a></p>
-    </div>
-    <div class="card">
-      <h3>🐳 Docker</h3>
-      <p>For a NAS or home server. Keep <code>/data</code> on a volume; the catalog must be writable.</p>
-      <pre><code>docker run -d -p 3000:3000 \
-  -v psf-guard-data:/data \
-  -v /path/to/catalog.sqlite:/data/database.sqlite \
-  -v /path/to/images:/images:ro \
-  ghcr.io/theatrus/psf-guard:latest</code></pre>
-    </div>
-    <div class="card">
-      <h3>⌨️ Standalone CLI</h3>
-      <p>Serve the UI, screen a night of frames, or script imports and exports.</p>
-      <pre><code>psf-guard screen-fits ./LIGHT --annotate ./diag
-psf-guard server catalog.sqlite ./images</code></pre>
-      <p><a href="docs/install.html#standalone-cli">Downloads &amp; platform notes →</a></p>
-    </div>
-    <div class="card">
-      <h3>📦 Fedora RPM</h3>
-      <p>Includes a systemd unit to run the server as a service.</p>
-      <pre><code>sudo dnf install ./psf-guard-*.x86_64.rpm</code></pre>
-    </div>
-  </div>
-  <div class="callout" style="margin-top:2rem">
-    <strong>Back up your catalogs and settings</strong> before an upgrade.
-    Use <a href="docs/backups.html">Backups</a> in Settings or
-    <code>psf-guard backup</code>, and keep a copy on another disk.
-  </div>
-</section>
-
+</main>
 
 <footer class="footer">
   <div class="footer-inner">

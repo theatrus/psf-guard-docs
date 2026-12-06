@@ -10,14 +10,21 @@ const chapters = [
 export const studioPages = ["index.html", ...chapters.map(([file]) => file)];
 
 export function renderStudioPage(file, html) {
-  const links = chapters.map(([href, label]) =>
+  const home = file === "index.html";
+  const navigation = home ? [
+    ["#live-stretch", "Live edit"],
+    ["#examples-title", "Gallery"],
+    ["guide.html", "Guide"],
+    ["#download", "Download"],
+  ] : chapters;
+  const links = navigation.map(([href, label]) =>
     `      <a href="${href}"${href === file ? ' aria-current="page"' : ""}>${label}</a>`,
   ).join("\n");
   const header = `<!-- studio-header:start -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="bar-inner">
   <a class="wordmark" href="index.html"><img src="assets/studio.svg" width="34" height="34" alt=""> PSF Studio</a>
-  <nav aria-label="Studio manual">
+  <nav aria-label="${home ? "Primary navigation" : "Studio manual"}">
 ${links}
   </nav>
 </div></header>

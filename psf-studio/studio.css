@@ -224,3 +224,26 @@ input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 .reader .math-channels :is(dt, dd) { margin: 0; }
 .math-template code { overflow-wrap: anywhere; }
 .math-expression strong { margin-inline-end: .5rem; }
+
+/* Platform downloads on the product homepage. */
+.download-section { padding-block: clamp(2rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line); }
+.download-section .download-version { margin-top: .35rem; }
+.platform-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .65rem;
+  margin-block: 1.25rem;
+}
+.platform-links a {
+  display: grid;
+  padding: .9rem 1.15rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.platform-links a:hover, .platform-links a:focus-visible { border-color: var(--accent); }
+.platform-links span { color: var(--muted); font-size: .9rem; }
+.download-section p + p { margin-top: .5rem; }
+.bar nav a[href="#download"] { color: var(--accent); font-weight: 650; }
