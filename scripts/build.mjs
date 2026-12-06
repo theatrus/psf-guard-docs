@@ -142,7 +142,8 @@ function header(file) {
   <nav class="nav" aria-label="Primary navigation">
     <a class="brand" href="${links.home}"><img src="${links.logo}" alt=""> PSF Guard</a>
     <div class="nav-links">
-      <a href="${links.docs}" class="keep">Docs</a>
+      <a href="${links.docs}" class="keep">Guard docs</a>
+      <a href="https://psf.studio/guide.html" class="keep">Studio docs</a>
       <a href="${links.install}">Install</a>
       <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
       <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>

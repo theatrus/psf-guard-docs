@@ -83,10 +83,11 @@ instructions, natural wording, technical accuracy and checks before committing.
   in sync with the template and that local links and image references resolve.
 - Feature and CLI documentation tracks the main repository's `README.md`
   file, while the screening documentation tracks `docs/SCREENING.md`.
-- For a desktop release, update the version and the three platform links in the
+- For a desktop release, update the version and the package links in the
   download sections of `index.html` and `psf-studio/index.html`. Check the URLs
   against the published assets. Windows uses the combined setup EXE on both
-  sites. macOS and Linux each have separate Guard and Studio packages.
+  sites. List Guard and Studio separately for macOS and Linux. Keep the Linux Studio
+  installer available for opening project links from Guard.
 - Other download links use `releases/latest/download/...` for the versionless CLI
   binaries and link to the releases page for versioned installers, so you
   do not need to update these on a normal release.

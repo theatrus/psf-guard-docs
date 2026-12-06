@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PSF Guard — astrophotography image catalog, grading, and quality control</title>
+  <title>PSF Guard and PSF Studio — plan, stack and process deep-sky images</title>
   <meta name="description" content="Plan captures with N.I.N.A., grade and stack your FITS or XISF frames in PSF Guard, then finish the picture in PSF Studio on Mac, Windows or Linux.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/site.css?v=7">
-  <meta property="og:title" content="PSF Guard">
+  <meta property="og:title" content="PSF Guard and PSF Studio">
   <meta property="og:description" content="Plan, grade and stack your astrophotography in PSF Guard. Open the stacked channels in PSF Studio to stretch the nebula and blend the stars back in.">
   <meta property="og:image" content="https://psf-guard.com/assets/sky-context.jpg">
   <meta property="og:url" content="https://psf-guard.com/">
@@ -69,7 +69,8 @@ function gtag_report_demo() {
   <nav class="nav" aria-label="Primary navigation">
     <a class="brand" href="./"><img src="assets/logo.svg" alt=""> PSF Guard</a>
     <div class="nav-links">
-      <a href="docs/" class="keep">Docs</a>
+      <a href="docs/" class="keep">Guard docs</a>
+      <a href="https://psf.studio/guide.html" class="keep">Studio docs</a>
       <a href="docs/install.html">Install</a>
       <a class="demo-link" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
       <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a>
@@ -82,10 +83,10 @@ function gtag_report_demo() {
 <main>
 <section class="hero">
   <div>
-    <h1>Plan your next session.<br><span class="grad">Stack your best frames.</span></h1>
-    <p class="lede">Frame targets for your N.I.N.A. rigs, compare exposures and build calibrated stacks with Seiza. Start with a folder of FITS or XISF files, or sync a telescope with PSF Guard.</p>
+    <h1>Plan and stack with PSF Guard.<br><span class="grad">Process in PSF Studio.</span></h1>
+    <p class="lede">Frame targets, compare exposures and stack your best frames in Guard. Open the finished channels in Studio to stretch the nebula and blend in the stars, or start Studio with your own FITS or XISF stacks.</p>
     <div class="btn-row">
-      <a class="btn primary" href="#install">Download PSF Guard</a>
+      <a class="btn primary" href="#install">Choose your download</a>
       <a class="btn" href="https://demo.psf-guard.com/" target="_blank" rel="noopener" onclick="gtag_report_demo()">Try the live demo</a>
     </div>
   </div>
@@ -96,14 +97,31 @@ function gtag_report_demo() {
 </section>
 
 <section class="section download-section" id="install" aria-labelledby="download-title">
-    <h2 id="download-title">Download PSF Guard</h2>
+    <h2 id="download-title">Download PSF Guard and PSF Studio</h2>
     <p class="download-version">Desktop release 0.15.1</p>
-    <div class="platform-links">
-      <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Guard-0.15.1-windows-x64-setup.exe" onclick="return gtag_report_conversion(this.href)"><strong>Windows</strong><span>64-bit · EXE</span></a>
-      <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF.Guard_0.15.1_aarch64.dmg" onclick="return gtag_report_conversion(this.href)"><strong>macOS</strong><span>Apple silicon · DMG</span></a>
-      <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Guard-0.15.1-linux-x86_64.AppImage" onclick="return gtag_report_conversion(this.href)"><strong>Linux</strong><span>x86-64 · AppImage</span></a>
+    <div class="download-platforms">
+      <section class="card"><h3>Windows <small>(64-bit)</small></h3>
+        <ul>
+          <li><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Guard-0.15.1-windows-x64-setup.exe" onclick="return gtag_report_conversion(this.href)">PSF Guard and Studio setup (EXE)</a></li>
+        </ul>
+        <p>The installer adds PSF Studio to the Start menu.</p>
+      </section>
+      <section class="card"><h3>macOS <small>(Apple silicon)</small></h3>
+        <ul>
+          <li><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF.Guard_0.15.1_aarch64.dmg" onclick="return gtag_report_conversion(this.href)">PSF Guard (DMG)</a></li>
+          <li><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF.Studio_0.15.1_aarch64.dmg" onclick="return gtag_report_conversion(this.href)">PSF Studio (DMG)</a></li>
+        </ul>
+        <p>Guard has an embedded editor. To launch Studio from Applications, open the Studio DMG and drag PSF Studio into Applications.</p>
+      </section>
+      <section class="card"><h3>Linux <small>(x86-64)</small></h3>
+        <ul>
+          <li><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Guard-0.15.1-linux-x86_64.AppImage" onclick="return gtag_report_conversion(this.href)">PSF Guard (AppImage)</a></li>
+          <li><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/PSF-Studio-0.15.1-linux-x86_64.AppImage" onclick="return gtag_report_conversion(this.href)">PSF Studio (AppImage)</a></li>
+          <li><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.1/psf-studio-0.15.1-linux-x86_64.tar.gz" onclick="return gtag_report_conversion(this.href)">PSF Studio installer (.tar.gz)</a></li>
+        </ul>
+        <p>Run the Studio AppImage directly, or unpack the archive and run <code>install.sh</code> to add Studio to your applications menu and open targets from Guard.</p>
+      </section>
     </div>
-    <p>The Mac and Windows installers include PSF Studio. To run Guard on a server or NAS, use the Docker image.</p>
     <p><a href="docs/importing.html">Import your first frames</a> · <a href="docs/install.html#server">Set up a server</a> · <a href="https://github.com/theatrus/psf-guard/releases/latest" onclick="return gtag_report_conversion(this.href)">All downloads</a></p>
 </section>
 
