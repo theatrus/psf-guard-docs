@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>0.15 Release Notes — PSF Guard</title>
-  <meta name="description" content="Install PSF Guard 0.15, update remote workers and explore PSF Studio, color-camera stacks, overscan calibration and lights-only export.">
+  <meta name="description" content="PSF Guard 0.15 through 0.15.2: install it, update remote workers and explore PSF Studio, color-camera stacks, overscan calibration and lights-only export.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
   <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
@@ -185,12 +185,51 @@ function gtag_report_demo() {
 
 <main class="docs-main">
 <h1>0.15 Release Notes</h1>
-<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates.</p>
+<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates. The current release is 0.15.2; see <a href="#v0-15-2">what 0.15.2 adds and fixes</a>.</p>
 <p><a href="new-in-0.15.html">0.15 highlights</a> · <a href="release-notes-0.14.html">0.14 release notes and downloads</a></p>
 
 <h2 id="download">Download PSF Guard 0.15</h2>
-<p><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF-Guard-0.15.0-windows-x64-setup.exe">Windows setup EXE</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_x64_en-US.msi">Windows MSI</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_aarch64.dmg">macOS DMG</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF-Guard-0.15.0-linux-x86_64.AppImage">Linux AppImage</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Guard_0.15.0_amd64.deb">Debian/Ubuntu package</a></p>
-<p>To update an installed desktop app, choose <strong>Install update</strong> when prompted. If you only need Studio on an Apple silicon Mac, download the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.0/PSF.Studio_0.15.0_aarch64.dmg">standalone Studio disk image</a>.</p>
+<p><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.2/PSF-Guard-0.15.2-windows-x64-setup.exe">Windows setup EXE</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.2/PSF.Guard_0.15.2_x64_en-US.msi">Windows MSI</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.2/PSF.Guard_0.15.2_aarch64.dmg">macOS DMG</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.2/PSF-Guard-0.15.2-linux-x86_64.AppImage">Linux AppImage</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.2/PSF.Guard_0.15.2_amd64.deb">Debian/Ubuntu package</a></p>
+<p>To update an installed desktop app, choose <strong>Install update</strong> when prompted. If you only need Studio on an Apple silicon Mac, download the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.2/PSF.Studio_0.15.2_aarch64.dmg">standalone Studio disk image</a>.</p>
+
+<h2 id="v0-15-2">0.15.2</h2>
+<p>PSF Guard 0.15.2 shows HDR and wide color in PSF Studio on Windows, stacks and plans comets, sends night alerts, and fixes Seiza’s models in the Mac apps.</p>
+<h3 id="v0-15-2-fixes">Fixes</h3>
+<ul>
+<li><strong>Seiza’s models in the Mac apps.</strong> The PSF Guard desktop app and PSF Studio for a Mac with Apple silicon now include ONNX Runtime. Before, neither app could load the ONNX Runtime that Settings downloads, so the <strong>Seiza noise model</strong> and <strong>Seiza sharpen model</strong> tools were missing or could not run. In PSF Guard, <strong>Settings › Processing › Processing tools</strong> shows <strong>Inside the PSF Guard app</strong> and offers only the model downloads. (<a href="https://github.com/theatrus/psf-guard/pull/1198">#1198</a>)</li>
+<li><strong>NoiseXTerminator in PSF Studio.</strong> A NoiseXTerminator step no longer fails with “Conflicting denoise options” when more than one of its Denoise settings is set. Each of the tool’s bands uses the narrowest setting you set for it. (<a href="https://github.com/theatrus/psf-guard/pull/1193">#1193</a>)</li>
+<li><strong>PSF Studio update check.</strong> With more than one Studio window open, turning off <strong>Check for new versions</strong> or clicking <strong>Hide until the next release</strong> now stays saved. (<a href="https://github.com/theatrus/psf-guard/pull/1192">#1192</a>)</li>
+<li><strong>Layered HDR highlights in PSF Studio.</strong> Studio measures the brightest highlights at full resolution for layered HDR stretches, so bright stars and comet nuclei keep their detail. A single hot pixel on plain sky no longer sets the white of a layered HDR stretch. (<a href="https://github.com/theatrus/psf-guard/pull/1193">#1193</a>)</li>
+</ul>
+<h3 id="v0-15-2-windows">PSF Studio on Windows</h3>
+<ul>
+<li><strong>HDR and wide color.</strong> On a Windows display in HDR mode, the canvas shows an HDR picture’s highlights brighter than white, and uses Display P3’s colors when the display shows them. Before, the Windows canvas was SDR sRGB on every display. Turn on <strong>Use HDR</strong> in Windows <strong>Settings → System → Display</strong>. This needs a GPU with DirectX 12; without one the canvas stays SDR. See <a href="https://psf.studio/processing.html#hdr-display">View highlights on an HDR display</a>. (<a href="https://github.com/theatrus/psf-guard/pull/1199">#1199</a>)</li>
+<li><strong>Setup.</strong> Windows Setup explains that it installs PSF Guard and PSF Studio. Select <strong>Open PSF Studio</strong> on the last page to start Studio when setup finishes. <strong>Create desktop shortcuts for both apps</strong> adds a shortcut for each app. (<a href="https://github.com/theatrus/psf-guard/pull/1199">#1199</a>)</li>
+</ul>
+<h3 id="v0-15-2-comets">Comets</h3>
+<ul>
+<li><strong>Stacks on the comet.</strong> Each channel of a comet target builds a stack made on the comet beside the usual stack made on the stars, following the comet’s orbit. A target named for a comet is a comet target. On the Stacks page you can choose another comet or mark a target as not a comet.</li>
+<li><strong>Color pictures.</strong> RGB and LRGB color pictures of a comet join the two stacks, with sharp stars and a sharp comet. This needs StarXTerminator.</li>
+<li><strong>Director follows a comet.</strong> Choose a comet in the target search, and rigs run by the Director plugin follow it each time they slew. Choose which way the tail points, or set the nucleus offsets and camera angle by hand. Activation warns when an exposure is long enough for the nucleus to streak.</li>
+<li><strong>PSF Studio.</strong> Studio opens a comet target’s comet stacks beside its star stacks and starts with the <strong>Comet over its stars</strong> recipe. Select a stack’s row in the tree and click its name under <strong>Name</strong> to rename it.</li>
+</ul>
+<p>See the <a href="https://github.com/theatrus/psf-guard/blob/v0.15.2/docs/STACKING_PREVIEWS.md#comets">comet stacking guide</a> and <a href="https://github.com/theatrus/psf-guard/blob/v0.15.2/docs/DIRECTOR.md#follow-a-comet">Follow a comet</a>. (<a href="https://github.com/theatrus/psf-guard/pull/1193">#1193</a>)</p>
+<h3 id="v0-15-2-alerts">Night alerts</h3>
+<p>PSF Guard can send a message to ntfy, Discord, Slack, Chatstronomy or a webhook when the newest frames of a target all fail screening, when a target reaches its goal, or when a night’s frames have been stacked. Turn alerts on under <strong>Settings → Exports &amp; integrations → Alerts</strong>, and click <strong>Send test</strong> to check a destination. See <a href="https://github.com/theatrus/psf-guard/blob/v0.15.2/docs/ALERTS.md">Night alerts</a>. (<a href="https://github.com/theatrus/psf-guard/pull/1188">#1188</a>)</p>
+<h3 id="v0-15-2-studio">PSF Studio</h3>
+<ul>
+<li><strong>Edits made through MCP.</strong> Studio shows the edits an assistant makes through the MCP server in a list over the canvas as they arrive, and <strong>History</strong> marks each of them <strong>MCP</strong>. Click <strong>Hide</strong> to close the list. (<a href="https://github.com/theatrus/psf-guard/pull/1196">#1196</a>)</li>
+<li><strong>External editor.</strong> Under <strong>Settings › External editor</strong>, choose the file that <strong>Open in external editor</strong> writes (16-bit or 32-bit TIFF, XISF or FITS) and the app that opens it. (<a href="https://github.com/theatrus/psf-guard/pull/1191">#1191</a>)</li>
+<li><strong>Bright detail above a stretch’s white point.</strong> In an HDR picture, star cores and other detail brighter than a stretch’s white point keep their gradient. (<a href="https://github.com/theatrus/psf-guard/pull/1193">#1193</a>)</li>
+</ul>
+<h3 id="v0-15-2-mcp">MCP: night plans and Live</h3>
+<p>An agent connected to PSF Guard can mark nights available, unavailable or limited to some hours, override what a Director rig shoots on one night, read or refresh a site’s forecast, and read what <strong>Rigs › Live</strong> shows. See <a href="https://github.com/theatrus/psf-guard/blob/v0.15.2/docs/MCP.md#plan-and-follow-a-night">Plan and follow a night</a>. (<a href="https://github.com/theatrus/psf-guard/pull/1197">#1197</a>)</p>
+<h2 id="v0-15-1">0.15.1</h2>
+<p>PSF Guard 0.15.1 adds PSF Studio for Linux, and PSF Studio now tells you when a newer release is out.</p>
+<ul>
+<li><strong>PSF Studio for Linux.</strong> Each release has an archive to install and an AppImage for 64-bit Linux. Studio needs X11 or Wayland and a Vulkan driver. (<a href="https://github.com/theatrus/psf-guard/pull/1185">#1185</a>)</li>
+<li><strong>Update available.</strong> PSF Studio checks once a day for a newer release and shows <strong>Update available</strong> in the top bar. (<a href="https://github.com/theatrus/psf-guard/pull/1187">#1187</a>)</li>
+</ul>
 
 <h2 id="upgrading">Before upgrading</h2>
 <ul>
