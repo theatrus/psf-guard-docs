@@ -3685,3 +3685,42 @@ stretching. The example exports all use that same field and resolution.
   mark reductions of at least 0.05 stop amber and at least 0.5 stop magenta.
   The maps isolate the adjustment; the change in picture HDR at export is
   excluded. No GUI overlay, resizing after export, or additional crop.
+
+## Finished color pictures in the HDR guide · 2026-12-07
+
+All four color treatments come from saved PSF Studio documents on
+Supergateway, in the Starfront UltraCat 131 catalog (`db-93617230`).
+Read-only copies supplied the figures. All crop coordinates below are in
+export pixels, measured from the top left.
+
+- **Heart of the Soul Nebula, revision 19**, document
+  `96fbc543-a491-4ff9-95e5-9bc2d20d889e`. The record had no attached
+  exports. Open the saved revision on a copy of its prepared tile store and
+  sidecars in macOS PSF Studio (standalone bundle 0.15.0-dev). Keep the
+  HOO, Foraxx nebula group, gray Hα stars, two stops of headroom and hidden
+  HDR to SDR layer. Export Final picture to HDR AVIF and gain-map JPEG.
+  On that local copy, show the existing HDR to SDR layer (Starts at 0.80,
+  Scale 64 px, Detail 0), turn picture HDR off and export JPEG. All three
+  `heart-foraxx-r19-*` exports are 9506 × 6288. The inline field is the SDR
+  JPEG reduced to 1440 × 953. The `heart-r19-*-detail` figures show
+  (3517, 1760, 2400, 1350) from the gain-map JPEG's primary image and the
+  dedicated SDR JPEG respectively, reduced to 800 × 450.
+- **SNR G132, revision 33**, document
+  `0a05b391-089f-451b-8730-40cca7f90def`. The three `g132-ohs-r33-*`
+  downloads are the original 9514 × 6293 archived files. The SHA-256
+  hashes in the revision's export records begin `43e50d4e` for the AVIF,
+  `0e549d5f` for the gain-map JPEG and `7f6f7d7a` for the SDR-only JPEG.
+  The inline field is the SDR-only JPEG reduced to 1440 × 952. Extract the
+  embedded gain plane from the gain-map JPEG with ExifTool's
+  `-b -GainMapImage`. For both knot details crop (1600, 1100, 3200, 1800)
+  from the SDR image and gain plane, then reduce to 800 × 450.
+- **SNR G132, revision 229**, and **SNR G132 — SHO filaments, revision 4**
+  (document `fbf3933a-2ddf-4e6f-bad9-0c5bc9c13c81`). Use the existing
+  1024 × 677 project previews with SHA-256 prefixes `58d5d620` and
+  `e1ac3556`. The first is OHS with its Color group at 15.09% opacity.
+  The second is the saved SHO variant with separated stars excluded.
+  Both have 2.5 stops of headroom. Convert the entire previews to WebP.
+
+All inline WebPs use Lanczos filtering when reduced, quality 89 and the
+source ICC profile when present. The grayscale gain-plane crop has no
+contrast adjustment.
