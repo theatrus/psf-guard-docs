@@ -143,5 +143,7 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 #processing-mask-options { break-before: page; }
 
 /* Keep each stack's images, settings and downloads together in the HDR guide. */
-#hdr-heart, #hdr-files { break-before: page; margin-top: 0; }
+#hdr-sdr, #hdr-heart-color, #hdr-g132-color, #hdr-g132-variants, #hdr-heart, #hdr-files { break-before: page; margin-top: 0; }
 #hdr .study-links img { max-height: 1.54in; }
+
+#hdr .color-finish img { max-height: 3.15in; }

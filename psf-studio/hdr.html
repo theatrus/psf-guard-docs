@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Edit in HDR, deliver in HDR or SDR · PSF Studio</title>
-  <meta name="description" content="Edit bright stars and faint nebulosity with HDR headroom. Compare HDR AVIFs, gain-map JPEGs and custom SDR finishes from two Starfront UltraCat 131 stacks.">
+  <meta name="description" content="Edit bright stars and faint nebulosity with HDR headroom. Compare saved HOO, OHS and SHO images in HDR AVIF, gain-map JPEG and custom SDR, then inspect highlight compression in their individual channels.">
   <link rel="canonical" href="https://psf.studio/hdr.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
   <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
@@ -54,34 +54,63 @@
   <details class="contents" open>
     <summary>On this page</summary>
     <nav aria-label="On this page">
-      <a href="#headroom">Give the highlights room</a>
-      <a href="#sdr">Make a dedicated SDR finish</a>
-      <a href="#heart">Heart of the Soul Nebula · keep detail in the bright ridge</a>
-      <a href="#g132">SNR G132 · hold the bright knot and the faint arc</a>
+      <a href="#headroom">Decide when headroom helps</a>
+      <a href="#sdr">Fit the highlights into an SDR image</a>
+      <a href="#heart-color">Heart of the Soul · choose how the ridge rolls into white</a>
+      <a href="#g132-color">SNR G132 · see what the gain map restores</a>
+      <a href="#g132-variants">SNR G132 · compare two other saved color edits</a>
+      <a href="#heart">Heart of the Soul · measure compression in Hα</a>
+      <a href="#g132">SNR G132 · measure compression in OIII</a>
       <a href="#files">Choose the file your audience will see</a>
     </nav>
   </details>
   <!-- contents:end -->
   <article>
   <h1>Edit in HDR, deliver in HDR or SDR</h1>
-  <p>A stretch that reveals faint gas can push a bright star or nebular core to white. Turn on <strong>HDR</strong> to give those highlights room while you edit. You can then show them brighter than white on an HDR display, or decide how much of their detail to bring into an ordinary print or web image.</p>
+  <p>Look at the faint arc in <a href="#g132-color">SNR G132</a>. The stretch that makes the arc visible also brightens the knot on the other side of the frame. HDR lets the knot extend above ordinary display white while you work. You can keep that difference in an HDR file or compress the knot for a print without darkening the arc. <a href="#heart-color">Compare the two finishes on Heart of the Soul</a>.</p>
 
-  <h2 id="headroom">Give the highlights room</h2>
-  <p>Select <strong>Final picture</strong>, turn on <strong>HDR</strong>, and try <strong>Headroom</strong> at 2 stops. SDR reference white has a stretched value of 1.00. Two stops allow highlights to reach four times the light of SDR white. The sky background can stay where you set it. Raising the ceiling alone does not make a faint filament brighter or recover detail lost to saturation in the original exposures.</p>
-  <p>Set the input stretch for the gas you want to see. Turn on <strong>In HDR range</strong> (<kbd>Shift</kbd> + <kbd>J</kbd>) and inspect the bright regions. Amber marks values just above reference white. Magenta marks values near the picture’s peak. If only a few stars light up, headroom is doing most of its work in those stars. Switch the overlay off to judge the picture.</p>
-  <p>You can do this on an SDR screen. <strong>Shown in SDR</strong> describes the canvas. Studio still calculates and saves the above-white values. To judge how bright an HDR export will look, open it on a compatible display with HDR enabled. <a href="processing.html#hdr-display">Check your HDR display and viewer</a>.</p>
+  <h2 id="headroom">Decide when headroom helps</h2>
+  <p>Pick two features before you stretch. Find a faint one you want to reveal and a bright one whose shape or color you want to keep. If both already look right in SDR, you can export. If brightening the faint feature turns the bright one into a patch of white, try HDR while the stack still contains distinct highlight values. A star core saturated in the original exposures has no missing texture for HDR to recover.</p>
+  <p>Select <strong>Final picture</strong>, turn on <strong>HDR</strong>, and start with <strong>Headroom</strong> at 2 stops. This gives highlights room for four times the light of SDR reference white. It leaves you free to set the sky brightness with the input stretch. Adjust that stretch until the faint feature reads clearly against the sky beside it.</p>
+  <p>Press <kbd>Shift</kbd> + <kbd>J</kbd> for <strong>In HDR range</strong>. Amber marks pixels just above SDR white. Magenta marks pixels near the picture’s peak. If the bright feature is still gray, the current stretch has kept it within SDR. If much of a colored core reaches the peak and looks flat, select <strong>Above white → Roll off</strong> and compare the core again. Roll off eases highlights toward the peak while preserving the proportions of their color channels. Turn the overlay off to judge the result.</p>
+  <p>An SDR screen can show the overlay and the SDR finish. <strong>Shown in SDR</strong> describes the canvas. The HDR file still carries the brighter values. <a href="processing.html#hdr-display">Check your display and viewer</a> to see their actual brightness.</p>
 
-  <h2 id="sdr">Make a dedicated SDR finish</h2>
-  <p>Keep the brighter edit as a starting point. Under <strong>Snapshots</strong>, choose <strong>Take snapshot</strong> and name it “HDR master.” You can restore it later for an HDR export.</p>
-  <p>Select <strong>Final picture</strong>. Above the layers, choose <strong>Add → Adjustment → HDR to SDR</strong>. This places the adjustment above the whole composition, including any separate stars. Leave picture HDR on while you compare the layer on and off. The adjustment brings the broad highlights under white while retaining smaller structure.</p>
-  <ul>
-    <li><strong>Starts at</strong> sets the brightness where compression begins. Start at 0.80 to concentrate on the brightest regions. Lower it if you also want to shape the bright gas around a core.</li>
-    <li><strong>Scale</strong> sets the size of the broad structures in picture pixels. Compare the same star or filament at 100% while you change it. A setting used on a reduced example covers a smaller part of a full-resolution stack.</li>
-    <li><strong>Detail</strong> strengthens local contrast where the brightness changed. Start at 0 and raise it while watching the finest real structure and the noise beside it.</li>
-  </ul>
-  <p>For the dedicated SDR file, select <strong>Final picture</strong> again, turn <strong>HDR</strong> off, and check the final stretch. Input stretches can roll off differently with HDR off. Choose <strong>JPEG</strong> or <strong>PNG</strong> and click <strong>Export…</strong>. Save a second snapshot if you want to revisit this finish. Restore “HDR master” to export the original highlights.</p>
+  <h2 id="sdr">Fit the highlights into an SDR image</h2>
+  <p>Lowering exposure to fit the brightest star also dims the faint gas. <strong>HDR to SDR</strong> gives you a more selective finish. Choose where to start compressing broad bright areas, then decide how much fine texture to keep there. Under <strong>Snapshots</strong>, choose <strong>Take snapshot</strong> and save “HDR master” before starting the SDR edit.</p>
+  <ol>
+    <li><strong>Choose what gets compressed.</strong> Select <strong>Final picture</strong>, then <strong>Add → Adjustment → HDR to SDR</strong> above the layers. Keep picture HDR on while comparing the adjustment on and off. Start with <strong>Starts at</strong> at 0.80. Lower it if the gas around the brightest knot also needs softening. Raise it if the nebula starts to look flat.</li>
+    <li><strong>Check detail at 100%.</strong> Use <strong>Scale</strong> to set the size, in picture pixels, that separates broad brightness from fine texture. Start with <strong>Detail</strong> at 0. Compare a dark lane inside the bright area with the sky beside it. Raise Detail a little if the lane loses definition. Back off if the sky grain becomes distracting. The <a href="#heart-color">Heart of the Soul comparison</a> shows one choice for a full-resolution image.</li>
+    <li><strong>Check the file you will share.</strong> Select <strong>Final picture</strong>, turn <strong>HDR</strong> off, and recheck both features. The input stretch can roll off differently in SDR. Export a JPEG or PNG and save the finish as a second snapshot. Restore “HDR master” to export the original highlight range.</li>
+  </ol>
 
-  <h2 id="heart">Heart of the Soul Nebula · keep detail in the bright ridge</h2>
+  <h2 id="heart-color">Heart of the Soul · choose how the ridge rolls into white</h2>
+  <p>Start at the dark finger that reaches into the pale center of the nebula. Follow the gold rim around its tip. In this saved Starfront UltraCat 131 picture, the <strong>HOO, Foraxx</strong> palette combines Hα and OIII. A separate layer returns the Hα stars in gray. The edit has two stops of headroom and its final <strong>HDR to SDR</strong> layer is hidden.</p>
+  <figure class="color-finish"><a href="assets/heart-foraxx-r19-sdr.jpg"><img src="assets/heart-foraxx-r19.webp" width="1440" height="953" loading="lazy" alt="Heart of the Soul in red, gold and pale blue, with a dark finger extending into the bright central ridge."></a><figcaption>Heart of the Soul Nebula, saved edit 19. The full field shows the dedicated SDR finish.</figcaption></figure>
+  <p><a href="assets/heart-foraxx-r19-hdr.avif">HDR AVIF (28 MiB)</a> · <a href="assets/heart-foraxx-r19-gain.jpg">Gain-map JPEG (18 MiB)</a> · <a href="assets/heart-foraxx-r19-sdr.jpg">Dedicated SDR JPEG (17 MiB)</a></p>
+  <p>Compare the same ridge in the two SDR crops. Studio’s automatic rendition keeps a sharp yellow edge and a vivid blue patch. For a softer transition, we enabled the picture’s saved <strong>HDR to SDR</strong> layer on a copy. Its <strong>Starts at</strong> is 0.80, <strong>Scale</strong> is 64 px at full resolution, and <strong>Detail</strong> is 0. Turning picture HDR off for export brings the rim closer in brightness to the surrounding cloud. The dark finger is still visible. Choose the finish by how distinctly you want that rim to stand out.</p>
+  <div class="study-links">
+    <figure><a href="assets/heart-r19-auto-detail.webp"><img src="assets/heart-r19-auto-detail.webp" width="800" height="450" loading="lazy" alt="Yellow rim and blue emission at the tip of the dark finger in the automatic SDR image."></a><figcaption><strong>Automatic SDR.</strong> The base image inside the gain-map JPEG.</figcaption></figure>
+    <figure><a href="assets/heart-r19-custom-detail.webp"><img src="assets/heart-r19-custom-detail.webp" width="800" height="450" loading="lazy" alt="Same tip and rim with a softer transition into the pale surrounding cloud."></a><figcaption><strong>Dedicated SDR.</strong> Same crop with the saved compression layer enabled and picture HDR off.</figcaption></figure>
+  </div>
+
+  <h2 id="g132-color">SNR G132 · see what the gain map restores</h2>
+  <p>Trace the red and blue filaments at the lower right, then look at the nearly white knot to their upper left. This saved <strong>OHS</strong> edit maps OIII to red, Hα to green and SII to blue, with a separate RGB stars group. All three downloads are original Studio exports from revision 33 of the same Starfront picture.</p>
+  <figure class="color-finish"><a href="assets/g132-ohs-r33-sdr.jpg"><img src="assets/g132-ohs-r33.webp" width="1440" height="952" loading="lazy" alt="Golden and blue gas around a bright knot, with a red filament outlining the lower-right side of the remnant."></a><figcaption>SNR G132 in OHS, saved edit 33. Use the bright knot and faint outer rim as landmarks when you open the HDR file.</figcaption></figure>
+  <p><a href="assets/g132-ohs-r33-hdr.avif">HDR AVIF (22 MiB)</a> · <a href="assets/g132-ohs-r33-gain.jpg">Gain-map JPEG (12 MiB)</a> · <a href="assets/g132-ohs-r33-sdr.jpg">SDR-only JPEG (11 MiB)</a></p>
+  <p>On an SDR screen the two JPEGs look alike. The gain-map file also carries a second image. Its lightest marks trace the knot, showing where a compatible HDR viewer can restore extra brightness. Much of the surrounding gas needs little boost. Choose the gain-map JPEG if both audiences should see this edit. Choose the SDR-only JPEG if you want just its base rendition in a smaller file.</p>
+  <div class="study-links">
+    <figure><a href="assets/g132-r33-knot.webp"><img src="assets/g132-r33-knot.webp" width="800" height="450" loading="lazy" alt="The bright gold and blue knot with a dark seam cutting across it."></a><figcaption><strong>SDR image.</strong> Look along the seam crossing the knot.</figcaption></figure>
+    <figure><a href="assets/g132-r33-gain-detail.webp"><img src="assets/g132-r33-gain-detail.webp" width="800" height="450" loading="lazy" alt="The embedded gain map shows a light knot and a darker seam against an almost black field."></a><figcaption><strong>Embedded JPEG gain map.</strong> The same area, extracted from the archived JPEG. Brighter pixels encode a larger boost.</figcaption></figure>
+  </div>
+
+  <h2 id="g132-variants">SNR G132 · compare two other saved color edits</h2>
+  <p>Palette and star treatment change what draws your eye before you choose an export. Compare the same outer arc in these two saved previews. The OHS edit includes a broadband color group at 15% opacity. In the SHO variant, SII supplies red, Hα green and OIII blue, and the separated stars are excluded. Both documents have 2.5 stops of headroom.</p>
+  <div class="study-links">
+    <figure><a href="assets/g132-ohs-r229.webp"><img src="assets/g132-ohs-r229.webp" width="1024" height="677" loading="lazy" alt="G132 with a green and cyan knot and a violet shell in a dense field of stars."></a><figcaption><strong>SNR G132, revision 229.</strong> The violet rim crosses a field of stars.</figcaption></figure>
+    <figure><a href="assets/g132-sho-filaments-r4.webp"><img src="assets/g132-sho-filaments-r4.webp" width="1024" height="677" loading="lazy" alt="The same remnant with teal gas on the left and gold and blue filaments along the right edge."></a><figcaption><strong>SHO filaments, revision 4.</strong> Follow the strands around the right edge. <a href="walkthroughs.html#snr">Explore the SHO workflow</a>.</figcaption></figure>
+  </div>
+
+  <h2 id="heart">Heart of the Soul · measure compression in Hα</h2>
   <p>This Starfront UltraCat 131 Hα stack integrates 196 ten-minute exposures. In the SDR image, follow the dark cuts along the top of the bright cloud, then look at the small stars scattered across the field. Those two features need different amounts of headroom.</p>
   <div class="study-links">
     <figure><a href="assets/uc131-heart-sdr.jpg"><img src="assets/uc131-heart-sdr.jpg" width="1596" height="1064" loading="lazy" alt="Grayscale hydrogen-alpha emission with dark lanes along the upper ridge of the cloud."></a><figcaption>SDR finish · Hα. The dark lanes remain visible across the bright cloud.</figcaption></figure>
@@ -90,7 +119,7 @@
   <p>With <strong>Layered, HDR</strong> and two stops of headroom, 0.20% of the pixels exceeded SDR white. For this finish, <strong>Starts at</strong> was 0.80, <strong>Scale</strong> 32 px, and <strong>Detail</strong> 0. Most of the cloud stays gray in the map. Open the HDR AVIF on an HDR screen and compare the brightest stars and the small knots along the ridge with the same areas in the SDR JPEG.</p>
   <p><a href="assets/uc131-heart-hdr.avif">Heart in HDR (AVIF)</a> · <a href="assets/uc131-heart-gain.jpg">Heart with a gain map (JPEG)</a> · <a href="assets/uc131-heart-sdr.jpg">Heart in SDR (JPEG)</a></p>
 
-  <h2 id="g132">SNR G132 · hold the bright knot and the faint arc</h2>
+  <h2 id="g132">SNR G132 · measure compression in OIII</h2>
   <p>This Starfront UltraCat 131 OIII stack integrates 240 frames. Trace the faint arc in the lower right, then compare it with the bright knot in the upper left. Set the stretch so the arc is visible before deciding how bright the knot should look.</p>
   <div class="study-links">
     <figure><a href="assets/uc131-g132-sdr.jpg"><img src="assets/uc131-g132-sdr.jpg" width="1596" height="1064" loading="lazy" alt="Grayscale oxygen emission with a bright knot at upper left and a faint curved filament at lower right."></a><figcaption>SDR finish · OIII. Follow the arc against the nearby sky at full image size.</figcaption></figure>
@@ -105,7 +134,7 @@
     <dt>One JPEG for mixed displays · With a gain map</dt><dd>With picture HDR on, choose <strong>JPEG → With a gain map</strong>. A standard JPEG reader shows Studio’s automatic SDR rendition. A gain-map-aware viewer can use the additional image to restore brighter highlights. If a sharing service re-encodes the JPEG and drops the map, readers get the SDR base alone.</dd>
     <dt>Predictable SDR web image or print source · HDR to SDR</dt><dd>Use the dedicated SDR finish when you want to choose exactly how a bright ridge or star rolls into white. An ordinary JPEG is easy to share. A 16-bit PNG keeps finer tonal steps for further SDR work. Neither carries the original above-white brightness. For a quick automatic SDR JPEG, keep picture HDR on and choose <strong>JPEG → SDR only</strong>.</dd>
   </dl>
-  <p>The colored maps above show the effect of the <strong>HDR to SDR</strong> adjustment. We compared the same 1,596 × 1,064 picture with the layer off and on, holding headroom at two stops. Gray marks a reduction below 0.05 stop. In each gain-map JPEG, the viewer uses the embedded map to reconstruct the HDR rendition from the SDR base.</p>
+  <p>The amber and magenta maps in the monochrome examples show the effect of the <strong>HDR to SDR</strong> adjustment. For each monochrome example, we compared the same 1,596 × 1,064 picture with the layer off and on, holding headroom at two stops. Gray marks a reduction below 0.05 stop. In each gain-map JPEG, the viewer uses the embedded map to reconstruct the HDR rendition from the SDR base.</p>
   <nav class="next" aria-label="Other chapters"><a href="processing.html#hdr">HDR controls and reference patches</a><a href="workspace.html#export">Export formats</a></nav>
 </article>
 </main>
