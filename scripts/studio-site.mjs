@@ -2,6 +2,7 @@ import { navigationLink, navigationStylesheet, productNavigation } from "./produ
 
 const chapters = [
   ["guide.html", "First picture"],
+  ["hdr.html", "HDR editing and export"],
   ["walkthroughs.html", "Walkthroughs"],
   ["stretches.html", "Stretches"],
   ["workspace.html", "Workspace"],
@@ -21,7 +22,7 @@ export function renderStudioPage(file, html) {
     explore: [
       navigationLink(section + "live-stretch", "Watch a live edit"),
       navigationLink(section + "examples-title", "Processing gallery"),
-      navigationLink(section + "hdr-title", "HDR output"),
+      navigationLink("hdr.html", "HDR editing and export"),
       navigationLink("https://psf-guard.com/", "PSF Guard"),
     ],
     guides: [

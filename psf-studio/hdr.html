@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit in HDR, deliver in HDR or SDR · PSF Studio</title>
+  <meta name="description" content="Edit bright stars and faint nebulosity with HDR headroom. Compare HDR AVIFs, gain-map JPEGs and custom SDR finishes from two Starfront UltraCat 131 stacks.">
+  <link rel="canonical" href="https://psf.studio/hdr.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <script src="contents.js" defer></script>
+  <link rel="stylesheet" href="navigation.css?v=d53df1b79b915be6">
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="PSF products">
+      <a href="https://psf-guard.com/"><img src="assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="./" aria-current="true"><img src="assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="index.html#live-stretch">Watch a live edit</a>
+        <a href="index.html#examples-title">Processing gallery</a>
+        <a href="hdr.html">HDR editing and export</a>
+        <a href="https://psf-guard.com/">PSF Guard</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="guide.html">First picture</a>
+        <a href="hdr.html" aria-current="page">HDR editing and export</a>
+        <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="stretches.html">Stretches</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="processing.html">Processing</a>
+        <a href="pixel-math.html">Pixel math</a>
+        <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="index.html#download">Download</a>
+  </nav>
+  <script defer src="navigation-menus.js"></script>
+</header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#headroom">Give the highlights room</a>
+      <a href="#sdr">Make a dedicated SDR finish</a>
+      <a href="#heart">Heart of the Soul Nebula · keep detail in the bright ridge</a>
+      <a href="#g132">SNR G132 · hold the bright knot and the faint arc</a>
+      <a href="#files">Choose the file your audience will see</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>Edit in HDR, deliver in HDR or SDR</h1>
+  <p>A stretch that reveals faint gas can push a bright star or nebular core to white. Turn on <strong>HDR</strong> to give those highlights room while you edit. You can then show them brighter than white on an HDR display, or decide how much of their detail to bring into an ordinary print or web image.</p>
+
+  <h2 id="headroom">Give the highlights room</h2>
+  <p>Select <strong>Final picture</strong>, turn on <strong>HDR</strong>, and try <strong>Headroom</strong> at 2 stops. SDR reference white has a stretched value of 1.00. Two stops allow highlights to reach four times the light of SDR white. The sky background can stay where you set it. Raising the ceiling alone does not make a faint filament brighter or recover detail lost to saturation in the original exposures.</p>
+  <p>Set the input stretch for the gas you want to see. Turn on <strong>In HDR range</strong> (<kbd>Shift</kbd> + <kbd>J</kbd>) and inspect the bright regions. Amber marks values just above reference white. Magenta marks values near the picture’s peak. If only a few stars light up, headroom is doing most of its work in those stars. Switch the overlay off to judge the picture.</p>
+  <p>You can do this on an SDR screen. <strong>Shown in SDR</strong> describes the canvas. Studio still calculates and saves the above-white values. To judge how bright an HDR export will look, open it on a compatible display with HDR enabled. <a href="processing.html#hdr-display">Check your HDR display and viewer</a>.</p>
+
+  <h2 id="sdr">Make a dedicated SDR finish</h2>
+  <p>Keep the brighter edit as a starting point. Under <strong>Snapshots</strong>, choose <strong>Take snapshot</strong> and name it “HDR master.” You can restore it later for an HDR export.</p>
+  <p>Select <strong>Final picture</strong>. Above the layers, choose <strong>Add → Adjustment → HDR to SDR</strong>. This places the adjustment above the whole composition, including any separate stars. Leave picture HDR on while you compare the layer on and off. The adjustment brings the broad highlights under white while retaining smaller structure.</p>
+  <ul>
+    <li><strong>Starts at</strong> sets the brightness where compression begins. Start at 0.80 to concentrate on the brightest regions. Lower it if you also want to shape the bright gas around a core.</li>
+    <li><strong>Scale</strong> sets the size of the broad structures in picture pixels. Compare the same star or filament at 100% while you change it. A setting used on a reduced example covers a smaller part of a full-resolution stack.</li>
+    <li><strong>Detail</strong> strengthens local contrast where the brightness changed. Start at 0 and raise it while watching the finest real structure and the noise beside it.</li>
+  </ul>
+  <p>For the dedicated SDR file, select <strong>Final picture</strong> again, turn <strong>HDR</strong> off, and check the final stretch. Input stretches can roll off differently with HDR off. Choose <strong>JPEG</strong> or <strong>PNG</strong> and click <strong>Export…</strong>. Save a second snapshot if you want to revisit this finish. Restore “HDR master” to export the original highlights.</p>
+
+  <h2 id="heart">Heart of the Soul Nebula · keep detail in the bright ridge</h2>
+  <p>This Starfront UltraCat 131 Hα stack integrates 196 ten-minute exposures. In the SDR image, follow the dark cuts along the top of the bright cloud, then look at the small stars scattered across the field. Those two features need different amounts of headroom.</p>
+  <div class="study-links">
+    <figure><a href="assets/uc131-heart-sdr.jpg"><img src="assets/uc131-heart-sdr.jpg" width="1596" height="1064" loading="lazy" alt="Grayscale hydrogen-alpha emission with dark lanes along the upper ridge of the cloud."></a><figcaption>SDR finish · Hα. The dark lanes remain visible across the bright cloud.</figcaption></figure>
+    <figure><a href="assets/uc131-heart-map.webp"><img src="assets/uc131-heart-map.webp" width="1596" height="1064" loading="lazy" alt="Map of the same field with scattered star cores marked against the gray cloud."></a><figcaption>Compression map · amber marks a reduction of at least 0.05 stop. Magenta marks half a stop or more.</figcaption></figure>
+  </div>
+  <p>With <strong>Layered, HDR</strong> and two stops of headroom, 0.20% of the pixels exceeded SDR white. For this finish, <strong>Starts at</strong> was 0.80, <strong>Scale</strong> 32 px, and <strong>Detail</strong> 0. Most of the cloud stays gray in the map. Open the HDR AVIF on an HDR screen and compare the brightest stars and the small knots along the ridge with the same areas in the SDR JPEG.</p>
+  <p><a href="assets/uc131-heart-hdr.avif">Heart in HDR (AVIF)</a> · <a href="assets/uc131-heart-gain.jpg">Heart with a gain map (JPEG)</a> · <a href="assets/uc131-heart-sdr.jpg">Heart in SDR (JPEG)</a></p>
+
+  <h2 id="g132">SNR G132 · hold the bright knot and the faint arc</h2>
+  <p>This Starfront UltraCat 131 OIII stack integrates 240 frames. Trace the faint arc in the lower right, then compare it with the bright knot in the upper left. Set the stretch so the arc is visible before deciding how bright the knot should look.</p>
+  <div class="study-links">
+    <figure><a href="assets/uc131-g132-sdr.jpg"><img src="assets/uc131-g132-sdr.jpg" width="1596" height="1064" loading="lazy" alt="Grayscale oxygen emission with a bright knot at upper left and a faint curved filament at lower right."></a><figcaption>SDR finish · OIII. Follow the arc against the nearby sky at full image size.</figcaption></figure>
+    <figure><a href="assets/uc131-g132-map.webp"><img src="assets/uc131-g132-map.webp" width="1596" height="1064" loading="lazy" alt="Compression marked in the upper-left knot and in stars across the image, with the faint arc in gray."></a><figcaption>Compression map · the same amber and magenta thresholds show where the adjustment reached into the knot.</figcaption></figure>
+  </div>
+  <p>At two stops of headroom, 0.50% of the pixels exceeded SDR white. This finish starts compression earlier at <strong>Starts at</strong> 0.68, with <strong>Scale</strong> 16 px and <strong>Detail</strong> 0.25. Compare the texture in the knot with the sky beside the arc. Increasing Detail further can emphasize grain as well as filaments. <a href="walkthroughs.html#snr">See the same target in an SHO composition</a>.</p>
+  <p><a href="assets/uc131-g132-hdr.avif">G132 in HDR (AVIF)</a> · <a href="assets/uc131-g132-gain.jpg">G132 with a gain map (JPEG)</a> · <a href="assets/uc131-g132-sdr.jpg">G132 in SDR (JPEG)</a></p>
+
+  <h2 id="files">Choose the file your audience will see</h2>
+  <dl>
+    <dt>HDR display or gallery · AVIF, HDR</dt><dd>Export the HDR master with the SDR finishing layer hidden. Studio writes a 10-bit Rec. 2020 file with PQ brightness. A compatible viewer and HDR display can show highlights above white. On an SDR screen, the rendition depends on how the viewer maps those highlights.</dd>
+    <dt>One JPEG for mixed displays · With a gain map</dt><dd>With picture HDR on, choose <strong>JPEG → With a gain map</strong>. A standard JPEG reader shows Studio’s automatic SDR rendition. A gain-map-aware viewer can use the additional image to restore brighter highlights. If a sharing service re-encodes the JPEG and drops the map, readers get the SDR base alone.</dd>
+    <dt>Predictable SDR web image or print source · HDR to SDR</dt><dd>Use the dedicated SDR finish when you want to choose exactly how a bright ridge or star rolls into white. An ordinary JPEG is easy to share. A 16-bit PNG keeps finer tonal steps for further SDR work. Neither carries the original above-white brightness. For a quick automatic SDR JPEG, keep picture HDR on and choose <strong>JPEG → SDR only</strong>.</dd>
+  </dl>
+  <p>The colored maps above show the effect of the <strong>HDR to SDR</strong> adjustment. We compared the same 1,596 × 1,064 picture with the layer off and on, holding headroom at two stops. Gray marks a reduction below 0.05 stop. In each gain-map JPEG, the viewer uses the embedded map to reconstruct the HDR rendition from the SDR base.</p>
+  <nav class="next" aria-label="Other chapters"><a href="processing.html#hdr">HDR controls and reference patches</a><a href="workspace.html#export">Export formats</a></nav>
+</article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

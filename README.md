@@ -15,6 +15,7 @@ index.html          PSF Guard landing page
 studio/             PSF Studio product page for PSF Guard users
 psf-studio/         Independent static root for psf.studio
 psf-studio/guide.html       Step-by-step first-picture walkthrough
+psf-studio/hdr.html         HDR editing, highlight compression and export examples
 psf-studio/walkthroughs.html  Three target walkthroughs and an MCP-assisted edit
 psf-studio/stretches.html   Stretch models, channel choices and worked comparisons
 psf-studio/pixel-math.html  Expression syntax, functions, templates and worked examples

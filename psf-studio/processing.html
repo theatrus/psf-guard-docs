@@ -26,7 +26,7 @@
       <div class="nav-list">
         <a href="index.html#live-stretch">Watch a live edit</a>
         <a href="index.html#examples-title">Processing gallery</a>
-        <a href="index.html#hdr-title">HDR output</a>
+        <a href="hdr.html">HDR editing and export</a>
         <a href="https://psf-guard.com/">PSF Guard</a>
       </div>
     </details>
@@ -34,6 +34,7 @@
       <summary>Docs</summary>
       <div class="nav-list">
         <a href="guide.html">First picture</a>
+        <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
         <a href="stretches.html">Stretches</a>
         <a href="workspace.html">Workspace</a>
@@ -304,6 +305,7 @@
   <p>In a stretched picture, <strong>0 is black and 1 is SDR reference white</strong>. The range from 0 to 1 can carry the sky, faint dust, and most of a bright nebula. Turn on <strong>HDR</strong> to give brighter details room above 1. Two neighboring highlights that would both end at white in SDR can then keep different brightnesses. A red, green or blue channel can cross 1 before the others, so a colored star can use headroom too.</p>
   <p>These numbers describe the picture after stretching. An input stretch maps the signal measured in the linear stack into this range. The layers above it can change the result. A bright core that still has structure in the stack can benefit from HDR. If every contributing stack recorded the same featureless, saturated patch, raising the picture peak cannot recover its texture.</p>
 
+  <p><a href="hdr.html">Edit in HDR, deliver in HDR or SDR</a> uses two Starfront stacks to show where compression changes a picture and which export to share.</p>
   <h3 id="hdr-stops">Translate stops into light and pixel values</h3>
   <p>Select <strong>Final picture</strong> and turn on <strong>HDR</strong>. Adjust <strong>Headroom</strong> in half stops from 0.5 to 4. Each stop doubles the <em>light</em> available at the picture’s peak. Studio uses an extended sRGB curve for stretched channel values, so doubling the light changes the channel number by a different amount. For example, a neutral value of 0.50 represents about 21% of reference-white light.</p>
   <table class="hdr-scale">
