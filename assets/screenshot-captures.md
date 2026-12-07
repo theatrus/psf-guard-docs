@@ -3652,3 +3652,36 @@ Captured in Google Chrome 158.0.8127.109 on macOS with Playwright 1.64.1, using 
 | templates-015.webp | In the same catalog, open **Rig setup › Target Scheduler templates**. Capture the B template and its one-plan usage count. The row shows gain 100, offset 30, binning 1 and exposure 60 s. | 1480 × 1020. Capture the templates section element, 756 × 162 px. |
 | studio-browser-015.webp | In the isolated imaging-rig fixture build a B stack from the three Project Alpha lights with calibration off and ungraded lights included. Prepare the picture from that server stack, save it as **Praesepe in blue** with its stack fingerprint and open its saved revision in PSF Guard. Select **Final picture** and wait for the server-rendered star field to load. | 1440 × 960. From (40, 84), 1360 × 760 px. |
 | osc-split-015.webp | Create an isolated catalog with three 60 s synthetic RGGB FITS lights, filter L-eXtreme, 768 × 512 pixels. Build the stack and let its suggested dual-narrowband split finish. Capture the selector and the list of produced channels on the project's Stacks page. This is a control illustration using generated test inputs. | 1440 × 960. Capture the **Split into** control and its explanatory text as one element, 1274 × 81 px. |
+
+## Studio HDR guide · Starfront UltraCat 131 · 2026-12-07
+
+The eight `psf-studio/assets/uc131-{heart,g132}-*` files are picture exports
+and derived comparison maps. Source catalog: `starfront-ultracat131`,
+`db-93617230`. The examples use new local documents, independent of the
+saved project pictures.
+
+| Example | Guard stack (group 0) | Final HDR to SDR settings |
+|---|---|---|
+| Heart of the Soul Nebula · Hα | Project 2, 196 × 600 s, job `46db9cdfa4df53d0145811380860f2e15b35962dded5b3c2c0830fd4c9bb6b97` | Starts at 0.80, Scale 32 px, Detail 0 |
+| SNR G132 · OIII | Project 6, 240 frames, job `36a11444a22c7f4b7fa858576247eec01140c750b54b24deb27c8c44487139fd` | Starts at 0.68, Scale 16 px, Detail 0.25 |
+
+Use group-0.fits from each job. From the 9576 × 6388 linear stack, take the
+first 6384 stored rows and average 6 × 6 blocks to 1596 × 1064 before
+stretching. The example exports all use that same field and resolution.
+
+- **HDR AVIF and gain-map JPEG.** Open the reduced stack in PSF Studio
+  (macOS standalone bundle, version 0.15.0-dev). Show the band as a single
+  neutral white layer at full opacity. Use the first Layered, HDR stretch
+  with Background 0.15, two stops of picture headroom and Knee 0.75.
+  Export the final picture in AVIF, HDR and JPEG with a gain map. Also export
+  a float FITS as the reference for the compression map.
+- **SDR JPEG.** Add the final HDR to SDR adjustment with the settings above.
+  Export a second float FITS while picture HDR is still on. Then turn
+  picture HDR off and export the final picture as JPEG.
+- **Compression map.** Compare the two float renders at matching pixels.
+  For the neutral channel, undo the extended sRGB transfer curve and take
+  log2(light before / light after), flooring both light values at 1e-7.
+  Over the dedicated SDR rendition dimmed to 57% of its grayscale code value,
+  mark reductions of at least 0.05 stop amber and at least 0.5 stop magenta.
+  The maps isolate the adjustment; the change in picture HDR at export is
+  excluded. No GUI overlay, resizing after export, or additional crop.

@@ -41,6 +41,7 @@ try {
       <p class="caption">Gulf of Mexico region · Narrowband with RGB stars</p>
       <h2>Contents</h2>
       <ol><li><a href="#guide">Process your first picture</a></li>
+      <li><a href="#hdr">Edit in HDR, deliver in HDR or SDR</a></li>
       <li><a href="#walkthroughs">Broadband and narrowband walkthroughs</a></li>
       <li><a href="#stretches">Stretch a channel or a picture</a></li>
       <li><a href="#workspace">Workspace reference</a></li>
