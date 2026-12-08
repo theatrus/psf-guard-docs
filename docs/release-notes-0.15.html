@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>0.15 Release Notes — PSF Guard</title>
-  <meta name="description" content="PSF Guard 0.15 through 0.15.3: install it, update remote workers and explore PSF Studio, color-camera stacks, overscan calibration and lights-only export.">
+  <meta name="description" content="PSF Guard 0.15 through 0.15.4: install it, update remote workers and explore PSF Studio, color-camera stacks, overscan calibration and lights-only export.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
   <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
@@ -185,13 +185,27 @@ function gtag_report_demo() {
 
 <main class="docs-main">
 <h1>0.15 Release Notes</h1>
-<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates. The current release is 0.15.3; see <a href="#v0-15-3">what 0.15.3 changes</a> and <a href="#v0-15-2">what 0.15.2 adds and fixes</a>.</p>
+<p>PSF Guard 0.15 adds PSF Studio for editing stacked images on Mac and Windows. It also adds overscan calibration, lights-only export and editing of Target Scheduler exposure templates. The current release is 0.15.4; see <a href="#v0-15-4">what 0.15.4 adds and fixes</a>.</p>
 <p><a href="new-in-0.15.html">0.15 highlights</a> · <a href="release-notes-0.14.html">0.14 release notes and downloads</a></p>
 
 <h2 id="download">Download PSF Guard 0.15</h2>
-<p><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.3/PSF-Guard-0.15.3-windows-x64-setup.exe">Windows setup EXE</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.3/PSF.Guard_0.15.3_x64_en-US.msi">Windows MSI</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.3/PSF.Guard_0.15.3_aarch64.dmg">macOS DMG</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.3/PSF-Guard-0.15.3-linux-x86_64.AppImage">Linux AppImage</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.3/PSF.Guard_0.15.3_amd64.deb">Debian/Ubuntu package</a></p>
-<p>To update an installed desktop app, choose <strong>Install update</strong> when prompted. If you only need Studio on an Apple silicon Mac, download the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.3/PSF.Studio_0.15.3_aarch64.dmg">standalone Studio disk image</a>.</p>
+<p><a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.4/PSF-Guard-0.15.4-windows-x64-setup.exe">Windows setup EXE</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.4/PSF.Guard_0.15.4_x64_en-US.msi">Windows MSI</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.4/PSF.Guard_0.15.4_aarch64.dmg">macOS DMG</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.4/PSF-Guard-0.15.4-linux-x86_64.AppImage">Linux AppImage</a> · <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.4/PSF.Guard_0.15.4_amd64.deb">Debian/Ubuntu package</a></p>
+<p>To update an installed desktop app, choose <strong>Install update</strong> when prompted. If you only need Studio on an Apple silicon Mac, download the <a href="https://github.com/theatrus/psf-guard/releases/download/v0.15.4/PSF.Studio_0.15.4_aarch64.dmg">standalone Studio disk image</a>.</p>
 
+<h2 id="v0-15-4">0.15.4</h2>
+<p>PSF Guard 0.15.4 gives one channel’s stars their catalog colors in PSF Studio, opens stars removed in another program, sends each rig’s plan for the night before dusk, and fixes saving storage settings on Windows.</p>
+<h3 id="v0-15-4-studio">PSF Studio</h3>
+<ul>
+<li><strong>Catalog color.</strong> Stars taken from one channel, such as H-alpha, have no color of their own. Select the stars layer, such as <strong>Ha stars</strong>, set its color to white, and raise <strong>Catalog color</strong>: each star is drawn in the color the Gaia catalog measured for it, so red stars turn orange and hot stars blue. 0 leaves the stars as they are, 1 is the measured color, and up to 2 strengthens it. <strong>Changes</strong> chooses whether each star keeps its brightness (<strong>Hue</strong>) or a red or blue star turns darker (<strong>Hue and brightness</strong>). Catalog color needs the Gaia photometry catalog and a plate solve, which <strong>Run tools</strong> makes. (<a href="https://github.com/theatrus/psf-guard/pull/1202">#1202</a>)</li>
+<li><strong>Stars from another program.</strong> When you removed stars with StarXTerminator, StarNet or another program, open the starless stack together with its stars file, named like <code>M42_Ha_stars.fits</code>. PSF Studio lists the stars under <strong>Stars and lines</strong> and draws them on their own layer, and Star stretch, Star reduction and the tools work on them. <strong>Add stars from a file…</strong> in <strong>Inputs</strong> adds stars to a picture already open. The stars file must be the size of the starless stack and come from the same run. (<a href="https://github.com/theatrus/psf-guard/pull/1206">#1206</a>)</li>
+</ul>
+<h3 id="v0-15-4-alerts">Night alerts: tonight’s plan</h3>
+<p>PSF Guard can send each rig’s plan for the night before dusk at its site: when the sky is dark, the Moon, and each target with its times, filters and frames. Turn on <strong>Tonight’s plan</strong> under <strong>Settings → Exports &amp; integrations → Alerts</strong> and set <strong>Minutes before dusk</strong>. This needs Director. (<a href="https://github.com/theatrus/psf-guard/pull/1201">#1201</a>)</p>
+<h3 id="v0-15-4-fixes">Fixes</h3>
+<ul>
+<li><strong>Saving storage settings on Windows.</strong> Saving <strong>Settings → Storage &amp; backups → Folders &amp; limits</strong> or <strong>Settings → Exports &amp; integrations → PixInsight</strong> no longer fails now and then with “Access is denied”. (<a href="https://github.com/theatrus/psf-guard/pull/1205">#1205</a>)</li>
+<li><strong>Security update.</strong> PSF Guard now uses serde_json 1.0.157, which fixes RUSTSEC-2026-0649 and RUSTSEC-2026-0650. (<a href="https://github.com/theatrus/psf-guard/pull/1204">#1204</a>)</li>
+</ul>
 <h2 id="v0-15-3">0.15.3</h2>
 <p>PSF Guard 0.15.3 replaces 0.15.2. The 0.15.2 release has no Linux desktop packages, and installed apps were never offered it as an update. 0.15.3 adds the PSF Guard AppImage and Debian package and the PSF Studio Linux files, and installed desktop apps offer it as an update. Its features and fixes are the same as 0.15.2; if you installed 0.15.2, update when the app prompts you. (<a href="https://github.com/theatrus/psf-guard/pull/1203">#1203</a>)</p>
 <h2 id="v0-15-2">0.15.2</h2>
