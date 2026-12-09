@@ -32,6 +32,7 @@
         <a href="#live-stretch">Watch a live edit</a>
         <a href="#examples-title">Processing gallery</a>
         <a href="hdr.html">HDR editing and export</a>
+        <a href="#about">About PSF Studio</a>
         <a href="https://psf-guard.com/">PSF Guard</a>
       </div>
     </details>
@@ -59,7 +60,7 @@
     <img class="cover-photo" src="assets/nebula.webp" width="1898" height="1260" alt="Dark dust cuts across a bright emission nebula edged with orange and blue light." fetchpriority="high">
     <div class="cover-copy">
       <h1 id="cover-title">Stretch the nebula.<br><em>Blend in the stars.</em></h1>
-      <p>Develop FITS and XISF stacks in an <a href="https://github.com/theatrus/psf-guard/tree/main/studio">open-source</a>, non-destructive layer editor. Stretch faint nebulosity on a live GPU canvas, adjust the stars separately and export in <a href="#hdr-title">HDR</a>.</p>
+      <p>Develop FITS and XISF stacks in an <a href="https://github.com/theatrus/psf-guard/tree/main/studio">open-source</a>, non-destructive layer editor. Use the live GPU canvas to bring out faint dust and gas. Adjust the stars on their own layer and export in <a href="#hdr-title">HDR</a>.</p>
       <div class="actions">
         <a class="button primary" href="#download">Download PSF Studio</a>
         <a class="button ghost" href="#live-stretch">Watch a live edit</a>
@@ -76,14 +77,14 @@
       <a href="https://updates.psf-guard.com/download/studio-macos-dmg"><strong>macOS</strong><span>Studio · Apple silicon DMG</span></a>
       <a href="https://updates.psf-guard.com/download/studio-linux-appimage"><strong>Linux</strong><span>Studio · x86-64 AppImage</span></a>
     </div>
-    <p>On Windows, open PSF Studio from the Start menu. On Mac, drag PSF Studio from its DMG into Applications. On Linux, run the AppImage directly, or unpack the <a href="https://updates.psf-guard.com/download/studio-linux-tarball">Studio installer for Linux</a> and run <code>install.sh</code> to add Studio to the applications menu and open targets from Guard.</p>
+    <p>On Windows, open PSF Studio from the Start menu. On Mac, drag PSF Studio from its DMG into Applications. On Linux, run the AppImage to open Studio. To add Studio to the applications menu and open targets from Guard, use the <a href="https://updates.psf-guard.com/download/studio-linux-tarball">Linux installer</a>. Unpack it and run <code>install.sh</code>.</p>
     <p><a href="guide.html#open-files">Open your first stack</a> · <a href="guide.html#first-run">Set up models and Gaia data</a> · <a href="https://github.com/theatrus/psf-guard/releases/latest">All downloads</a></p>
 </section>
 
   <section class="section tour" aria-labelledby="tour-title">
     <div class="intro">
       <h2 id="tour-title">Stretch the nebula and keep the stars separate</h2>
-      <p>In this Iris Nebula edit, dragging the midtone slider brightens the dust in the luminance stack. Every layer that uses that stack updates as you drag. The RGB stars have their own layer, so you can adjust their brightness separately.</p>
+      <p>In this Iris Nebula edit, the midtone slider brightens dust in the luminance stack. Every layer that uses that stack updates as you drag. The RGB stars stay at the brightness you set on their own layer.</p>
     </div>
     <figure class="live-stretch" id="live-stretch" aria-labelledby="live-caption">
       <video class="stretch-wide" controls playsinline preload="none" width="1600" height="900" poster="assets/iris-live-stretch-poster.webp" aria-label="Follow an Iris stretch through the live layer stack" aria-describedby="live-caption">
@@ -94,7 +95,7 @@
         <source src="assets/iris-live-stretch-mobile.mp4" type="video/mp4">
         <a href="assets/iris-live-stretch-mobile.mp4">Play the portrait layer demonstration (MP4)</a>
       </video>
-      <figcaption id="live-caption">Moving <strong>Midtone</strong> from 0.50 to 0.22 brightens the starless luminance stack and the dust in the final picture. The separate RGB stars stay at 60% opacity.</figcaption>
+      <figcaption id="live-caption">Watch <strong>Midtone</strong> move from 0.50 to 0.22 on the starless luminance stack. The dust brightens in the final picture. The RGB stars stay at 60% opacity.</figcaption>
     </figure>
     <p class="model-link"><a class="text-link" href="stretches.html#live-midtone">Compare both settings at each layer</a></p>
     <section class="intro" aria-labelledby="seiza-models">
@@ -109,7 +110,7 @@
     <div class="familiar-tools">
       <section>
         <h3>Revisit an edit as you would in Lightroom Classic</h3>
-        <p>As in Lightroom Classic’s Develop module, your adjustments stay separate from the original image data. Studio saves stretches, masks and layer settings in the picture document. In this Iris edit, click the first dust stretch in <strong>History</strong> to see how the nebula looked before the second pass. Take a snapshot to keep that version before trying a different stretch.</p>
+        <p>Like Lightroom Classic’s Develop module, Studio leaves your original image data intact. It saves stretches, masks and layer settings in the picture document. In the Iris edit, select the first dust stretch in <strong>History</strong>. You’ll see how the dust looked before the second pass. Take a snapshot to keep that version while you try another stretch.</p>
         <figure><a href="workspace.html#history"><img src="assets/iris-edit-history.webp" width="1312" height="592" alt="Iris edit history with the dust stretch selected and the later bright-fold stretch dimmed, beside the resulting nebula." loading="lazy"></a></figure>
         <a class="text-link" href="workspace.html#history">Revisit a point in History</a>
       </section>
@@ -145,10 +146,10 @@
   <section class="section hdr-feature" aria-labelledby="hdr-title">
     <div>
       <h2 id="hdr-title">Edit in HDR and choose your finish</h2>
-      <p>The dust in this Iris Nebula image sits below SDR white, while the bright core extends above it. Studio’s 10-bit HDR AVIF preserves those brightness levels in the file using Rec. 2020 color and PQ. On a compatible HDR display and viewer, the core can shine brighter than white.</p>
+      <p>In this Iris image, the dust is dimmer than SDR white. The bright core extends above it. Studio preserves that range in a 10-bit HDR AVIF with Rec. 2020 color and PQ. Open it in an HDR viewer on an HDR display to see the core shine above SDR white.</p>
       <a class="text-link" href="assets/iris-display-hdr.avif">Open Iris in HDR (AVIF, 13 MB)</a>
       <p>For one JPEG that works on both kinds of screen, choose <strong>With a gain map</strong>. SDR viewers show the base image. Compatible HDR viewers use the gain map to restore the brighter highlights.</p>
-      <p>For a dedicated SDR version, use <strong>HDR to SDR</strong> to control how the highlights roll into white. <a href="hdr.html">Compare HDR and SDR exports of Heart of the Soul and SNR G132</a>.</p>
+      <p>For an SDR copy, use <strong>HDR to SDR</strong> to choose how gently the highlights fade to white. <a href="hdr.html">Compare HDR and SDR exports of Heart of the Soul and SNR G132</a>.</p>
     </div>
     <figure>
       <a href="processing.html#iris-hdr"><img src="assets/iris-hdr-range.webp" width="850" height="646" loading="lazy" alt="Amber marks the part of the Iris core just above SDR white. Magenta marks the brightest part near the picture peak."></a>
@@ -167,12 +168,12 @@
 
   <section class="manual-band" aria-labelledby="manual-title">
     <div class="section manual-links">
-      <div><h2 id="manual-title">Studio manual</h2><p>Follow a walkthrough on macOS or Windows, or use the <a href="#reference">reference section</a> to find a specific control.</p>
+      <div><h2 id="manual-title">Studio manual</h2><p>Follow a walkthrough on macOS or Windows. To find a control, open the <a href="#reference">reference section</a>.</p>
         <a class="text-link" href="psf-studio-manual.pdf">Download the complete manual (PDF)</a></div>
       <div class="chapters">
         <a href="guide.html"><strong>Process your first picture</strong><span>Install Studio, open your stacks, compare an exposure change, take a snapshot and export a TIFF.</span></a>
         <a href="hdr.html"><strong>Edit in HDR, deliver in HDR or SDR</strong><span>Compare the saved color edits of Heart of the Soul and SNR G132 in HDR and SDR.</span></a>
-        <a href="walkthroughs.html#assistant"><strong>Process a variant with an MCP assistant</strong><span>Connect Studio to an assistant and give it a brief for balancing luminance and returning the stars.</span></a>
+        <a href="walkthroughs.html#assistant"><strong>Process a variant with an MCP assistant</strong><span>Connect Studio to an assistant. Ask it to balance the luminance and add the stars back.</span></a>
       </div>
     </div>
   </section>
@@ -191,7 +192,7 @@
   </section>
   <section class="section paired">
     <img src="assets/studio.svg" alt="" width="72" height="72">
-    <div><h2>Keep the editable picture with your PSF Guard project</h2><p>Open a target from <strong>Stacks</strong> in PSF Guard. Studio loads its channels for editing. If you have edit access, Studio saves the layered picture back to the project so you can reopen it from another computer.</p>
+    <div><h2>Keep the editable picture with your PSF Guard project</h2><p>Open a target from <strong>Stacks</strong> in PSF Guard. Studio loads its channels for editing. If you have edit access, Studio saves the layers with the project. You can reopen the picture on another computer.</p>
       <a class="text-link" href="https://psf-guard.com/studio/">Open a project in PSF Studio</a></div>
   </section>
   <section class="section intro" aria-labelledby="about">
