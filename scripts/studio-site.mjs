@@ -23,6 +23,7 @@ export function renderStudioPage(file, html) {
       navigationLink(section + "live-stretch", "Watch a live edit"),
       navigationLink(section + "examples-title", "Processing gallery"),
       navigationLink("hdr.html", "HDR editing and export"),
+      navigationLink(section + "about", "About PSF Studio"),
       navigationLink("https://psf-guard.com/", "PSF Guard"),
     ],
     guides: [
