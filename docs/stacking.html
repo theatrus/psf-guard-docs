@@ -343,10 +343,14 @@ function gtag_report_demo() {
       0.25. A weighted card adds a <strong>Weight</strong> column to Frame
       decisions; hover a weight to see the noise behind it.</li>
     <li><strong>Reference frame.</strong> Chosen by Seiza scores each frame by
-      its brightest unsaturated stars against its sky noise, then takes the
-      flattest sky among frames within 70% of the best. Scores are cached, so
-      a rebuild reads only new frames. Best graded uses PSF Guard's quality
-      grade.</li>
+      its brightest unsaturated stars against its sky noise. A reference needs
+      stars to register the other frames to, so Seiza considers only the frames
+      with at least half as many stars as the group's best-starred frames. A
+      frame taken through cloud or behind an obstruction has few stars or none,
+      and is not chosen while a frame with stars is there. Among the frames
+      considered, Seiza takes the flattest sky of those within 70% of the best
+      score. Scores are cached, so a rebuild reads only new frames. Best graded
+      uses PSF Guard's quality grade.</li>
     <li><strong>Orientation group margin.</strong> With <strong>Chosen by Seiza</strong>,
       PSF Guard uses plate solves, or header WCS when needed, to find the largest
       group within Seiza’s 10° rotation limit, allowing for meridian flips.

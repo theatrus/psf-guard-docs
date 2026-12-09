@@ -432,8 +432,30 @@ function gtag_report_demo() {
     <li>Cards show the target only when the grid mixes targets. A frame from this year
       shows its time; an older one shows its year.</li>
     <li>Previews load small first and fill in on zoom. Cards far off screen are not
-      drawn, so a grid of thousands scrolls smoothly.</li>
+      drawn, so a grid of thousands scrolls smoothly. A card not yet drawn takes up
+      almost exactly the space it will need, so rows move by a few pixels at most
+      as they scroll into view.</li>
   </ul>
+
+  <h3 id="simplified-cards">Simplified cards</h3>
+  <p>At small thumbnail sizes, the score, chips and overlays can cover much of a
+  preview. A simplified card shows only its preview and one line: filter, time, HFR
+  and stars, with a dot before the filter for the grade (green for accepted, red for
+  rejected, a ring for pending). It hides the score, the chips, the status and reason
+  lines and the overlays, and draws a thinner border. Open the image to see the
+  rest.</p>
+  <p>Images and Sequence each have their own choice. Use <strong>Simplify</strong> in
+  the View panel, or <strong>Simplify cards in Images</strong> and <strong>Simplify
+  cards in Sequence</strong> in <strong>Settings → Review</strong>:</p>
+  <ul>
+    <li><strong>Small cards</strong>, the default: cards narrower than 240 pixels.</li>
+    <li><strong>Small and medium cards</strong>: cards narrower than 400 pixels.</li>
+    <li><strong>All cards</strong>: every card, at any size.</li>
+    <li><strong>Off</strong>: no card.</li>
+  </ul>
+  <p>The limit applies to a card's width on screen, not to the size setting. In a
+  narrow window, cards stretch to fill each row, so they can be wider than the
+  limit. A mosaic's sequence follows the Sequence choice.</p>
 
   <h2 id="review-preferences">Chips and view settings</h2>
   <p>Each card's main badge is its quality score. Two chips rank it further: the moon

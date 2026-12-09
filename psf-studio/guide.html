@@ -130,14 +130,14 @@
         </div>
         <figcaption>The suffix identifies the filter. These four files all cover the same Iris field.</figcaption>
       </figure></li>
-    <li>If a picture is already open, click <strong>Open</strong> in the top bar. On the start page, under <strong>New picture from stack files</strong>, click <strong>Choose stack files…</strong>.
+    <li>If a picture is already open, click <strong>Open</strong> in the top bar. On the start page, under <strong>New picture from stack files</strong>, click <strong>Add stack files…</strong>.
       <figure class="step-shot">
         <div class="step-views">
-          <a href="assets/step-choose-files.webp"><span>Open local stacks</span><img src="assets/step-choose-files.webp" width="671" height="179" alt="Choose stack files under New picture from stack files." loading="lazy"></a>
+          <a href="assets/step-choose-files.webp"><span>Open local stacks</span><img src="assets/step-choose-files.webp" width="671" height="179" alt="The button under New picture from stack files." loading="lazy"></a>
         </div>
         <figcaption>On the start page, choose the button under New picture from stack files.</figcaption>
       </figure></li>
-    <li>Select the files together and open them. Studio registers the channels to the first stack, prepares the inputs, and shows the picture. A three-plane broadband stack supplies red, green and blue from the same file. Keep your original stack files in place so Studio can read them again when tools need to run.
+    <li>Select the files together and open them. Studio lists each file with the channel it read. Check the channels, then click <strong>Open picture</strong>. Studio registers the channels to the first stack, prepares the inputs, and shows the picture. A three-plane broadband stack supplies red, green and blue from the same file. Keep your original stack files in place so Studio can read them again when tools need to run.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-files-selected.webp"><span>Select the channels</span><img src="assets/step-files-selected.webp" width="985" height="230" alt="Four Iris FITS files selected together in Studio’s file chooser." loading="lazy"></a>
@@ -147,7 +147,8 @@
       </figure></li>
   </ol>
   <p>Once the picture opens, continue to <a href="#choose-recipe">Choose a starting recipe</a>.</p>
-  <p>If Studio cannot identify a mono channel, give the file a filter suffix or set its <code>FILTER</code> header, then choose the files again. If two files identify the same channel, choose one stack for that filter.</p>
+  <p>If Studio cannot identify a mono channel, no channel is selected in the file’s row: choose one there. If two files identify the same channel, remove one or change its channel. See <a href="workspace.html#stack-files">Start a picture from stack files</a>.</p>
+  <p>If you have light frames but no stacks, Studio can stack them for you. See <a href="workspace.html#stack-lights">Stack light frames into a picture</a>.</p>
 
   <h2 id="open-guard">Start from a PSF Guard project</h2>
   <p>If your channel stacks are already in PSF Guard, you can open the target directly.</p>
