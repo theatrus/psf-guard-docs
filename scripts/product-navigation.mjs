@@ -21,12 +21,13 @@ export function productNavigation({ studio = false, home, assets, explore, guide
   const products = [
     ["PSF Guard", studio ? "https://psf-guard.com/" : home, "guard.svg", !studio],
     ["PSF Studio", studio ? home : "https://psf.studio/", "studio.svg", studio],
+    ["Seiza", "https://seiza.fyi/", "seiza.png", false],
   ];
   const links = products.map(([name, href, icon, current]) =>
     `<a href="${href}"${current ? ' aria-current="true"' : ""}><img src="${assets}assets/${icon}" width="24" height="24" alt="">${name}</a>`
   ).join("\n      ");
   return `<nav class="product-nav" aria-label="Primary navigation">
-    <div class="product-links" role="group" aria-label="PSF products">
+    <div class="product-links" role="group" aria-label="Products">
       ${links}
     </div>
     <div class="nav-groups">
