@@ -192,9 +192,9 @@ function gtag_report_demo() {
   </p>
 
   <div class="callout info">
-    <strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> The plan decides which Target Scheduler
+    <strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> The plan determines which Target Scheduler
     exposure plans run, and the activation dialog opens with a preview of what Target
-    Scheduler will shoot. The plan status reads <strong>Activated</strong>
+    Scheduler will shoot. The plan status shows <strong>Activated</strong>
     or <strong>Needs activating</strong>.
   </div>
 
@@ -237,10 +237,10 @@ function gtag_report_demo() {
   <strong>Status</strong> column:</p>
   <ul>
     <li><strong>Progress</strong> counts accepted frames against what the rig's
-      Target Scheduler exposure plans ask for, with a bar, and the frames taken
-      and rejected beneath. Rejects removed from the catalog still count as
+      Target Scheduler exposure plans request, with a progress bar and the captured
+      and rejected counts beneath. Rejects removed from the catalog still count as
       rejected.</li>
-    <li><strong>Status</strong> reads <strong>Off</strong>, <strong>Not
+    <li><strong>Status</strong> displays <strong>Off</strong>, <strong>Not
       activated</strong>, <strong>Done</strong>, or the project's state in
       Target Scheduler.</li>
     <li>The top row, <strong>All objectives</strong>, sums the rig: the plan's
@@ -355,8 +355,8 @@ function gtag_report_demo() {
   is visible, the summary hides its status label.</p>
   <p>The label comes from a check that runs the same activation on an in-memory
   copy of each rig's planning tables. It writes nothing and never locks
-  N.I.N.A.'s database. A rig whose rows would all read
-  <strong>Unchanged</strong> is activated, whatever the last activation
+  N.I.N.A.'s database. A rig whose rows would all be marked
+  <strong>Unchanged</strong> counts as activated, regardless of what the last activation
   recorded.</p>
 
   <h3 id="dialog">The activation dialog</h3>
@@ -527,9 +527,9 @@ function gtag_report_demo() {
       way.</li>
   </ol>
   <p>Each rig's status shows whether the peer received the changes. A site that missed
-  the activation leaves the plan at <strong>Needs activating</strong>, and the bar and
-  the dialog offer to send it again; the server also sends it on its own once the site
-  answers. See <a href="rigs.html#missed-activation">When a site misses an
+  the activation leaves the plan at <strong>Needs activating</strong>, and the banner and
+  dialog offer to resend it; the server also retries automatically once the site
+  responds. See <a href="rigs.html#missed-activation">When a site misses an
   activation</a>.</p>
 
   <h2 id="ts-delivery">Deliver planning through a saved TS connection</h2>

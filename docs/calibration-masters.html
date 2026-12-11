@@ -272,9 +272,9 @@ function gtag_report_demo() {
   <h3 id="external">Masters from other software</h3>
   <p>A master bias, dark or flat from WBPP, Siril or another tool imports like
   any calibration frame. A master <code>IMAGETYP</code> or an
-  <code>NCOMBINE</code> card marks it, and the frame panel shows a
-  <strong>Master</strong> badge. PSF Guard uses it as-is, never integrated
-  again, and does not grade it.</p>
+  <code>NCOMBINE</code> keyword marks it as a master, and the frame panel shows a
+  <strong>Master</strong> badge. PSF Guard uses it as-is, never re-integrates it,
+  and does not grade it.</p>
   <ul>
     <li>Matching is lenient, since such files often drop gain, offset and
       temperature: what both sides record must agree, and the camera name or
@@ -286,12 +286,12 @@ function gtag_report_demo() {
       master into its cache once, on the same 16-bit scale as every other
       frame. PSF Guard leaves the original unchanged.</li>
   </ul>
-  <p><strong>External masters</strong>, under Settings › Processing › Calibration › Matching, decides
-  how they take part, globally or for one rig: <strong>Whenever one matches</strong>
+  <p><strong>External masters</strong>, under Settings › Processing › Calibration › Matching, controls
+  how they are used, globally or for one rig: <strong>Whenever one matches</strong>
   (default), <strong>Only if raw frames can't build one</strong>, or
   <strong>Never</strong>.</p>
 
-<p><strong>External flat masters at another gain</strong>, under <strong>Settings → Processing → Calibration → Matching</strong> or a rig's calibration settings, allows an externally built flat master at a different gain or offset. Use it only when that master’s own flat darks were subtracted (recorded as <code>DARKSUB</code>) and the camera’s normalized flat does not change with gain. Suitable gain-0 flats for gain-100 lights are one example. It is off by default; other compatibility checks still apply. A master refused only for gain or offset identifies this setting.</p>
+<p><strong>External flat masters at another gain</strong>, under <strong>Settings → Processing → Calibration → Matching</strong> or a rig's calibration settings, allows an externally built flat master at a different gain or offset. Use it only when that master’s own flat darks were subtracted (recorded as <code>DARKSUB</code>) and the camera’s normalized flat does not change with gain. Suitable gain-0 flats for gain-100 lights are one example. It is off by default; other compatibility checks still apply. When a master is rejected only for gain or offset, the message identifies this setting.</p>
 <h2 id="stacking">Calibration in stacks</h2>
   <p>The <strong>Calibration</strong> control in <a href="stacking.html#calibration">Stacks</a>
   has three modes:</p>
@@ -319,7 +319,7 @@ function gtag_report_demo() {
   <p>A flat divides correctly only after the light's pedestal is removed,
   which a bias or dark master does. With flats only, PSF Guard fits the
   pedestal from the lights when the field has enough vignetting and the fit
-  passes its checks; otherwise Auto leaves the flat out and says to import bias
+  passes its checks; otherwise Auto skips the flat and advises importing bias
   or dark frames.</p>
   <p>A flat master gets a defect pass after integration, since a hot or dead
   pixel repeats in every flat and would print into every light. Darks keep
@@ -336,20 +336,20 @@ function gtag_report_demo() {
   imported masters. Every pixel must keep at least two unmasked frames, or the
   flat build fails and the stack goes on without it.</p>
   <p>Dew drying off the sensor window leaves spots that fade from one flat to the next.
-  PSF Guard reads each new flat master back against its frames, counting only dips, so
+  PSF Guard checks each new flat master back against its frames, counting only dips, so
   stars in sky flats do not count. When a minority disagree, the master rebuilds without
   them; when the whole set disagrees with itself, the next-nearest flat set takes its
-  place; with no other set, the PSF Guard uses the master and the card recommends taking
+  place; with no other set, PSF Guard uses the master and the card recommends taking
   new flats.</p>
 
   <h2 id="masters">Masters</h2>
   <p>Each master requires at least two frames. Bias and dark masters use a two-pass,
   leave-one-out sigma-clipped mean; flat masters use median/MAD clipping after
-  calibrating and normalizing each frame. The FITS records the method, thresholds, frame
-  count and rejected samples. A master builds on the cores its stack build was given;
+  calibrating and normalizing each frame. The FITS header records the method, thresholds, frame
+  count and rejected samples. A master builds on the cores allocated to its stack build;
   see <a href="storage.html#processor">Processor use</a>. While it builds, the stack
-  card and the header queue show which master and the frame or tile under way, and
-  <strong>Stop</strong> ends the build and writes nothing.</p>
+  card and the header queue show which master is building and the current frame or tile, and
+  <strong>Stop</strong> cancels the build without writing a partial file.</p>
   <p>Each master's file name comes from its input frames, file fingerprints,
   upstream masters and algorithm versions, so a changed bias rebuilds the dark
   and flat masters that used it, and an unchanged master is reused. Masters live
@@ -388,11 +388,11 @@ function gtag_report_demo() {
   <a href="exporting.html">Export &amp; AstroBin</a>.</p>
 
   <h2 id="settings">Settings › Processing › Calibration</h2>
-  <p>Calibration limits are settings under <strong>Settings ›
-  Processing → Calibration</strong>. Values apply to every database on the server from the
-  next match, check and stack. The defaults are the limits PSF Guard used
-  before, so an untuned library behaves as it did. Anyone can read them;
-  saving needs an editor account.</p>
+  <p>Calibration limits sit under <strong>Settings ›
+  Processing → Calibration</strong>. Changes apply to every database on the server from the
+  next match, check and stack. The defaults match PSF Guard's earlier built-in
+  limits, so an unconfigured library behaves as it did before. Anyone can view them;
+  saving requires an editor account.</p>
   <div class="table-wrap">
     <table>
       <tr><th>Box</th><th>Settings (default)</th></tr>
@@ -446,8 +446,8 @@ function gtag_report_demo() {
   </div>
   <p>A light's checks and a calibration frame's grade both use its own rig's
   values. Each catalog in <strong>Settings › Rigs</strong> links to its rigs
-  here, and this list links back. An older PSF Guard that saves its settings
-  drops the rigs' values, so set them again after a downgrade.</p>
+  here, and this list links back. If an older version of PSF Guard saves its settings,
+  it drops per-rig overrides, so re-enter them after a downgrade.</p>
 
   <figure>
     <img src="../assets/settings-calibration-rig.png" loading="lazy" alt="Start from a preset, then override only the calibration limits this rig needs." width="1800" height="1302">

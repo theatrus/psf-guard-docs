@@ -211,9 +211,9 @@ function gtag_report_demo() {
   <div class="table-wrap">
     <table>
       <tr><th>Grade</th><th>Meaning</th></tr>
-      <tr><td><strong>OK</strong></td><td>Nothing crossed a limit.</td></tr>
-      <tr><td><strong>Suspect</strong></td><td>Something crossed the first limit. The frame stays in use, and the lights its masters serve get a <strong>Check</strong>.</td></tr>
-      <tr><td><strong>Poor</strong></td><td>Something crossed the second limit. Masters, WBPP exports and calibration reports leave the frame out, and stacks that used it build again.</td></tr>
+      <tr><td><strong>OK</strong></td><td>All checks passed within limits.</td></tr>
+      <tr><td><strong>Suspect</strong></td><td>At least one metric crossed the first limit. The frame stays in use, and lights using its masters receive a <strong>Check</strong>.</td></tr>
+      <tr><td><strong>Poor</strong></td><td>At least one metric crossed the second limit. Masters, WBPP exports and calibration reports exclude the frame, and stacks that used it rebuild.</td></tr>
     </table>
   </div>
   <p>Grading compares a flat with the other flats of its session, and a bias,
@@ -237,11 +237,11 @@ function gtag_report_demo() {
       <tr><td><strong>Carried flat spots</strong></td><td>Changing spots in most of a set's flats, which its master keeps</td><td>1</td><td>10</td></tr>
     </table>
   </div>
-  <p>The limits sit under Settings › Calibration › <strong>Frame
-  grades</strong>; an empty limit is never reached. Grading runs in the
+  <p>These limits are under <strong>Settings › Calibration › Frame
+  grades</strong>; leaving a limit empty disables it. Grading runs in the
   background when the server starts and after imports, forgets and remote
-  uploads, and gives way to work you started. A changed limit grades again
-  from the stored numbers. An ungraded frame stays in use.</p>
+  uploads, and yields to work you started. Changing a limit regrades frames
+  from the stored measurements. An ungraded frame stays in use.</p>
 
   <h3 id="choices">Keep out, Use anyway, Clear</h3>
   <p>An editor can overrule a grade from the frame's panel:</p>
@@ -275,16 +275,16 @@ function gtag_report_demo() {
   stand in for it, from any night, grades <strong>Poor · stray light</strong>,
   so a morning whose darks all leaked is still caught by a clean set from
   another night. A lone frame with nothing to compare against stays in use.
-  The frame panel gives each dark's level and spread in ADU beside its
+  The frame panel shows each dark's level and spread in ADU beside its
   session's, and <strong>Use anyway</strong> puts such a dark back into its
   master.</p>
 
   <h2 id="health">Calibration health</h2>
   <p>In the background, PSF Guard matches every light that is not rejected
-  as a stack would, and judges what it would get. <strong>Poor</strong> means
+  as a stack would, and checks what calibration it would receive. <strong>Poor</strong> means
   the light can't be calibrated properly; <strong>Check</strong> means it is
-  worth a look and still calibrates. A light takes its worst finding, and a
-  project its worst light.</p>
+  worth reviewing and still calibrates. Each light takes its worst finding, and each
+  project takes its worst light.</p>
   <div class="table-wrap">
     <table>
       <tr><th>Light check</th><th>Default</th><th>Flags a light when</th></tr>
@@ -302,7 +302,7 @@ function gtag_report_demo() {
       <tr><td><strong>Short after keeping frames out</strong></td><td>Check</td><td>Frames kept out by hand leave a master under the thin limit.</td></tr>
     </table>
   </div>
-  <p>The marks show in four places:</p>
+  <p>These badges appear in four places:</p>
   <ul>
     <li><strong>Library</strong>: a <strong>🧪 Poor</strong> or <strong>🧪
       Check</strong> pill after the grading and date pills opens the project's
@@ -316,8 +316,8 @@ function gtag_report_demo() {
     <li><strong>Images</strong>: the <strong>Calibration</strong> filter keeps
       Poor lights, Check lights, or both.</li>
     <li><strong>Sequence</strong>: <strong>Select › Poor calibration</strong>
-      picks those lights for <strong>Review rejection</strong>. It reads
-      <em>(updating)</em> until the check has caught up.</li>
+      selects those lights for <strong>Review rejection</strong>. It displays
+      <em>(updating)</em> until the check finishes updating.</li>
   </ul>
   <p>The check runs again after each grading pass, when a grade, a choice, a
   validity mark or a setting changes, and when a light's missing file turns
@@ -335,16 +335,16 @@ function gtag_report_demo() {
   <strong>Kept out</strong>, those that <strong>Also match, not used</strong>, and those
   <strong>Refused</strong>, with the reason for each decision. Click a night to open its
   frames on the Calibration page. Choose a finding to highlight the frames that caused
-  it, such as the two nights a flat master mixes, and stays chosen from image to image;
-  <strong>Show every kind</strong> shows the rest again.</p>
+  it, such as the two nights mixed in a flat master; that selection stays active from image to image.
+  Click <strong>Show every kind</strong> to show the rest again.</p>
   <p>The panel shows which settings PSF Guard used to check the light (<strong>Checked
   by the global settings</strong>, or by the rig's own), each limit that differs from
-  its default and who set it, and lists suppressed findings under <strong>Not
+  its default and which scope set it, and lists suppressed findings under <strong>Not
   flagged</strong>. For each refused match, it shows the limit that failed: <code>dark
   is 3.2 °C warmer than the light (limit 2 °C, set for Askar 120 · ASI2600MM)</code>.
-  <strong>Tune checks for</strong> the rig opens its settings. For flats the panel adds
+  <strong>Tune checks for</strong> the rig opens its settings. For flats, the panel adds
   <strong>Flat family</strong>, <strong>Chosen by</strong> and <strong>Choose its
-  flats</strong>. It opens by itself on a Poor or Check light, and when you come from
+  flats</strong>. It expands automatically on a Poor or Check light, and when you open an image from
   the 🧪 chip.</p>
 
   <figure>
@@ -404,19 +404,19 @@ function gtag_report_demo() {
   lifts it). Each rule counts only where the library could have filled the gap, so a rig
   that never shoots flats is not affected. A check set to <strong>Check only</strong> or
   <strong>Off</strong> never marks a light as lacking calibration.</p>
-  <p><strong>Check lights</strong>, at the foot of the report, lists the
+  <p><strong>Check lights</strong>, at the bottom of the report, lists the
   project's lights that can't be calibrated, by night, filter and reason.
-  <strong>Reject N lights</strong> then rejects them with that reason, so
-  Target Scheduler shoots them again. If the lights changed since the check,
-  it refuses and asks for a new check. Rejecting needs write access; agents
+  <strong>Reject N lights</strong> then rejects them with that reason so
+  Target Scheduler shoots them again. If the lights changed after the check ran,
+  it asks you to run a new check first. Rejecting requires write access; agents
   have the same check over <a href="mcp.html#tools">MCP</a>.</p>
   <p>Stacks keep such lights unless <strong>Leave out lights that can't be
   calibrated</strong>, under Settings › Calibration › Stacks and exports, is
   on. It is off by default. With it on, and calibration on
-  <strong>Auto</strong> or <strong>Force on</strong>, stacks leave those lights
-  out: the card counts them under <strong>can't calibrate</strong>, and
-  <strong>Frame decisions</strong> gives each one's reason. Every
-  <a href="calibration-masters.html#export">export</a> leaves out the same lights.</p>
+  <strong>Auto</strong> or <strong>Force on</strong>, stacks exclude those lights:
+  the card counts them under <strong>can't calibrate</strong>, and
+  <strong>Frame decisions</strong> shows the reason for each excluded frame. Every
+  <a href="calibration-masters.html#export">export</a> excludes the same lights.</p>
 
   <nav class="next-prev" aria-label="Documentation pages">
     <a href="calibration.html">&larr; Calibration Libraries</a>

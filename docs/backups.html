@@ -193,7 +193,7 @@ function gtag_report_demo() {
 
   <div class="callout info">
     <strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> Back up before an upgrade, and keep one
-    copy on another disk. PSF Guard never restores an archive itself; see
+    copy on another disk. PSF Guard never restores an archive automatically; see
     <a href="#restore">Restore by hand</a>.
   </div>
 
@@ -265,8 +265,8 @@ function gtag_report_demo() {
   <p>Open <strong>Settings › Storage &amp; backups › Backups</strong>. Choose the scope and whether to
   include secrets, then click <strong>Back up now</strong>. In a browser, leave the
   folder empty to download the archive; the server keeps it for a day. In the
-  desktop app, pick a folder with <strong>Browse…</strong>. The run shows in
-  Settings and in the header's job line, with <strong>Stop</strong>.</p>
+  desktop app, pick a folder with <strong>Browse…</strong>. The run appears in
+  Settings and in the header's jobs list, with a <strong>Stop</strong> button.</p>
 
   <figure>
 <img src="../assets/settings-backups.png" alt="Back up now with the download destination and scope controls" width="2096" height="1000" loading="lazy">
@@ -294,8 +294,8 @@ function gtag_report_demo() {
     <figcaption>Choose how many scheduled backups to keep. This schedule is off; the existing manual backup remains available to download.</figcaption>
   </figure>
   <p>Scheduled backups wait for jobs you started. While paused, a backup appears as
-  waiting in the job list. A server that was off at the scheduled time runs once when it
-  comes back. A failed run tries again an hour later.</p>
+  waiting in the job list. If the server was off at the scheduled time, it runs one missed
+  backup when it starts again. A failed run retries an hour later.</p>
   <p>After a complete scheduled backup, PSF Guard removes older scheduled archives. It
   never removes archives made by hand or by the CLI, another install's
   archives in a shared folder, or the last archive that holds a catalog a
@@ -346,10 +346,10 @@ psf-guard backup /mnt/backups/psf-guard --include-secrets</code></pre>
   your <code>PATH</code>.</p>
 
   <h3 id="exit-status">Check that a backup is complete</h3>
-  <p>The command exits non-zero when it writes no archive: no registry, a
-  missing destination, or a failed write. A catalog it could not reach, or that
-  kept changing, is left out with a <code>left out:</code> line and the command
-  still exits 0, so a script should read the manifest. A complete archive has
+  <p>The command exits non-zero when it writes no archive (for example, no registry, a
+  missing destination, or a failed write). Any catalog it could not reach or that
+  kept changing is omitted with a <code>left out:</code> line while the command
+  still exits 0, so scripts should check the manifest. A complete archive has
   every catalog <code>"included": true</code> and no <code>problems</code>:</p>
   <pre><code>unzip -p "$archive" manifest.json \
   | jq -e '([.catalogs[] | select(.included | not)] | length) == 0

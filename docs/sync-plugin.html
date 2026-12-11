@@ -213,10 +213,10 @@ function gtag_report_demo() {
   <div class="callout info">
     The plugin needs <strong>Windows x64</strong>, N.I.N.A.
     <strong>3.2.0.9001</strong> or newer in the 3.2 line, and PSF Guard <strong>0.9.0</strong>
-    or newer, the first release that pairs. Flat-coverage sync needs PSF Guard
+    or newer, the first release that supports pairing. Flat-coverage sync needs PSF Guard
     <strong>0.9.6</strong> or newer. Catalog sync needs a separate Target Scheduler installation with
     schema <strong>22</strong> or newer. Direct image uploads do not need Target Scheduler. The repository
-    lives at
+    is hosted at
     <a href="https://nina-plugins.psf-guard.com/">nina-plugins.psf-guard.com</a>.
   </div>
 
@@ -255,8 +255,8 @@ function gtag_report_demo() {
   </figure>
 
   <h3 id="recover">Recover a lost pairing</h3>
-  <p><strong>Pairing status</strong> reads <strong>Paired</strong> when the
-  profile is ready. Two other states need a new code:</p>
+  <p><strong>Pairing status</strong> displays <strong>Paired</strong> when the
+  profile is ready. Two other states require a new code:</p>
   <ul>
     <li><strong>Credential missing; pair with a new code</strong>: someone
       removed the credential from Windows Credential Manager. Generate a new
@@ -285,7 +285,7 @@ function gtag_report_demo() {
     <li>Tick <strong>Accept remote scheduler sync</strong>, and
       <strong>Accept remote image uploads</strong> to receive files. Save the
       catalog.</li>
-    <li>Give the client the server URL and the key. If it asks for the catalog
+    <li>Give the client the server URL and the key. If the client requires the catalog
       ID, copy it from the database list or its <code>?db=</code> URL.</li>
   </ol>
   <p>A new manual key replaces only the previous manual key. Paired clients
@@ -296,8 +296,8 @@ function gtag_report_demo() {
   paths. Direct image mode queues the saved FITS or XISF file for upload.
   Target Scheduler mode waits for the matching <code>acquiredimage</code> row,
   then queues a bundle with the capture metadata, project, target and plan.
-  Network work runs in the background and never holds up N.I.N.A.'s image
-  save. If the server is offline, the plugin keeps the queue and retries
+  Network work runs in the background and never delays N.I.N.A. while saving
+  images. If the server is offline, the plugin keeps the queue and retries
   later.</p>
   <ul>
     <li><strong>Direct uploads need no Target Scheduler.</strong> Lights, bias,
@@ -339,7 +339,7 @@ function gtag_report_demo() {
       in PSF Guard</a>. Target Scheduler keeps its own row.</li>
     <li><strong>Thumbnails are optional.</strong> <strong>Include Target
       Scheduler thumbnails</strong> sends Target Scheduler's thumbnails with the
-      capture data. A reconcile refuses more than 256 MiB of them.</li>
+      capture data. A reconcile rejects payloads with more than 256 MiB of thumbnails.</li>
     <li><strong>Pulls are checked.</strong> PSF Guard sends the SHA-256 of each
       response body in an <code>X-Content-SHA256</code> header, and the plugin
       checks it before changing Target Scheduler.</li>
@@ -362,8 +362,8 @@ function gtag_report_demo() {
       <a href="storage.html#automatic-refreshes">Storage &amp;
       Performance</a>.</li>
     <li><code>keep_failed_uploads = true</code> in the server's
-      <code>[server]</code> config keeps a refused upload's staged file, and
-      the log gives its path, so you can see what the client sent.</li>
+      <code>[server]</code> config keeps a rejected upload's staged file, and
+      the log records its path so you can see what the client sent.</li>
   </ul>
 
   <h2 id="previews">Review staged catalog changes</h2>
@@ -475,7 +475,7 @@ function gtag_report_demo() {
       <tr><td><strong>Pull PSF Guard grades</strong></td><td>Pulls reviewed grades and reject reasons, matched by image GUID, and recounts accepted frames per plan. It also syncs flat coverage; see <a href="#flats">below</a>.</td></tr>
       <tr><td><strong>Push PSF Guard grades</strong></td><td>Sends reviewed Target Scheduler grades and reject reasons, and waits for the preview or its apply.</td></tr>
       <tr><td><strong>Reconcile PSF Guard catalog</strong></td><td>Uploads a full Target Scheduler snapshot, waits for the preview, and applies it even when automatic apply is off. Use it at the end of a session. With pull-back on, it then pulls the merged catalog back.</td></tr>
-      <tr><td><strong>Reconcile current target with PSF Guard</strong></td><td>Reconciles the current target's project, plans, captures and optional thumbnails. Place it near the end of the target's container. The plugin refuses a name that matches more than one Target Scheduler target, ignoring case.</td></tr>
+      <tr><td><strong>Reconcile current target with PSF Guard</strong></td><td>Reconciles the current target's project, plans, captures and optional thumbnails. Place it near the end of the target's container. The plugin rejects a name that matches more than one Target Scheduler target, ignoring case.</td></tr>
     </table>
   </div>
   <div class="table-wrap">

@@ -229,8 +229,8 @@ function gtag_report_demo() {
       the calibration files to the catalog's image directories.</li>
     <li>Run <strong>Import</strong>. Choose <strong>Calibration only</strong> to
       skip lights, and check the dry preview before applying it. Creating a
-      database and the CLI use the same header-only scan, and automatic import
-      can take new calibration frames on a schedule; see
+      database and using the CLI run the same header-only scan, and automatic import
+      can import new calibration frames on a schedule; see
       <a href="importing.html#automatic">Import Images</a>.</li>
     <li>Click <strong>Open Calibration</strong> on the database's calibration
       summary, or the header's <strong>Calibration</strong> tab, to see what
@@ -250,17 +250,17 @@ function gtag_report_demo() {
   remote uploads. They never become light rows or exposure templates that
   could sync back to Target Scheduler. Masters from other software import too;
   see <a href="calibration-masters.html#external">Masters from other software</a>.</p>
-  <p>Calibration records live in PSF Guard's own tables inside the catalog.
-  Pixels do not: records point at the raw files, and generated masters live
+  <p>Calibration records are stored in PSF Guard's own tables inside the catalog,
+  not the pixel data: records point to the raw files, and generated masters are saved
   in the calibration masters folder. Reading an untouched Target Scheduler
   database creates no tables, and a dry run rolls its changes back.</p>
 
   <h3 id="rigs">Rigs</h3>
-  <p>A rig is the telescope, camera, sensor size and binning the headers
-  record. N.I.N.A. profile IDs are recorded beside it, so a copied database
+  <p>A rig is defined by the telescope, camera, sensor size and binning recorded in the
+  headers. N.I.N.A. profile IDs are stored alongside it, so a copied database
   carries its calibration library without tying it to one machine. Header
-  text counts as written: a renamed telescope, or a stray space in
-  <code>TELESCOP</code> or <code>INSTRUME</code>, makes another rig.</p>
+  text is matched literally: renaming a telescope or adding a stray space in
+  <code>TELESCOP</code> or <code>INSTRUME</code> creates a separate rig.</p>
 
   <h2 id="page">The Calibration page</h2>
   <p>The header's <strong>Calibration</strong> tab, between Sequence and Stacks, shows
@@ -308,12 +308,12 @@ function gtag_report_demo() {
 
   <h3 id="frames">Sessions and frames</h3>
   <p>A session is the frames of one kind shot in one night with one set of
-  capture settings, including for flats the filter and rotator angle and for
-  darks the exposure and temperature. The list runs newest night first, each
-  session with its frames counted by grade. A chosen session shows its frames
-  as a thumbnail strip, in the order shot unless <strong>Order</strong>
-  says otherwise, with one in the viewer. <strong>Sessions | Groups</strong>,
-  at the top of the sidebar, lists <a href="calibration-flats.html#groups-view">flat groups</a>
+  capture settings, including filter and rotator angle for flats, and
+  exposure and temperature for darks. The list runs newest night first, with each
+  session's frames counted by grade. Selecting a session displays its frames
+  as a thumbnail strip in capture order unless <strong>Order</strong>
+  changes it, with the selected frame in the viewer. <strong>Sessions | Groups</strong>
+  at the top of the sidebar lists <a href="calibration-flats.html#groups-view">flat groups</a>
   instead.</p>
   <div class="table-wrap">
     <table>
@@ -334,7 +334,7 @@ function gtag_report_demo() {
     <tr><td>C</td><td>Compare with session on or off</td><td></td><td></td></tr>
   </table>
   <p>The viewer keeps its zoom and position across a session's frames, so
-  flipping through them compares the same place.</p>
+  stepping through them compares the same region.</p>
 
   <h3 id="pictures">Frame previews</h3>
   <p>Each frame type uses a preview suited to its common defects. Block reduces the
@@ -343,7 +343,7 @@ function gtag_report_demo() {
   <div class="table-wrap">
     <table>
       <tr><th>Picture</th><th>Drawn as</th><th>Wide</th><th>Normal</th><th>Tight</th></tr>
-      <tr><td>Flat</td><td>Divided by its own median, per CFA site on a colour sensor</td><td>±50%</td><td>±15%</td><td>±3%</td></tr>
+      <tr><td>Flat</td><td>Divided by its own median, per CFA site on a color sensor</td><td>±50%</td><td>±15%</td><td>±3%</td></tr>
       <tr><td>Flat, <strong>Compare with session</strong></td><td>Divided by the median of its session's flats</td><td>±10%</td><td>±3%</td><td>±1%</td></tr>
       <tr><td>Bias, dark, dark flat</td><td>Around its median, in noise sigmas: banding shows as stripes, hot pixels as white points</td><td>±30σ</td><td>±6σ</td><td>±2σ</td></tr>
     </table>
@@ -360,19 +360,19 @@ function gtag_report_demo() {
   </figure>
 
   <h3 id="frame-panel">One frame</h3>
-  <p>The panel beside the viewer gives the frame's file, capture time and
+  <p>The panel beside the viewer shows the frame's file, capture time and
   settings, its grade and main reason, and each grading measurement beside the session
-  median: for a flat its level, clipped share,
+  median: for a flat, its level, clipped share,
   noise and spots, such as <code>15 spots · 3 large disks</code>; for a bias
-  or dark its level and spread in ADU, noise, row and column banding and hot
+  or dark, its level and spread in ADU, noise, row and column banding and hot
   pixels. Below the measurements, the panel lists each exceeded limit beside the measured
-  value. An editor gets <a href="calibration-grading.html#choices">Keep out, Use anyway and
+  value. An editor sees <a href="calibration-grading.html#choices">Keep out, Use anyway and
   Clear</a>, the <a href="calibration-masters.html#boundaries">validity marks</a> and
   <strong>Forget</strong>.</p>
   <p><strong>Forget</strong> removes the frame's catalog record, every master
-  built from it, and every master built on those. The FITS file stays. The
-  session's header has <strong>Forget session</strong> and the validity marks
-  for every frame of the session.</p>
+  built from it, and every master built on those. The FITS file remains on disk. The
+  session header has <strong>Forget session</strong> and the validity marks
+  for every frame in the session.</p>
 
   <h3 id="masters-tab">The Masters tab</h3>
   <p><strong>Masters</strong> lists every master the library recorded, newest first: its
@@ -411,11 +411,11 @@ function gtag_report_demo() {
   </ol>
   <p>A rig taken to a star party keeps its home nights. Set <strong>Rig's
   time zone</strong> for a rig whose frames record no site and whose clock is
-  wrong too, such as a remote rig kept on UTC. After the upgrade,
-  <strong>Reading frame sites</strong> in the header's job line reads each
-  older frame's site once, with <strong>Stop</strong>, and tries again while
-  the server runs if the NAS is not mounted. PSF Guard then grades and groups
-  those rigs again, and measures only the flat runs that were split.</p>
+  wrong too, such as a remote rig kept on UTC. After an upgrade, the
+  <strong>Reading frame sites</strong> job in the header's jobs list reads each
+  older frame's site once (with <strong>Stop</strong> available) and retries while
+  the server runs if the NAS is not mounted. PSF Guard then regrades and regroups
+  those rigs, remeasuring only the flat runs that were split.</p>
   <p>The Calibration page shows capture times in the rig's local time with its UTC offset,
   such as <code>2026-08-11 06:23 UTC−7</code>. Master build times use your local time.
   Images and Sequence split lights at each rig's
@@ -426,10 +426,10 @@ function gtag_report_demo() {
   <h2 id="duplicates">Duplicates</h2>
   <p>Capture software may save frames in one folder before you move them into your
   calibration library. A frame on disk
-  twice is catalogued once: when the original goes, its row moves to the copy
+  twice is cataloged once: when the original is removed, its record moves to the copy
   and keeps its grade, marks and masters. Two files count as one exposure only
   when kind, capture time to the second, file name, rig, capture settings and
-  file size agree, and, with both on disk, their first and last 32&nbsp;KiB
+  file size agree, and—when both are on disk—their first and last 32&nbsp;KiB
   match.</p>
   <p>An older import may have recorded one exposure twice, and a master built
   from both may have averaged it twice. To merge them:</p>
@@ -447,12 +447,12 @@ function gtag_report_demo() {
       and validity mark carried over. Masters built from merged rows build
       again.</li>
   </ol>
-  <p>The check and the repair run as jobs, on the page and in the header's job
-  line (<code>Checking files 812 of 2,140</code>, then <code>Merging 37 of
+  <p>The check and the repair run as jobs on the page and in the header's jobs
+  list (<code>Checking files 812 of 2,140</code>, then <code>Merging 37 of
   203</code>), with <strong>Stop</strong>. A stopped repair writes nothing.
-  Apply checks the files again and, if the plan changed, shows the new plan
+  <strong>Apply</strong> re-checks the files and, if the repair plan changed, shows the updated plan
   instead. The repair does not move or delete files, and a later pull from a catalog that
-  still has the duplicates does not bring them back. Repairing needs database
+  still has the duplicates does not bring them back. Repairing requires database
   management: the desktop app, or a server started with
   <code>--allow-database-management</code>.</p>
 
@@ -469,14 +469,14 @@ psf-guard calibration repair-duplicates scheduler.sqlite
 <span class="c"># Measure flat groups on a copy; the catalog is only read</span>
 psf-guard flat-groups scheduler.sqlite --work ./flat-work --lights --report flat-groups.json</code></pre>
   <p><code>repair-duplicates</code> holds a lock beside the catalog, so a
-  server and the command line never repair one catalog at once. On a dry run
+  server and the command line never repair one catalog at the same time. On a dry run
   against a catalog from another machine, <code>--map-prefix
   /mnt/share=/Volumes/share</code> reads its paths through this machine's
   mount. <code>flat-groups</code> copies the catalog into <code>--work</code>,
   measures there, and prints the groups, splits and changes;
   <code>--images</code> finds the lights for pixel evidence,
-  <code>--lights</code> says how each light's flats would be chosen, and
-  <code>--report</code> writes JSON. It never writes the catalog or a frame.
+  <code>--lights</code> reports how each light's flats would be chosen, and
+  <code>--report</code> writes JSON. It never writes to the catalog or any frame.
   See <a href="cli.html">CLI Reference</a>.</p>
 
   <h2 id="calibrated">Calibrated copies</h2>
@@ -491,11 +491,11 @@ psf-guard flat-groups scheduler.sqlite --work ./flat-work --lights --report flat
   <p><strong>Merge catalogs</strong> and <code>sync pull</code> copy rigs,
   profile bindings, raw calibration records with their grades and validity
   marks, <strong>Keep out</strong> and <strong>Use anyway</strong> choices,
-  flat groups split or joined by hand, lights put on a side of a change, and
-  duplicate repairs. Where both catalogs hold a choice, the later one wins.
+  flat groups split or joined manually, lights assigned to one side of a change, and
+  duplicate repairs. Where both catalogs have a choice, the newer one wins.
   The transfer preview counts the choices a pull brings, since each changes
   the destination's masters. They do not copy generated masters, whose paths
-  belong to the source machine. The destination finds stale raw paths by file
+  belong to the source machine. The destination resolves stale raw paths by file
   name under its own image folders and builds its own masters.</p>
   <p>PSF Guard 0.11 keeps working on a catalog this version has graded. It
   leaves out the darks graded for stray light and ignores the other grades and
@@ -506,7 +506,7 @@ psf-guard flat-groups scheduler.sqlite --work ./flat-work --lights --report flat
     <table>
       <tr><th>Symptom</th><th>Check</th></tr>
       <tr><td>No calibration summary</td><td>Add the calibration folder to the catalog, run Import, and confirm <code>IMAGETYP</code> gives the frame type.</td></tr>
-      <tr><td>No matching master</td><td>Open the light's Calibration panel: <strong>Refused</strong> gives the reading that disagrees and the limit.</td></tr>
+      <tr><td>No matching master</td><td>Open the light's Calibration panel: <strong>Refused</strong> shows the measurement that disagrees and its limit.</td></tr>
       <tr><td>A night has no flats</td><td>Open the coverage report. If a rotator moved, raise <strong>Flat rotation</strong> or shoot new flats.</td></tr>
       <tr><td>Darks from another season used</td><td>Lower <strong>Dark reach</strong>, or mark validity boundaries.</td></tr>
       <tr><td>Fewer frames than expected</td><td>Set <strong>Grade</strong> to Poor, or <strong>Use</strong> to Kept out. <strong>Use anyway</strong> puts a frame back.</td></tr>
@@ -514,7 +514,7 @@ psf-guard flat-groups scheduler.sqlite --work ./flat-work --lights --report flat
       <tr><td>Flats from across a change</td><td><strong>Compare</strong> the change in <strong>Groups</strong>. If it is not real, <strong>Join</strong> the groups; if the light's side is known, set it in its Calibration panel or with <strong>Flat side…</strong>.</td></tr>
       <tr><td>Nights split at the wrong hour</td><td>Set <strong>Rig's time zone</strong> for that rig.</td></tr>
       <tr><td>Row banding in a calibrated stack</td><td>Open <strong>Masters</strong> on the stack. A dark or bias master of two or three frames, or warmer than the lights, adds its own noise. Keep <strong>Dark choice</strong> on <strong>Complete set first</strong>.</td></tr>
-      <tr><td>Lights left out under <strong>can't calibrate</strong></td><td><strong>Frame decisions</strong> gives each reason. Add the missing frames, raise <strong>Flat age limit</strong>, or turn off <strong>Leave out lights that can't be calibrated</strong>.</td></tr>
+      <tr><td>Lights left out under <strong>can't calibrate</strong></td><td><strong>Frame decisions</strong> lists each reason. Add the missing frames, raise <strong>Flat age limit</strong>, or turn off <strong>Leave out lights that can't be calibrated</strong>.</td></tr>
       <tr><td>One exposure listed twice</td><td>Tick <strong>Duplicates</strong> and run <strong>Repair duplicates…</strong>.</td></tr>
       <tr><td>Flat makes edges brighter</td><td>Use Auto and import bias or dark frames. Force on can apply a flat whose pedestal was not removed.</td></tr>
       <tr><td>Stars in a sky-flat master</td><td>Dither or let the sky drift between flats, or turn on <strong>Mask stars in flats</strong>.</td></tr>

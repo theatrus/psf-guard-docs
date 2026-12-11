@@ -192,15 +192,15 @@ function gtag_report_demo() {
   </p>
 
   <div class="callout info">
-    <strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> A plan reads <strong>Activated</strong> or
-    <strong>Needs activating</strong>, with its own <strong>Activate…</strong>
-    button, and the Library says <strong>Activated on N rigs</strong>. A Library
-    state pill asks before it changes Target Scheduler.
+    <strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> A plan shows <strong>Activated</strong> or
+    <strong>Needs activating</strong> with its own <strong>Activate…</strong>
+    button, and the Library shows <strong>Activated on N rigs</strong>. Changing a project state in the Library
+    prompts for confirmation before updating Target Scheduler.
   </div>
 
-  <p>Planning is on for every server. A server without database management
-  plans read only: framing and goals save as drafts, and activation and Target
-  Scheduler edits are refused.</p>
+  <p>Planning is enabled on every server. When database management is disabled on a server,
+  planning is read-only: framing and goals save as drafts, while activation and Target
+  Scheduler edits are disabled.</p>
 
 
   <figure>
@@ -208,41 +208,40 @@ function gtag_report_demo() {
     <figcaption>Frame Heart Mosaic over the survey image. Its four captured panels remain locked.</figcaption>
   </figure>
 
-  <h2 id="model">Rigs and plans appear on their own</h2>
+  <h2 id="model">Rigs and plans appear automatically</h2>
   <p>When you open the Library, PSF Guard creates a <strong>rig</strong> for each
   registered database and a <strong>plan</strong> for each Target Scheduler project. No
   separate setup is needed.</p>
   <ul>
-    <li>Projects that share a Target Scheduler GUID across databases, as Sync
-      copies do, become one plan shot by several rigs. Projects that only share
-      a name stay separate plans.</li>
-    <li>Existing Target Scheduler data supplies the plan's first draft: its targets
-    become the framing, with a mosaic grid when the targets form one, and its exposure
-    plans become goals per filter. Each band's template and exposure come from its main
-    exposure plan: one of a second or more, then the one asking for the most frames, so
-    a short test plan never sets them.</li>
-    <li>Planning never adds objectives on its own: an imported project keeps one
-      objective per filter. A second exposure length on a filter is listed
-      under <strong>Turns off</strong> at activation until
+    <li>Projects that share a Target Scheduler GUID across databases (such as Sync
+      copies) become one plan shared across those rigs. Projects that only share
+      a name remain separate plans.</li>
+    <li>Existing Target Scheduler data supplies the plan's initial draft: its targets
+    define the framing (arranged as a mosaic grid when the targets form one), and its exposure
+    plans become goals per filter. PSF Guard sets each band's template and exposure length from its main
+    exposure plan—preferring plans of one second or longer, then the highest frame count—so
+    a short test plan does not override them.</li>
+    <li>Planning never adds objectives automatically: an imported project keeps one
+      objective per filter. Any additional exposure length on a filter is listed
+      under <strong>Turns off</strong> during activation until
       <a href="activation.html#take-ts">Take Target Scheduler's values</a>
-      brings it in as an objective of its own.</li>
-    <li>Until you save or activate the plan, it follows Target Scheduler. A
-      desired count raised or a target moved in N.I.N.A. shows up on the next
-      listing. After the first save, the drafts are yours.</li>
-    <li>A plan covers one target or one mosaic. A project of separate targets
-      is drafted from its first target, and Target Scheduler keeps running the
+      imports it as its own objective.</li>
+    <li>Until you save or activate the plan, it stays linked to Target Scheduler: raising
+      a desired count or moving a target in N.I.N.A. updates the plan on the next
+      Library load. After your first save, you control the drafts independently.</li>
+    <li>A plan covers one target or one mosaic. A project with separate, unrelated targets
+      uses the first target for its draft, and Target Scheduler continues running the
       rest.</li>
   </ul>
   <p>PSF Guard recognizes the same rig after you move or rename its database.
   N.I.N.A. and Target Scheduler can still open the database.</p>
 
   <h2 id="library">Plans in the Library</h2>
-  <p>Find plans in the <a href="grader.html#overview">Library</a>, alongside their
-  projects. A plan shared by several rigs shows <strong>N rigs</strong>, total
+  <p>Find plans in the <a href="grader.html#overview">Library</a> alongside their
+  projects. A plan shared by multiple rigs shows <strong>N rigs</strong>, overall
   progress and its stage (<strong>Framed</strong>, <strong>Planned</strong> or
   <strong>Activated on N rigs</strong>). Click ⚙ to open the plan's workspace.
-  Each rig has its own row, with
-  separate targets and frame counts for each rig.</p>
+  Each rig has its own row showing its separate targets and frame counts.</p>
   <p><strong>Activated on N rigs</strong> counts the rigs the last activation
   wrote. It is not Target Scheduler's <strong>Active</strong> state, which each
   rig's row shows in its own pill.</p>
@@ -255,8 +254,8 @@ function gtag_report_demo() {
     <li><strong>Planning</strong> on a detailed card, or ⚙ on a compact row,
       opens the plan's workspace.</li>
     <li><strong>Plans with nothing captured yet</strong>, below the projects, lists
-    framed plans with no assigned rig and plans activated on rigs that have not captured
-    a frame. The pencil renames one.</li>
+    framed plans with no assigned rig and activated plans that have not captured
+    a frame yet. Click the pencil icon to rename a plan.</li>
     <li><strong>New plan</strong> in the Library&#x27;s toolbar or in
       <strong>Plans with nothing captured yet</strong>, or
       <strong>New plan...</strong> at the top of the header&#x27;s project picker,
@@ -273,12 +272,12 @@ function gtag_report_demo() {
   </ul>
 
   <h3 id="reopen-delete">Reopen or delete a plan with nothing captured</h3>
-  <p>Under <strong>Plans with nothing captured yet</strong>, a plan has
+  <p>Under <strong>Plans with nothing captured yet</strong>, a plan shows
   <strong>Reopen</strong> when it is Closed on any rig. Click it to set each closed
-  rig project <strong>Inactive</strong>. This needs an editor account.</p>
-  <p>To delete a plan, use the delete button beside its name. Review the projects
+  rig project back to <strong>Inactive</strong>. This requires an editor account.</p>
+  <p>To delete a plan, click the delete button beside its name. Review the projects
   listed for each database, then click <strong>Delete plan</strong>. This removes
-  those projects, the plan and its framing. Deletion needs an editor account and
+  those projects, the plan and its framing. Deletion requires an editor account and
   database management enabled on the server. For a plan with captured frames,
   <a href="grader.html#project-removal">delete its projects in the Library</a> first.</p>
   <p>Deleting an imported collaboration plan also leaves the collaboration and
@@ -320,27 +319,27 @@ function gtag_report_demo() {
   server with those databases. The open tab is part of the address.</p>
 
   <h2 id="save">Save from one bar</h2>
-  <p>Edits wait for the save bar at the top of the page. It shows every section
-  with unsaved changes and lists what changed. Switching tabs keeps edits.
-  Leaving the page, closing the tab, or opening another plan with edits unsaved
-  asks first.</p>
-  <p>A copy saved elsewhere never replaces your edits. The page reports that the plan
-  changed and offers <strong>Reload</strong>; the bar will not save over it.</p>
+  <p>Unsaved edits stay pending in the save bar at the top of the page, which lists every
+  section with changes and summarizes what changed. Switching tabs preserves your edits.
+  If you try to leave the page, close the tab, or open another plan with unsaved edits,
+  PSF Guard asks you to confirm.</p>
+  <p>If the plan is saved elsewhere while you are editing, PSF Guard warns you and offers
+  <strong>Reload</strong> instead of overwriting the newer version.</p>
 
   <h2 id="activate">Activate</h2>
   <p>Activation writes the saved plan into each rig's Target Scheduler
-  database, and decides which of the project's exposure plans run there. The summary shows
+  database and determines which of the project's exposure plans run there. The summary shows
   the activation status:</p>
   <ul>
-    <li><strong>Activated</strong>: each rig matches the saved plan.</li>
+    <li><strong>Activated</strong>: every rig matches the saved plan.</li>
     <li><strong>Needs activating</strong>: activation would change a rig's Target
-    Scheduler rows. The tooltip explains why.</li>
+    Scheduler rows. Hover over the badge for details.</li>
     <li><strong>Couldn't check the rigs</strong>, or <strong>Couldn't
-      check</strong> and a rig's name: a rig database could not be read. The tooltip
-      explains why. No activation prompt appears.</li>
-    <li><strong>Can't activate yet</strong>: what to do first, such as saving
-      a framing.</li>
-    <li><strong>Drafts only</strong>: this server does not write rig
+      check</strong> followed by a rig's name: a rig database could not be read. Hover
+      for details. No activation prompt appears.</li>
+    <li><strong>Can't activate yet</strong>: a prerequisite is missing, such as saving
+      the framing first.</li>
+    <li><strong>Drafts only</strong>: this server is not configured to write to rig
       databases.</li>
   </ul>
   <p><strong>Activate…</strong>, a separate button beside the label, opens the
@@ -392,42 +391,43 @@ function gtag_report_demo() {
       <strong>Scheduling limits for every rig</strong>. A table shows what each
       rig gets and where each value comes from.</li>
   </ul>
-  <p>The nearest scope that sets a limit wins: plan, then rig, then the rig's site, then
-  global. An empty field inherits its value and shows the source. A limit nobody sets
-  keeps Target Scheduler's default. Activation writes the resolved limits into each
-  rig's project, so they hold when Target Scheduler runs the rig on its own.</p>
+  <p>The nearest scope that sets a limit takes precedence: plan, then rig, then the rig's site, then
+  global. An empty field inherits its value and displays the source. If no scope sets a limit,
+  Target Scheduler's default applies. Activation writes the resolved limits into each
+  rig's project so they take effect when Target Scheduler runs the rig independently.</p>
   <figure>
     <img src="../assets/plan-scheduling-limits.png" alt="Scheduling limits for every rig: inherited fields and a per-rig table showing where each value comes from" loading="lazy">
     <figcaption>Empty fields inherit. The table shows what each rig gets and where it comes from.</figcaption>
   </figure>
 
   <h2 id="attach">Attach and detach projects</h2>
-  <p>Two rigs that each made their own project for one target are two plans,
-  since their GUIDs differ. In one plan's workspace, attach the other's project:
-  the list offers projects in databases this plan has none in. Attaching moves
-  the other plan's database links here and retires it. This plan keeps its own
-  framing and goals and takes the other's only where it has none.</p>
-  <p><strong>Detach</strong> gives a database's project a plan of its own again.
-  When this plan has work for that rig, Detach says how many goals go and asks
-  first. The project keeps its rows in Target Scheduler either way.</p>
+  <p>When two rigs create separate projects for the same target, their GUIDs differ, so
+  PSF Guard treats them as two separate plans. In one plan's workspace, you can attach the
+  other rig's project from any database not already linked to this plan. Attaching moves
+  the other plan's database links into the current plan and retires the duplicate plan. The
+  current plan keeps its own framing and goals, adopting the other plan's values only where it
+  has none.</p>
+  <p><strong>Detach</strong> separates a database's project back into its own plan.
+  When this plan has work assigned to that rig, Detach shows how many goals will move and asks you
+  to confirm. Either way, the project keeps its rows in Target Scheduler.</p>
 
   <h2 id="guids">Fill in missing GUIDs</h2>
-  <p>Target Scheduler skips GUIDs for existing rows when a database jumps past
-  its schema 22 in one upgrade, and such projects cannot be planned.
-  <strong>Settings › Databases</strong> says how many rows are affected and
-  offers <strong>Fill in GUIDs</strong>. It copies the file beside itself first
-  (<code>&lt;file&gt;.before-guid-fill-&lt;seconds&gt;</code>), then fills only the
+  <p>Target Scheduler skips GUIDs for existing rows when a database upgrades past
+  schema 22 in a single jump, and projects without GUIDs cannot be planned.
+  <strong>Settings › Databases</strong> shows how many rows are affected and
+  offers <strong>Fill in GUIDs</strong>. It creates a backup copy in the same folder
+  (<code>&lt;file&gt;.before-guid-fill-&lt;seconds&gt;</code>), then populates only the
   empty GUIDs.</p>
   <pre><code>psf-guard -d schedulerdb.sqlite fill-guids --dry-run
 psf-guard -d schedulerdb.sqlite fill-guids</code></pre>
-  <div class="callout">Close N.I.N.A. on that rig first, and fill the rig's own
-  database, not a sync copy, so the GUIDs start where the rows do.</div>
+  <div class="callout">Close N.I.N.A. on that rig first, and run this on the rig's original
+  database rather than a sync copy so the GUIDs match the source rows.</div>
 
-  <h2 id="store">Where plans are kept</h2>
-  <p>Drafts, rig profiles, sites and the template library live in
+  <h2 id="store">Where plans are stored</h2>
+  <p>Drafts, rig profiles, sites and the template library are stored in
   <code>director-meta.sqlite</code> beside the database registry, or at
-  <code>--director-meta &lt;path&gt;</code>. Back it up with the registry. Docker
-  keeps it under <code>/data/config</code>. Director remains the name of the
+  <code>--director-meta &lt;path&gt;</code>. Back it up along with the registry. In Docker,
+  this file is stored under <code>/data/config</code>. Director remains the name of the
   N.I.N.A. plugin, its protocol and the API.</p>
 
   <nav class="next-prev">

@@ -228,9 +228,9 @@ function gtag_report_demo() {
   <ul>
     <li><strong>Browse projects</strong> lists projects this rig can shoot.
       <strong>Join</strong> consents to share; it does not start anything.</li>
-    <li><strong>Pull tonight's work</strong> asks for the rig-local night, noon to
-      noon, with its Moon context. <strong>Night override</strong> asks for another
-      date.</li>
+    <li><strong>Pull tonight's work</strong> requests assignments for the rig-local night
+      (noon to noon) along with its Moon context. <strong>Night override</strong> requests
+      work for another date.</li>
     <li><strong>Review import</strong> shows each panel and filter visit.
       <strong>Import draft</strong> creates an ordinary inactive project draft.
       Apply fetches the work again and refuses a review that changed.</li>
@@ -283,13 +283,13 @@ function gtag_report_demo() {
     <li>exposure length within 0.1% of the assigned one (10 ms to 1 s), reported as
       saved, not as planned;</li>
     <li>pixel scale, focal length, HFR, guiding RMS, bandpass, Moon illumination and
-      separation, where the files and catalog hold them. Missing values read
+      separation, where the files and catalog store them. Missing values display
       <strong>Unknown</strong>;</li>
     <li>for frames taken by the Director plugin, a matching saved-capture
       receipt.</li>
   </ul>
-  <p>A report names the data bands its frames deliver, as the assignment gave
-  them, and the frames' camera must agree with the band: color for an OSC
+  <p>A report specifies the data bands its frames deliver, matching the assignment,
+  and the frames' camera must agree with the band: color for an OSC
   band, mono otherwise.</p>
   <p>On <strong>Reports</strong>, pick an imported visit, its panel and the accepted
   images, set <strong>Observing night</strong> to the night they were shot, and
@@ -320,10 +320,10 @@ function gtag_report_demo() {
   <p>Matching, checks and checksums run in the background, and a normal upload
   needs no second approval. Only an exception waits for review:
   <strong>Upload reviewed files</strong> sends one held for review, and
-  <strong>Review and retry</strong> tries a held or cancelled one again. Raw
-  lights go with exactly the calibration frames an export picks for them,
-  measured flat groups and matched dark-flats included. A transfer whose lights
-  need corrected flats asks for a stack instead of sending raw lights.
+  <strong>Review and retry</strong> tries a held or canceled one again. Raw
+  lights go with the exact calibration frames an export selects for them,
+  including measured flat groups and matched dark-flats. If a transfer's lights
+  require corrected flats, PSF Guard requires uploading a stack instead of sending raw lights.
   <strong>Inspect files</strong> lists each file with its type and size. File
   delivery adds no exposure credit and sends no report.</p>
   <figure>
@@ -345,10 +345,10 @@ function gtag_report_demo() {
   <h3 id="transfers">Follow transfers</h3>
   <p>Each upload is a transfer, listed under <strong>Contribution files</strong>
   and as <strong>Transfers</strong> in the header's background jobs, under
-  <strong>Started by you</strong> or <strong>Automatic</strong>. A row gives its
+  <strong>Started by you</strong> or <strong>Automatic</strong>. Each row shows its
   state (<em>Checking files</em>, <em>Pending</em>, <em>Uploading</em>,
   <em>Paused</em>, <em>Retry scheduled</em>, <em>Review required</em>, <em>Needs
-  attention</em>), its files and bytes so far, and buttons to pause, resume,
+  attention</em>), its files and bytes transferred so far, and buttons to pause, resume,
   review and retry, or cancel it. A transfer awaiting review counts as needing your attention.
   An outage does not block check-ins or acquisition.</p>
   <!-- SHOT: header-transfers.png | P3. Carried from 0.12; capture only when its prerequisites are available. Any view, the header's background jobs chip opened while a collaboration transfer runs or waits (starfront-redcat61): crop to the job list showing a "Transfers" row with its catalog · label, state, "N/M files · X MiB" and its pause, resume or retry, and cancel buttons, under Started by you or Automatic. | A transfer in the header's background jobs, with its own controls. -->
@@ -379,7 +379,7 @@ function gtag_report_demo() {
   reports it has already received.</p>
   <ul>
     <li>Open assignments end in writable rig databases. Imported assignments are
-      removed, unfinished file transfers are cancelled, and nightly intake stops
+      removed, unfinished file transfers are canceled, and nightly intake stops
       importing the project. If it was the rig's only intake project,
       <strong>Pull tonight automatically</strong> turns off.</li>
     <li>PSF Guard declines coordinator tasks for signed-in rigs. Check the result;
@@ -397,9 +397,9 @@ function gtag_report_demo() {
   later rejoins the same plan.</p>
 
   <h2 id="credentials">Credentials</h2>
-  <p>The server keeps each rig's agent token in
+  <p>The server stores each rig's agent token in
   <code>collaboration-credentials.json</code> beside the registry, readable only by
-  its owner. Tokens are plain text on disk: keep the file out of shared backups and
+  its owner. Tokens are stored in plain text on disk: keep the file out of shared backups and
   bug reports. <strong>Check connection</strong> tests the saved token.
   <strong>Disconnect</strong> removes the saved token from this PSF Guard instance.
   The agent stays registered on the server. Assigned work and queued reports stay saved. See

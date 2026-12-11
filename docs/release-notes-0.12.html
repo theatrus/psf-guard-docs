@@ -220,7 +220,7 @@ function gtag_report_demo() {
 <h3>Fixes</h3>
 <ul>
 <li>A catalog that syncs from Target Scheduler, or that rigs sync their lights into, now keeps a renamed file's frame too. 0.12.4 left such catalogs out, because every sync sends the name N.I.N.A. wrote again: an import there still added a renamed file as a second frame, and <strong>Settings</strong> did not offer <strong>Merge renamed lights</strong> for them. PSF Guard now remembers the names it changed. A sync that sends the old name leaves the new one in place, and a peer that pulls the catalog gets the old name, which its own copy of the file has. When a sync sends some other name, the file was renamed where it came from, and that name is used. To clean up frames imported twice, open the database in <strong>Settings</strong> and click <strong>Merge renamed lights</strong>. PSF Guard copies the database first. See <a href="https://github.com/theatrus/psf-guard/blob/v0.12.5/docs/IMPORTING.md#renamed-files">Renamed files</a>. (<a href="https://github.com/theatrus/psf-guard/issues/1020">#1020</a>)</li>
-<li>While one of a database's image folders is missing, <strong>Settings</strong> names the folder under the database. The renamed-lights check waits until the folder is back. Before, the check stayed hidden without saying why.</li>
+<li>While one of a database's image folders is missing, <strong>Settings</strong> lists the missing folder under the database. The renamed-lights check waits until the folder returns. Before, the check stayed hidden without explaining why.</li>
 </ul>
   <h2 id="v0-12-4">0.12.4</h2>
 <p>PSF Guard 0.12.4 starts when an image folder is missing, keeps the frame of a file renamed after it was imported, fixes flat coverage for masters with older flats, and updates zstd for four security advisories.</p>
@@ -290,7 +290,7 @@ function gtag_report_demo() {
     <li>New color previews follow each channel card&#x27;s deconvolution and RC-Astro settings, including after automatic rebuilds. Input lanes list the steps used, and changes on a card mark the color preview out of date. Choose <strong>Set in this build</strong> to set tools per input instead; it starts from the cards&#x27; current choices.</li>
     <li>Each input&#x27;s tools run on its own stack before background extraction and alignment. Channel cards and color previews reuse matching results. Changing background extraction or a stretch no longer reruns those tools.</li>
     <li>In <strong>Processing stack</strong>, <strong>RC-Astro on the color channels together</strong> runs BlurXTerminator and NoiseXTerminator on aligned channels before color calibration and stretching. It is off by default. BlurXTerminator starts in <strong>Correct only</strong> mode to correct star shapes and color fringes without sharpening; NoiseXTerminator reduces color noise. Changes to calibration, crop or stretch reuse the results. All BlurXTerminator sections now offer <strong>Correct only</strong>.</li>
-    <li>BlurXTerminator, NoiseXTerminator and StarXTerminator keep stacks without row-order metadata, including WBPP masters, the right way up.</li>
+    <li>BlurXTerminator, NoiseXTerminator and StarXTerminator keep stacks without row-order metadata, including WBPP masters, upright.</li>
     <li>Returning to <strong>Stacks</strong> restores a mono processing run&#x27;s progress. <strong>Apply processing</strong> stays disabled until it finishes.</li>
     <li>Color build failures explain the problem, such as a missing RC-Astro installation or license. The message appears beside <strong>Apply processing stack</strong> when you started the build there, and at the top of the card otherwise.</li>
   </ul>
@@ -371,7 +371,7 @@ function gtag_report_demo() {
     <li><strong>Edit flat groups.</strong> Split or join groups, place a light before
     or after a change, or assign a group's flats to selected lights with
     <strong>Flat side…</strong>. Your choices override the measurements. The group
-    view shows neighbouring changes, comparisons, masters and affected lights.</li>
+    view shows neighboring changes, comparisons, masters and affected lights.</li>
     <li><strong>Tune checks per rig.</strong> Set matching tolerances, dark choices,
     frame-grade limits and light checks globally or for one rig. A light check can
     flag, advise or be off. Presets cover sky flats, a dark library and no darks.
@@ -459,7 +459,7 @@ function gtag_report_demo() {
     overlap. Snap keeps the minimum overlap; you can override it when needed.</li>
     <li><strong>Keep dragged panels in their row.</strong> With <strong>Snap</strong>
     on, dragging a mosaic panel along its row no longer moves it into a diagonal
-    neighbour's row.</li>
+    neighbor's row.</li>
     <li><strong>Preserve captured fields.</strong> Panels with frames start locked at
     their captured position, size and angle, using plate solves when available.
     Moving or rotating an unlocked captured panel far enough creates a new Target

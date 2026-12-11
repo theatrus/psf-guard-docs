@@ -306,10 +306,10 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
     <li><strong>Sun, Moon and planets</strong>: from a built-in ephemeris good to
       a few arcminutes.</li>
   </ul>
-  <p><strong>Catalogs marked</strong> under <strong>View</strong> picks which
-  catalog families get marks. Messier, NGC, IC, Sh2, LDN, LBN and SNR start on;
-  Barnard, vdB, UGC, PGC, HD and WR wait for a chip. A layer whose catalog
-  is not on the server says so on the stage. A mark shows a catalog position, not evidence
+  <p><strong>Catalogs marked</strong> under <strong>View</strong> chooses which
+  catalog families show marks. Messier, NGC, IC, Sh2, LDN, LBN and SNR start on;
+  Barnard, vdB, UGC, PGC, HD and WR toggle from chips. If a layer's catalog
+  is not installed on the server, a notice appears on the stage. A mark shows a catalog position, not evidence
   of where the telescope pointed.</p>
 
   <h2 id="rigs">Rigs and panel size</h2>
@@ -319,23 +319,23 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
   <ul>
     <li>The <strong>On</strong> switch adds a rig to the plan. Rigs are grouped
       <strong>On</strong> and <strong>Off</strong>; several can be on.</li>
-    <li>Turning a rig on, or clicking an on rig's heading, frames the plan with
-      it: its field sets the panel size, its card is highlighted, and it reads
+    <li>Turning a rig on, or clicking an enabled rig's heading, frames the plan with
+      it: its field sets the panel size, its card is highlighted, and it displays
       <strong>Frames the plan</strong>.</li>
     <li>A shared mosaic of more than one panel keeps its panels where they are.
-      When a picked rig's field differs, its card says "Its field moves all 4
-      panels" and offers <strong>Frame separately</strong>, which gives the rig
-      its own copy of the panels, <strong>Use its field</strong>, which sizes
-      the shared mosaic by the rig anyway, or <strong>Cancel</strong>. Until
-      then the card reads <strong>field differs</strong>, and activation warns
+      When a selected rig has a different field size, its card warns "Its field moves all 4
+      panels" and offers <strong>Frame separately</strong> (which gives the rig
+      its own copy of the panels), <strong>Use its field</strong> (which resizes
+      the shared mosaic to match the rig), or <strong>Cancel</strong>. Until
+      you choose, the card displays <strong>field differs</strong>, and activation warns
       about it.</li>
-    <li><strong>Shared framing</strong> shows the rig the size comes from.
-      <strong>Type a size</strong> sets one by hand. <strong>Use current
-      field</strong> appears when that rig's optics changed since.</li>
-    <li>When the rig that sets the size goes off, the first rig that is on and
-      shoots the shared framing takes over, one with the same field first. When
-      no such rig is on, or the next would resize a mosaic of more than one
-      panel, the size stays and the line says its rig is off.</li>
+    <li><strong>Shared framing</strong> shows the rig the panel size comes from.
+      <strong>Type a size</strong> sets one manually. <strong>Use current
+      field</strong> appears when that rig's optics changed since the size was set.</li>
+    <li>When the rig setting the panel size is turned off, the first enabled rig that
+      shoots the shared framing takes over—preferring one with the same field. When
+      no such rig is on, or the next rig would resize a multi-panel
+      mosaic, the panel size remains and the status line notes that its rig is off.</li>
     <li><strong>Outline</strong> draws a rig's field on the sky, labeled with its
       name.</li>
   </ul>
@@ -356,10 +356,10 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
     <figcaption>Select a panel and check its overlap with neighboring panels before changing the layout.</figcaption>
   </figure>
   <p>The sky draws every panel, with its name in small type when the mosaic has
-  more than one. The panel list gives each panel's frames, a padlock on a
-  locked one, and <em>check overlap</em> on one that breaks the overlap rule.
-  Click a panel on the sky or in the list to choose it. The undo and redo
-  buttons beside the list step back through panel edits, moves and turns
+  more than one. The panel list shows each panel's frame count, a padlock icon on
+  locked panels, and <em>check overlap</em> on any panel that violates the overlap rule.
+  Click a panel on the sky or in the list to select it. The undo and redo
+  buttons beside the list step back through panel additions, moves and turns
   alike.</p>
   <p>On the <a href="activation.html#panels">Exposures</a> tab, each rig can take every
   panel or only some, so a wide-field rig can cover the whole field while a long-focus
@@ -371,10 +371,10 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
 
   <h3 id="locked">Panels already shot</h3>
   <p>A panel whose target has frames starts locked where they were shot. It is
-  drawn solid with a padlock, with the field and camera angle the frames were
-  shot with, not the plan's current camera. Fresh plate solves of the frames
-  say where it was taken; without them, the frames' FITS headers or rotator
-  readings, then the target as planned. The chosen panel reads, for example,
+  drawn solid with a padlock, using the field and camera angle from those
+  frames rather than the plan's current camera. Fresh plate solves of the frames
+  determine where it was captured; without them, PSF Guard falls back to FITS headers or rotator
+  readings, then the planned target. The selected panel displays, for example,
   "Drawn as shot: 1.80° × 1.20° at 0.0°."</p>
   <ul>
     <li>A locked panel does not move or turn. While one is locked, the target's center,
@@ -421,9 +421,9 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
   (Option) while dropping, or press
   <strong>Place anyway</strong> in the note, to keep it there.</p>
   <p>Turn <strong>Snap</strong> off to drag and turn freely: a panel stays where
-  you drop it. One that breaks the overlap rule is dashed in the warning color
-  and listed under the panels. Escape, or a cancelled touch, puts a dragged
-  panel back.</p>
+  you drop it. Any panel that breaks the overlap rule is outlined with a dashed warning line
+  and listed under the panels. Escape, or a canceled touch gesture, returns a dragged
+  panel to its previous position.</p>
   <figure>
     <img src="../assets/framing-panel-drag.png" loading="lazy" alt="Moving an unlocked panel shows its overlap with each neighbor. This unsaved example was discarded." width="1442" height="990">
     <figcaption>Moving an unlocked panel shows its overlap with each neighbor. This unsaved example was discarded.</figcaption>
@@ -477,9 +477,9 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
 
   <h2 id="visibility">Visibility tonight</h2>
   <p>Below the sky, a chart shows target visibility for each rig with a site. Tonight
-  runs from local noon to the next noon. The verdict gives dark hours (Sun below
+  runs from local noon to the next noon. The summary reports dark hours (Sun below
   −12°), hours inside the limits Target Scheduler applies, peak altitude, and the
-  Moon's phase, separation and hours up.</p>
+  Moon's phase, separation and hours above the horizon.</p>
   <ul>
     <li>The chart draws the night from an hour before dusk to an hour after
       dawn: the target's track, the horizon at the target's azimuth, the Moon
@@ -491,8 +491,8 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
       meridian window, and the rig's meridian pause.</li>
     <li>A rig framed on its own is timed at its own center, and follows it as you
       drag.</li>
-    <li>A folded table gives the coming week. A rig in the plan also gets the exposure
-    hours it still needs and the nights that takes at this week's rate.</li>
+    <li>A collapsible table shows the coming week. A rig in the plan also displays the exposure
+    hours it still needs and the estimated nights required at this week's rate.</li>
   </ul>
   <p>Pick another rig from the list to compare sites. Times come from
   planning-grade Sun and Moon positions; they help choose targets and nights.</p>
@@ -523,23 +523,23 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
       <strong>Best per panel</strong> (a current color stack first, else the
       mono stack with the most integration), one color composition, or one
       filter. The browser keeps the pick for each plan.</li>
-    <li>A list gives every panel with its rig, frames accepted against desired,
-      and why no stack is drawn: none built yet, none of the kind picked, or
+    <li>A list shows every panel with its rig, accepted vs. desired frames,
+      and why no stack is drawn if none appears: none built yet, none of the kind picked, or
       built but not solved.</li>
   </ul>
   <p>Panels from different rigs sit side by side and are never blended. When
-  the framing changed since the last activation, the list says so: stacks stay
+  the framing changed since the last activation, the list notes the change: stacks stay
   where their solves put them, and the rectangles show the new plan.</p>
 
   <h2 id="save">Save the framing</h2>
-  <p><strong>Save framing</strong> keeps the draft on the plan; the page's save bar does
-  the same with the rest of your edits. A value the server would refuse is marked at its
+  <p><strong>Save framing</strong> saves the draft on the plan; the page's save bar does
+  the same along with the rest of your edits. Any value the server would reject is marked at its
   field with the reason: a panel side outside 0.01° to 30°, or a mosaic wider than 30°.
   A draft saved elsewhere since you loaded is refused until you reload. The server
-  refuses a save that would move a locked panel, and lists the panels you must unlock
-  first. Each save uses the frames to set a locked panel's captured position, regardless
+  refuses a save that would move a locked panel and lists the panels you must unlock
+  first. Each save uses the captured frames to determine a locked panel's position, regardless
   of the position sent by the page.</p>
-  <p>Only a change to what activation writes (target, angle, panels) asks for
+  <p>Only changes that affect what activation writes (target, angle, panels) require
   another activation. Survey and view choices never do.</p>
 
   <nav class="next-prev">

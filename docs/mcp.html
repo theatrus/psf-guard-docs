@@ -190,7 +190,7 @@ function gtag_report_demo() {
   such as Claude Code or Codex can read catalogs, grades and quality evidence,
   look into stacks, calibration and flats, read and change plans, grade frames,
   start imports, quality scans, stacks and WBPP runs, and back up the server.
-  It meets the same login and permission checks as a person.</p>
+  It is subject to the same login and permission checks as a human user.</p>
 
   <h2 id="tokens">Connect an agent</h2>
   <p>On a server with user accounts, open <strong>Settings &rarr; Users &rarr;
@@ -228,7 +228,7 @@ psf-guard users token revoke &lt;id&gt;</code></pre>
     A loopback server with no accounts, such as the desktop app or
     <code>psf-guard server</code> on your own machine, needs no token. Its
     <strong>Settings &rarr; Agents</strong> tab shows the setup to paste. A
-    network server with no accounts answers 401 here as everywhere else; see
+    network server with no accounts returns HTTP 401 here just as elsewhere; see
     <a href="authentication.html#bind">Server Accounts</a>.
   </div>
   <figure>
@@ -255,8 +255,8 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   <p>On the desktop app or a local server with no accounts, drop the token:</p>
   <pre><code>claude mcp add --transport http psf-guard http://127.0.0.1:3000/api/mcp</code></pre>
   <p>The URL must end in <code>/api/mcp</code>. The bare address serves the
-  app and answers a POST with 405 and a note that gives the endpoint. The
-  endpoint is stateless and answers in plain JSON, so a reverse proxy needs
+  app and responds to a POST request with HTTP 405 and a message identifying the endpoint. The
+  endpoint is stateless and responds in plain JSON, so a reverse proxy needs
   nothing extra and there is no session to expire. Revoke the token to cut an
   agent off; it stops at its next call.</p>
 
@@ -264,10 +264,10 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   <p>Every tool sends its request through the same <code>/api</code> routes
   the UI uses, as the caller. The read-only role,
   <code>--allow-database-management</code> and each route's own checks limit an
-  agent exactly as they limit a person: each write needs the same role and
-  database management as its button in the app. A refused call comes back as a tool
-  error with the API's message, not a protocol failure, so the agent can
-  explain it. Where the server sets <code>allow_read_only_compute</code>, a
+  agent exactly as they limit a person: each write requires the same role and
+  database management as its button in the app. A rejected call returns a tool
+  error containing the API's message rather than a protocol failure, so the agent can
+  explain why. Where the server sets <code>allow_read_only_compute</code>, a
   viewer's token can also build stacks, plate-solve and predict satellites, as
   a viewer can in the UI.</p>
   <p>The server also gives the agent PSF Guard's ground rules: sequence
@@ -290,7 +290,7 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   <h3 id="tools-catalog">Read the catalog</h3>
   <div class="table-wrap">
     <table>
-      <tr><th>Tool</th><th>Answers</th></tr>
+      <tr><th>Tool</th><th>Returns</th></tr>
       <tr><td><code>list_databases</code></td><td>Open catalogs: ID, name, path, image folders</td></tr>
       <tr><td><code>list_projects</code></td><td>Projects with targets, plans, progress and recent frames</td></tr>
       <tr><td><code>list_targets</code></td><td>Targets with coordinates, grade counts and last capture</td></tr>
@@ -311,7 +311,7 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   <h3 id="tools-stacks">Look into stacks</h3>
   <div class="table-wrap">
     <table>
-      <tr><th>Tool</th><th>Answers</th></tr>
+      <tr><th>Tool</th><th>Returns</th></tr>
       <tr><td><code>list_stacks</code></td><td>A project's latest stack per channel: frames used and left out, exposure, the masters each session applied, and the IDs the other stack tools take</td></tr>
       <tr><td><code>get_stack</code></td><td>One channel frame by frame: sensor temperature, whether it was used and why, registration shift and rotation, weight, noise; and per night, whether the frames were dithered</td></tr>
       <tr><td><code>get_stack_image</code></td><td>The stack as an image, as the app shows it or with the background stretched hard (<code>stretch: "background"</code>); crop to part of the frame</td></tr>
@@ -322,7 +322,7 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   <h3 id="tools-calibration">Read calibration and flats</h3>
   <div class="table-wrap">
     <table>
-      <tr><th>Tool</th><th>Answers</th></tr>
+      <tr><th>Tool</th><th>Returns</th></tr>
       <tr><td><code>get_calibration_report</code></td><td>Calibration frames the library matches to a project's nights; rejected lights stay out unless <code>include_rejected</code> is set</td></tr>
       <tr><td><code>get_calibration_library</code></td><td>Library totals: frames and masters, and per rig the count of each kind and the oldest and newest capture</td></tr>
       <tr><td><code>get_calibration_project_scope</code></td><td>What one project's lights use from the library: sessions, masters, rigs, and headers still being read</td></tr>
@@ -340,11 +340,11 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   <h3 id="tools-planning">Read Planning</h3>
   <div class="table-wrap">
     <table>
-      <tr><th>Tool</th><th>Answers</th></tr>
+      <tr><th>Tool</th><th>Returns</th></tr>
       <tr><td><code>list_plans</code></td><td>Every plan with its target, rigs, goals and state</td></tr>
       <tr><td><code>get_plan</code></td><td>One plan: framing, rigs, and each rig's exposures per band</td></tr>
       <tr><td><code>get_plan_progress</code></td><td>Frames per rig and objective against the goals</td></tr>
-      <tr><td><code>get_framing</code></td><td>The framing: centre, rotation, mosaic panels and the rig each uses</td></tr>
+      <tr><td><code>get_framing</code></td><td>The framing: center, rotation, mosaic panels and the rig each uses</td></tr>
       <tr><td><code>get_activation</code></td><td>What was last written to the rigs, and whether the plan changed since</td></tr>
       <tr><td><code>list_rigs</code></td><td>Rig profiles and their last reported status</td></tr>
       <tr><td><code>get_rig_preferences</code></td><td>A rig's current observing preferences, and where each value comes from</td></tr>
@@ -375,7 +375,7 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
       <tr><td><code>reject_uncalibrated_lights</code></td><td>Reject the lights <code>check_uncalibrated_lights</code> listed, with its digest, so Target Scheduler shoots them again</td><td>write</td></tr>
       <tr><td><code>set_calibration_validity</code></td><td>Mark calibration frames for later or earlier lights, or clear the mark</td><td>write</td></tr>
       <tr><td><code>set_calibration_frame_choice</code></td><td>Use anyway, keep out, or clear the choice on calibration frames; masters already built stay as they are</td><td>write</td></tr>
-      <tr><td><code>set_flat_group_override</code></td><td>Split a flat family's groups at a session, join two neighbouring groups, or reset the choice</td><td>management</td></tr>
+      <tr><td><code>set_flat_group_override</code></td><td>Split a flat family's groups at a session, join two neighboring groups, or reset the choice</td><td>management</td></tr>
       <tr><td><code>set_light_flat_choice</code></td><td>Put lights before or after a change, give them one group's flats, or reset their choices</td><td>management</td></tr>
       <tr><td><code>pause_job</code>, <code>resume_job</code></td><td>Pause or resume a database's quality analysis, preview pre-generation, flat measuring or frame-site reading. A pause keeps completed work and lasts until Resume or a server restart. Quality scans you request still run.</td><td>write</td></tr>
       <tr><td><code>check_calibration_duplicates</code></td><td>Check the library for exposures recorded more than once; writes nothing</td><td>read</td></tr>
@@ -404,12 +404,13 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
 
   <h2 id="plans">Change a plan</h2>
   <p>An agent changes a plan as the app does. It reads the plan
-  (<code>get_plan</code>) or its framing (<code>get_framing</code>), changes the
+  (<code>get_plan</code>) or its framing (<code>get_framing</code>), modifies the
   object, and saves it whole with <code>save_plan</code> or
-  <code>save_framing</code>. A save made since it read refuses, so it reads
-  again and redoes the change. Saving changes nothing on a rig. To put a plan
-  on the rigs, <code>preview_activation</code> shows what each rig's Target
-  Scheduler database would get; <code>apply_activation</code> writes it only if
+  <code>save_framing</code>. If another save occurred since it read the plan,
+  the server rejects the update, so the agent reads again and reapplies the change.
+  Saving changes nothing on a rig. To apply a plan
+  to the rigs, <code>preview_activation</code> shows what each rig's Target
+  Scheduler database would receive; <code>apply_activation</code> writes it only if
   nothing changed since that preview. See
   <a href="activation.html">Exposures &amp; Activation</a>.</p>
 
@@ -441,26 +442,26 @@ bearer_token_env_var = "PSF_GUARD_TOKEN"</code></pre>
   a side of a change by its <code>key</code>, which <code>get_light_flat_options</code>
   lists for a set of lights. Use anyway on a suspect frame
   (<code>set_calibration_frame_choice</code>) needs write access only.</p>
-  <p>A duplicate repair needs a check first.
+  <p>A duplicate repair requires a check first.
   <code>check_calibration_duplicates</code> starts it;
   <code>get_calibration_duplicates</code> shows the plan and its
   <code>token</code>; <code>repair_calibration_duplicates</code> takes that
-  token, merges the rows, and has the masters built from them built again. No
+  token, merges the rows, and marks any affected masters to be rebuilt. No
   file is moved or deleted. See <a href="calibration.html">Calibration
   Libraries</a>.</p>
 
   <h2 id="backups">Backups</h2>
   <p><code>get_backups</code>, <code>start_backup</code> and
-  <code>cancel_backup</code> need write access and database management, as
-  <a href="backups.html">Settings › Backups</a> does. An agent never handles
-  secrets: <code>start_backup</code> refuses them whoever signs in, and writes
+  <code>cancel_backup</code> require write access and database management, just like
+  <a href="backups.html">Settings › Backups</a>. An agent never handles
+  secrets: <code>start_backup</code> refuses them regardless of who signs in, and writes
   only to the download area or the folder the schedule already uses, never a
   folder of the agent's choosing. It copies the server's settings and stores
-  (<code>meta</code>) unless the agent asks for <code>full</code>, which adds
+  (<code>meta</code>) unless the agent requests <code>full</code>, which adds
   every catalog. Archives are listed without download paths, and
-  <code>api_get</code> reads no backups route, so an agent never hands an
-  archive out. A person downloads an archive, or makes one with secrets, in
-  Settings. No tool restores.</p>
+  <code>api_get</code> cannot access backups routes, so an agent can never export an
+  archive. A human user downloads archives, or creates one with secrets, in
+  Settings. No tool restores backups.</p>
 
   <h2 id="curl">Try it without a client</h2>
   <pre><code>TOKEN=psfg_…

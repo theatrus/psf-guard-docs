@@ -226,8 +226,8 @@ calibration_directory = "/mnt/nas/psf-guard/masters"</code></pre>
   desktop app too. Type or browse to a folder for <strong>Cache</strong>,
   <strong>Stacks</strong> or <strong>Calibration masters</strong>, then click
   <strong>Save storage settings</strong>. Leave Stacks or Calibration masters empty to
-  use the cache. A folder the server's config file fixes reads <em>Set by the
-  server config file</em> and cannot change here. Choosing folders needs
+  use the cache. Folders fixed by the server's config file display <em>Set by the
+  server config file</em> and cannot be changed here. Choosing folders requires
   database management. Settings asks before closing if you have unsaved folder changes.</p>
 
   <figure>
@@ -239,20 +239,20 @@ calibration_directory = "/mnt/nas/psf-guard/masters"</code></pre>
   the desktop app, <strong>Restart now</strong> restarts the whole app to
   carry out the move.</p>
   <ul>
-    <li>Each file is renamed into place. Across file systems it is copied into
+    <li>Each file is renamed into place. Across filesystems it is copied into
       a <code>.partial</code> folder that is renamed into place before the
-      original is removed. Copies keep their file times, which the disk limit
-      reads.</li>
+      original is removed. Copies preserve their modification times, which the disk-limit
+      check uses.</li>
     <li>Folders merge. A file already at the target with the same size and
-      time counts as moved, so a start that stops halfway finishes the move the
-      next time. A file that differs is a conflict.</li>
+      timestamp counts as moved, so a start interrupted halfway finishes the move on the
+      next start. A file that differs is reported as a conflict.</li>
     <li>If a move fails, PSF Guard moves the files back, keeps using the old
-      folder, says why under <strong>Folders</strong>, and tries again at the
+      folder, explains why under <strong>Folders</strong>, and tries again at the
       next start.</li>
     <li>Calibration master records in the catalog follow their files, so
       masters are not built again.</li>
-    <li>A large move delays the start. The log lists each folder it moves.</li>
-    <li>Settings refuses folders that sit one inside another.</li>
+    <li>A large move delays startup. The log lists each folder it moves.</li>
+    <li>Settings rejects nested folders (one inside another).</li>
   </ul>
   <div class="callout info">
     Only Settings moves files. A folder changed on the command line or in the
@@ -297,7 +297,7 @@ calibration_directory = "/mnt/nas/psf-guard/masters"</code></pre>
 
   <h3 id="separate-limits">Limits for stacks and masters</h3>
   <p>Tick <strong>Separate limits for stacks and calibration masters</strong>
-  to give folders on their own volumes limits of their own: <strong>Stack volume usage limit</strong> and <strong>Calibration master volume usage limit</strong>; the first slider then reads <strong>Cache volume usage limit</strong>. A volume that holds more than one folder uses
+  to give folders on their own volumes independent limits: <strong>Stack volume usage limit</strong> and <strong>Calibration master volume usage limit</strong>; the first slider then changes to <strong>Cache volume usage limit</strong>. A volume that holds more than one folder uses
   the lowest of their limits. A full stack volume never deletes previews from a
   cache on another disk.</p>
   <ul>
@@ -495,8 +495,8 @@ calibration_directory = "/mnt/nas/psf-guard/masters"</code></pre>
       build's, processing run's or WBPP run's stacks, a quality scan's
       sequence, a refreshed database's images, or the Calibration page for
       flat measuring, frame sites and duplicate checks.</li>
-    <li>A quality scan that finished with errors stays on the chip, which
-      reads <em>Finished with errors</em> once nothing else runs. Its note
+    <li>A quality scan that finished with errors keeps a notice on the chip, which
+      shows <em>Finished with errors</em> once nothing else is running. Its note
       offers <strong>Open the sequence</strong> and stays until you dismiss
       it.</li>
   </ul>
@@ -504,11 +504,11 @@ calibration_directory = "/mnt/nas/psf-guard/masters"</code></pre>
     <img src="../assets/header-jobs-automatic.png" loading="lazy" alt="Waiting jobs identify the stack build that must finish first." width="720" height="736">
     <figcaption>Waiting jobs identify the stack build that must finish first.</figcaption>
   </figure>
-  <p>Changing a line or stopping work needs write access. A stack build's row
-  reads, for example, <em>Rejecting transients · pass 2/3 · frame 4/14</em>
+  <p>Changing a queue or stopping work requires write access. A stack build's row
+  displays, for example, <em>Rejecting transients · pass 2/3 · frame 4/14</em>
   through the final rejection pass, a calibration master build shows which
-  master and what Seiza is doing with it, and a processing run shows its step
-  and when it started. Scheduled backups list here too; see
+  master is building and what Seiza is doing with it, and a processing run shows its step
+  and when it started. Scheduled backups appear here too; see
   <a href="backups.html#schedule">Backups</a>.</p>
   <h3 id="automatic-refreshes">Automatic refreshes</h3>
   <p>With <strong>Rebuild stack previews on their own</strong> on, under
@@ -551,9 +551,9 @@ curl -X POST localhost:3000/api/stack-activity/&lt;job_id&gt;/cancel</code></pre
   <p>Every five seconds the log lists the work still blocking shutdown.</p>
   <p>In the desktop app, <strong>Restart server</strong> under
   <strong>Settings &rarr; Server</strong> waits for the old server to finish
-  its work, so the job queue it saves is not lost. If that work still runs
-  after two minutes, Settings and the log say what it waits for, and the old
-  server is left to finish; restart the whole app to end it.</p>
+  its work so the saved job queue is preserved. If work is still running
+  after two minutes, Settings and the log identify what it is waiting for, and the old
+  server is left to finish; restart the whole app to stop it.</p>
 
   <h2 id="restart">After a restart</h2>
   <p>The job queue survives a restart. PSF Guard keeps a journal beside the
@@ -574,8 +574,8 @@ curl -X POST localhost:3000/api/stack-activity/&lt;job_id&gt;/cancel</code></pre
       third time, since it is the likelier cause of them. A clean stop does
       not count.</li>
     <li>A processing run resumes after the last tool step that finished. One
-      cut off by two restarts in a row, clean stops included, is not started a
-      third time, and the log says so.</li>
+      interrupted by two restarts in a row, clean stops included, is not started a
+      third time, and the log records why.</li>
     <li>A build whose disk is not mounted yet is retried every minute for half
       an hour.</li>
     <li>Automatic refreshes still settling keep their due times, or run at once
@@ -590,8 +590,8 @@ curl -X POST localhost:3000/api/stack-activity/&lt;job_id&gt;/cancel</code></pre
   <p>A server started without a registry keeps no journal.</p>
 
   <h2 id="logs">Desktop log files</h2>
-  <p>The desktop app writes one log file a day and keeps a week of them.
-  <strong>Open logs</strong>, at the foot of Settings, opens the folder:</p>
+  <p>The desktop app writes one log file per day and keeps seven days of logs.
+  Click <strong>Open logs</strong> at the bottom of Settings to open the folder:</p>
   <div class="table-wrap">
     <table>
       <tr><th>Platform</th><th>Log folder</th></tr>
@@ -601,8 +601,8 @@ curl -X POST localhost:3000/api/stack-activity/&lt;job_id&gt;/cancel</code></pre
     </table>
   </div>
   <p>The log records the server's console output: folder moves, what a stop waits for,
-  the queue put back after a restart, and each frame a stack leaves out or rejects, and
-  why. <code>RUST_LOG</code> sets the level; the default is <code>info</code>. A server
+  the queue restored after a restart, and every frame excluded from or rejected by a stack, and
+  why. <code>RUST_LOG</code> sets the log level; the default is <code>info</code>. A server
   run from the command line or in Docker logs to its console.</p>
 
   <nav class="next-prev" aria-label="Documentation pages">

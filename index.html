@@ -170,7 +170,7 @@ function gtag_report_demo() {
 <section class="section" id="screening">
   <h2>See why a frame was flagged</h2>
   <p class="sub">
-    Sequence scores a whole session at once and gives the cause of each low
+    Sequence scores an entire session at once and explains the cause of each low
     score. Annotated diagnostics mark the cells where a frame broke its own baseline.
   </p>
 
@@ -181,11 +181,11 @@ function gtag_report_demo() {
   <div class="shot-pair">
     <figure>
       <img src="assets/screening-onset.jpg" alt="Annotated diagnostic: red cells trace a tree line moving into the field" loading="lazy">
-      <figcaption>A tree line moving in. The open sky still reads 1.01 transparency, so global metrics miss it.</figcaption>
+      <figcaption>A tree line moving into the field. The open sky still measures 1.01 transparency, so global metrics miss it.</figcaption>
     </figure>
     <figure>
       <img src="assets/screening-veil.jpg" alt="Annotated diagnostic of a thin cloud veil found by photometry" loading="lazy">
-      <figcaption>A thin veil. Matched-star photometry reads 0.63 transparency, about half a magnitude lost.</figcaption>
+      <figcaption>A thin cloud veil. Matched-star photometry measures 0.63 transparency, about half a magnitude of lost light.</figcaption>
     </figure>
   </div>
   <p><a class="btn" href="docs/screening.html">How screening works →</a></p>
@@ -194,9 +194,9 @@ function gtag_report_demo() {
 <section class="section" id="stacking">
   <h2>Stack the frames you accepted</h2>
   <p class="sub">
-    Stacks sits beside Images and Sequence. Each channel stacks from the frames you
-    accepted, with calibration from the library and a signal-to-noise curve that shows
-    whether more frames still pay. Combine channels in color, or hand the project to
+    Stacks sits beside Images and Sequence. PSF Guard builds each channel stack from the frames you
+    accepted using calibration from the library, and plots a signal-to-noise curve so you can see
+    whether more frames will improve the result. Combine channels in color, or send the project to
     WBPP on the server.
   </p>
   <p>
@@ -249,12 +249,12 @@ function gtag_report_demo() {
     <a class="more-card" href="https://theatr.us/software/astro#xisf-photoshop">
       <span class="icon">🎨</span>
       <strong>FITS &amp; XISF for Photoshop</strong>
-      <span>File-format plugins that open FITS and XISF files straight in Photoshop.</span>
+      <span>File-format plugins that open FITS and XISF files directly in Photoshop.</span>
     </a>
     <a class="more-card" href="https://github.com/theatrus/autopiercam">
       <span class="icon">📷</span>
       <strong>AutoPierCam</strong>
-      <span>A Windows tray app that keeps a still view of the rig from a ZWO ASI camera, day and night, with a pier-camera panel in N.I.N.A.</span>
+      <span>A Windows tray app that maintains a still view of the rig from a ZWO ASI camera, day and night, with a pier-camera panel in N.I.N.A.</span>
     </a>
     <a class="more-card" href="https://pulsarfab.com/">
       <span class="icon">🛠️</span>

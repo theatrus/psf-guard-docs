@@ -186,9 +186,9 @@ function gtag_report_demo() {
 <main class="docs-main">
   <h1>Installation</h1>
   <p class="lede">
-    Install the desktop app, or run PSF Guard as a server from Docker, a
+    Install the desktop app, or run PSF Guard as a server using Docker, a
     standalone binary, a Fedora RPM, or a source build. Choose a catalog once
-    it runs.
+    the server is running.
   </p>
 
   <h2 id="desktop">Desktop app</h2>
@@ -233,24 +233,24 @@ function gtag_report_demo() {
       server</strong>.</li>
   </ol>
   <p>The port applies to the whole desktop server: the app, browser access,
-  the REST API and the <a href="mcp.html">MCP endpoint</a>. It is kept in
-  <code>desktop.json</code> beside the registry. If another program holds the
-  port at a later start, the app shows the error and the Server settings:
+  the REST API and the <a href="mcp.html">MCP endpoint</a>. PSF Guard stores it in
+  <code>desktop.json</code> beside the registry. If another program uses that port
+  when you start PSF Guard, the app shows an error and opens the Server settings:
   choose another port or <strong>Automatic</strong>, then restart the
   server.</p>
   <figure>
     <img src="../assets/settings-server.png" loading="lazy" alt="Native desktop Server settings showing Fixed port selected, server port 3000 and Restart server." width="1650" height="1080">
     <figcaption>Settings › Server keeps the desktop app, browser access, API and agents on the same fixed localhost port.</figcaption>
   </figure>
-  <p><strong>Restart server</strong>, and <strong>Restart Server</strong> at
-  the foot of other tabs, wait for the server's running work to stop at a safe
-  point, so the job queue it saves is kept, then reload the interface. If that
-  work still runs after two minutes, Settings and the log say what it waits
-  for; restart the app to end it.</p>
+  <p><strong>Restart server</strong> (and <strong>Restart Server</strong> at
+  the bottom of other tabs) waits for active background work to reach a safe
+  stopping point so the saved job queue is preserved, then reloads the interface. If
+  work is still running after two minutes, Settings and the log identify what it is waiting
+  for; restart the app to stop it.</p>
 
   <h3 id="logs">Log files</h3>
-  <p>The desktop app writes one log file a day and keeps a week of them.
-  <strong>Open logs</strong>, at the foot of Settings, opens the folder:</p>
+  <p>The desktop app writes one log file per day and keeps seven days of logs.
+  Click <strong>Open logs</strong> at the bottom of Settings to open the folder:</p>
   <div class="table-wrap">
     <table>
       <tr><th>Platform</th><th>Log folder</th></tr>
@@ -259,8 +259,8 @@ function gtag_report_demo() {
       <tr><td>Linux</td><td><code>~/.local/share/com.theatrus.psf-guard/logs</code></td></tr>
     </table>
   </div>
-  <p>The log records the server's console output, including each frame a stack leaves
-  out or rejects, and why. <code>RUST_LOG</code> sets the level; the default is
+  <p>The log records the server's console output, including each frame excluded or
+  rejected from a stack and why. <code>RUST_LOG</code> sets the log level; the default is
   <code>info</code>.</p>
 
   <h2 id="server">Docker on a Linux server or NAS</h2>
@@ -275,10 +275,10 @@ function gtag_report_demo() {
   -v /path/to/images:/images:ro \
   ghcr.io/theatrus/psf-guard:latest
 
-<span class="c"># Add the first editor; it asks for the password twice</span>
+<span class="c"># Add the first editor; this prompts for the password twice</span>
 docker exec -it psf-guard psf-guard users add admin --role read-write</code></pre>
-  <p>The container listens on every interface, so the server answers 401 until
-  a user exists and then asks for a login. Open
+  <p>The container listens on every network interface, so the server returns HTTP 401 until
+  a user exists and then requires a login. Open
   <code>http://localhost:3000/</code> and sign in. See
   <a href="authentication.html#bind">Server Accounts</a>.</p>
   <p>The repository's
@@ -286,12 +286,12 @@ docker exec -it psf-guard psf-guard users add admin --role read-write</code></pr
   does the same, with a healthcheck.</p>
 
   <h3 id="docker-data">Keep <code>/data</code> on a volume</h3>
-  <p>The image writes everything it keeps below <code>/data</code>, so a
-  redeploy or an image update loses nothing:</p>
+  <p>The image stores all persistent data under <code>/data</code> so that
+  redeploys and image updates preserve your setup:</p>
   <div class="table-wrap">
     <table>
-      <tr><th>Path</th><th>Holds</th></tr>
-      <tr><td><code>/data/config/psf-guard</code></td><td>Database registry (<code>config.json</code>), browser users and API tokens (<code>auth.json</code>), each account's view choices (<code>user-preferences.json</code>), planning store (<code>director-meta.sqlite</code>), job queue journal (<code>config.jobs.json</code>), backup schedule state, collaboration credentials</td></tr>
+      <tr><th>Path</th><th>Contents</th></tr>
+      <tr><td><code>/data/config/psf-guard</code></td><td>Database registry (<code>config.json</code>), browser users and API tokens (<code>auth.json</code>), per-account view preferences (<code>user-preferences.json</code>), planning store (<code>director-meta.sqlite</code>), job queue journal (<code>config.jobs.json</code>), backup schedule state, collaboration credentials</td></tr>
       <tr><td><code>/data/cache</code></td><td>Previews, plate solves, quality scans, stacks, calibration masters, offline sky maps</td></tr>
       <tr><td><code>/data/seiza</code></td><td>Seiza catalogs installed under <strong>Settings &rarr; Catalogs</strong></td></tr>
       <tr><td><code>/data/database.sqlite</code></td><td>The catalog you mount. Writable: grading updates it.</td></tr>
@@ -324,8 +324,8 @@ docker exec -it psf-guard psf-guard users add admin --role read-write</code></pr
   timeout: 10s
   retries: 3
   start_period: 40s</code></pre>
-  <p>The server logs to the container's output (<code>docker logs psf-guard</code>).
-  <code>RUST_LOG</code> sets the level; the compose file sets <code>info</code>.</p>
+  <p>The server logs to standard output (<code>docker logs psf-guard</code>).
+  <code>RUST_LOG</code> sets the log level; the compose file uses <code>info</code>.</p>
 
   <h3 id="docker-config">Configuration file and Seiza catalogs</h3>
   <p>Mount a TOML file and pass <code>--config</code> to set the port, preview
@@ -385,21 +385,21 @@ cargo build --release
 
   <h2 id="updates">Updates</h2>
   <p>PSF Guard checks for newer releases without sending catalog or image
-  data. The server fetches the release notice at start and once a day, keeps
+  data. The server fetches the release notice at startup and once a day, caches
   it for 24 hours, and serves it to every browser; reloading the page never
-  fetches the public feed. A banner below the header shows the new version and
-  links its release notes.</p>
-  <p>A browser tab left open across a server update notices it: a
+  queries the public feed. A banner below the header shows the new version and
+  links to its release notes.</p>
+  <p>A browser tab left open across a server update detects the change: a
   <strong>PSF Guard was updated</strong> bar offers <strong>Reload
-  now</strong>, and the tab reloads by itself the next time you change views.
-  Unsaved plan edits still ask first.</p>
+  now</strong>, and the tab reloads automatically the next time you switch views.
+  If you have unsaved plan edits, PSF Guard asks before discarding them.</p>
   <p>The desktop app can also download, verify and install a signed update:
   click <strong>Install update</strong>. A server never downloads or installs
-  an executable. Update its binary, package or Docker image yourself.</p>
+  an executable; update its binary, package or Docker image yourself.</p>
   <div class="callout">
-    <strong>Back up before you upgrade</strong>, to keep a way back to the
-    release you had: an older PSF Guard that saves its settings drops the
-    ones it does not know. Run <strong>Back up now</strong> under
+    <strong>Back up before you upgrade</strong> so you can roll back to your
+    previous release: if an older version of PSF Guard saves its settings, it drops any
+    settings it does not recognize. Run <strong>Back up now</strong> under
     <strong>Settings &rarr; Backups</strong>, or <code>psf-guard backup</code>
     on a server. See <a href="backups.html">Backups</a>.
   </div>
