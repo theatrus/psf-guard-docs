@@ -83,11 +83,11 @@
   <p>Start from the result you want on your image. Pick a category below to jump straight to the right recipe, <strong>Add to this picture</strong> choice or tool chain—designed to pair with the full <a href="walkthroughs.html">target walkthroughs</a> and the <a href="processing.html">Tools &amp; processing reference</a>.</p>
 
   <ul class="jump-grid" aria-label="Jump to a goal category">
-    <li><a href="#prep"><span class="jump-kicker">4 goals</span><strong>Borders, gradients &amp; calibration</strong><span>Remove uneven sky glow, clean mosaic edges, match faint lines</span></a></li>
-    <li><a href="#stretch-cores"><span class="jump-kicker">5 goals</span><strong>Faint dust &amp; bright cores</strong><span>Protect galaxy cores, keep star color, link stretches, deliver HDR + SDR</span></a></li>
-    <li><a href="#luminance-detail"><span class="jump-kicker">6 goals</span><strong>Luminance &amp; structure</strong><span>Super luminance, synthetic luminance, dark dust lanes, glow, safe sharpening</span></a></li>
-    <li><a href="#color-narrowband"><span class="jump-kicker">4 goals</span><strong>Palettes &amp; emission color</strong><span>Sulfur in gold, Ha into broadband, color-selective masks, soft light</span></a></li>
-    <li><a href="#stars-comets"><span class="jump-kicker">6 goals</span><strong>Stars, comets &amp; retouching</strong><span>Ha/OIII colored stars, post-stretch star removal, star halos, comets, Heal</span></a></li>
+    <li><a href="#prep"><span class="jump-kicker">5 goals</span><strong>Borders, gradients &amp; calibration</strong><span>Remove uneven sky glow, clean mosaic edges, check SNR, match faint lines</span></a></li>
+    <li><a href="#stretch-cores"><span class="jump-kicker">7 goals</span><strong>Faint dust &amp; bright cores</strong><span>Fill cores from short exposures, bring out frame-filling nebulosity, keep star color</span></a></li>
+    <li><a href="#luminance-detail"><span class="jump-kicker">8 goals</span><strong>Luminance &amp; structure</strong><span>Super/synthetic luminance, local equalization, sky color noise, dark dust, glow</span></a></li>
+    <li><a href="#color-narrowband"><span class="jump-kicker">5 goals</span><strong>Palettes &amp; emission color</strong><span>Sulfur in gold, Ha into broadband, color &amp; catalog masks, soft light</span></a></li>
+    <li><a href="#stars-comets"><span class="jump-kicker">7 goals</span><strong>Stars, comets &amp; retouching</strong><span>Ha/OIII colored stars, less star fringing, post-stretch stars, star halos, comets</span></a></li>
     <li><a href="#workflow"><span class="jump-kicker">5 goals</span><strong>Iterate, proof &amp; collaborate</strong><span>Snapshots, adding new nights, external editors, soft-proofing, MCP</span></a></li>
   </ul>
 
@@ -98,7 +98,7 @@
       <div class="path-strip"><span class="chip">Background extraction · Multiscale</span><span class="path-arrow">→</span><span class="chip">Protect regions</span><span class="path-arrow">or</span><span class="chip">Reference image</span></div>
       <ol>
         <li>Select <strong>Background extraction</strong> under the input and choose <strong>Multiscale</strong>.</li>
-        <li>Choose <strong>Protect</strong> (or <strong>Draw a region</strong>) and drag an ellipse over the galaxy halo or extended nebulosity so Studio excludes it from the sky model.</li>
+        <li>Click <strong>Add catalog objects</strong> to protect cataloged galaxies, nebulae and clusters automatically, or choose <strong>Protect</strong> (or <strong>Draw a region</strong>) and drag an ellipse over the halo so Studio excludes it from the sky model.</li>
         <li>If a clean wider-field linear frame or survey image of the same sky is available, click <strong>Choose…</strong> beside <strong>Reference image</strong> so Studio models only the gradient your frame has and the reference lacks.</li>
         <li>Run the tools, then tune <strong>Amount</strong> live while comparing empty sky against the outer halo.</li>
       </ol>
@@ -135,6 +135,16 @@
         <li>Select the first <strong>Stretch</strong> step on <strong>Ha</strong> and click <strong>OIII</strong> under <strong>Link with</strong> so both channels stretch from pooled samples and keep their relative balance.</li>
       </ol>
       <p class="goal-links"><a href="processing.html#linear-fit">Linear fit</a> · <a href="stretches.html#link-stretches">Link the stretches of inputs</a></p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-snr">
+      <h3 id="goal-snr">I want to see where my stack has real signal versus noise before stretching</h3>
+      <div class="path-strip"><span class="chip">Signal to noise · Shift+N</span><span class="path-arrow">→</span><span class="chip">Loupe numbers · Shift+L</span></div>
+      <ol>
+        <li>Press <kbd>Shift+N</kbd> (<strong>Signal to noise</strong>) and pick the stack in the bottom-left panel to color-map SNR across the field (blue ~3, teal ~10, green/yellow 30+).</li>
+        <li>Hover with <strong>Loupe</strong> (<kbd>L</kbd>) and press <kbd>Shift+L</kbd> (<strong>Loupe numbers</strong>) to read each stack’s <strong>Value</strong>, <strong>SNR</strong> and 11 × 11 <strong>Avg. SNR</strong>, plus sky neutrality under the histogram’s <strong>Sky</strong> line.</li>
+      </ol>
+      <p class="goal-links"><a href="processing.html#signal-to-noise">Check signal to noise and read pixel numbers</a></p>
     </section>
   </div>
 
@@ -192,6 +202,26 @@
         <li>For a custom SDR TIFF or PNG, save a snapshot or variant, add <strong>Compress highlights</strong> or <strong>HDR to SDR</strong>, turn <strong>HDR</strong> off and export.</li>
       </ol>
       <p class="goal-links"><a href="hdr.html">Edit in HDR, deliver in HDR or SDR</a> · <a href="hdr.html#hdr">Understand SDR white and HDR headroom</a></p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-short-exp">
+      <h3 id="goal-short-exp">I want to replace a saturated core using a short-exposure stack</h3>
+      <div class="path-strip"><span class="chip">Long + short stacks (same filter)</span><span class="path-arrow">→</span><span class="chip">Channel stack → Fill from</span></div>
+      <ol>
+        <li>Open both the long-exposure stack and a short-exposure stack of the same filter together.</li>
+        <li>Select the long stack’s <strong>Channel stack</strong> row in the tree, set <strong>Saturated parts → Fill from</strong> to the short stack, and click <strong>Run tools</strong>—Studio blends the short core cleanly while keeping the low-noise long stack everywhere else.</li>
+      </ol>
+      <p class="goal-links"><a href="processing.html#short-exposures">Fill a saturated core from short exposures</a></p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-faint-light">
+      <h3 id="goal-faint-light">I want frame-filling nebulosity to stay bright instead of being darkened as sky</h3>
+      <div class="path-strip"><span class="chip">Background extraction</span><span class="path-arrow">→</span><span class="chip">Layered / Layered, HDR · Faint light</span></div>
+      <ol>
+        <li>Correct any uneven gradient first with <strong>Background extraction</strong> (using <strong>Add catalog objects</strong> or <strong>Protect</strong> regions).</li>
+        <li>On the input’s first <strong>Layered</strong> or <strong>Layered, HDR</strong> stretch, raise <strong>Faint light</strong> (starts at 0.5) so Studio anchors the background from the darkest patches rather than the frame’s middle brightness.</li>
+      </ol>
+      <p class="goal-links"><a href="stretches.html#faint-light">Bring out faint light that fills the frame</a></p>
     </section>
   </div>
 
@@ -268,6 +298,26 @@
       </ol>
       <p class="goal-links"><a href="processing.html#tools">Sharpening and Deconvolution</a> · <a href="processing.html#mask-options">Input tool mask</a></p>
     </section>
+
+    <section class="goal-card" aria-labelledby="goal-color-noise">
+      <h3 id="goal-color-noise">I want to remove colored sky speckle without smearing fine grain</h3>
+      <div class="path-strip"><span class="chip">Final picture or color part</span><span class="path-arrow">→</span><span class="chip">Adjustment · Color · Color noise reduction</span></div>
+      <ol>
+        <li>Select <strong>Final picture</strong> (or a color part) and choose <strong>Adjustment → Color → Color noise reduction</strong>.</li>
+        <li>Tune <strong>Amount</strong> (starts at 0.7) and <strong>Radius</strong> for blotch size while keeping <strong>Protect above</strong> low enough that nebulae, galaxies and stars keep their color.</li>
+      </ol>
+      <p class="goal-links"><a href="processing.html#adjust-color-noise">Color noise reduction</a></p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-local-eq">
+      <h3 id="goal-local-eq">I want to bring out flat detail inside a bright core or dust lane</h3>
+      <div class="path-strip"><span class="chip">Adjustment · More · Local histogram equalization</span><span class="path-arrow">→</span><span class="chip">Brightness or catalog mask</span></div>
+      <ol>
+        <li>Select <strong>Nebula</strong> or <strong>Luminance</strong>, add <strong>Local histogram equalization</strong>, and mask it with <strong>Mask by brightness</strong> or <strong>Masks → From catalog</strong> so sky noise is not amplified.</li>
+        <li>Adjust <strong>Amount</strong> (starts at 0.5), <strong>Contrast limit</strong> and <strong>Radius</strong> until flat structure stands out cleanly.</li>
+      </ol>
+      <p class="goal-links"><a href="processing.html#adjust-local-equalization">Local histogram equalization</a> · <a href="processing.html#catalog-mask">Catalog object masks</a></p>
+    </section>
   </div>
 
   <h2 id="color-narrowband">Combine narrowband palettes and broadband emission</h2>
@@ -313,6 +363,16 @@
       </ol>
       <p class="goal-links"><a href="processing.html#recipes">Blend modes</a> · <a href="processing.html#masks">Masks</a></p>
     </section>
+
+    <section class="goal-card" aria-labelledby="goal-catalog-mask">
+      <h3 id="goal-catalog-mask">I want to mask a galaxy, nebula or cluster automatically</h3>
+      <div class="path-strip"><span class="chip">Masks · From catalog</span><span class="path-arrow">→</span><span class="chip">1 · Catalog objects</span><span class="path-arrow">→</span><span class="chip">Size &amp; Soft edge</span></div>
+      <ol>
+        <li>Make sure <strong>Object catalog</strong> is installed under <strong>Settings → Catalogs and models</strong>, then click <strong>From catalog</strong> under <strong>Masks</strong> in the tree.</li>
+        <li>Toggle the cataloged objects to include, tune <strong>Size</strong> (smaller for core, larger for halo) and <strong>Soft edge</strong>, and assign the mask as <strong>Strong</strong> (target only) or <strong>Weak</strong> (everything except the target).</li>
+      </ol>
+      <p class="goal-links"><a href="processing.html#catalog-mask">Make a mask of a galaxy, nebula or cluster</a></p>
+    </section>
   </div>
 
   <!-- SHOT: psf-studio/assets/howto-narrowband-ideas.webp | Three-panel comparison of the same SHO target in (1) classic SHO, (2) Narrowband with sulfur in gold, and (3) Narrowband with sulfur in gold plus Synthetic luminance | Choosing between classic palettes, Sulfur in gold and Synthetic luminance lets you match the workflow to your weakest channel. -->
@@ -355,6 +415,16 @@
         <li>Raise <strong>Preserve highlights</strong> and enable <strong>Keep star color</strong> on <strong>Star stretch</strong>, add <strong>Star reduction</strong> on the stars group to tighten diameters, and dial back group <strong>Opacity</strong> for the final balance.</li>
       </ol>
       <p class="goal-links"><a href="processing.html#stars">Stretch and reduce separated stars</a> · <a href="walkthroughs.html#gulf">Gulf of Mexico walkthrough</a></p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-star-fringe">
+      <h3 id="goal-star-fringe">I want to clean purple color fringes around bright stars</h3>
+      <div class="path-strip"><span class="chip chip-add">Add: Less color fringing on stars</span><span class="path-arrow">→</span><span class="chip">Color mixer on stars part</span></div>
+      <ol>
+        <li>On a picture with colored stars on their own layers, open <strong>Picture setup → Add to this picture</strong> and apply <strong>Less color fringing on stars</strong>.</li>
+        <li>Studio adds a <strong>Color mixer</strong> step to the stars part that desaturates purple, magenta and excess blue without affecting the nebula.</li>
+      </ol>
+      <p class="goal-links"><a href="recipes.html#add-to-picture">Add to this picture</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-star-halos">

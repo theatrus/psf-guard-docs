@@ -97,12 +97,14 @@
       <li><a href="#adjust-black-point">Black point</a></li>
       <li><a href="#adjust-color-grading">Color grading</a></li>
       <li><a href="#adjust-color-mixer">Color mixer</a></li>
+      <li><a href="#adjust-color-noise">Color noise reduction</a></li>
       <li><a href="#adjust-compress-highlights">Compress highlights</a></li>
       <li><a href="#adjust-curves">Curves</a></li>
       <li><a href="#adjust-exposure">Exposure</a></li>
       <li><a href="#adjust-glow">Glow</a></li>
       <li><a href="#adjust-green-reduction">Green reduction</a></li>
       <li><a href="#adjust-hdr-to-sdr">HDR to SDR</a></li>
+      <li><a href="#adjust-local-equalization">Local histogram equalization</a></li>
       <li><a href="#adjust-multiscale-hdr">Multiscale HDR</a></li>
       <li><a href="#adjust-output-stretch">Output stretch</a></li>
       <li><a href="#adjust-pixel-math">Pixel math</a></li>
@@ -127,10 +129,10 @@
       <p>Calibrates, grades, registers and integrates raw FITS/XISF light frames with bias, dark, dark-flat and flat frames (or masters) without needing a PSF Guard server. Frames are sorted by <code>IMAGETYP</code>, <code>OBJECT</code> and <code>FILTER</code>, matched per night/camera settings, and stored non-destructively in <code>NAME.stacking</code> beside the picture.</p>
       <ul>
         <li><strong>Calibration modes:</strong> <strong>Automatic</strong> applies every buildable master (skipping a flat without bias/dark unless a light pedestal can be measured, so vignetted corners are not over-brightened); <strong>Every master</strong> enforces all flats; <strong>Off</strong> stacks uncalibrated lights.</li>
-        <li><strong>Method presets &amp; Method details:</strong> <strong>Recommended</strong> (Seiza defaults with a final satellite-trail rejection pass), <strong>Draft</strong> (faster, skips final pass and turns off drizzle), or <strong>Classic</strong>. Expand <strong>Method details</strong> to tune <strong>Final pass</strong>, <strong>Normalization</strong>, <strong>Frame weights</strong>, <strong>Orientation group margin</strong> (handles meridian flips and rotator angles within 10°), <strong>Registration</strong> and <strong>Resampling</strong>.</li>
+        <li><strong>Method presets &amp; Method details:</strong> <strong>Recommended</strong> (Seiza defaults with a final satellite-trail rejection pass), <strong>Draft</strong> (faster, skips final pass and turns off drizzle), or <strong>Classic</strong>. Click <strong>Method details</strong> to expand or collapse <strong>Final pass</strong>, <strong>Normalization</strong>, <strong>Frame weights</strong>, <strong>Orientation group margin</strong> (handles meridian flips and rotator angles within 10°), <strong>Registration</strong> and <strong>Resampling</strong>.</li>
         <li><strong>Drizzle &amp; Color cameras:</strong> Upsample dithered undersampled data onto a 1×–4× finer grid with tunable <strong>Drop size</strong> (automatically sets <strong>Final pass</strong> to <strong>Reintegrate</strong>; requires at least 3 lights and is disabled for mosaics). For one-shot-color lights, choose <strong>Demosaic</strong> or <strong>Bayer drizzle</strong>.</li>
-        <li><strong>Frame selection:</strong> Set <strong>Lenient</strong>, <strong>Standard</strong> or <strong>Strict</strong>, then fine-tune <strong>Selection limits</strong> against each filter’s median light: <strong>Fewest stars</strong> (clouds), <strong>Star signal</strong> (haze/focus), <strong>Elongation</strong> and <strong>Star size</strong> (wind/guiding/seeing). Picture setup lists every rejected frame and its failed metric.</li>
-        <li><strong>Mosaics &amp; incremental updates:</strong> Switch <strong>Picture of</strong> to <strong>Mosaic</strong> and select overlapping <code>OBJECT</code> panels (each filter needs frames in every panel). After a new night, click <strong>Update stacks</strong> in <strong>Picture setup</strong> to append compatible frames without re-stacking earlier nights, or <strong>Stack everything again</strong> for a clean rebuild.</li>
+        <li><strong>Frame selection:</strong> Set <strong>Lenient</strong>, <strong>Standard</strong> or <strong>Strict</strong>, then click <strong>Selection limits</strong> to tune thresholds against each filter’s median light: <strong>Fewest stars</strong> (clouds), <strong>Star signal</strong> (haze/focus), <strong>Elongation</strong> and <strong>Star size</strong> (wind/guiding/seeing). Picture setup lists every rejected frame and its failed metric.</li>
+        <li><strong>Filters, folders &amp; updates:</strong> Click <strong>Stacked</strong> at the end of a filter row to toggle it to <strong>Left out</strong> (or back); click the trash can beside a folder or file to remove it from the list without deleting files. For mosaics, switch <strong>Picture of</strong> to <strong>Mosaic</strong> and select overlapping <code>OBJECT</code> panels. After a new night, click <strong>Update stacks</strong> in <strong>Picture setup</strong> to append compatible frames without re-stacking earlier nights, or <strong>Stack everything again</strong> for a clean rebuild.</li>
       </ul>
       <div class="tool-foot"><span><strong>Progress &amp; recovery:</strong> 3-step run view with <strong>Stop</strong> (keeps completed filter stacks)</span><a href="#stack-lights">Step-by-step stacking →</a></div>
     </section>
@@ -211,6 +213,24 @@
     <figcaption>Select an input’s <strong>Stack</strong> row to see how much empty border Studio excluded and switch between <strong>Left out</strong> and <strong>Kept</strong> if needed.</figcaption>
   </figure>
 
+  <h4 id="short-exposures">Fill a saturated core from short exposures</h4>
+  <p>When long exposures clip the core of a bright nebula or galaxy to white, open a second stack of shorter exposures of the same filter (for example, long and short luminance stacks, or matching R, G and B pairs).</p>
+  <ol>
+    <li>Open the picture with both stacks; Studio opens the short stack as its own input.</li>
+    <li>In the tree, select the <strong>Channel stack</strong> row of the long stack.</li>
+    <li>Under <strong>Saturated parts</strong>, set <strong>Fill from</strong> to the short stack and click <strong>Run tools</strong>.</li>
+  </ol>
+  <p>Studio matches the two stacks’ brightness and blends seamlessly across the saturated patch while keeping the lower-noise long stack everywhere else. Beneath <strong>Fill from</strong>, Studio reports how much of the stack came from the short exposures (or why it could not match brightness or found the short core saturated too).</p>
+
+  <!-- SHOT: psf-studio/assets/processing-short-exposures.webp | Long stack Channel stack inspector showing Saturated parts -> Fill from set to the short-exposure stack and the blended share readout, beside a crop showing detail restored in a bright core | Fill from blends a short-exposure stack into saturated cores while keeping the low-noise long stack everywhere else. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-short-exposures.webp</code></div>
+      <p>Capture the <strong>Channel stack</strong> inspector for a long-exposure input showing <strong>Saturated parts → Fill from</strong> set to a short-exposure stack and the reported fill share, alongside a crop showing restored detail inside a previously clipped core.</p>
+    </div>
+    <figcaption>Select a short-exposure stack under <strong>Fill from</strong> on the long stack’s <strong>Channel stack</strong> row to replace saturated cores without losing deep outer signal.</figcaption>
+  </figure>
+
   <h4 id="comet">Open a comet from files</h4>
   <p>Add each channel’s star-aligned stack and comet-aligned stack under <strong>Add stack files…</strong>. Stacks with comet headers (from PSF Guard or Seiza’s <code>stack --comet</code>) auto-select <strong>A comet stack</strong>; for stacks from other tools such as PixInsight’s CometAlignment, click <strong>A comet stack</strong> in the row. Click <strong>Open picture</strong> to start with <strong>Comet over its stars</strong> (requires StarXTerminator). For stacks without comet headers, Studio aligns each channel’s brightest coma onto the first channel’s nucleus and masks stars around it. Choose another recipe in <strong>Picture setup</strong> to process the star stacks alone.</p>
 
@@ -240,12 +260,12 @@
   </ul>
 
   <h3 id="scope">Choose what a step changes</h3>
-  <p>Read each list from the bottom up. Under <strong>Inputs</strong>, <strong>Stack</strong> shows the registered channel before processing. Select a step to see the channel after that step. Press <kbd>Y</kbd> to compare the picture before the step, the selected row and the final picture. Press <kbd>Y</kbd> again to return. <a href="guide.html#input-layer-model">Follow an edit from its input to the final picture</a>.</p>
+  <p>Read each list from the bottom up. Under <strong>Inputs</strong>, <strong>Stack</strong> shows the registered channel before processing. Select a step to see the channel after that step. Press <kbd>Y</kbd> to compare the picture before the step, the selected row and the final picture. Press <kbd>Y</kbd> again to return. A fixed bar at the bottom of the right inspector moves, copies or removes (via the trash can, confirming clipped layers first) the selected layer, group, mask or step. <a href="guide.html#input-layer-model">Follow an edit from its input to the final picture</a>.</p>
   <ul>
     <li><strong>Input.</strong> Select a channel. Use <strong>Step</strong> for a stretch, deconvolution or group linear fit. Use <strong>Tool</strong> for a processing tool, or <strong>Adjustment</strong> for an edit after the stretch. An input adjustment affects every layer that uses the input.</li>
-    <li><strong>Input group.</strong> Select the step and use <strong>Applies to</strong> to choose one input, its group or every input. A group tool processes the group's inputs together as a color image. An adjustment on a group processes each input separately by default. Choose <strong>Combined</strong> under <strong>Works on</strong> to adjust the blended color wherever one layer group shows precisely those inputs. An individual input pane still shows that input's own result.</li>
+    <li><strong>Input group &amp; Settings for.</strong> Select a shared input step and use <strong>Settings for</strong> to choose <strong>All inputs</strong> (edit together) or the single input (edit by itself; switching back asks first if settings differ). For input adjustments, choose <strong>Combined</strong> under <strong>Works on</strong> to adjust the blended color wherever one layer group shows precisely those inputs.</li>
     <li><strong>Layer or group.</strong> Select a layer in <strong>Combine</strong> and add an <strong>Adjustment</strong> or <strong>Tool</strong>. The new row goes above the selected layer. Use <strong>Applies to</strong> to limit it to one layer, its group, the layers below it in the group, or all the layers below it. With no layer selected, the new row goes on top.</li>
-    <li><strong>Order.</strong> Drag an input step above or below another step on the same input, or use <strong>Move up</strong> and <strong>Move down</strong>. The last step to run appears at the top. Stretches can change order among themselves. The input's linear processing comes before its stretches.</li>
+    <li><strong>Order.</strong> Drag an input step above or below another step on the same input, or use <strong>Move up</strong> and <strong>Move down</strong> in the bottom row bar. Stretches can change order among themselves; linear processing comes before stretches.</li>
   </ul>
 
   <h2 id="linear-tools">Stage 02 · Linear &amp; AI processing tools</h2>
@@ -260,15 +280,15 @@
         <span class="meta-pill">Background extraction → Surface</span>
         <span class="meta-pill req req-builtin">Built-in</span>
       </div>
-      <p>Fits a plane or gentle curve through quiet patches of sky. Best for smooth, even gradients across the frame. Use <strong>Protect</strong> / <strong>Draw a region</strong> to exclude large galaxies or nebulae from the fit.</p>
+      <p>Fits a plane or gentle curve through quiet patches of sky. Best for smooth, even gradients across the frame. Use <strong>Protect</strong> / <strong>Draw a region</strong>—or click <strong>Add catalog objects</strong> (requires <strong>Object catalog</strong> in <strong>Settings</strong>; plate-solves if needed)—to exclude large galaxies, nebulae and clusters from the fit.</p>
     </section>
     <section class="tool-item">
       <div class="tool-head">
         <span class="tool-name">Multiscale &amp; Reference image</span>
         <span class="meta-pill">Background extraction → Multiscale</span>
-        <span class="meta-pill req req-builtin">Built-in · Star catalog for unsolved ref</span>
+        <span class="meta-pill req req-builtin">Built-in · Catalogs for ref / objects</span>
       </div>
-      <p>Models uneven sky glow from the whole frame down to <strong>Scale</strong> (fraction of the longer side; objects smaller than roughly half that size stay out of the model), tuned with <strong>Smoothness</strong> and <strong>Object protection</strong>. Optionally choose a linear <strong>Reference image</strong> (FITS, XISF or TIFF of overlapping sky with no gradient of its own); Studio copies it into the picture, aligns it by plate solution (solving with <strong>Star catalog</strong> and <strong>Blind index</strong> if needed), and models only what your frame has and the reference lacks.</p>
+      <p>Models uneven sky glow from the whole frame down to <strong>Scale</strong> (fraction of the longer side; objects smaller than roughly half that size stay out of the model), tuned with <strong>Smoothness</strong> and <strong>Object protection</strong>. Click <strong>Add catalog objects</strong> to protect cataloged galaxies and nebulae automatically so frame-filling emission is not subtracted as sky. Optionally choose a linear <strong>Reference image</strong> (FITS, XISF or TIFF of overlapping sky with no gradient of its own); Studio copies it into the picture, aligns it by plate solution (solving with <strong>Star catalog</strong> and <strong>Blind index</strong> if needed), and models only what your frame has and the reference lacks.</p>
     </section>
     <section class="tool-item">
       <div class="tool-head">
@@ -504,6 +524,10 @@
       <div class="tool-head"><span class="tool-name">Color grading</span><span class="meta-pill">Adjustment → Color</span></div>
       <p>Choose <strong>Shadows</strong>, <strong>Midtones</strong>, <strong>Highlights</strong> or <strong>Whole picture</strong>. Choose a <strong>Hue</strong> and raise <strong>Saturation</strong> to see the tint. Use <strong>Luminance</strong> to adjust brightness, <strong>Blending</strong> for overlap between ranges and <strong>Balance</strong> to shift the division toward shadows or highlights.</p>
     </section>
+    <section class="tool-item" id="adjust-color-noise">
+      <div class="tool-head"><span class="tool-name">Color noise reduction</span><span class="meta-pill">Adjustment → Color (also on web Studio)</span></div>
+      <p>Removes red, green and blue color speckle from a hard-stretched sky while preserving fine grain and leaving star colors untouched. Raise <strong>Amount</strong> (starts at 0.7), increase <strong>Radius</strong> in pixels for larger color blotches, and adjust <strong>Protect above</strong> so brighter nebulae and galaxies keep their color.</p>
+    </section>
   </div>
 
   <h4>Detail, glow, HDR &amp; Pixel math</h4>
@@ -515,6 +539,10 @@
     <section class="tool-item" id="adjust-unsharp-mask">
       <div class="tool-head"><span class="tool-name">Unsharp mask</span><span class="meta-pill">Adjustment → More</span></div>
       <p>Adjust <strong>Radius</strong> in image pixels to the scale of the feature to sharpen. <strong>Amount</strong> sets how much local detail to add. Raise <strong>Threshold</strong> to leave small differences such as sky noise alone. Increase <strong>Masking</strong> to concentrate sharpening on edges.</p>
+    </section>
+    <section class="tool-item" id="adjust-local-equalization">
+      <div class="tool-head"><span class="tool-name">Local histogram equalization</span><span class="meta-pill">Adjustment → More (also on web Studio)</span></div>
+      <p>Brings out flat detail in a bright core or dust lane by raising contrast inside a local square while keeping that square’s brightness. Set <strong>Amount</strong> (starts at 0.5), <strong>Contrast limit</strong> (at 2, contrast can double at most; lower if noise appears), and <strong>Radius</strong> (half-width of the square in pixels). Because it also raises sky noise, mask it to the target region—for example with a brightness mask or a <a href="#catalog-mask">catalog object mask</a>.</p>
     </section>
     <section class="tool-item" id="adjust-glow">
       <div class="tool-head"><span class="tool-name">Glow</span><span class="meta-pill">Adjustment → More (also on web Studio)</span></div>
@@ -567,6 +595,15 @@
       <p>Capture the <strong>Glow</strong> inspector (<strong>Amount</strong>, <strong>Radius</strong>, <strong>Black point</strong>) and a <strong>Black point</strong> inspector alongside a before/after crop of a starless nebula showing soft glow around bright ridges with a dark sky.</p>
     </div>
     <figcaption><strong>Glow</strong> blurs light above its <strong>Black point</strong> and screens it back over a starless part, while <strong>Black point</strong> trims dark background on a single layer or the whole picture.</figcaption>
+  </figure>
+
+  <!-- SHOT: psf-studio/assets/processing-color-noise-equalize.webp | Color noise reduction and Local histogram equalization inspectors beside crops showing sky chroma speckle removed and flat core detail revealed | Color noise reduction cleans stretched sky speckle without smearing grain, while Local histogram equalization brings out contrast inside flat cores and dust lanes. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-color-noise-equalize.webp</code></div>
+      <p>Capture the <strong>Color noise reduction</strong> (<strong>Amount</strong>, <strong>Radius</strong>, <strong>Protect above</strong>) and <strong>Local histogram equalization</strong> (<strong>Amount</strong>, <strong>Contrast limit</strong>, <strong>Radius</strong>) inspectors beside before/after crops showing clean sky grain and heightened core contrast.</p>
+    </div>
+    <figcaption>Pair <strong>Color noise reduction</strong> on dark sky with a masked <strong>Local histogram equalization</strong> step on bright cores or dust lanes.</figcaption>
   </figure>
 
   <h3 id="pixel-math">Write a pixel math expression</h3>
@@ -786,6 +823,24 @@
     <figcaption>Raise <strong>Grow by</strong> to cover star halos, then add <strong>Smoothing</strong> to round eight-sided shapes and soften the mask edge.</figcaption>
   </figure>
 
+  <h3 id="catalog-mask">Make a mask of a galaxy, nebula or cluster</h3>
+  <p>Build a mask directly from PSF Studio’s <strong>Object catalog</strong> (installed under <strong>Settings → Catalogs and models</strong>) to sharpen a galaxy while leaving sky alone, or to denoise background while protecting the nebula.</p>
+  <ol>
+    <li>Under <strong>Masks</strong> in the tree, click <strong>From catalog</strong>. Studio creates a mask covering the largest cataloged object in the field (plate solving the picture first if needed).</li>
+    <li>Under <strong>1 · Catalog objects</strong>, toggle individual galaxies, nebulae or clusters on or off.</li>
+    <li>Adjust <strong>Size</strong> (100% matches the catalog size; lower for the core only, raise for a faint halo) and <strong>Soft edge</strong>, then assign the mask to a layer or adjustment (choose <strong>Weak</strong> on the layer to invert it).</li>
+  </ol>
+  <p>Because catalog masks use catalog coordinates and shapes (ellipses or nebula outlines) rather than pixel brightness, paint on the mask with the brush if an outline needs manual touch-ups.</p>
+
+  <!-- SHOT: psf-studio/assets/mask-catalog-objects.webp | Catalog mask inspector showing 1 · Catalog objects toggles, Size and Soft edge alongside the mask preview covering a galaxy or nebula | Catalog masks use the picture's plate solution and Object catalog to isolate galaxies, nebulae and clusters with one click. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/mask-catalog-objects.webp</code></div>
+      <p>Capture a catalog mask’s inspector showing <strong>1 · Catalog objects</strong>, <strong>Size</strong> and <strong>Soft edge</strong> beside the split canvas displaying the soft-edged catalog mask over a galaxy or nebula.</p>
+    </div>
+    <figcaption>Click <strong>From catalog</strong> under <strong>Masks</strong> to isolate cataloged galaxies, nebulae and clusters, then tune <strong>Size</strong> and <strong>Soft edge</strong>.</figcaption>
+  </figure>
+
   <h3 id="heal">Heal a local defect</h3>
   <p>Select the input, image layer or <strong>Final picture</strong> you want to retouch. Choose <strong>Heal</strong> (<kbd>Q</kbd>) and paint the defect. For a chosen source, select <strong>Pick a point</strong> and click where the stroke should copy from. On a layer or the picture, <strong>Matched</strong> adjusts the copied pixels to the brightness and color around the stroke. <strong>Exact</strong> copies the source values directly. A heal on an input always copies the source directly. Select the heal row later to inspect its source or change the match.</p>
 
@@ -798,10 +853,23 @@
       <p>Switch between <strong>Selected row only</strong> (<kbd>E</kbd>), <strong>Final picture only</strong> (<kbd>P</kbd>), side-by-side <strong>Selected row and final picture</strong> (<kbd>D</kbd>), interactive <strong>Wipe</strong> (<kbd>\</kbd>), and 3-pane <strong>Before, selected row and final picture</strong> (<kbd>Y</kbd>). Click <strong>Pin</strong> on any pane to lock it while selecting other rows, or press <kbd>F11</kbd> for a <strong>Second window</strong> on another monitor (with <strong>Follow selection</strong>, <strong>Final picture</strong> or <strong>Pin</strong>).</p>
     </section>
     <section class="tool-item" id="inspect">
-      <div class="tool-head"><span class="tool-name">Zoom, View stretch, Loupe, Clipping, Gamut &amp; Proof</span><kbd>Z</kbd> <kbd>S</kbd> <kbd>L</kbd> <kbd>J</kbd> <kbd>Shift+G</kbd> <kbd>Shift+S</kbd><span class="meta-pill">Top bar &amp; eyedroppers</span></div>
-      <p>Use <strong>Fit</strong>, <strong>Fill</strong>, <strong>100%</strong> and <kbd>Z</kbd> to jump between views. Toggle <strong>View stretch</strong> (<kbd>S</kbd>) to inspect linear rows without changing saved values, <strong>Loupe</strong> (<kbd>L</kbd>) for live RGB readouts, <strong>Clipping</strong> (<kbd>J</kbd>) for black/peak clipping overlays, <strong>Gamut</strong> (<kbd>Shift+G</kbd>) for out-of-space (green) and out-of-screen (yellow) pixels, and <strong>Proof</strong> (<kbd>Shift+S</kbd>) to preview exported colors with <strong>Relative</strong> or <strong>Perceptual</strong> intent. On color pictures, the histogram also displays a <strong>Bright</strong> line reporting the percentage of pixels with a channel above 0.8 and none clipped to white; for HDR headroom (<kbd>H</kbd>), <strong>In HDR range</strong> (<kbd>Shift+J</kbd>) and display setup, see <a href="hdr.html#hdr">HDR editing and export</a>.</p>
+      <div class="tool-head"><span class="tool-name">Zoom, View stretch, Signal to noise, Loupe, Clipping, Gamut &amp; Proof</span><kbd>Z</kbd> <kbd>S</kbd> <kbd>Shift+N</kbd> <kbd>L</kbd> <kbd>Shift+L</kbd> <kbd>J</kbd> <kbd>Shift+G</kbd> <kbd>Shift+S</kbd><span class="meta-pill">Top bar &amp; eyedroppers</span></div>
+      <p>Use <strong>Fit</strong>, <strong>Fill</strong>, <strong>100%</strong> and <kbd>Z</kbd> to jump between views. Toggle <strong>View stretch</strong> (<kbd>S</kbd>) to inspect linear rows without changing saved values, <strong>Signal to noise</strong> (<kbd>Shift+N</kbd>) to map per-stack SNR across the canvas, <strong>Loupe</strong> (<kbd>L</kbd>) + <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) for RGB, CIE and SNR readouts, <strong>Clipping</strong> (<kbd>J</kbd>) for black/peak clipping, <strong>Gamut</strong> (<kbd>Shift+G</kbd>) for out-of-space (green) and out-of-screen (yellow) pixels, and <strong>Proof</strong> (<kbd>Shift+S</kbd>) to preview exported colors with <strong>Relative</strong> or <strong>Perceptual</strong> intent. Beneath the histogram, <strong>Bright</strong> reports pixels &gt; 0.8 unclipped and <strong>Sky</strong> reports whether the darkest sky is neutral or tinted; for HDR headroom (<kbd>H</kbd>) and <strong>In HDR range</strong> (<kbd>Shift+J</kbd>), see <a href="hdr.html#hdr">HDR editing and export</a>.</p>
     </section>
   </div>
+
+  <h3 id="signal-to-noise">Check signal to noise and read pixel numbers</h3>
+  <p>Click <strong>Signal to noise</strong> in the top bar (or press <kbd>Shift+N</kbd>) to color the canvas by how far each pixel of one stack rises above sky noise—computed before noise reduction and stretches (after background extraction only) so it reflects captured signal: dark (&lt; 1, indistinguishable from noise), blue (~3, faint but real), teal (~10, clear for strong contrast), and green to yellow (30+, bright). Use the bottom-left panel to pick the stack, adjust overlay opacity, and read the percentage above 3 and above 10 along with sky level and noise. The overlay never appears in exports.</p>
+  <p id="loupe-numbers">Hover with <strong>Loupe</strong> (<kbd>L</kbd>) to magnify pixels, inspect RGB values and read gamut warnings (<strong>Out of Display P3 by X%</strong> in green, <strong>Out of screen by X%</strong> in yellow, and out-of-gamut edge counts). Toggle <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) to add hue and saturation, CIE 1931 <strong>x</strong>, <strong>y</strong>, <strong>Y</strong> and <strong>L*</strong>, <strong>a*</strong>, <strong>b*</strong> coordinates, 11 × 11 patch <strong>Pixel</strong> / <strong>Average</strong> / <strong>Spread</strong> (sky spread shows noise), and each stack’s <strong>Value</strong>, <strong>SNR</strong> and <strong>Avg. SNR</strong>.</p>
+
+  <!-- SHOT: psf-studio/assets/tools-snr-loupe.webp | Canvas with Signal to noise (Shift+N) overlay and bottom-left SNR readout panel alongside the expanded Loupe numbers (Shift+L) grid showing CIE coordinates, gamut warnings and per-stack SNR | Signal to noise maps captured SNR across the field while Loupe numbers reports CIE coordinates, gamut margins and per-stack SNR at the pointer. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-snr-loupe.webp</code></div>
+      <p>Capture the canvas with <strong>Signal to noise</strong> (<kbd>Shift+N</kbd>) active (including the bottom-left stack/opacity/percentage panel) and <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) showing RGB, CIE coordinates, gamut warnings and per-stack <strong>SNR</strong> / <strong>Avg. SNR</strong>.</p>
+    </div>
+    <figcaption>Use <strong>Signal to noise</strong> (<kbd>Shift+N</kbd>) to see where a stack carries real signal and <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) to inspect exact pixel, CIE and SNR values.</figcaption>
+  </figure>
 
   <!-- SHOT: psf-studio/assets/tools-inspection-bar.webp | Top bar with callouts for Layout switches, Second window, View stretch, Proof, Gamut, Clipping, HDR / In HDR range, Loupe and Turn 90° buttons | Top-bar overlays and comparison layouts let you judge clipping, HDR headroom, gamut limits and before/after steps live. -->
   <figure class="shot-placeholder">
@@ -820,14 +888,14 @@
   </div>
 
   <h3 id="settings">Settings, problems &amp; saving</h3>
-  <p>Open <strong>Settings</strong> in the top bar to install <strong>Star catalog</strong>, <strong>Blind index</strong>, <strong>Gaia photometry</strong>, optional <strong>Gaia spectra</strong>, <strong>Seiza noise model</strong>, <strong>Seiza sharpen model</strong> and <strong>ONNX Runtime</strong> (or read/download them from a connected PSF Guard server), choose <strong>16-bit</strong> vs. <strong>32-bit</strong> <strong>Canvas</strong> sample precision (exports always use full precision), set <strong>PNG and JPEG color space</strong> (Display P3, sRGB or Rec. 2020), and configure <strong>External editor</strong> format and app. <span id="problems">Click the warning triangle in the top bar</span> to inspect any unfinished tool run, missing catalog or failed save.</p>
+  <p>Open <strong>Settings</strong> in the top bar to install <strong>Star catalog</strong>, <strong>Blind index</strong>, <strong>Object catalog</strong> (for catalog object masks and background protection), <strong>Gaia photometry</strong>, optional <strong>Gaia spectra</strong>, <strong>Seiza noise model</strong>, <strong>Seiza sharpen model</strong> and <strong>ONNX Runtime</strong> (or read/download them from a connected PSF Guard server), choose <strong>16-bit</strong> vs. <strong>32-bit</strong> <strong>Canvas</strong> sample precision (exports always use full precision), set <strong>PNG and JPEG color space</strong> (Display P3, sRGB or Rec. 2020), and configure <strong>External editor</strong> format and app. <span id="problems">Click the warning triangle in the top bar</span> to inspect any unfinished tool run, missing catalog or failed save.</p>
   <p id="save"><strong>Save, variants &amp; workspaces:</strong> Local edits auto-save under <strong>Recent pictures</strong>. Linked server pictures save to PSF Guard (or choose <strong>Save this picture to the target</strong> in the PSF Guard panel); click the cloud save mark beside the picture name and choose <strong>Save as a variant</strong> to fork a treatment, or <strong>Open the newer version</strong> / <strong>Save as a copy</strong> when another session saved a newer revision. To move a complete editable picture (document, history, snapshots, stacks and file layers) to another computer, click <strong>Export workspace…</strong> under <strong>Final picture</strong> and open the <code>.psfstudio</code> file via <strong>Open → Import workspace…</strong>.</p>
 
   <h3 id="export">Export, external editor &amp; MCP assistant</h3>
-  <p>Select <strong>Final picture</strong> (or any row) and choose a format under <strong>Export</strong> (enable <strong>Also save to the project</strong> on server documents to attach a copy):</p>
+  <p>Select <strong>Final picture</strong> (or any row) and choose a format and <strong>Size</strong> (<strong>Full</strong>, <strong>4096 px</strong>, <strong>2560 px</strong> or <strong>1600 px</strong> long side—lightly sharpened when downsized, or kept as-is if already smaller) under <strong>Export</strong> (enable <strong>Also save to the project</strong> on server documents to attach a copy):</p>
   <dl>
     <dt>TIFF</dt><dd><strong>16-bit</strong> for integer editors or <strong>32-bit float</strong> to retain values above SDR white; embeds the chosen <strong>Color space</strong> profile.</dd>
-    <dt>PNG and JPEG</dt><dd>16-bit PNG or 8-bit JPEG (for HDR pictures, choose <strong>With a gain map</strong> for displays that support HDR highlights alongside SDR base compatibility, or <strong>SDR only</strong>).</dd>
+    <dt>PNG and JPEG</dt><dd>16-bit PNG or 8-bit JPEG (for HDR pictures, choose <strong>Gain map</strong> for displays that support HDR highlights alongside SDR base compatibility, or <strong>SDR only</strong>).</dd>
     <dt>AVIF, HDR</dt><dd>10-bit Rec. 2020 with the PQ transfer function.</dd>
     <dt>FITS and XISF</dt><dd>32-bit float samples (single-channel preserved for mono inputs and masks; select a row before its stretch to export linear pixels).</dd>
   </dl>
@@ -894,7 +962,9 @@
       <tr><th scope="row">Show before, after and the final picture side by side. Press again to return</th><td><kbd>Y</kbd></td><td><kbd>Y</kbd></td></tr>
       <tr><th scope="row">Open or close View stretch</th><td><kbd>S</kbd></td><td><kbd>S</kbd></td></tr>
       <tr><th scope="row">Show or hide Clipping</th><td><kbd>J</kbd></td><td><kbd>J</kbd></td></tr>
+      <tr><th scope="row">Show or hide Signal to noise</th><td><kbd>Shift + N</kbd></td><td><kbd>Shift + N</kbd></td></tr>
       <tr><th scope="row">Show or hide the Loupe</th><td><kbd>L</kbd></td><td><kbd>L</kbd></td></tr>
+      <tr><th scope="row">Show or hide Loupe numbers</th><td><kbd>Shift + L</kbd></td><td><kbd>Shift + L</kbd></td></tr>
       <tr><th scope="row">Turn HDR on or off</th><td><kbd>H</kbd></td><td><kbd>H</kbd></td></tr>
       <tr><th scope="row">Highlight pixels above SDR white with HDR on</th><td><kbd>Shift + J</kbd></td><td><kbd>Shift + J</kbd></td></tr>
       <tr><th scope="row">Lower or raise HDR headroom by half a stop with HDR on</th><td><kbd>comma</kbd> or <kbd>period</kbd></td><td><kbd>comma</kbd> or <kbd>period</kbd></td></tr>
