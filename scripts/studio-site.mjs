@@ -2,12 +2,12 @@ import { navigationLink, navigationStylesheet, productNavigation } from "./produ
 
 const chapters = [
   ["guide.html", "First picture"],
-  ["walkthroughs.html", "Walkthroughs"],
+  ["processing.html", "Tools & processing"],
   ["how-to.html", "I want to…"],
+  ["walkthroughs.html", "Walkthroughs"],
   ["recipes.html", "Recipes and palettes"],
   ["stretches.html", "Stretches"],
   ["hdr.html", "HDR editing and export"],
-  ["processing.html", "Tools & processing"],
   ["pixel-math.html", "Pixel math"],
 ];
 

@@ -120,7 +120,7 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 .hdr-delivery figure { margin: 5pt 0; }
 .hdr-delivery img { max-height: 2.2in; }
 
-#processing-hdr, #processing-hdr-display, #processing-iris-hdr, #processing-hdr-histogram { break-before: page; margin-top: 0; }
+#hdr-hdr, #hdr-hdr-display, #hdr-iris-hdr, #hdr-hdr-histogram { break-before: page; margin-top: 0; }
 
 .math-jump { display: none; }
 .math-template, .math-edit li { break-inside: avoid; }
