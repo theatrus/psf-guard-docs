@@ -287,3 +287,57 @@ input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 @media print {
   .shot-box { border-color: #999; background: #f6f7f7; }
 }
+
+/* Tool guide tables and pipeline strip. */
+.pipeline-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: .6rem;
+  margin: 1.2rem 0 1.8rem;
+  list-style: none;
+  padding: 0;
+}
+.pipeline-strip li {
+  display: grid;
+  gap: .2rem;
+  padding: .75rem .9rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.pipeline-strip strong { color: var(--accent); font-size: .92rem; }
+.pipeline-strip span { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+
+.reader .tool-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.6rem; font-size: .95rem; overflow-wrap: break-word; }
+.reader .tool-table th, .reader .tool-table td { padding: .6rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.reader .tool-table thead th { color: var(--muted); font-size: .84rem; text-transform: uppercase; letter-spacing: .04em; }
+.reader .tool-table th[scope="row"] { width: 22%; color: var(--ink); font-weight: 650; }
+.reader .tool-table td:nth-child(2) { width: 22%; color: var(--muted); font-size: .9rem; }
+@media (max-width: 60rem) {
+  .reader .tool-table, .reader .tool-table thead, .reader .tool-table tbody, .reader .tool-table tr, .reader .tool-table th, .reader .tool-table td { display: block; width: 100%; }
+  .reader .tool-table thead { display: none; }
+  .reader .tool-table tr { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+  .reader .tool-table th, .reader .tool-table td, .reader .tool-table th[scope="row"], .reader .tool-table td:nth-child(2) { border: 0; padding: .15rem 0; width: auto; }
+}
+
+/* Goal-oriented "I want to..." cards. */
+.goal-list { display: grid; gap: 1rem; margin: 1rem 0 1.8rem; }
+.goal-card {
+  padding: 1rem 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+}
+.reader .goal-card h3 { margin: 0 0 .45rem; font-size: 1.12rem; }
+.goal-card .goal-path {
+  margin: 0 0 .55rem;
+  font-size: .9rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.goal-card p { margin: .4rem 0; }
+.goal-card ol, .goal-card ul { margin: .45rem 0 .25rem; }
+.goal-card .goal-links { margin-top: .55rem; font-size: .9rem; color: var(--muted); }
+@media print {
+  .goal-card, .pipeline-strip li { break-inside: avoid; background: white; border-color: #bbb; }
+}

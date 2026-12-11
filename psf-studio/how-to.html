@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I want to… · PSF Studio 0.15</title>
+  <meta name="description" content="Goal-oriented guide to recipes, tools and workflows in PSF Studio: protect bright cores, keep star color, build super luminance, style narrowband palettes, manage stars and iterate safely.">
+  <link rel="canonical" href="https://psf.studio/how-to.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css?v=7f39039c775c3df9">
+  <script src="contents.js" defer></script>
+  <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="Products">
+      <a href="https://psf-guard.com/"><img src="assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="./" aria-current="true"><img src="assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+      <a href="https://seiza.fyi/"><img src="assets/seiza.png" width="24" height="24" alt="">Seiza</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="index.html#live-stretch">Watch a live edit</a>
+        <a href="index.html#examples-title">Processing gallery</a>
+        <a href="hdr.html">HDR editing and export</a>
+        <a href="index.html#about">About PSF Studio</a>
+        <a href="https://psf-guard.com/">PSF Guard</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="guide.html">First picture</a>
+        <a href="how-to.html" aria-current="page">I want to…</a>
+        <a href="tools.html">All tools</a>
+        <a href="recipes.html">Recipes and palettes</a>
+        <a href="hdr.html">HDR editing and export</a>
+        <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="stretches.html">Stretches</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="processing.html">Processing</a>
+        <a href="pixel-math.html">Pixel math</a>
+        <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="index.html#download">Download</a>
+  </nav>
+  <script defer src="navigation-menus.js"></script>
+</header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#prep">Clean up borders, gradients and calibration</a>
+      <a href="#stretch-cores">Reveal faint dust while protecting bright cores and star color</a>
+      <a href="#luminance-detail">Build cleaner luminance and bring out structure</a>
+      <a href="#color-narrowband">Combine narrowband palettes and broadband emission</a>
+      <a href="#stars-comets">Handle stars, comets and local retouching</a>
+      <a href="#workflow">Experiment safely, add new nights and check colors</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>I want to…</h1>
+  <p>Start from what you want to achieve on your image. Each entry below names the recipe, <strong>Add to this picture</strong> choice or tool chain that gets you there—so you can try new processing ideas alongside the step-by-step <a href="walkthroughs.html">target walkthroughs</a>. To browse every control by menu and category instead, open the <a href="tools.html">Complete guide to PSF Studio tools</a>.</p>
+
+  <h2 id="prep">Clean up borders, gradients and calibration</h2>
+  <div class="goal-list">
+    <section class="goal-card" aria-labelledby="goal-gradient">
+      <h3 id="goal-gradient">I want to remove an uneven sky glow without erasing a giant galaxy halo</h3>
+      <p class="goal-path">Use: Background extraction (Multiscale) + Protect regions (or Reference image / GraXpert)</p>
+      <ol>
+        <li>Select <strong>Background extraction</strong> under the input and choose <strong>Multiscale</strong>.</li>
+        <li>Choose <strong>Protect</strong> (or <strong>Draw a region</strong>) and drag an ellipse over the galaxy halo or extended nebulosity so Studio leaves that structure out of the sky model.</li>
+        <li>If a wide survey or clean wider-field linear frame of the same sky is available, click <strong>Choose…</strong> beside <strong>Reference image</strong> so Studio models only the gradient your frame has and the reference lacks.</li>
+        <li>Run the tools, then tune <strong>Amount</strong> live while comparing empty sky against the outer halo.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#background">Remove a sky gradient</a> and <a href="workspace.html#protect">Protect sky structure</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-empty-edges">
+      <h3 id="goal-empty-edges">I want to eliminate black borders and colored edge fringes on a mosaic or WBPP stack</h3>
+      <p class="goal-path">Use: Automatic Empty edges exclusion + Auto or Trimmed crop</p>
+      <ol>
+        <li>Open the stacks normally. Studio detects solid zero-filled borders automatically and leaves them out of stretches, background extraction, <strong>Linear fit</strong>, <strong>Weighted sum</strong> and tools.</li>
+        <li>Select <strong>Final picture</strong> and choose <strong>Auto</strong> under <strong>Crop</strong> for the largest clean rectangle, or choose <strong>Trimmed</strong> to remove empty outer margins while keeping irregular mosaic shapes—Studio draws color stacks together so uncovered borders never show colored fringes.</li>
+        <li>If an external program filled the border with a non-zero pedestal or residual noise instead of 0, frame the clean interior with the <strong>Crop</strong> tool (<kbd>R</kbd>).</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#empty-edges">Leave out a stack’s empty edges</a> and <a href="workspace.html#crop">Crop and rotate</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-star-color">
+      <h3 id="goal-star-color">I want accurate, natural star colors on a broadband or one-shot-color stack</h3>
+      <p class="goal-path">Use: Color calibration (Gaia photometry + filter/sensor curves + Neutral sky)</p>
+      <ol>
+        <li>Confirm <strong>Star catalog</strong>, <strong>Blind index</strong> and <strong>Gaia photometry</strong> (and optional <strong>Gaia spectra</strong>) are installed under <strong>Settings → Catalogs and models</strong>.</li>
+        <li>Select <strong>Color calibration</strong> under R, G or B, choose your <strong>LRGB filters</strong> and <strong>Sensor</strong> (one-shot-color sensors use their own curves automatically), and turn on <strong>Neutral sky</strong>.</li>
+        <li>Run the tools. If stars still look pale after stretching, check the <a href="#goal-masked-stars">Masked stretch</a> approach below so bright cores do not clip to white.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#color-calibration">Color calibration</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-match-oiii">
+      <h3 id="goal-match-oiii">I want to match a faint OIII or SII stack to a bright Ha stack before stretching</h3>
+      <p class="goal-path">Use: Linear fit (Fit to: Ha) + Link with stretches</p>
+      <ol>
+        <li>Select <strong>Ha</strong> under <strong>Inputs</strong>, click <strong>Step</strong>, and add <strong>Linear fit of SII, Ha, OIII</strong> (leave <strong>Fit to</strong> on <strong>Ha</strong>, or choose <strong>OIII</strong> on an oxygen-dominated target).</li>
+        <li>Select the first <strong>Stretch</strong> step on <strong>Ha</strong> and click <strong>OIII</strong> under <strong>Link with</strong> so both channels stretch from pooled samples and keep their relative signal balance.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#linear-fit">Linear fit</a> and <a href="stretches.html#link-stretches">Link the stretches of inputs</a>.</p>
+    </section>
+  </div>
+
+  <h2 id="stretch-cores">Reveal faint dust while protecting bright cores and star color</h2>
+  <div class="goal-list">
+    <section class="goal-card" aria-labelledby="goal-bright-core">
+      <h3 id="goal-bright-core">I want to pull out faint outer dust without blowing out a bright galaxy or nebula core</h3>
+      <p class="goal-path">Choose one of three paths: Second stretch for a bright core · Layered, HDR Core compression · RGB with a narrowband core</p>
+      <ul>
+        <li><strong>Two stretches on one luminance (most flexible):</strong> keep your deep first stretch for faint dust. Open <strong>Picture setup → Add to this picture</strong>, apply <strong>Second stretch for a bright core</strong> (for RGB-only pictures, add <strong>Synthetic luminance from RGB</strong> first), select the new <strong>bright core</strong> layer, and click <strong>Match at the edge</strong> so the gentler Masked stretch blends seamlessly with no ring.</li>
+        <li><strong>Single-pass core protection:</strong> use <strong>Layered, HDR</strong> on the input’s first stretch and raise <strong>Core compression</strong> (tuning <strong>Core from, σ</strong> and <strong>Core size, px</strong>), or add a <strong>Multiscale HDR</strong> adjustment (<strong>Areas: Bright</strong>) on the nebula part.</li>
+        <li><strong>Broadband core already clipped during capture:</strong> when RGB exposures saturated a bright nebula center (such as M42) but you also captured Ha and OIII, use the <strong>RGB with a narrowband core</strong> recipe to fill only the blown-out center behind the automatic <strong>Bright core</strong> mask.</li>
+      </ul>
+      <p class="goal-links">See <a href="stretches.html#second-stretch">Give a bright core a second stretch</a>, <a href="stretches.html#layered-hdr">Layered, HDR</a> and <a href="recipes.html#narrowband-core">Fill a burnt-out RGB center from narrowband</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-masked-stars">
+      <h3 id="goal-masked-stars">I want the richest possible color in bright stars</h3>
+      <p class="goal-path">Use: LRGB with a Masked stretch (or Masked stretch with a Curves layer under Add to this picture)</p>
+      <ol>
+        <li>For a new picture, choose <strong>LRGB with a Masked stretch</strong> in <strong>Picture setup</strong>; for an edit already underway, choose <strong>Masked stretch with a Curves layer</strong> under <strong>Add to this picture</strong>.</li>
+        <li>Because <strong>Masked</strong> follows calibrated RGB luminance and also holds the L stack below white, bright stars keep their color instead of washing out under a brighter luminance layer.</li>
+        <li>Tune overall punch with the top <strong>Curves</strong> layer’s <strong>Amount</strong> slider, and check the <strong>Bright</strong> line under the <strong>Final picture</strong> histogram to keep colored nebula below 0.8.</li>
+      </ol>
+      <p class="goal-links">See <a href="stretches.html#masked-stretch">Hold bright stars and cores below white with a Masked stretch</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-ghs-target">
+      <h3 id="goal-ghs-target">I want to separate one specific faint dust fold or thin filament</h3>
+      <p class="goal-path">Use: Stacked Generalized hyperbolic (GHS) passes + Symmetry point eyedropper</p>
+      <ol>
+        <li>Keep a gentle first stretch on the input, then click <strong>Add stretch</strong> to add a <strong>Generalized hyperbolic</strong> pass.</li>
+        <li>Click the eyedropper beside <strong>Symmetry point</strong> and click directly on the dust fold or filament you want to separate.</li>
+        <li>Raise <strong>Stretch factor</strong> and tune <strong>Local intensity</strong>, <strong>Protect below</strong> and <strong>Protect above</strong> while pressing <kbd>Y</kbd> to compare before, after and the final picture. Add another GHS pass if a brighter fold needs its own separation.</li>
+      </ol>
+      <p class="goal-links">See <a href="stretches.html#stack-ghs">Stack two GHS passes on Iris</a> and <a href="stretches.html#narrowband">Stretch a weak emission line</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-red-ha-sky">
+      <h3 id="goal-red-ha-sky">I want pervasive red H-alpha nebulosity to stay red instead of turning gray</h3>
+      <p class="goal-path">Use: Linear fit + Link with stretches (+ optional Black point on OIII as teal)</p>
+      <ol>
+        <li>Add a <strong>Linear fit</strong> (<strong>Fit to: Ha</strong>) and link the first <strong>Stretch</strong> steps of <strong>Ha</strong> and <strong>OIII</strong> under <strong>Link with</strong> so faint wall-to-wall Ha is not dragged down to match empty OIII sky.</li>
+        <li>If the background still reads too neutral in a field packed with hydrogen, add a <strong>Black point</strong> step to the <strong>OIII as teal</strong> layer (<strong>Amount</strong> around 0.15) to drop teal out of the sky while keeping hydrogen’s red glow.</li>
+      </ol>
+      <p class="goal-links">See <a href="stretches.html#link-stretches">Link the stretches of inputs</a> and <a href="recipes.html#sulfur-in-gold">Make the sky red or neutral</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-hdr-sdr">
+      <h3 id="goal-hdr-sdr">I want HDR highlights on HDR displays and a clean SDR image for everywhere else</h3>
+      <p class="goal-path">Use: Picture HDR (Headroom + In HDR range) + AVIF, HDR or JPEG With a gain map + Compress highlights / HDR to SDR</p>
+      <ol>
+        <li>Turn on <strong>HDR</strong> (<kbd>H</kbd>) under <strong>Final picture</strong>, choose <strong>Headroom</strong> (for example 2 stops), and use <strong>In HDR range</strong> (<kbd>Shift+J</kbd>) and <strong>Clipping</strong> (<kbd>J</kbd>) to place highlights cleanly without clipping to peak.</li>
+        <li>Export <strong>AVIF, HDR</strong> for dedicated HDR viewers, or <strong>JPEG</strong> → <strong>With a gain map</strong> for one file that renders SDR everywhere and restores HDR highlights on macOS, iOS, Android and Chrome.</li>
+        <li>For a custom SDR TIFF or PNG, save a snapshot or variant, add <strong>Compress highlights</strong> or <strong>HDR to SDR</strong>, turn <strong>HDR</strong> off and export.</li>
+      </ol>
+      <p class="goal-links">See <a href="hdr.html">Edit in HDR, deliver in HDR or SDR</a> and <a href="processing.html#hdr">Understand SDR white and HDR headroom</a>.</p>
+    </section>
+  </div>
+
+  <!-- SHOT: psf-studio/assets/howto-core-strategies.webp | Three-panel comparison of the same bright target showing (1) single stretch alone, (2) Second stretch for a bright core after Match at the edge, and (3) Masked stretch with Curves | Different targets call for different core-protection tools: a matched second stretch keeps outer dust deep while Masked stretch preserves color across every bright star. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/howto-core-strategies.webp</code>
+      <p>Capture a three-panel comparison on a bright-core target (such as M42 or a bright galaxy) comparing a single stretch, <strong>Second stretch for a bright core</strong> after <strong>Match at the edge</strong>, and <strong>LRGB with a Masked stretch</strong>.</p>
+    </div>
+    <figcaption>Choose between a single <strong>Layered, HDR</strong> stretch, a matched second core stretch, or a full <strong>Masked</strong> stretch depending on whether you want maximum dust contrast or maximum star color.</figcaption>
+  </figure>
+
+  <h2 id="luminance-detail">Build cleaner luminance and bring out structure</h2>
+  <div class="goal-list">
+    <section class="goal-card" aria-labelledby="goal-super-lum">
+      <h3 id="goal-super-lum">I want less noise in my LRGB luminance without shooting more L frames</h3>
+      <p class="goal-path">Use: LRGB with a super luminance (or Super luminance under Add to this picture)</p>
+      <ol>
+        <li>Choose <strong>LRGB with a super luminance</strong> to start fresh, or apply <strong>Super luminance</strong> under <strong>Add to this picture</strong> to upgrade an existing LRGB edit while keeping your parts, opacity, masks and stretch brightness.</li>
+        <li>Run tools so Studio builds the linear <strong>Weighted sum</strong> of L, R, G and B using inverse-variance weights (check the reported noise ratio under <strong>Weighted sum</strong>, such as 0.80×).</li>
+        <li>Inspect stars at 100%; if one color channel has softer stars than L, switch <strong>Weights</strong> to <strong>Set by hand</strong> and set that channel’s weight to 0.</li>
+      </ol>
+      <p class="goal-links">See <a href="recipes.html#super-luminance">Build a super luminance</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-synth-rgb">
+      <h3 id="goal-synth-rgb">I want separate luminance sharpening and heavy color denoising when I only shot RGB or OSC</h3>
+      <p class="goal-path">Use: RGB with a synthetic luminance (or Synthetic luminance from RGB under Add to this picture)</p>
+      <ol>
+        <li>Apply <strong>RGB with a synthetic luminance</strong> (or <strong>Synthetic luminance from RGB</strong> under <strong>Add to this picture</strong>).</li>
+        <li>Sharpen and lightly denoise the <strong>Synthetic luminance from RGB</strong> workflow, then apply stronger noise reduction to the <strong>Color</strong> part beneath it—your eye gets fine detail from luminance while chroma noise disappears.</li>
+      </ol>
+      <p class="goal-links">See <a href="recipes.html#synthetic-rgb">Make a luminance when you have no L stack</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-nb-lum">
+      <h3 id="goal-nb-lum">I want sharper narrowband detail without darkening oxygen-only gas</h3>
+      <p class="goal-path">Use: Narrowband with a synthetic luminance (or Synthetic luminance under Add to this picture)</p>
+      <ol>
+        <li>Use <strong>Narrowband with a synthetic luminance</strong> (or <strong>and RGB stars</strong>) instead of Ha-only luminance whenever OIII or SII carries important filaments.</li>
+        <li>Studio weights Ha, OIII and SII by measured 8 × 8 block-median SNR (ignoring stars) and scales each line to Ha before summing, so faint OIII stays visible.</li>
+        <li>Tune <strong>Opacity</strong> on the <strong>Synthetic luminance</strong> part (starts at 0.7), denoise <strong>Nebula</strong> more strongly, and add <strong>Curves</strong> or <strong>Multiscale HDR</strong> to the luminance part for extra crispness.</li>
+      </ol>
+      <p class="goal-links">See <a href="recipes.html#narrowband-luminance">Add luminance to a narrowband picture</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-dark-dust">
+      <h3 id="goal-dark-dust">I want dark dust lanes and Bok globules to stand out dramatically</h3>
+      <p class="goal-path">Use: Multiscale HDR (Areas: Dark structure) + Tone and color (Clarity &amp; Clarity scale)</p>
+      <ol>
+        <li>Add a <strong>Multiscale HDR</strong> adjustment to the nebula or luminance part and switch <strong>Areas</strong> to <strong>Dark structure</strong>.</li>
+        <li>Click the eyedropper beside <strong>Protect below</strong> and click empty sky so dark background stays smooth and un-blotchy.</li>
+        <li>Set <strong>Scale</strong> to match your dust width (smaller for thin lanes, larger for broad dark clouds) and raise <strong>Amount</strong>. For extra structural bite, add <strong>Tone and color</strong> and tune <strong>Clarity</strong> with <strong>Clarity scale</strong> (8–256 px) or <strong>Texture</strong> with <strong>Texture scale</strong> (1–12 px), masked off the empty sky.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#adjust-multiscale-hdr">Multiscale HDR</a> and <a href="processing.html#adjust-tone-and-color">Tone and color</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-glow">
+      <h3 id="goal-glow">I want a subtle, atmospheric glow around bright emission ridges</h3>
+      <p class="goal-path">Use: Glow adjustment on a starless Nebula part</p>
+      <ol>
+        <li>Select your starless <strong>Nebula</strong> part (stars bloom too if included) and choose <strong>Adjustment → More → Glow</strong>, setting <strong>Applies to</strong> to that part.</li>
+        <li>Raise <strong>Black point</strong> until empty sky adds no light, set <strong>Radius</strong> (1–64 px) for how far the halo spreads, and slowly raise <strong>Amount</strong> from 0 until bright ridges gain a soft sheen.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#adjust-glow">Glow</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-safe-sharpen">
+      <h3 id="goal-safe-sharpen">I want to sharpen stars without ringing or distorting a small planetary nebula</h3>
+      <p class="goal-path">Use: Seiza sharpen model or Deconvolution + painted Input tool mask</p>
+      <ol>
+        <li>Place <strong>Seiza sharpen model</strong> (or <strong>Deconvolution</strong>) before star removal so stars remain visible to measure.</li>
+        <li>Select the sharpening step, press <kbd>K</kbd> (<strong>Mask brush</strong>), and paint over the small planetary nebula or delicate core to <em>protect</em> it—painted pixels keep their pre-step values while the rest of the field sharpens.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#tools">Sharpening and Deconvolution</a> and <a href="processing.html#mask-options">Input tool mask</a>.</p>
+    </section>
+  </div>
+
+  <h2 id="color-narrowband">Combine narrowband palettes and broadband emission</h2>
+  <div class="goal-list">
+    <section class="goal-card" aria-labelledby="goal-gold-blue">
+      <h3 id="goal-gold-blue">I want a gold-and-blue narrowband look with no green cast (especially with noisy SII)</h3>
+      <p class="goal-path">Use: Narrowband with sulfur in gold (or SHO, Foraxx when all three lines are deep)</p>
+      <ol>
+        <li>Choose <strong>Narrowband with sulfur in gold</strong> (or <strong>and RGB stars</strong>). Studio automatically fits the lines to Ha, links Ha and OIII stretches, screens <strong>SII as gold</strong> with a <strong>Black point</strong> (0.25) and <strong>Curves</strong> (0.5), and adds <strong>Multiscale HDR</strong> and <strong>Color mixer</strong> (<strong>Aqua</strong> <strong>Hue</strong> 0.5) on <strong>Nebula</strong>.</li>
+        <li>Tune <strong>SII as gold</strong>’s <strong>Black point</strong> and <strong>Curves</strong> so noisy faint sulfur stays hidden while bright ridges glow gold.</li>
+        <li>Adjust <strong>Color mixer → Aqua → Hue</strong> to shift oxygen between teal (0) and pale blue (0.5). Prefer <strong>SHO, Foraxx</strong> when SII is deep and you want gold wherever Ha and OIII overlap without manual tuning.</li>
+      </ol>
+      <p class="goal-links">See <a href="recipes.html#sulfur-in-gold">Add sulfur in gold to a narrowband picture</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-ha-broadband">
+      <h3 id="goal-ha-broadband">I want to blend H-alpha or OIII emission into a broadband galaxy or nebula</h3>
+      <p class="goal-path">Use: Continuum subtraction + Emission lines (under Add to this picture) or Pixel math</p>
+      <ol>
+        <li>Select <strong>Ha</strong> (or OIII/SII) under <strong>Inputs</strong>, choose <strong>Subtract</strong> under <strong>Continuum</strong>, and click <strong>Run tools</strong> so Studio strips broadband starlight and produces a clean emission-only <strong>Ha line</strong> input.</li>
+        <li>In <strong>Picture setup → Add to this picture</strong>, apply <strong>Emission lines</strong> to add the lines over broadband <strong>Color</strong> at 50% opacity (or add a <strong>Pixel math</strong> adjustment with the <strong>Ha into red</strong> template, <code>max(r, Ha)</code>, for red-channel injection).</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#continuum">Subtract continuum</a>, <a href="recipes.html#add-to-picture">Add to this picture</a> and <a href="pixel-math.html#ha-red">Add H-alpha to broadband red</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-one-color">
+      <h3 id="goal-one-color">I want to boost or protect just one color (such as blue reflection dust)</h3>
+      <p class="goal-path">Use: Computed mask → Select a color (+ Weak to invert)</p>
+      <ol>
+        <li>Add your adjustment (for example <strong>Saturation</strong> or <strong>Curves</strong>), then click <strong>New mask for this layer</strong> under <strong>Computed from inputs</strong>.</li>
+        <li>Click <strong>Select a color</strong>, pick <strong>Hue</strong> (such as <strong>Blue</strong>) and <strong>Width</strong> (around 60°), set <strong>Saturation from/to</strong> (set <strong>Saturation to</strong> near 0.25 to target only weak color), and raise <strong>Brightness from</strong> above the sky so noise stays black.</li>
+        <li>To protect that color instead of editing it, return to the adjustment layer and choose <strong>Weak</strong> under its mask.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#color-mask">Limit a layer to one color with a mask</a> and <a href="pixel-math.html#color-mask-example">Color mask expressions</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-soft-light">
+      <h3 id="goal-soft-light">I want to boost contrast on a nebula using soft light or overlay without crushing the sky</h3>
+      <p class="goal-path">Use: Layer Blend (soft light or overlay) + Brightness or Computed mask</p>
+      <ol>
+        <li>Duplicate or add the layer you want to use for contrast and set its <strong>Blend</strong> mode to <strong>soft light</strong> (gentle) or <strong>overlay</strong> (strong).</li>
+        <li>Because dark sky on that layer darkens the whole background in either mode, add a <strong>Mask by brightness</strong> (starting above the sky) or a computed input mask so only the nebula receives the contrast lift.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#recipes">Blend modes</a> and <a href="processing.html#masks">Masks</a>.</p>
+    </section>
+  </div>
+
+  <!-- SHOT: psf-studio/assets/howto-narrowband-ideas.webp | Three-panel comparison of the same SHO target in (1) classic SHO, (2) Narrowband with sulfur in gold, and (3) Narrowband with sulfur in gold plus Synthetic luminance | Choosing between classic palettes, Sulfur in gold and Synthetic luminance lets you match the workflow to your weakest channel. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/howto-narrowband-ideas.webp</code>
+      <p>Capture a side-by-side strip of the same narrowband target rendered with classic <strong>SHO</strong>, <strong>Narrowband with sulfur in gold</strong>, and <strong>Synthetic luminance</strong> to illustrate how palette and luminance choices shape the final look.</p>
+    </div>
+    <figcaption>Compare palette and luminance approaches on the same stacks using <strong>Snapshots</strong> to switch cleanly between treatments.</figcaption>
+  </figure>
+
+  <h2 id="stars-comets">Handle stars, comets and local retouching</h2>
+  <div class="goal-list">
+    <section class="goal-card" aria-labelledby="goal-nb-stars">
+      <h3 id="goal-nb-stars">I want colored stars on a narrowband-only target without shooting RGB</h3>
+      <p class="goal-path">Use: Narrowband with stars colored from Ha and OIII (or Stars from Ha and OIII under Add to this picture)</p>
+      <ol>
+        <li>Choose <strong>Narrowband with stars colored from Ha and OIII</strong> (requires Ha, OIII and StarXTerminator), or add <strong>Stars from Ha and OIII</strong> under <strong>Add to this picture</strong>.</li>
+        <li>Studio colors stars with <strong>HOO, green from both</strong> and stretches both star channels with one shared <strong>Star stretch</strong> so stars range naturally from warm orange through white to blue. Add a <strong>Saturation</strong> adjustment to the stars part if you want stronger color.</li>
+      </ol>
+      <p class="goal-links">See <a href="recipes.html#ha-oiii-stars">Color narrowband stars from Ha and OIII</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-stars-after">
+      <h3 id="goal-stars-after">I want to push the nebula hard and return the exact stars without re-stretching them</h3>
+      <p class="goal-path">Use: Star removal → Removes stars: After the stretch</p>
+      <ol>
+        <li>Keep your initial input stretches gentle (with the sky safely above black), select your <strong>Star removal</strong> step, and click <strong>After the stretch</strong> under <strong>Removes stars</strong>.</li>
+        <li>Studio places a <strong>Star removal</strong> layer and a <strong>Stars it took out</strong> layer in the layer tree, restoring the stars via <strong>screen</strong> at their exact brightness and palette colors.</li>
+        <li>Insert <strong>Curves</strong>, <strong>Saturation</strong>, <strong>Multiscale HDR</strong> or <strong>Glow</strong> between those two layers to push the starless nebula freely; lower <strong>Opacity</strong> or attach <strong>Curves</strong> to <strong>Stars it took out</strong> if you want smaller, dimmer stars.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#star-removal-timing">Remove stars before or after the stretch</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-tame-stars">
+      <h3 id="goal-tame-stars">I want dense RGB stars to sit softly over a deep narrowband nebula</h3>
+      <p class="goal-path">Use: Narrowband with RGB stars + Star stretch (Amount 3) + Star reduction + Group Opacity</p>
+      <ol>
+        <li>Use <strong>Narrowband with RGB stars</strong> (or <strong>RGB stars</strong> under <strong>Add to this picture</strong>). Narrowband recipes start <strong>Star stretch</strong> <strong>Amount</strong> at 3 so dense fields do not bury the gas.</li>
+        <li>Raise <strong>Preserve highlights</strong> and enable <strong>Keep star color</strong> on <strong>Star stretch</strong>, add <strong>Star reduction</strong> on the stars group to tighten diameters, and dial back the group’s <strong>Opacity</strong> for the final balance.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#stars">Stretch and reduce separated stars</a> and <a href="walkthroughs.html#gulf">Gulf of Mexico walkthrough</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-star-halos">
+      <h3 id="goal-star-halos">I want to tame star halos or protect every star while editing the nebula</h3>
+      <p class="goal-path">Use: Computed mask on separated stars + Grow by + Smoothing (+ Weak to invert)</p>
+      <ol>
+        <li>Click <strong>New mask</strong> under <strong>Masks</strong>, select your separated stars input (such as <strong>L stars</strong>), and choose <strong>Shape: As stretched</strong> (in dense star fields, enter <code>luminance@stars &gt; 0.3</code> in Pixel math to target bright stars only).</li>
+        <li>Under <strong>2 · Adjust</strong>, raise <strong>Grow by</strong> until the mask covers the halos, then raise <strong>Smoothing</strong> to round and soften the edges.</li>
+        <li>Assign the mask as <strong>Strong</strong> on an adjustment to desaturate or dim halos, or as <strong>Weak</strong> to keep stars untouched while editing the nebula.</li>
+      </ol>
+      <p class="goal-links">See <a href="processing.html#grow-mask">Grow or shrink a mask</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-comet">
+      <h3 id="goal-comet">I want to process a comet cleanly over stationary stars</h3>
+      <p class="goal-path">Use: Star stacks + Comet stacks → Comet over its stars recipe</p>
+      <ol>
+        <li>Open each channel’s star-aligned stack together with its comet-aligned stack (marking stacks from external tools as <strong>A comet stack</strong> beside <strong>Holds</strong> if they lack comet headers).</li>
+        <li>Confirm the <strong>Comet over its stars</strong> recipe (requires StarXTerminator). Studio aligns the comet channels, transfers color calibration from the star stacks, removes stars from the comet layers and masks stars around the comet.</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#comet">Open a comet from files</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-heal">
+      <h3 id="goal-heal">I want to clean up a residual satellite trail, dust mote or diffraction artifact</h3>
+      <p class="goal-path">Use: Heal tool (Q) in Matched mode</p>
+      <ol>
+        <li>Select the layer or <strong>Final picture</strong>, press <kbd>Q</kbd> (<strong>Heal</strong>), set <strong>Size</strong> (<kbd>[</kbd>/<kbd>]</kbd>) and <strong>Feather</strong>, and paint over the defect—Studio finds a matching nearby patch automatically and adjusts its brightness and color in the background.</li>
+        <li>For tricky regions near nebula edges, click <strong>Pick a point</strong> first to choose the exact source area.</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#heal">Heal</a>.</p>
+    </section>
+  </div>
+
+  <h2 id="workflow">Experiment safely, add new nights and check colors</h2>
+  <div class="goal-list">
+    <section class="goal-card" aria-labelledby="goal-experiment">
+      <h3 id="goal-experiment">I want to try a bold new look without risking my current edit</h3>
+      <p class="goal-path">Use: Take snapshot (local) or Save as a variant (PSF Guard server)</p>
+      <ol>
+        <li>Scroll to <strong>Snapshots</strong> above <strong>History</strong> and click <strong>Take snapshot</strong> with a descriptive name. Switching back later automatically saves a <strong>Before “…”</strong> snapshot so nothing is lost.</li>
+        <li>On a PSF Guard server target, click the cloud save mark beside the picture name and choose <strong>Save as a variant</strong> to keep two independent documents side by side.</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#snapshots">Snapshots and History</a> and <a href="workspace.html#save">Save a document, a variant or a workspace</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-add-night">
+      <h3 id="goal-add-night">I want to add another night of data without redoing my layers and masks</h3>
+      <p class="goal-path">Use: Picture setup → Update stacks</p>
+      <ol>
+        <li>For a picture stacked from light frames, copy the new lights (and any new flats) into the target’s folders, open <strong>Picture setup</strong>, and click <strong>Update stacks</strong>. Studio integrates only what changed and preserves all layers, steps and masks.</li>
+        <li>For a PSF Guard server picture, rebuild the stacks on the server, open <strong>Picture setup</strong> in Studio, and click <strong>Update stacks</strong> to pull only the updated channels.</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#stack-update">Add new frames to the stacks</a> and <a href="workspace.html#server-updates">Update a picture’s stacks from the server</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-external">
+      <h3 id="goal-external">I want to finish a touch-up in Photoshop, Affinity Photo or PixInsight and keep it in Studio</h3>
+      <p class="goal-path">Use: Open in external editor (live-synced file layer)</p>
+      <ol>
+        <li>Set your preferred format (<strong>16-bit TIFF</strong>, <strong>32-bit TIFF</strong>, <strong>XISF</strong> or <strong>FITS</strong>) and app under <strong>Settings → External editor</strong>.</li>
+        <li>Select <strong>Final picture</strong> (or any row) and click <strong>Open in external editor</strong>. Studio writes the full upright frame, adds a synced file layer on top and opens it—every save in the external app updates the layer live inside Studio.</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#external-editor">Use a file as a layer</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-proof">
+      <h3 id="goal-proof">I want to check how my colors will look in sRGB, Display P3 or print before exporting</h3>
+      <p class="goal-path">Use: Gamut (Shift+G) + Proof (Shift+S) + Export Color space &amp; Intent</p>
+      <ol>
+        <li>Select <strong>Final picture</strong> and choose your target <strong>Color space</strong> (<strong>Display P3</strong>, <strong>sRGB</strong>, <strong>Adobe RGB</strong> or <strong>Rec. 2020</strong>).</li>
+        <li>Press <kbd>Shift+G</kbd> (<strong>Gamut</strong>) to locate out-of-gamut pixels (green = outside export space; yellow = outside your screen), then press <kbd>Shift+S</kbd> (<strong>Proof</strong>) and compare <strong>Relative</strong> vs. <strong>Perceptual</strong> rendering intent before exporting.</li>
+      </ol>
+      <p class="goal-links">See <a href="workspace.html#export">Export an image</a> and <a href="tools.html#inspection">Inspection and proofing tools</a>.</p>
+    </section>
+
+    <section class="goal-card" aria-labelledby="goal-assistant">
+      <h3 id="goal-assistant">I want an AI assistant to inspect a region and help tune stretches or balance</h3>
+      <p class="goal-path">Use: Highlight tool + psf-studio-mcp</p>
+      <ol>
+        <li>Register <code>psf-studio-mcp</code> with your assistant, leave your picture open, and drag a numbered ellipse with the <strong>Highlight</strong> tool around the feature you want to discuss.</li>
+        <li>Ask the assistant to sample that highlight and test adjustments; every change it makes is logged in <strong>History</strong> with an <strong>MCP</strong> mark and is fully undoable.</li>
+      </ol>
+      <p class="goal-links">See <a href="walkthroughs.html#assistant">Process a variant with an MCP assistant</a> and <a href="workspace.html#assistant">Use a local assistant</a>.</p>
+    </section>
+  </div>
+
+  <nav class="next" aria-label="Other chapters"><a href="tools.html">Complete guide to PSF Studio tools</a><a href="recipes.html">Recipes, palettes and luminance</a><a href="walkthroughs.html">Broadband and narrowband walkthroughs</a></nav>
+  </article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>
