@@ -197,7 +197,7 @@ function gtag_report_demo() {
     <table>
       <tr><th>Bind address</th><th>With no accounts</th></tr>
       <tr><td><code>127.0.0.1</code>, <code>::1</code>, <code>localhost</code></td><td>Full access. The desktop app and local development use this.</td></tr>
-      <tr><td>Anything else, including the default <code>0.0.0.0</code></td><td>Every API request answers 401, reads included, until you add a user.</td></tr>
+      <tr><td>Anything else, including the default <code>0.0.0.0</code></td><td>Every API request returns HTTP 401, including reads, until you add a user.</td></tr>
     </table>
   </div>
   <p><code>--allow-database-management</code> goes further: on a network
@@ -205,10 +205,10 @@ function gtag_report_demo() {
   routes name paths the server then reads and writes. Once it starts, only
   editors can use them.</p>
   <div class="callout">
-    <strong>Upgrading a server already on the network?</strong> It answers 401
+    <strong>Upgrading a server already on the network?</strong> It returns HTTP 401
     until you add a user: <code>psf-guard users add editor --role
-    read-write</code>. <code>--allow-anonymous-access</code> keeps it open
-    meanwhile.
+    read-write</code>. Pass <code>--allow-anonymous-access</code> to keep it open
+    in the meantime.
   </div>
 
   <h2 id="anonymous">Keep a network server open</h2>
@@ -311,7 +311,7 @@ psf-guard users remove viewer
 docker exec -it psf-guard psf-guard users add admin --role read-write</code></pre>
   <ul>
     <li>Passwords are stored as salted Argon2 hashes in <code>auth.json</code>
-      beside the registry, never in clear, with mode <code>0600</code> on
+      beside the registry, never in plain text, with mode <code>0600</code> on
       Unix.</li>
     <li><code>--replace</code> changes an existing user's role or password.</li>
     <li>The CLI will not remove the last user unless you pass
@@ -378,18 +378,18 @@ allow_read_only_compute = false</code></pre>
       and moving on after a grade.</li>
   </ul>
   <p>Sort order, grouping and scoring values in a link override saved preferences.
-  Each change saves only what it changed, so a tab left open never undoes a
-  choice made since on another device. The first account to sign in inherits that
+  Each change saves only the modified setting, so a tab left open never overwrites a
+  choice made on another device. The first account to sign in inherits that
   browser's saved choices; later accounts start
   from the defaults. Viewers can save their choices too, including scoring defaults
-  with the <strong>Scoring</strong> control's <strong>Save as
-  default</strong>.</p>
+  via <strong>Save as
+  default</strong> in the <strong>Scoring</strong> control.</p>
   <p>The server keeps them in <code>user-preferences.json</code> beside
-  <code>auth.json</code>, mode <code>0600</code> on Unix. Removing a user
-  removes their choices. The image detail's folded panels stay in each
-  browser, and exposure grouping stays a project setting shared by everyone.
-  Without accounts, and in the desktop app, the browser keeps the
-  choices.</p>
+  <code>auth.json</code>, with mode <code>0600</code> on Unix. Removing a user
+  removes their preferences. Collapsed panel states in Image detail stay local to each
+  browser, and exposure grouping remains a project setting shared by everyone.
+  Without user accounts, and in the desktop app, the browser stores these
+  choices locally.</p>
 
   <h2 id="tokens">API tokens for scripts and agents</h2>
   <p>A personal API token lets a script or an MCP client act as a user without
@@ -402,11 +402,11 @@ allow_read_only_compute = false</code></pre>
   <a href="mcp.html#tokens">MCP for Agents</a>.</p>
   <p>For anything else, click <strong>+ New token</strong>. Give it a
   <strong>Label</strong>, optionally an expiry in <strong>Expires after (days, optional)</strong>, and tick
-  <strong>Read only, whatever the user's role</strong> for a token that only reads.
+  <strong>Read only, whatever the user's role</strong> for a read-only token.
   An editor can enter another user's name in <strong>User (optional)</strong>, which is
-  how a viewer, who has no Settings, gets one. Click <strong>Create
+  how a viewer (who does not have access to Settings) gets a token. Click <strong>Create
   token</strong> and copy it: it is not shown again. <strong>Revoke</strong>
-  stops a token at once.</p>
+  stops a token immediately.</p>
 
   <figure>
     <img src="../assets/settings-api-tokens.png" loading="lazy" alt="Give a token a label and choose its access before creating it." width="1584" height="660">

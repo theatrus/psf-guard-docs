@@ -193,11 +193,11 @@ function gtag_report_demo() {
   <h2 id="quick-start">Run a quality scan</h2>
   <div class="workflow-note simple">
     <div class="workflow-tag">In the app</div>
-    <div class="workflow-copy"><strong>Choose a target and click Analyze Quality.</strong><p>The button shows in Images and Sequence when the target has new frames or results from an older quality model, and hides when every frame is up to date.</p></div>
+    <div class="workflow-copy"><strong>Choose a target and click Analyze Quality.</strong><p>This button appears in Images and Sequence when the target has new frames or results from an older quality model, and hides when every frame is up to date.</p></div>
     <a class="workflow-link" href="grader.html#sequence">Sequence view →</a>
   </div>
-  <p>The scan runs in the background: spatial and photometric screening, then a fresh plate solve of each frame, then new sequence scores. Both stages work on several frames at once, up to the share set in <strong>Settings › Performance › Processor use</strong>. The header's jobs chip shows progress from any view and any database. A scan with failed frames leaves a note on the chip, with a link to the target's sequence, until you dismiss it; with nothing else running the chip reads <strong>Finished with errors</strong>. Results persist across restarts.</p>
-  <p>Settings › <strong>Databases</strong> holds the database-wide actions. <strong>Analyze Missing Quality</strong> scans frames that have no results. <strong>Rescan All Quality</strong> forces a full rescan. <strong>Analyze new frames as they arrive</strong> scans frames that come by sync, peer pull, remote upload or auto-import a few minutes after they land. See <a href="importing.html#quality">Import Images</a>.</p>
+  <p>The scan runs in the background: first spatial and photometric screening, then a fresh plate solve of each frame, and finally new sequence scores. Both stages process several frames concurrently, up to the share set in <strong>Settings › Performance › Processor use</strong>. The header's jobs chip shows progress from any view and any database. If any frames fail during a scan, the chip displays a notice with a link to the target's sequence until you dismiss it; when nothing else is running, the chip shows <strong>Finished with errors</strong>. Results persist across restarts.</p>
+  <p><strong>Settings › Databases</strong> provides the database-wide actions. <strong>Analyze Missing Quality</strong> scans frames that have no results. <strong>Rescan All Quality</strong> forces a full rescan. <strong>Analyze new frames as they arrive</strong> scans frames that arrive via sync, peer pull, remote upload or automatic import a few minutes after they finish arriving. See <a href="importing.html#quality">Import Images</a>.</p>
 
   <figure>
     <img src="../assets/sequence-session.jpg" loading="lazy" alt="Compare one capture session. These stored grades are Rejected; the scores still show the differences between frames." width="3138" height="1652">
@@ -205,16 +205,16 @@ function gtag_report_demo() {
   </figure>
 
   <p>Sequence shows coverage badges, causes, a solved-center scatter, a session view, and a stack comparison across all sessions for each filter. When the analysis finds a cause, the same cause and its evidence appear on the Sequence card, the grid card and the image detail's <strong>Quality analysis</strong> panel. For a local finding, that panel offers <strong>Show affected regions</strong>: the 8×6 scan cells behind the finding, with a legend. A whole-frame finding, such as a thin veil, has no region to draw.</p>
-  <p>The panels beside the frame fold away: click a panel's title to fold or open it. Folded, <strong>Quality analysis</strong> keeps one line with the score and any reject reason, and each panel stays as you left it from image to image.</p>
+  <p>The panels beside the frame collapse out of the way: click a panel's title to collapse or expand it. When collapsed, <strong>Quality analysis</strong> shows one line with the score and any reject reason, and each panel stays as you left it from image to image.</p>
 
   <figure>
     <img src="../assets/image-detail.jpg" loading="lazy" alt="Open a frame to inspect its pixels, quality findings and solved sky context." width="3138" height="2054">
     <figcaption>Open a frame to inspect its pixels, quality findings and solved sky context.</figcaption>
   </figure>
   <p>In Images, <strong>Flag</strong> narrows the grid to frames with any of the causes
-  you tick. The grid scores one target, project or database at a time and never compares
+  you select. The grid scores one target, project or database at a time and never compares
   frames from unrelated targets. It reads stored metadata and cached evidence and does
-  not start a scan, It also shows how many visible frames remain unscored because they
+  not start a scan. It also shows how many visible frames remain unscored because they
   lack a comparable sequence or enough evidence.</p>
   <p>To reject in bulk, choose a rule under <strong>Select</strong> in Sequence, then click <strong>Review rejection</strong>. Nothing is written until you confirm in the review. See <a href="#select">Select frames by rule</a>.</p>
 
@@ -280,10 +280,10 @@ psf-guard move-rejects --db my-db-slug</code></pre>
   </figure>
 
   <h3 id="chart">Score chart</h3>
-  <p>The chart draws one bar per frame, in capture order from left to right, even when <strong>View › Sort › Newest first</strong> turns the strip around. A dot under each bar gives the frame's grade: green for accepted, red for rejected, faint grey for pending. A bar's tooltip starts with the grade and the reject reason. The dots change as you grade, undo and redo.</p>
+  <p>The chart draws one bar per frame in capture order from left to right, even when <strong>View › Sort › Newest first</strong> reverses the strip. A dot under each bar shows the frame's grade: green for accepted, red for rejected, faint gray for pending. Each bar's tooltip starts with the grade and any reject reason. The dots update as you grade, undo and redo.</p>
 
   <h3 id="cutoff">Cutoff</h3>
-  <p><strong>Cutoff</strong> measures <strong>Score</strong>, <strong>Stars</strong> or <strong>HFR</strong>. The chart's bars, its dashed line, the slider, the marked cards and the cutoff rule under <strong>Select</strong> follow the measure chosen. The score cutoff reads 0 to 100, as the chips do. A lower score and fewer stars fall below the cutoff; a larger HFR falls above it.</p>
+  <p><strong>Cutoff</strong> measures <strong>Score</strong>, <strong>Stars</strong> or <strong>HFR</strong>. The chart's bars, its dashed line, the slider, the marked cards and the cutoff rule under <strong>Select</strong> all follow the chosen measure. The score cutoff uses a 0 to 100 scale, matching the score chips. Lower scores and fewer stars fall below the cutoff; higher HFR values fall above it.</p>
   <p>The Stars and HFR sliders use the values shown on the current session's
   cards. Each starts at the point where its part of the score reaches zero.
   With <strong>Star loss</strong> at 100%, that means 40% fewer stars than the
@@ -304,12 +304,12 @@ psf-guard move-rejects --db my-db-slug</code></pre>
   criteria and shows the number of matching frames in the current view.</p>
   <div class="table-wrap"><table>
     <tr><th>Rule</th><th>Selects</th></tr>
-    <tr><td><strong>Below the cutoff</strong></td><td>Frames past the cutoff. With Cutoff on Stars or HFR it reads <strong>Fewer stars than the cutoff</strong> or <strong>HFR above the cutoff</strong>.</td></tr>
+    <tr><td><strong>Below the cutoff</strong></td><td>Frames past the cutoff. When Cutoff is set to Stars or HFR, this option reads <strong>Fewer stars than the cutoff</strong> or <strong>HFR above the cutoff</strong>.</td></tr>
     <tr><td><strong>Clouds or obstruction</strong></td><td>Frames in which a detector found clouds or an obstruction.</td></tr>
     <tr><td><strong>Off target</strong></td><td>Frames off target, or with a pointing jump, drift or rotation skew.</td></tr>
     <tr><td><strong>Failed plate solve</strong></td><td>Frames that failed to solve and show image-quality evidence.</td></tr>
     <tr><td><strong>Recommended rejects</strong></td><td>Frames the analysis recommends rejecting.</td></tr>
-    <tr><td><strong>Poor calibration</strong></td><td>Lights with Poor calibration findings. Until the calibration check catches up with recent changes, it reads <strong>Poor calibration (updating)</strong> and cannot be chosen. See <a href="calibration.html">Calibration Libraries</a>.</td></tr>
+    <tr><td><strong>Poor calibration</strong></td><td>Lights with Poor calibration findings. Until the calibration check catches up with recent changes, it displays <strong>Poor calibration (updating)</strong> and is disabled. See <a href="calibration.html">Calibration Libraries</a>.</td></tr>
   </table></div>
   <p>The rule stays active as you adjust the cutoff, change its measure, rescore or
   switch sessions. PSF Guard updates the selection automatically while preserving frames
@@ -383,26 +383,26 @@ psf-guard move-rejects --db my-db-slug</code></pre>
     <tr><td>Other</td><td><strong>Unknown Degradation</strong></td></tr>
   </table></div>
   <p>One absolute rule: a frame measured with zero stars is capped at a failing score with a <strong>No Stars Detected</strong> cause, even with no other frames to compare. Zero stars in a light frame is direct evidence of clouds, trailing or a blocked aperture. A frame with no star measurement at all is never capped. When the scan finds no stars where the capture software counted 20 or more, the scan failed: its star count, HFR and dead cells are dropped for that frame, and the score renormalizes around them. The same holds the other way round.</p>
-  <p>Sessions split at a Target Scheduler session change, a capture-profile change, or a 60-minute gap. Frames measured from calibrated pixels (a light catalogued from its calibrated copy, or measured from one) are scored only against each other, in sessions and stack comparisons of their own. Their background, flux and star counts differ from raw frames of the same sky, so they are no longer marked down beside them.</p>
+  <p>Sessions split at a Target Scheduler session change, a capture-profile change, or a 60-minute gap. Frames measured from calibrated pixels (a light cataloged from its calibrated copy, or measured from one) are scored only against each other, in their own sessions and stack comparisons. Their background, flux and star counts differ from raw frames of the same sky, so they are no longer penalized against raw frames.</p>
 
   <h3 id="profiles">Several rigs in one catalog</h3>
-  <p>Where one target and filter hold frames from two or more N.I.N.A. profiles, scoring compares each profile with itself: each forms sessions and stack comparisons of its own, so two rigs merged into one catalog are not scored against each other. The profile stands for the rig because catalog rows do not record the camera or telescope, so one rig kept under two profiles scores as two. A catalog with one profile scores as before, including older rows that name no profile. The statistical grader behind <code>psf-guard regrade</code> groups frames the same way; see <a href="cli.html#db">CLI Reference</a>.</p>
+  <p>When one target and filter contain frames from two or more N.I.N.A. profiles, scoring compares each profile with itself: each forms its own sessions and stack comparisons, so two rigs merged into one catalog are not scored against each other. The profile identifies the rig because catalog rows do not record the camera or telescope directly, so one rig kept under two profiles scores as two. A catalog with one profile scores as before, including older rows that list no profile. The statistical grader behind <code>psf-guard regrade</code> groups frames the same way; see <a href="cli.html#db">CLI Reference</a>.</p>
 
   <h2 id="snr">SNR from the Gaia zero point</h2>
-  <p>Capture software rarely records an SNR, so the quality scan measures one. It finds the frame's photometric zero point, the catalog magnitude of a star that gives one ADU per second, and divides the flux that zero point promises by the pixel-to-pixel sky noise.</p>
+  <p>Capture software rarely records an SNR, so the quality scan measures one. It finds the frame's photometric zero point—the catalog magnitude of a star that produces one ADU per second—and divides the flux that zero point predicts by the pixel-to-pixel sky noise.</p>
   <ol>
     <li>Measure up to 80 of the brightest unsaturated stars in a wide aperture: five times the frame's HFR, with a sky annulus from six to eight. Saturation is judged on the raw pixels, since a deep frame clips hundreds of its brightest stars.</li>
-    <li>After the plate solve, place Gaia stars with the frame's own solution and match them to the measured stars.</li>
+    <li>After the plate solve, project Gaia stars using the frame's own solution and match them to the measured stars.</li>
     <li>Take the median of magnitude + 2.5·log<sub>10</sub>(flux per second) as the zero point.</li>
   </ol>
-  <p>Cloud, haze and dew lower the zero point, and a brighter sky raises the noise, so SNR falls with either. A frame dimmed by haze or shot under a brighter sky scores lower than frames of the same exposure from any night. Soft focus does not move SNR: the wide aperture holds a star's light whatever its size, and HFR already scores focus. The zero point needs no reference frame, so nights and both sides of a meridian flip compare directly; scoring still compares it only between frames of the same exposure and settings.</p>
+  <p>Cloud, haze and dew lower the zero point, and a brighter sky raises the noise, so SNR falls with either. A frame dimmed by haze or shot under a brighter sky scores lower than frames of the same exposure from any night. Soft focus does not change SNR: the wide aperture captures a star's light regardless of its size, and HFR already scores focus. Because the zero point needs no reference frame, nights and both sides of a meridian flip compare directly; scoring still compares SNR only between frames with the same exposure and settings.</p>
   <p>SNR needs a fresh plate solve and a Gaia star catalog. A Tycho-2 catalog mixes two bands and is not used. An SNR already in the image metadata is used as recorded.</p>
   <div class="callout info">
     <strong>Frames scanned by an earlier version have no SNR.</strong> Run <strong>Rescan All Quality</strong> under Settings → <strong>Databases</strong>, or send <code>force: true</code> to the quality-scan API, to measure it.
   </div>
 
   <h2 id="soft-stars">Soft stars</h2>
-  <p>HFR is judged against the whole target, not the night. PSF Guard compares a frame's HFR with the best of its target and filter across every night: the 10th percentile, once a capture profile has ten measured frames. Against its own night, a whole night of poor seeing or lost focus looks normal, and as one part of eight in the score, an HFR twice the best still left a frame near 0.8.</p>
+  <p>HFR is judged against the whole target, not just the night. PSF Guard compares a frame's HFR with the best of its target and filter across every night: the 10th percentile, once a capture profile has ten measured frames. When judged only against its own night, a full night of poor seeing or lost focus looks normal, and because HFR is only one of eight scoring terms, an HFR twice as large as the best still left a frame near 0.8.</p>
   <div class="table-wrap"><table>
     <tr><th>HFR against the target's best</th><th>Effect</th></tr>
     <tr><td>Up to 1.5×</td><td>None</td></tr>
@@ -422,7 +422,7 @@ psf-guard move-rejects --db my-db-slug</code></pre>
   <p>The quality scan and the capture software count stars on different scales. HocusFocus and N.I.N.A.'s own detector differ several-fold, and a rig's settings can change between nights. Mixing the two dragged down whole nights on rigs where they differ, so a target's frames are compared on one source per filter:</p>
   <ul>
     <li>The scan's values when at least as many frames have a scan count as were measured only by the capture software; otherwise the capture software's.</li>
-    <li>A failed scan counts on neither side. A rig whose every scan fails is scored on the capture software's counts.</li>
+    <li>A failed scan counts toward neither source. If every scan on a rig fails, scoring uses the capture software's counts.</li>
     <li>Values the scan wrote back into imported metadata count as the scan's.</li>
     <li>With the scan's values, a frame whose scan failed or has not run yet is left unmeasured, so a new frame waiting for its scan does not change how the rest score.</li>
     <li>A frame that can never be scanned, because its file is offline, loses its star dimension once most of its target is scanned.</li>
@@ -433,8 +433,8 @@ psf-guard move-rejects --db my-db-slug</code></pre>
 
   <h3 id="zero-star-guards">Guards against false zero-star records</h3>
   <ul>
-    <li><strong>Files still copying.</strong> A frame written within the last hour whose data ends in a long run of one value is taken as a copy under way, and measured on a later pass. Windows copies, sync tools and moves between volumes create the file at full size and fill it in after.</li>
-    <li><strong>HocusFocus fallback.</strong> Before it records no stars, the scan runs HocusFocus on the same pixels. If HocusFocus finds 20 or more, the frame has stars and is poor, not starless. It scores on HocusFocus's count, so a frame with a few dozen stars beside frames with hundreds scores low. Its HFR is shown but not scored, since HocusFocus measures HFR on another scale, and neither number is written into the catalog. The details say which detector counted, for example "N.I.N.A. Fast found no stars; HocusFocus found 68, used instead."</li>
+    <li><strong>Files still copying.</strong> A frame written within the last hour whose data ends in a long run of one value is treated as a copy in progress and measured on a later pass. Windows file copies, sync tools and cross-volume moves preallocate the file at full size and write its data afterward.</li>
+    <li><strong>HocusFocus fallback.</strong> Before recording zero stars, the scan runs HocusFocus on the same pixels. If HocusFocus finds 20 or more, the frame has stars and is poor rather than starless. It scores on HocusFocus's count, so a frame with a few dozen stars alongside frames with hundreds scores low. Its HFR is shown but not scored, since HocusFocus measures HFR on a different scale, and neither number is written into the catalog. The details identify which detector ran, for example "N.I.N.A. Fast found no stars; HocusFocus found 68, used instead."</li>
     <li><strong>Frames of one value.</strong> A frame whose pixels mostly share one value does not have its noise counted as stars.</li>
     <li><strong>Changed files.</strong> A scan taken from a file that has changed since is measured again the next time the target is scanned, and the values it wrote back are replaced.</li>
   </ul>
@@ -475,14 +475,14 @@ psf-guard move-rejects --db my-db-slug</code></pre>
     <tr><th>Setting</th><th>Built in</th><th>Effect</th></tr>
     <tr><td><strong>Satellite trails</strong></td><td>100%</td><td>Score hit for a pixel-confirmed trail. At 0%, trails neither lower the score nor drive reject recommendations, but a confirmed trail still shows as a warning. Useful when stacking removes trails.</td></tr>
     <tr><td><strong>Pointing</strong></td><td>100%</td><td>Score hit for off-target, pointing-jump, pointing-drift and corroborated solve-failure evidence. At 0% it also stops driving reject recommendations.</td></tr>
-    <tr><td><strong>Temporal anomalies</strong></td><td>100%</td><td>Score hit when a frame suddenly departs from its neighbours, such as a sudden drop in stars or jump in HFR.</td></tr>
+    <tr><td><strong>Temporal anomalies</strong></td><td>100%</td><td>Score hit when a frame suddenly departs from its neighbors, such as a sudden drop in stars or jump in HFR.</td></tr>
     <tr><td><strong>HFR rise</strong></td><td>100%</td><td>How hard a frame is marked down for an HFR above the sequence's sharpest frames (its 10th percentile). At 100% the hit starts 5% over, and the HFR term reaches zero at 30% over.</td></tr>
     <tr><td><strong>Star loss</strong></td><td>100%</td><td>How hard a frame is marked down for fewer stars than the sequence's best frames (its 90th percentile). At 100% the hit starts 10% under, and the star term reaches zero at 40% under.</td></tr>
     <tr><td><strong>Max HFR</strong></td><td>Off</td><td>Reject any frame whose measured HFR (pixels) is over the limit. Above 0 and up to 100.</td></tr>
     <tr><td><strong>Min stars</strong></td><td>Off</td><td>Reject any frame with fewer detected stars than the limit. A whole number from 1 to 1,000,000.</td></tr>
   </table></div>
   <p>Penalties run from 0% (ignore the evidence) to 200% (double the hit), in steps of 10%. For <strong>HFR rise</strong> and <strong>Star loss</strong> the penalty divides both ends of the band: at 200% a frame loses score from 2.5% more HFR and the term reaches zero at 15%, at 50% the band doubles, and at 0% standing behind the good frames costs nothing. These keep the score graded and relative to the sequence.</p>
-  <p><strong>Max HFR</strong> and <strong>Min stars</strong> reject only past a fixed line. A frame past a limit is capped and gets an <code>[Auto]</code> reject recommendation, whatever the rest of the sequence looks like. A frame missing the measurement is exempt. An empty limit is off. A value outside the ranges above is refused and shown, never quietly changed.</p>
+  <p><strong>Max HFR</strong> and <strong>Min stars</strong> reject only past a fixed threshold. A frame past a limit is capped and receives an <code>[Auto]</code> reject recommendation regardless of the rest of the sequence. A frame missing the measurement is exempt. An empty limit disables the check. Values outside the ranges above are rejected with an error rather than silently clamped.</p>
   <p>One limit is always on: <strong>Sensor Temperature</strong>. A frame whose sensor ran more than 10 °C warmer than the median of its session, or more than 20 °C above the cooler's set point, is capped and recommended for rejection. Dark current and hot pixels climb steeply with temperature, and no dark shot at the set point removes them. Colder never flags, and a frame with no temperature reading is exempt.</p>
   <p>The zero-star cap does not scale. The CLI takes <code>--ignore-satellites</code>, <code>--max-hfr</code> and <code>--min-stars</code>; API callers pass <code>penalty_satellite</code>, <code>penalty_pointing</code>, <code>penalty_temporal</code>, <code>penalty_hfr_rise</code>, <code>penalty_star_loss</code>, <code>hfr_reject_above</code>, <code>star_count_reject_below</code> or <code>sensor_temp_tolerance_c</code>.</p>
   <figure>
@@ -514,7 +514,7 @@ psf-guard move-rejects --db my-db-slug</code></pre>
   <div class="table-wrap"><table>
     <tr><th>Marking</th><th>Meaning</th></tr>
     <tr><td>Red fill</td><td>Dead cell: star density collapsed (occlusion).</td></tr>
-    <tr><td>Orange fill</td><td>Localized extinction: stars dimmed by a small cloud, labelled with the cell's flux ratio.</td></tr>
+    <tr><td>Orange fill</td><td>Localized extinction: stars dimmed by a small cloud, labeled with the cell's flux ratio.</td></tr>
     <tr><td>Magenta fill</td><td>Sudden drop in the cell's share of stars.</td></tr>
     <tr><td>Yellow border</td><td>Background rise against the cell's history (stray light).</td></tr>
     <tr><td>Blue border</td><td>Background fall against the cell's history (dark occluder, cloud shadow).</td></tr>
@@ -580,7 +580,7 @@ psf-guard move-rejects --db my-db-slug</code></pre>
     <li><strong>A lone failed solve does not reject.</strong> It lowers the score, but rejection needs separate evidence of degradation. Missing catalogs, decode failures and other operational errors abstain.</li>
     <li><strong>Baselines move on.</strong> A run of odd frames longer than <code>baseline_freeze_max_frames</code> (15 by default) becomes the new normal, so a lasting change such as moonrise cannot condemn the rest of a night. Occluded frames stay penalized by the absolute spatial term.</li>
     <li><strong>Sparse fields abstain.</strong> Star-grid metrics stay silent on frames with few stars (narrowband, short frames on slow optics) instead of reporting false dead cells.</li>
-    <li><strong>Single-frame blips do not reject.</strong> Occlusion needs a neighbouring frame to agree. Photometric cloud calls rest on many stars' flux and may stand on one frame, since clouds move.</li>
+    <li><strong>Single-frame blips do not reject.</strong> Occlusion requires a neighboring frame to agree. Photometric cloud calls rest on many stars' flux and may stand on one frame, since clouds move.</li>
   </ul>
 
   <h2 id="limitations">Limitations</h2>

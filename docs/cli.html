@@ -201,7 +201,7 @@ function gtag_report_demo() {
   <h2 id="commands">Commands</h2>
   <div class="table-wrap">
     <table>
-      <tr><th>Command</th><th>Does</th></tr>
+      <tr><th>Command</th><th>Description</th></tr>
       <tr><td><code>server</code></td><td>Serve the grader UI, the REST API and the MCP endpoint</td></tr>
       <tr><td><code>create-db</code></td><td>Create a Target Scheduler database and import image folders into it</td></tr>
       <tr><td><code>import</code></td><td>Import image folders into an existing database</td></tr>
@@ -261,7 +261,7 @@ psf-guard server --registry /tmp/scratch.json &lt;db&gt; &lt;dirs...&gt;
 psf-guard server --host 127.0.0.1 &lt;db&gt; &lt;dirs...&gt;</code></pre>
   <div class="table-wrap">
     <table>
-      <tr><th>Option</th><th>Does</th></tr>
+      <tr><th>Option</th><th>Description</th></tr>
       <tr><td><code>--config</code>, <code>-c</code></td><td>Read the server's TOML file</td></tr>
       <tr><td><code>--registry</code></td><td>Use another database registry</td></tr>
       <tr><td><code>--port</code>, <code>-p</code>; <code>--host</code></td><td>Where to listen</td></tr>
@@ -342,7 +342,7 @@ psf-guard screen-fits ./lights --format json          <span class="c"># or table
   rejection needs a matching bright trail in the pixels.</p>
   <div class="table-wrap">
     <table>
-      <tr><th>Option</th><th>Does</th></tr>
+      <tr><th>Option</th><th>Description</th></tr>
       <tr><td><code>--min-score</code></td><td>Reject below this quality score (default 0.35)</td></tr>
       <tr><td><code>--dead-cell-rise</code></td><td>Rise in dead cells over the baseline that flags occlusion (default 0.08)</td></tr>
       <tr><td><code>--max-hfr</code>, <code>--min-stars</code></td><td>Hard limits, as in N.I.N.A.'s subframe selection; off by default</td></tr>
@@ -405,13 +405,13 @@ psf-guard stack-snr ./lights --order quality --csv curve.csv --json curve.json
 <span class="c"># Weight each frame by its noise</span>
 psf-guard stack-snr ./lights --weight-by-noise</code></pre>
   <p><code>stack-snr</code> searches folders for FITS and XISF files, stacks
-  them raw, and measures SNR at each depth. Capture order asks whether another
-  night would help; quality order ranks frames by stars and sharpness and asks
-  which are worth keeping. <code>--weight-by-noise</code> weighs each frame by
-  its inverse noise variance, relative to the first frame, as the stacking
-  method's <strong>By noise</strong> does, and prints each weight.
-  <code>--threads</code> caps star detection threads. A curve needs three
-  frames or more. See <a href="stacking.html#snr">Stacks</a>.</p>
+  them raw, and measures SNR at each depth. Capture order tests whether another
+  night would help; quality order ranks frames by stars and sharpness to show
+  which frames are worth keeping. <code>--weight-by-noise</code> weights each frame by
+  its inverse noise variance, relative to the first frame, matching the stacking
+  method's <strong>By noise</strong> option, and prints each weight.
+  <code>--threads</code> caps star detection threads. A curve requires three
+  or more frames. See <a href="stacking.html#snr">Stacks</a>.</p>
 
   <h2 id="rejects">Archive or remove rejects</h2>
   <pre><code>psf-guard move-rejects --db &lt;slug&gt; [--dry-run] [--project NAME] [--target NAME]
@@ -498,10 +498,10 @@ psf-guard flat-groups /data/catalog.sqlite --work /tmp/flat-work \
   difference. It never writes the catalog or a frame.</p>
   <div class="table-wrap">
     <table>
-      <tr><th>Option</th><th>Does</th></tr>
+      <tr><th>Option</th><th>Description</th></tr>
       <tr><td><code>--work</code></td><td>Folder for the copy, the measurements and the report. A later run reuses the copy there.</td></tr>
       <tr><td><code>--images</code></td><td>Image folders that hold the lights, for their pixel evidence and <code>--lights</code>; repeat for more</td></tr>
-      <tr><td><code>--lights</code></td><td>Also say how each light's flats are chosen; reads each light's header</td></tr>
+      <tr><td><code>--lights</code></td><td>Also report how each light's flats are chosen; reads each light's header</td></tr>
       <tr><td><code>--map-prefix FROM=TO</code></td><td>Rewrite calibration paths in the copy when the catalog was made on another machine; repeat for more</td></tr>
       <tr><td><code>--report</code></td><td>Write the report as JSON</td></tr>
       <tr><td><code>--fresh</code></td><td>Copy the catalog again and measure everything again</td></tr>
@@ -530,7 +530,7 @@ psf-guard sky-maps install nsns-ohs --cache-dir /path/to/cache
 psf-guard sky-maps install nsns-ohs-starless --cache-dir /path/to/cache
 psf-guard sky-maps list --cache-dir /path/to/cache</code></pre>
   <p><code>full</code> is N.I.N.A.'s whole-sky DSS set (3.3 GB),
-  <code>nsns-ohs</code> the Northern Sky Narrowband Survey in SHO colour
+  <code>nsns-ohs</code> the Northern Sky Narrowband Survey in SHO color
   (1.4 GB), and <code>nsns-ohs-starless</code> its starless version (0.5 GB).
   Any other value is taken as a zip URL. Pass the cache the server uses; the
   default is <code>./cache</code>. See

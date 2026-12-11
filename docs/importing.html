@@ -193,7 +193,7 @@ function gtag_report_demo() {
 
   <div class="workflow-note import">
     <div class="workflow-tag">From images</div>
-    <div class="workflow-copy"><strong>Start here for a FITS or XISF archive, or for frames a catalog is missing.</strong><p>The importer reads headers first and leaves pixel work for later.</p></div>
+    <div class="workflow-copy"><strong>Start here for a FITS or XISF archive, or for frames missing from a catalog.</strong><p>The importer reads headers first and leaves pixel work for later.</p></div>
     <a class="workflow-link" href="#create">Create a catalog ↓</a>
   </div>
 
@@ -206,15 +206,15 @@ function gtag_report_demo() {
 
 <h2 id="merge-copies">Merge repeated frames</h2>
 <p>Open the database in Settings. <strong>Merge imported copies</strong> joins imported frames with their Target Scheduler records. <strong>Merge renamed lights</strong> joins old paths with renamed files, including multiple old copies and renamed targets.</p>
-<p>PSF Guard keeps Target Scheduler's record and plan counts where available, and compatible grades. Conflicting grades require review first. The merge backs up the database and refuses a stale preview. Empty import-created projects are removed only when inactive and unused by a Director plan. Source images stay on disk.</p>
+<p>PSF Guard keeps Target Scheduler's record and plan counts where available, along with compatible grades. Conflicting grades require review first. The merge backs up the database first and refuses to apply a stale preview. Empty import-created projects are removed only when inactive and unused by a Director plan. Source images stay on disk.</p>
 
   <h2 id="target-scheduler">Import from Target Scheduler</h2>
   <div class="callout info"><strong>PSF Guard is moving to its own catalogs</strong>
   <p>For new Target Scheduler databases, choose <strong>Settings › Databases &amp; rigs › New / import ›
   Import from Target Scheduler</strong> to import the database and set up sync.</p>
-  <p>Your current direct Target Scheduler connection keeps working in 0.14,
-  including saving grades and plans. Direct access is deprecated; this release
-  does not automatically replace it. For a new setup, import the database into
+  <p>Your current direct Target Scheduler connection continues to work in 0.14,
+  including saving grades and plans. Direct access is deprecated and
+  is not replaced automatically. For a new setup, import the database into
   a PSF Guard catalog and keep the source connected, or use PSF Guard Sync.</p>
   <p>Separate catalogs let us add features and support new Target Scheduler versions.</p></div>
   <p>The desktop app allows database management. A browser server needs
@@ -317,22 +317,22 @@ function gtag_report_demo() {
     <figcaption>Name the catalog, add image folders and choose whether to queue quality analysis. This empty form has no folders yet, so Create &amp; Import is disabled.</figcaption>
   </figure>
   <p>The UI saves the SQLite file under <code>databases/</code> beside the registry and
-  shows its path on the database card. An empty folder is fine for a catalog that will
-  receive N.I.N.A. plugin syncs. The CLI writes the file where you say:</p>
+  shows its path on the database card. An empty folder works for a catalog that will
+  receive N.I.N.A. plugin syncs. With the CLI, you specify the file path directly:</p>
   <pre><code>psf-guard create-db ./archive.sqlite /data/lights /data/more-lights --name "Archive"</code></pre>
   <p><code>--dry-run</code> previews without writing; <code>--no-register</code> keeps the
   file out of the registry. See <a href="cli.html#import">CLI Reference</a>.</p>
 
   <h2 id="formats">What counts as a frame</h2>
   <p>A scan reads <code>.fits</code>, <code>.fit</code>, <code>.fts</code> and
-  <code>.xisf</code> in any letter case and leaves sidecar files alone. Monolithic XISF
-  from PixInsight carries the same keywords, so it groups, grades, previews and stacks
-  like FITS. An XISF frame that declares <code>bounds="0:1"</code> is read onto a 16-bit
-  scale, so its background and star flux compare with camera frames. The file is never
-  changed.</p>
-  <p>FITS images kept in an extension, tile-compressed (fpack), signed 16-bit and 64-bit
-  integer images open too. Blank pixels read as missing, and <code>HIERARCH</code> keywords
-  are kept.</p>
+  <code>.xisf</code> files regardless of case and leaves sidecar files alone. Monolithic XISF
+  files from PixInsight carry the same keywords, so they group, grade, preview and stack
+  like FITS. PSF Guard scales XISF frames that declare <code>bounds="0:1"</code> to a 16-bit
+  range so their background and star flux compare with camera frames. Source files are never
+  modified.</p>
+  <p>FITS images stored in an extension, tile-compressed (fpack) files, and signed 16-bit and 64-bit
+  integer images open as well. Blank pixels are treated as missing, and <code>HIERARCH</code> keywords
+  are preserved.</p>
 
   <h2 id="derived">What the header import builds</h2>
   <p>PSF Guard creates a catalog compatible with Target Scheduler; you do not need
@@ -357,10 +357,10 @@ function gtag_report_demo() {
       <code>L G100 O30 1x1 300s</code>. A template whose default is another length
       never takes a new plan, so lights of two lengths get two templates.</li>
   </ul>
-  <p>Bias, dark, dark-flat and flat frames go to PSF Guard's own calibration tables in
-  the same file, never to <code>acquiredimage</code>. Twilight flats count as flats. A
-  calibration frame on disk twice is catalogued once, and <strong>Repair
-  duplicates…</strong> on the Calibration page merges rows an older import recorded
+  <p>Bias, dark, dark-flat and flat frames go into PSF Guard's own calibration tables in
+  the same file, never into <code>acquiredimage</code>. Twilight flats count as flats. A
+  calibration frame stored on disk twice is cataloged once, and <strong>Repair
+  duplicates…</strong> on the Calibration page merges rows that an older import recorded
   twice. See <a href="calibration.html">Calibration Libraries</a>.</p>
   <div class="callout info">
     The header import does not plate-solve frames or check <code>OBJECT</code> against
@@ -370,9 +370,9 @@ function gtag_report_demo() {
 
   <h2 id="top-up">Add new frames</h2>
   <p>Click <strong>Import</strong> on a database card. A dry preview lists frames that
-  attach to existing targets and frames that start new projects. It also says what the
-  import changes in what Target Scheduler will shoot: an existing target's line ends
-  with, for example, "adds 1 exposure plan" or "raises acquired on 2 plans", and a line
+  attach to existing targets and frames that start new projects. It also shows how the
+  import changes Target Scheduler plans: an existing target's line ends
+  with, for example, "adds 1 exposure plan" or "raises acquired on 2 plans", and a separate line
   counts any new exposure templates. Set the scope, choose <strong>Update
   preview</strong>, then confirm.</p>
   <ul>
@@ -388,19 +388,19 @@ function gtag_report_demo() {
       are missing, it checks the camera instead. Turn this on when you change
       telescopes; later imports will accept the new rig's frames.</li>
   </ul>
-  <p>A basename the catalog holds is skipped, as is one a
-  <a href="workflows.html#remove-rejects">removed reject</a> held. A new light joins a
-  target with the same <code>OBJECT</code> name, else one within 0.5° unless the scan
-  rules turn <strong>Match targets by position</strong> off, else starts a new project
+  <p>PSF Guard skips any basename already present in the catalog or matching a
+  <a href="workflows.html#remove-rejects">removed reject</a>. A new light joins a
+  target with the same <code>OBJECT</code> name; if none matches, it joins one within 0.5° unless scan
+  rules disable <strong>Match targets by position</strong>; otherwise it starts a new project
   and target. Calibration frames are matched by path and file fingerprint.</p>
-  <p>A light that joins an existing target goes on one of its exposure plans of the same
-  length whose template has the light's filter and binning, with gain, offset and
-  readout mode equal to the light's or left at -1. A plan on an exact match comes first.
-  When no plan fits and the run may add one, the new plan's template is chosen as for a
-  new target. Automatic import, <strong>Review</strong>, remote uploads and the CLI
-  follow the same rules.</p>
-  <p>Imports, syncs and project saves that meet a write by N.I.N.A. or a background pass
-  wait for it to finish, instead of failing with "database is locked".</p>
+  <p>When a light joins an existing target, PSF Guard assigns it to an exposure plan of the same
+  exposure length whose template matches the light's filter and binning, with gain, offset and
+  readout mode matching the light or set to -1. Exact template matches take priority.
+  When no matching plan exists and the import is allowed to create one, PSF Guard chooses a template
+  using the same rules as for a new target. Automatic import, <strong>Review</strong>, remote uploads and the CLI
+  all follow these rules.</p>
+  <p>When an import, sync or project save encounters a concurrent write from N.I.N.A. or a background pass,
+  it waits for that write to finish instead of failing with "database is locked".</p>
   <pre><code>psf-guard import archive ./new-frames --dry-run
 psf-guard import archive ./new-frames
 psf-guard import archive ./new-flats --calibration-only
@@ -432,34 +432,34 @@ psf-guard import archive ./night --exclude '**/Hocus Focus/**'</code></pre>
   with their lights</strong>, or <code>--no-pairing</code> on the CLI.</p>
 
   <h2 id="scan-rules">Scan rules</h2>
-  <p>Image folders often hold more than lights: autofocus frames, plate-solve tests,
-  pier-camera timelapses, processing output. Scan rules leave them out of every import
-  from a database's folders, so the files can stay where they are. Set them under
+  <p>Image folders often contain more than lights: autofocus frames, plate-solve tests,
+  pier-camera timelapses and processing output. Scan rules exclude these files from every import
+  of a database's folders, so the files can stay where they are. Set them under
   <strong>Settings → Databases → Edit → Scan rules</strong>:</p>
   <ul>
-    <li><strong>Exclude</strong>: one pattern per line. A matching file or folder is left
-      out, and nothing below a matching folder is read. <code>**/Hocus Focus/**</code>
-      keeps Hocus Focus's autofocus frames out.</li>
+    <li><strong>Exclude</strong>: one pattern per line. Matching files and folders are excluded,
+      and nothing inside a matching folder is read. <code>**/Hocus Focus/**</code>
+      excludes Hocus Focus autofocus frames.</li>
     <li><strong>Include only</strong>: when set, only files that match a pattern, or sit
-      in a folder that does, are read. <code>LIGHT</code> keeps N.I.N.A.'s
+      inside a matching folder, are read. <code>LIGHT</code> keeps N.I.N.A.'s
       <code>LIGHT</code> folders.</li>
-    <li><strong>Lights must say LIGHT</strong>: leave out a frame with no
-      <code>IMAGETYP</code> (or <code>FRAME</code>), instead of treating it as a light.</li>
-    <li><strong>Lights need a target name</strong>: leave out a light with no
-      <code>OBJECT</code>, as is common with autofocus and test frames.</li>
-    <li><strong>Shortest light (s)</strong>: leave out lights shorter than this, or with
-      no exposure time.</li>
+    <li><strong>Lights must say LIGHT</strong>: exclude frames without an
+      <code>IMAGETYP</code> (or <code>FRAME</code>) header instead of treating them as lights.</li>
+    <li><strong>Lights need a target name</strong>: exclude lights without an
+      <code>OBJECT</code> header, which is common for autofocus and test frames.</li>
+    <li><strong>Shortest light (s)</strong>: exclude lights shorter than this duration, or without
+      an exposure time.</li>
     <li><strong>Match targets by position</strong>, on by default: a light whose
-      <code>OBJECT</code> matches no target joins the nearest one within 0.5°. Off, only
-      an exact name match joins.</li>
+      <code>OBJECT</code> does not match any target joins the nearest one within 0.5°. When off, only
+      exact name matches join.</li>
   </ul>
-  <p>Patterns match a path relative to the image folder, in any letter case, with
-  <code>/</code> or <code>\</code> between folders. A pattern with no <code>/</code>
-  matches a name at any depth; one with a <code>/</code> reads from the image folder, so
-  <code>/FLAT</code> matches only at the top. <code>*</code> stays within one folder
-  name and <code>**</code> crosses folders. A bad pattern is refused on save, with the
-  reason. So is a full path such as <code>/data/Images/Hocus Focus</code>, which could
-  never match; the error gives the pattern to write instead, here
+  <p>Patterns match paths relative to the image folder, regardless of case, with
+  <code>/</code> or <code>\</code> between folders. A pattern without <code>/</code>
+  matches a name at any depth; one with a <code>/</code> is anchored at the image folder, so
+  <code>/FLAT</code> matches only at the top level. <code>*</code> matches within one folder
+  name and <code>**</code> crosses folders. Invalid patterns are rejected on save with an
+  explanation. Full paths such as <code>/data/Images/Hocus Focus</code> are also rejected because they can
+  never match; the error message suggests the relative pattern to use instead, such as
   <code>/Hocus Focus</code>.</p>
   <p>A <code>.psfguardignore</code> file skips its folder and everything below it on
   every import: manual, automatic, the CLI, and a new catalog made from images. Its
@@ -491,45 +491,45 @@ psf-guard import archive ./night --exclude '**/Hocus Focus/**'</code></pre>
 <img src="../assets/settings-autoimport-scan-rules.png" alt="Saved import scan rules expanded" width="2096" height="1764" loading="lazy">
 <figcaption>Review scan rules before enabling automatic import. The dim examples in Exclude and Include only are placeholders; both fields are empty here.</figcaption>
 </figure>
-  <p>Under Ask first, a run attaches frames for targets the catalog has and writes
-  nothing for the rest. The database's status line then says, for example,
+  <p>Under Ask first, a run attaches frames for targets already in the catalog and skips
+  the rest. The database's status line then shows, for example,
   "11 held: no matching project", with a <strong>Review</strong> button that opens the
-  import preview for the folders that hold them; confirm new projects there as for a
-  manual import. Held frames are read again on each run until they are imported or a
-  scan rule leaves them out. Ask first is the default because the scheduler database is
-  often shared with N.I.N.A. and synced to the rig, so a project a run made would land
-  on the live rig before anyone saw it.</p>
+  import preview for the folders containing those frames; confirm new projects there just as for a
+  manual import. Held frames are re-checked on each run until they are imported or
+  excluded by a scan rule. Ask first is the default because the scheduler database is
+  often shared with N.I.N.A. and synced to the rig, so an automatically created project could reach
+  the live rig before anyone reviewed it.</p>
   <figure>
     <img src="../assets/autoimport-held-review.png" loading="lazy" alt="Automatic import holds a new target for review when no project matches it." width="1900" height="186">
     <figcaption>Automatic import holds a new target for review when no project matches it.</figcaption>
   </figure>
 
   <h3 id="scheduler-plans">What a run changes in Target Scheduler</h3>
-  <p>Under Ask first and Leave out, a run leaves scheduling alone in projects it did not
-  make, those whose description does not start with "Imported by PSF Guard". There it
-  only adds image rows to exposure plans the target already has for the frame's filter
-  settings and exposure, and leaves their counts alone. A frame that would need a new
-  template or plan there is held, "no exposure plan", and <strong>Review</strong>
-  previews it with the rest. In projects an import made, a run adds plans and raises
-  counts. <strong>Create a project</strong> and every import a person starts do both
-  everywhere; the preview says which plans they add or raise.</p>
+  <p>Under Ask first and Leave out, automatic runs leave scheduling unchanged in projects they did not
+  create (projects whose description does not start with "Imported by PSF Guard"). In those projects,
+  runs only add image rows to existing exposure plans matching the frame's filter
+  settings and exposure length, leaving target counts unchanged. Frames that would require a new
+  template or plan are held with "no exposure plan", and <strong>Review</strong>
+  previews them alongside other held frames. In projects created by an import, automatic runs add plans and raise
+  counts. <strong>Create a project</strong> and manual imports do both
+  everywhere, and the preview lists which plans they will add or update.</p>
   <figure>
     <img src="../assets/import-preview-plans.png" loading="lazy" alt="The preview separates additions to an existing target from a new project and shows which exposure-plan count will change." width="1966" height="1164">
     <figcaption>The preview separates additions to an existing target from a new project and shows which exposure-plan count will change.</figcaption>
   </figure>
-  <p>A run reads only the configured folders, so it works without database management.
-  It drops every file the catalog already holds before reading a header, so a folder of
-  known frames costs a directory walk and one query. Lights the scan rule filters left
-  out are not read again while their file is unchanged. The database row shows the
-  schedule, the last result, the next run and <strong>Run now</strong>. A run waits
-  while another import, an upload or an interactive job is under way.</p>
+  <p>Automatic runs read only the configured folders, so they work without database management enabled.
+  They skip every file already in the catalog before reading headers, so a folder of
+  known frames costs only a directory walk and one query. Lights excluded by scan rules
+  are not re-read while their file remains unchanged. The database row shows the
+  schedule, last result, next run and <strong>Run now</strong>. A run waits
+  while another import, upload or interactive job is in progress.</p>
 
-  <h3 id="rescan">Files copied in by hand</h3>
-  <p>PSF Guard rescans each database's image folders on its own every five minutes, and
-  after a sync or an automatic import. To look sooner, an editor chooses
-  <strong>⋯ → Rescan image folders</strong> in Images or Sequence. It finds image files
-  added since the last scan, so their frames find them at once. It imports nothing;
-  <strong>Import</strong> or automatic import does that.</p>
+  <h3 id="rescan">Files copied in manually</h3>
+  <p>PSF Guard rescans each database's image folders automatically every five minutes, and
+  after a sync or automatic import. To scan sooner, an editor can choose
+  <strong>⋯ → Rescan image folders</strong> in Images or Sequence. This locates image files
+  added since the last scan so existing frame records can resolve them immediately. Rescanning imports nothing;
+  use <strong>Import</strong> or automatic import for that.</p>
 
   <h2 id="quality">Fill in quality data</h2>
   <p>Each database card has three quality controls:</p>
@@ -548,10 +548,10 @@ psf-guard import archive ./night --exclude '**/Hocus Focus/**'</code></pre>
 <img src="../assets/settings-database-options.png" alt="Database and image folders with links to related settings" width="3044" height="1028" loading="lazy">
 <figcaption>Database &amp; files shows the database’s folders and calibration library, with links to Import, Quality analysis and Calibrated-copy pairing.</figcaption>
 </figure>
-  <p>The scan uses <a href="screening.html#star-detection">each rig’s detector and profile settings</a> to make star counts and HFR comparable with its capture measurements. A
-  file still being copied is measured again later rather than scored as empty. Jobs
-  yield to anything you are waiting on, and plate solves run several frames at once
-  within the processor share in <a href="storage.html#processor">Settings →
+  <p>The scan uses <a href="screening.html#star-detection">each rig’s detector and profile settings</a> to make star counts and HFR comparable with its capture measurements.
+  Files still being copied are deferred and measured later rather than scored as empty. Jobs
+  yield to interactive work you are waiting on, and plate solves run several frames concurrently
+  within the processor share set in <a href="storage.html#processor">Settings →
   Performance</a>.</p>
   <p><strong>Write star count and HFR into image metadata</strong>, on by default, fills
   empty star fields in the catalog. N.I.N.A.'s own values are never replaced, and FITS
@@ -600,8 +600,8 @@ psf-guard import archive ./night --exclude '**/Hocus Focus/**'</code></pre>
   target merge. Merging removes the old target's stack previews.</p>
 
   <h2 id="plan">Correct the imported plan</h2>
-  <p>Choose <strong>⚙</strong> (or <strong>Planning</strong> on a card) in the Library.
-  The plan's workspace opens. Its <strong>Rigs</strong> tab holds each database's
+  <p>Choose <strong>⚙</strong> (or <strong>Planning</strong> on a card) in the Library to
+  open the plan's workspace. Its <strong>Rigs</strong> tab displays each database's
   Target Scheduler settings: project state, priority and scheduling limits, target
   coordinates, rotation and ROI, and each exposure plan. See
   <a href="planning.html">Planning</a>.</p>

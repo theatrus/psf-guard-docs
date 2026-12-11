@@ -193,7 +193,7 @@ function gtag_report_demo() {
   </figure>
 
   <h2 id="fields">Fields on the map</h2>
-  <p>Each target is drawn as the patch of sky its camera covers. Its colour is the mix of filters that went into it, and it is brighter the more hours it has. The field size comes from the best source at hand:</p>
+  <p>Each target is drawn as the patch of sky its camera covers. Its color reflects the mix of filters captured for that target, and its brightness increases with total integration hours. The field size comes from the best available source:</p>
   <ul>
     <li>a plate solve of one of the target's frames, drawn as measured;</li>
     <li>otherwise the sensor size and focal length in one frame's FITS header, turned by the rotation the scheduler planned;</li>
@@ -207,7 +207,7 @@ function gtag_report_demo() {
   <p><strong>Equatorial</strong> shows right ascension and declination with the galactic plane dashed. <strong>Galactic</strong> shows galactic longitude and latitude with the celestial equator dashed. The ecliptic is the dotted gold line, and a soft band marks the Milky Way. Behind the fields sit every star to magnitude 5.5 and the constellation figures and names, which <strong>Constellations</strong> hides.</p>
 
   <h2 id="turn">Turn the sky or view it as a globe</h2>
-  <p><strong>Flat</strong> is the sky seen from inside the sphere, the whole of it at first. <strong>Globe</strong> is the same sphere seen from outside. In both, a drag turns the sky in any direction at every zoom, and the projection centres on where you turned it, so what you look at has the least distortion. Scroll to zoom about the centre of the view. The corner buttons step the zoom and return to the whole sky; a double click does the same.</p>
+  <p><strong>Flat</strong> shows the sky seen from inside the sphere, starting with the whole sky. <strong>Globe</strong> shows the same sphere from outside. In both views, dragging rotates the sky in any direction at any zoom level, and the projection centers on your current view to minimize distortion. Scroll to zoom around the center of the view. The corner buttons step the zoom and reset to the whole sky; double-clicking resets as well.</p>
   <p>The page remembers its frame, shape, turn, zoom and cuts for the browser session,
   so returning from Images restores the same view.</p>
   <figure>
@@ -216,13 +216,13 @@ function gtag_report_demo() {
   </figure>
 
   <h2 id="stacks">Stacks in place</h2>
-  <p>Past three times zoom, each field with a finished stack shows the picture inside
-  its outline: the target's latest colour stack when one exists, else the mono stack
+  <p>Past 3× zoom, each field with a finished stack shows the image inside
+  its outline: the target's latest color stack when one exists, or otherwise the mono stack
   with the most integration. When a reference frame has a cached plate solve, PSF Guard
   uses it and the stack's orientation to place the stack on the sky. Any channel with a
-  solved frame can place a colour stack. Without a solve, the picture is laid in by the
-  planned rotation, north up and east left, which may differ from the captured
-  orientation by a meridian flip. <strong>Stacks when zoomed</strong> turns the pictures
+  solved frame can place a color stack. Without a solve, the image is placed using the
+  planned rotation (north up, east left), which may differ from the captured
+  orientation by a meridian flip. <strong>Stacks when zoomed</strong> toggles these images
   off.</p>
   <figure>
     <img src="../assets/sky-coverage-zoomed.jpg" alt="The Iris Nebula's colour stack drawn inside its solved field outline" loading="lazy">
@@ -239,7 +239,7 @@ function gtag_report_demo() {
   <p>A night is the civil date it began on. PSF Guard splits each catalog's day at its quietest hour, the middle of the longest stretch of the UTC day in which that catalog never captured anything. An evening and the small hours after it share one night whatever the site's longitude, and a rig imaging across noon UTC is not cut in two.</p>
 
   <h2 id="numbers">Filters and totals</h2>
-  <p>Chips turn rigs and filters on and off, and <strong>Accepted frames only</strong> counts graded-in frames alone. Every number on the page follows the same cut: the stat band, the fields, their cards and the timeline. The band gives:</p>
+  <p>Chips toggle rigs and filters on and off, and <strong>Accepted frames only</strong> counts only accepted frames. Every metric on the page follows the same filter: the stat band, the fields, their cards and the timeline. The stat band reports:</p>
   <ul>
     <li>integration hours, frames, targets and nights;</li>
     <li>sky covered: the area the shown fields reach, overlaps counted once, to a twentieth of a degree, with the fields added together beneath it when that is more;</li>
@@ -254,8 +254,8 @@ function gtag_report_demo() {
     <tr><th>Mark</th><th>Meaning</th></tr>
     <tr><td>Green ring</td><td>The rig is exposing.</td></tr>
     <tr><td>Gold ring</td><td>The rig is doing something else.</td></tr>
-    <tr><td>Dashed red, "(quiet)"</td><td>The rig has stopped talking.</td></tr>
-    <tr><td>Dashed red, "(old report)"</td><td>The rig still talks, but its last status is more than ten minutes old.</td></tr>
+    <tr><td>Dashed red, "(quiet)"</td><td>The rig has stopped reporting.</td></tr>
+    <tr><td>Dashed red, "(old report)"</td><td>The rig is still connected, but its last status report is more than ten minutes old.</td></tr>
     <tr><td>Dotted ring, "at target"</td><td>Placed at the rig's stated target, not at a position its mount reported.</td></tr>
   </table></div>
   <p>A list beside the map shows each rig, its state (<strong>Online</strong>,
@@ -269,14 +269,14 @@ function gtag_report_demo() {
   </figure>
 
   <h2 id="poster">Save the map as a poster</h2>
-  <p><strong>Save PNG</strong> renders the map at twice its on-screen size, as shown and as zoomed, with the title, the span and the numbers above it. The browser offers the button; the desktop app does not.</p>
+  <p><strong>Save PNG</strong> renders the map at twice its on-screen size, as currently shown and zoomed, with the title, date span and summary numbers above it. This button is available in the browser; the desktop app does not show it.</p>
   <figure>
     <img src="../assets/sky-coverage-poster.jpg" alt="The saved poster: title, span, numbers, and the map" loading="lazy">
     <figcaption>The saved poster: title, span, numbers and the map.</figcaption>
   </figure>
 
   <h2 id="api">Where the numbers come from</h2>
-  <p><code>GET /api/db/{db}/sky/coverage</code> returns, for one database: every target with its coordinates in degrees, frame and second totals per filter, the nights it was shot and its footprint; every night, target and filter row; the filters seen; and the totals, including the hour the catalog's nights split at. Seconds come from each frame's recorded exposure. A target with a finished stack also carries <code>preview</code>: the preview URL, the pixel grid it covers, whether it is colour or one filter, and a TAN solution on that grid when the reference frame was solved. PSF Guard combines coverage from every registered database in this view.</p>
+  <p><code>GET /api/db/{db}/sky/coverage</code> returns, for one database: every target with its coordinates in degrees, frame and second totals per filter, the nights it was shot and its footprint; every night, target and filter row; the filters seen; and the totals, including the hour at which the catalog's nights split. Seconds come from each frame's recorded exposure. A target with a finished stack also carries <code>preview</code>: the preview URL, the pixel grid it covers, whether it is color or a single filter, and a TAN solution on that grid when the reference frame was solved. PSF Guard combines coverage from every registered database in this view.</p>
   <p>The constellation figures, constellation names and stars drawn behind the fields come from the d3-celestial data set, Copyright (c) 2015, Olaf Frohn, under the BSD 3-Clause License.</p>
 
   <nav class="next-prev" aria-label="Documentation pages">

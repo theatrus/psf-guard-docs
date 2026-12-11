@@ -205,7 +205,7 @@ function gtag_report_demo() {
     </tr>
     <tr>
       <td>WCS solution</td>
-      <td>The frame's measured center, scale, rotation, parity and target offset. A supported embedded TAN WCS is taken at once; otherwise PSF Guard solves the pixels.</td>
+      <td>The frame's measured center, scale, rotation, parity and target offset. If the file has a supported embedded TAN WCS, PSF Guard uses it immediately; otherwise it solves the pixels.</td>
       <td>A star catalog, or a supported embedded WCS.</td>
     </tr>
     <tr>
@@ -217,7 +217,7 @@ function gtag_report_demo() {
 
   <h2 id="install">1. Install the Seiza catalogs</h2>
   <p>PSF Guard embeds Seiza's solver but not its multi-gigabyte catalogs. Install them from Settings › <strong>Catalogs</strong> in the desktop app, or in a browser when the server runs with <code>--allow-database-management</code>. The <strong>Seiza Catalogs</strong> card shows which features are ready, keeps download progress across reloads, and checks files with <strong>Validate installed files</strong>.</p>
-  <p>Choose a <strong>Catalog package</strong> and click <strong>Install / update catalogs</strong>. Packages add to each other, and PSF Guard uses the deepest star catalog it finds.</p>
+  <p>Choose a <strong>Catalog package</strong> and click <strong>Install / update catalogs</strong>. Packages complement each other, and PSF Guard uses the deepest star catalog it finds.</p>
   <div class="table-wrap"><table>
     <tr><th>Package</th><th>Contents</th></tr>
     <tr><td><strong>Blind solving (recommended)</strong></td><td>Deep Gaia stars, blind index, objects, minor bodies and transients.</td></tr>
@@ -232,7 +232,7 @@ function gtag_report_demo() {
 <img src="../assets/settings-catalogs.png" alt="Installed reference catalogs and catalog package choices" width="2096" height="1116" loading="lazy">
 <figcaption>This server has catalogs ready for overlays, hinted and blind solving, and color calibration. Choose a package before installing or updating catalogs.</figcaption>
 </figure>
-  <p>For a manual or headless install, get the <code>seiza</code> CLI from the <a href="https://github.com/theatrus/seiza/releases">Seiza releases</a> or with Cargo, then download a bundle:</p>
+  <p>For a manual or headless installation, download the <code>seiza</code> CLI from the <a href="https://github.com/theatrus/seiza/releases">Seiza releases</a> or install with Cargo, then download a bundle:</p>
   <pre><code>cargo install seiza-cli --version 0.24.0
 
 <span class="c"># Recommended: choose a bundle and install it in Seiza's platform folder.</span>
@@ -262,8 +262,8 @@ seiza download-data prebuilt --output /path/to/seiza-data</code></pre>
     <tr><td>macOS</td><td><code>~/Library/Application Support/psf-guard/config.json</code></td></tr>
     <tr><td>Linux</td><td><code>~/.config/psf-guard/config.json</code></td></tr>
   </table></div>
-  <p>Point to a single resource that lives apart from the bundle inside <code>astrometry</code>: <code>stars</code> for the star catalog (or <code>SEIZA_STAR_DATA</code>), <code>blind_index</code> for the blind index (or <code>SEIZA_BLIND_INDEX</code>). Relative paths resolve below <code>data_dir</code>. See <a href="configuration.html#astrometry">Configuration</a>.</p>
-  <p>Blind solves use the index beside the star catalog, since a catalog and its index ship together and an index found elsewhere may belong to another catalog. A <code>blind_index</code> setting or <code>SEIZA_BLIND_INDEX</code> still chooses the index. With neither, and no index beside the stars, PSF Guard looks in <code>data_dir</code> and Seiza's default folders.</p>
+  <p>To point to an individual resource stored outside the bundle, set these fields under <code>astrometry</code>: <code>stars</code> for the star catalog (or <code>SEIZA_STAR_DATA</code>), and <code>blind_index</code> for the blind index (or <code>SEIZA_BLIND_INDEX</code>). Relative paths resolve below <code>data_dir</code>. See <a href="configuration.html#astrometry">Configuration</a>.</p>
+  <p>Blind solves use the index beside the star catalog, since a catalog and its index ship together and an index found elsewhere may belong to another catalog. A <code>blind_index</code> setting or <code>SEIZA_BLIND_INDEX</code> overrides this. If neither is set and no index sits beside the star catalog, PSF Guard searches <code>data_dir</code> and Seiza's default folders.</p>
 
   <h3 id="docker">Run with Docker</h3>
   <p>Mount the catalog folder read-only and point Seiza at the mount:</p>
@@ -274,7 +274,7 @@ seiza download-data prebuilt --output /path/to/seiza-data</code></pre>
   -v /path/to/catalog.sqlite:/data/database.sqlite \
   -v /path/to/images:/images:ro \
   ghcr.io/theatrus/psf-guard:latest</code></pre>
-  <p>Without the catalog mount, catalogs installed from Settings land in <code>/data/seiza</code> on the data volume and survive image updates.</p>
+  <p>Without the catalog mount, catalogs installed from Settings are stored in <code>/data/seiza</code> on the data volume and survive image updates.</p>
 
   <h2 id="verify">3. Check the running configuration</h2>
   <p>The capabilities endpoint reports the paths PSF Guard resolved and the features they enable. The validate endpoint reads every configured catalog in full, which can take minutes with the deep Gaia catalog:</p>
@@ -287,15 +287,15 @@ curl -X POST http://localhost:3000/api/astrometry/catalogs/validate</code></pre>
   <h2 id="use">4. Solve and inspect a frame</h2>
   <ol>
     <li>Open an image. The <strong>Sky context</strong> panel reads the headers and
-    catalog context without solving. Click a panel's title to fold or open it; folded,
-    Sky context keeps one line, such as whether the field solved and how many catalog
+    catalog context without solving. Click a panel's title to collapse or expand it; when collapsed,
+    Sky context shows a one-line summary, such as whether the field solved and how many catalog
     objects lie in the field.</li>
-    <li>With a supported embedded WCS, the overlay is ready at once. Otherwise click <strong>Solve field</strong> or press <kbd>O</kbd>.</li>
-    <li>PSF Guard tries a hinted solve from the header's mount coordinates and pixel scale, then the blind index if the hint is missing or stale.</li>
-    <li>A solve you ask for turns the sky overlay on. After that, <kbd>O</kbd> toggles it while you zoom, pan or grade.</li>
+    <li>With a supported embedded WCS, the overlay is ready immediately. Otherwise click <strong>Solve field</strong> or press <kbd>O</kbd>.</li>
+    <li>PSF Guard tries a hinted solve from the header's mount coordinates and pixel scale, then falls back to the blind index if the hint is missing or stale.</li>
+    <li>Running a manual solve turns the sky overlay on. After that, <kbd>O</kbd> toggles it while you zoom, pan or grade.</li>
     <li>Press <kbd>T</kbd> to predict satellite crossings and align them with trails in the pixels. See <a href="satellites.html">Satellite Tracks</a>.</li>
   </ol>
-  <p>The overlay stays as you last left it, across frames and reloads. A frame that a quality scan solved on its own does not turn it on.</p>
+  <p>The overlay stays as you last left it across frames and reloads. A frame solved automatically by a quality scan leaves the overlay state unchanged.</p>
   <p>The panel's badge shows the source: <strong>Embedded FITS WCS</strong>, <strong>Hinted solve</strong> or <strong>Blind solve</strong>. Below it:</p>
   <ul>
     <li><strong>Center</strong>: the solved RA and Dec.</li>

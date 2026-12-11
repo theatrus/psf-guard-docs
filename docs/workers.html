@@ -225,7 +225,7 @@ function gtag_report_demo() {
 <pre><code>sudo systemctl enable --now psf-guard-worker
 journalctl -u psf-guard-worker -f</code></pre>
 <h2 id="proxy-uploads">Fix an upload rejected by a proxy</h2>
-<p>A reverse proxy can refuse a worker's result before it reaches PSF Guard. The failed run and worker log identify an upload refused as too large, including the file and the limit to check.</p>
+<p>A reverse proxy can reject a worker's result before it reaches PSF Guard. The failed run and worker log identify when an upload is rejected as too large, including the file and the limit to check.</p>
 <ol>
 <li>Read the failed run or worker log for the refused file and upload path.</li>
 <li>Raise the proxy's upload limit for <code>/api/workers/v1/</code>, including any prefix in the server URL. For nginx, set <code>client_max_body_size</code> to allow the result file.</li>

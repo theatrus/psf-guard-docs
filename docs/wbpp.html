@@ -222,8 +222,8 @@ function gtag_report_demo() {
       folder.</li>
   </ul>
   <p>The panel shows the PixInsight installation, the WBPP version and whether the
-  server has a display. PixInsight's licence must already be activated for the account
-  the server runs as; activation needs the real GUI once. Settings asks before closing
+  server has a display. PixInsight's license must already be activated for the account
+  the server runs as; activation requires running the GUI once. Settings asks before closing
   if you have unsaved PixInsight changes.</p>
 
 
@@ -243,11 +243,11 @@ function gtag_report_demo() {
   <h2 id="start">Stack in WBPP</h2>
   <p>Click <strong>Stack in WBPP</strong> beside <strong>Build stacks</strong> in
   the <strong>Stacks</strong> view, or on a project's full card in the
-  <strong>Library</strong>. From Stacks the run covers the project, or the
-  target chosen in the header. WBPP stacks a project's targets together, so
-  for a project with several targets the button stays off in Stacks until you
+  <strong>Library</strong>. From Stacks, the run covers the project or the
+  target selected in the header. WBPP stacks a project's targets together, so
+  for a project with several targets the button stays disabled in Stacks until you
   choose a target in the header.</p>
-  <p>The dialog asks for:</p>
+  <p>The dialog lets you configure:</p>
   <ul>
     <li><strong>Include ungraded lights</strong>, ticked by default: Pending
       frames go in, as they do in stacks. Rejected lights never do.</li>
@@ -281,7 +281,7 @@ function gtag_report_demo() {
     <table>
       <tr><th>Setting</th><th>Choices</th><th>What it does</th></tr>
       <tr><td><strong>Quality</strong></td><td>Maximum, Good, Fast</td><td>WBPP's presets. Maximum (default): local normalization with PSF Auto and every star. Good: local normalization with Moffat 4 and 500 stars. Fast: no local normalization.</td></tr>
-      <tr><td><strong>Fast Integration</strong></td><td>Off for every group, WBPP decides, On for every group</td><td>In-memory stacking with less weighting. WBPP switches any group of 150 frames or more to it on its own, which no one sees in a headless run, so the default is off.</td></tr>
+      <tr><td><strong>Fast Integration</strong></td><td>Off for every group, WBPP decides, On for every group</td><td>In-memory stacking with less weighting. WBPP automatically switches any group of 150 or more frames to Fast Integration—which is invisible in a headless run—so the default here is off.</td></tr>
       <tr><td><strong>Drizzle</strong></td><td>Off, 2x, 3x</td><td>Drizzle integration of the lights at WBPP's default drop shrink and kernel. Off by default.</td></tr>
       <tr><td><strong>Autocrop</strong></td><td>WBPP's default (on), On, Off</td><td>Crops the masters to the area every frame covers.</td></tr>
       <tr><td><strong>Light rejection</strong></td><td>WBPP's default (automatic), or an algorithm</td><td>Pixel rejection for the light integration: Winsorized sigma clipping, Linear fit clipping, Generalized ESD, Robust Chauvenet, or Percentile clipping.</td></tr>
@@ -289,8 +289,8 @@ function gtag_report_demo() {
   </div>
 
   <h2 id="darks">Calibration frames per light</h2>
-  <p>A run gets the calibration frames a PSF Guard stack would build its
-  masters from: per light, one coherent set of each kind, not every frame the
+  <p>A run uses the calibration frames that a PSF Guard stack would build its
+  masters from: one coherent set of each frame type per light, rather than every frame the
   library matched. Matching uses the settings for each light's rig under <strong>Settings
   &rarr; Calibration</strong>:</p>
   <ul>
@@ -364,35 +364,35 @@ function gtag_report_demo() {
   server's disk. A run that wrote no master is reported as failed, with the
   last error WBPP logged. Only an editor reads a run's files, and a link in a
   run folder cannot lead outside it.</p>
-  <p>The Library shows every database's run under way, just finished or in
-  line, in any browser tab. The project's action then reads <strong>Stacking in
+  <p>The Library shows every database's running, queued or recently finished runs
+  in any browser tab. The project's action button changes to <strong>Stacking in
   WBPP…</strong>, <strong>Queued for WBPP</strong>, <strong>WBPP masters
-  ready</strong> or <strong>WBPP failed</strong>, and either reopens the
-  dialog. <strong>×</strong> on a finished run's row clears it from view; the
-  run folder stays on disk.</p>
+  ready</strong> or <strong>WBPP failed</strong>, and clicking any of them reopens the
+  dialog. Click <strong>×</strong> on a finished run's row to clear it from view; the
+  run folder remains on disk.</p>
 
   <h2 id="queue">Queue runs</h2>
-  <p>PixInsight takes every core it can get, so the server runs one WBPP job
-  at a time across all databases. Starting a run while another is going
-  queues it: the dialog shows the run PixInsight is busy with, its button
+  <p>PixInsight uses every CPU core available, so the server runs one WBPP job
+  at a time across all databases. Starting a run while another is running
+  queues it: the dialog shows the active run, its button
   reads <strong>Queue stacking</strong>, and <strong>Show that run</strong>
-  switches to the running one. A queued run starts on its own when the running
-  one ends, with the settings it was queued with.</p>
-  <p>The Library lists queued runs with their place; <strong>×</strong> or
-  <strong>Remove from queue</strong> in the dialog takes one out. The header's
-  background jobs list the running job and queued jobs across all databases,
-  under <strong>Started by you</strong>, a queued run with its place, such as
+  switches to the running job. A queued run starts automatically when the running
+  job finishes, using the settings it was queued with.</p>
+  <p>The Library lists queued runs with their queue position; click <strong>×</strong> or
+  <strong>Remove from queue</strong> in the dialog to remove one. The header's
+  background jobs list shows the running job and queued jobs across all databases;
+  under <strong>Started by you</strong>, a queued run shows its position, such as
   <code>queued · 2 · 1 ahead</code>. <strong>↑</strong> and <strong>↓</strong>
   change the order one place at a time. <strong>Move to top</strong> moves a
-  queued run to the front so it starts after the current run ends. The button
+  queued run to the front so it starts after the current run ends; the button
   is disabled when the run is already next. <strong>×</strong> removes a run, and
-  <strong>Stop</strong> ends the running one after asking once. These controls
-  need an editor.</p>
+  <strong>Stop</strong> ends the running job after confirming. These controls
+  require an editor account.</p>
   <p>While one database copies WBPP masters to its process directory, runs for
   other databases can start as soon as PixInsight is free. Runs for the copying
-  database still wait and keep their order.</p>
-  <p>The line survives a restart: waiting runs keep their order. A run the
-  restart cut off shows as stopped rather than starting again from nothing;
+  database wait in order.</p>
+  <p>The queue survives a server restart, preserving the order of waiting runs. A run
+  interrupted by a restart is marked as stopped rather than restarting from scratch;
   start it again when you are ready. See <a href="storage.html#restart">Storage
   &amp; Performance</a>.</p>
 
@@ -425,7 +425,7 @@ function gtag_report_demo() {
     <li>Masters are tied to a target only when the run covered one target. A
       run across several targets mixes them, and its masters are not taken
       in.</li>
-    <li>WBPP records no frame count in a master, so its card says <em>WBPP
+    <li>WBPP records no frame count in a master, so its card displays <em>WBPP
       master</em>.</li>
     <li>WBPP stacks never replace PSF Guard's stack of the same channel. A newer
       master for the same target, filter and exposure replaces the older

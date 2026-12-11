@@ -209,16 +209,16 @@ function gtag_report_demo() {
     <figcaption>The compact Library lists projects across all databases, with counts and review status.</figcaption>
   </figure>
   <p>In the compact view each project is one row, and each kind of badge has its own
-  column: database, Target Scheduler state, accepted against desired (it reads
+  column: database, Target Scheduler state, accepted vs. desired frame counts (which shows
   <strong>Done</strong> once the goal is met), grade counts, capture dates and
   calibration. <strong>Sequence</strong> and <strong>Stacks</strong> open those views;
   <strong>⚙</strong> opens the plan's <a href="planning.html">workspace</a>. A project
-  without a pill leaves its cell empty, so the columns stay aligned. A long name ends
-  in "…" and shows in full on hover. A badge beside the name counts frames new since
+  without a pill leaves its cell empty so the columns stay aligned. Long names truncate
+  with "…" and show in full on hover. A badge beside the name counts frames added since
   you last opened the project.</p>
-  <p>On laptop and wider screens each row stays on one line, and the dates say how long ago
-  the last frame was, with the range in the tooltip. On a tablet a row takes two or
-  three lines. On a phone, the badges stack inside a rounded box.</p>
+  <p>On laptop and wider screens each row stays on one line, and the dates show how long ago
+  the last frame was captured, with the full date range in the tooltip. On a tablet a row spans two or
+  three lines. On a phone, the badges stack inside a rounded card.</p>
   <figure>
     <img src="../assets/library-phone.png" loading="lazy" alt="Compact project rows keep counts, calibration warnings and actions together at phone width." width="337" height="679">
     <figcaption>Compact project rows keep counts, calibration warnings and actions together at phone width.</figcaption>
@@ -236,12 +236,12 @@ function gtag_report_demo() {
       box matches project and target names. Both stay in the address.
       <strong>Sort</strong> orders projects within each group: <strong>Newest
       first</strong>, <strong>Name A–Z</strong> or <strong>Most images</strong>.</li>
-    <li>For an editor, the state pill is a menu with its caret inside. Choose
+    <li>For editors, the state pill opens a menu (marked with a caret). Choose
       <strong>Active</strong>, <strong>Inactive</strong>, <strong>Draft</strong> or
-      <strong>Closed</strong>; PSF Guard asks first, then writes the state into the
-      project in Target Scheduler, which acts on it from its next pick.</li>
-    <li>A plan shot by several rigs is one outer pill, <strong>N rigs</strong>, with a
-      row per rig under it.</li>
+      <strong>Closed</strong>; PSF Guard asks you to confirm before writing the state into the
+      project in Target Scheduler, which applies it on its next target pick.</li>
+    <li>A plan shared by multiple rigs appears as one outer <strong>N rigs</strong> group with a
+      row for each rig beneath it.</li>
   </ul>
 
   <figure>
@@ -276,12 +276,12 @@ function gtag_report_demo() {
 
   <h3 id="library-calibration">Calibration pills</h3>
   <p>A <strong>🧪 Poor</strong> or <strong>🧪 Check</strong> pill marks a project whose
-  lights have calibration issues: Poor when some lights can't be calibrated properly,
-  Check when calibration needs review. Causes include lights with no calibration frames
-  to match, thin dark masters, flats with changing spots, old or mixed flats, and
-  suspect frames in use. PSF Guard checks calibration in the background. The pill opens
-  the project's Calibration report, and <strong>Show › Calibration issues</strong> lists
-  only these projects. See <a href="calibration.html">Calibration Libraries</a>.</p>
+  lights have calibration issues: <strong>Poor</strong> when some lights cannot be calibrated properly,
+  and <strong>Check</strong> when calibration needs review. Causes include lights with no matching calibration frames,
+  thin dark masters, flats with changing dust spots, old or mixed flats, and
+  suspect frames in use. PSF Guard checks calibration in the background. Clicking the pill opens
+  the project's Calibration report, and <strong>Show › Calibration issues</strong> filters
+  to these projects. See <a href="calibration.html">Calibration Libraries</a>.</p>
   <figure>
     <img src="../assets/library-calibration-pills.png" loading="lazy" alt="Poor and Check pills identify projects whose calibration needs attention." width="2996" height="270">
     <figcaption>Poor and Check pills identify projects whose calibration needs attention.</figcaption>
@@ -304,10 +304,10 @@ function gtag_report_demo() {
     <img src="../assets/header-menu.png" loading="lazy" alt="Open the menu for Settings, keyboard shortcuts and server information." width="762" height="458">
     <figcaption>Open the menu for Settings, keyboard shortcuts and server information.</figcaption>
   </figure>
-  <p>At the right sit the jobs chip and one menu button, ☰, holding
+  <p>At the right sit the jobs chip and the menu button (☰), which opens
   <strong>Settings</strong>, <strong>Keyboard shortcuts</strong>, <strong>Server
-  information</strong> and <strong>Sign out</strong>. On a server with accounts the menu
-  shows who is signed in, and only an editor sees Settings.</p>
+  information</strong> and <strong>Sign out</strong>. On a server with user accounts, the menu
+  shows who is signed in, and only editors see Settings.</p>
   <div class="shot-pair">
 
     <figure>
@@ -348,9 +348,9 @@ function gtag_report_demo() {
   <p>Images, Sequence and the Calibration page share one compact toolbar. Its first row
   contains the filter controls, the thumbnail size slider and the tools. Each control
   shows its filter and current value, such as <strong>Status: All</strong>.
-  <strong>View</strong> opens the display settings, and <strong>⋯</strong> less-used
-  tools. A slim row below gives the counts. On a phone the filters and the slider fold
-  behind a <strong>Filters</strong> button that counts the filters in use.</p>
+  <strong>View</strong> opens the display settings, and <strong>⋯</strong> opens less-used
+  tools. A slim summary row below shows the counts. On a phone, the filters and the slider collapse
+  behind a <strong>Filters</strong> button that shows how many filters are active.</p>
   <ul>
     <li><strong>Status</strong>, <strong>Filter</strong>, <strong>Flag</strong> and
       <strong>Calibration</strong> open checkbox lists: Ha and OIII together, or frames
@@ -459,12 +459,12 @@ function gtag_report_demo() {
   limit. A mosaic's sequence follows the Sequence choice.</p>
 
   <h2 id="review-preferences">Chips and view settings</h2>
-  <p>Each card's main badge is its quality score. Two chips rank it further: the moon
-  chip within its night, the stacked-layers chip against every comparable frame of the
-  target and filter. A 🧪 chip marks a light the calibration library serves poorly,
-  red for Poor and yellow for Check, and opens the light on its Calibration panel. The
-  <strong>Calibration</strong> pill in Images keeps only such lights, and Sequence's
-  <strong>Select</strong> offers <strong>Poor calibration</strong>. See
+  <p>Each card's main badge is its quality score. Two additional chips rank it further: the moon
+  chip ranks it within its night, and the stacked-layers chip ranks it against every comparable frame of the
+  target and filter. A 🧪 chip marks a light with calibration issues
+  (red for <strong>Poor</strong>, yellow for <strong>Check</strong>) and opens the light's Calibration panel. The
+  <strong>Calibration</strong> pill in Images filters to these lights, and Sequence's
+  <strong>Select</strong> menu offers <strong>Poor calibration</strong>. See
   <a href="calibration.html">Calibration Libraries</a>.</p>
   <figure>
     <img src="../assets/grid-score-chips.jpg" width="1800" height="530" alt="Grid cards with the main score, night-session score and all-sessions score" loading="lazy">
@@ -475,18 +475,17 @@ function gtag_report_demo() {
   with <kbd>A</kbd>, <kbd>X</kbd> or <kbd>U</kbd> to invert that once. Sequence's
   scoring defaults sit under <strong>Settings → Review → Sequence scoring</strong>; see
   <a href="screening.html">Quality Screening</a>.</p>
-  <p>Signed in to a server with user accounts, your view choices follow you to any
-  browser: the sort order, the grouping, the thumbnail sizes, the chips, the Library's
-  rows and the project picker's grouping. Settings in a link override your saved choices.
-  Each change
-  saves only what it changed, so a tab left open does not undo a choice made since on
-  another device. Without accounts, and in the desktop app, the browser keeps
-  them.</p>
+  <p>When you sign in to a server with user accounts, your view preferences follow you to any
+  browser: sort order, grouping, thumbnail sizes, chips, Library row style
+  and project picker grouping. Parameters in a link override your saved preferences.
+  Each edit
+  saves only the setting you changed, so a tab left open does not overwrite a change made since on
+  another device. Without user accounts, and in the desktop app, the browser stores them locally.</p>
 
   <h2 id="detail">Image detail</h2>
-  <p>Press Enter or double-click a card. Panels beside the frame give
+  <p>Press Enter or double-click a card. Panels beside the frame show
   <strong>Image Information</strong> (statistics and the resolved file path),
-  <strong>Quality analysis</strong> (the score and its reason),
+  <strong>Quality analysis</strong> (the score and its cause),
   <strong>Calibration</strong>, <strong>Sky context</strong> from the plate solve, and
   <strong>Satellite tracks</strong>.</p>
 
@@ -495,13 +494,13 @@ function gtag_report_demo() {
     <figcaption>Open a frame to inspect its pixels, quality findings and solved sky context.</figcaption>
   </figure>
   <ul>
-    <li>Click a panel's title to fold or open it. A folded panel keeps one line, such
+    <li>Click a panel's title to collapse or expand it. A collapsed panel shows a one-line summary, such
       as the quality score, whether the field solved, or the calibration findings by
-      name. Each stays as you left it from image to image and after a reload.</li>
-    <li><strong>Calibration</strong> opens on its own only for a light with a Poor or
-      Check finding, or when you came from the 🧪 chip or from Images filtered by
-      calibration. Folded on a light with no findings, it reads "no findings". Open or
-      fold it by hand, and that choice holds for every light.</li>
+      name. Each panel stays as you left it from image to image and after a reload.</li>
+    <li><strong>Calibration</strong> expands automatically only for a light with a Poor or
+      Check finding, or when you navigate from the 🧪 chip or from Images filtered by
+      calibration. When collapsed on a light with no findings, it displays "no findings". Open or
+      collapse it manually, and that choice persists across lights.</li>
     <li>The arrow keys keep the sidebar on the panel you were reading as you move
       between images.</li>
     <li>On a phone the image takes the frame's shape: a landscape frame spans the width
@@ -555,15 +554,15 @@ function gtag_report_demo() {
 
   <h2 id="sequence">Sequence</h2>
   <p><strong>Sequence</strong> scores a target's frames in capture order, one session
-  or all sessions per filter. The chart shows each score, with a dot under each bar for
-  the frame's grade; the scatter shows each solved center against the target; each card
-  gives the cause of a low score. It shares the toolbar, the arrow keys and Space with
-  Images, adds a <strong>Select</strong> pill for selection rules, and offers
+  or all sessions per filter. The chart shows each score with a dot under each bar for
+  the frame's grade; the scatter plot shows each solved frame center relative to the target; and each card
+  explains the cause of any low score. It shares the toolbar, arrow keys and Space with
+  Images, adds a <strong>Select</strong> menu for selection rules, and offers
   <strong>Review rejection</strong> for a selection. See
   <a href="screening.html">Quality Screening</a>.</p>
-  <p>The Sequence summary and score chart stay below the toolbar while you scroll,
+  <p>The Sequence summary and score chart stay pinned below the toolbar while you scroll,
   unless the window is too short to leave room for frames. Click a point in
-  <strong>Solved pointing</strong> to move to its frame. Click the chart heading
+  <strong>Solved pointing</strong> to jump to that frame. Click the chart heading
   to collapse or expand it; PSF Guard remembers the choice in this browser.
   See <a href="screening.html#solved-pointing">Find a frame from its solved position</a>.</p>
   <p>Where one target and filter contain frames from two or more Target Scheduler
@@ -605,10 +604,10 @@ function gtag_report_demo() {
     <tr><td>Z</td><td>Image size</td><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo</td></tr>
     <tr><td>G</td><td>Change grid grouping</td><td>?</td><td>Shortcut help</td></tr>
   </table>
-  <p>In Images, Enter and Space on a focused toolbar button, such as
-  <strong>View</strong>, press that button only; they do not open or select the
-  current image. <strong>Keyboard shortcuts</strong> in the header's menu, or
-  <kbd>?</kbd>, lists the keys.</p>
+  <p>In Images, pressing Enter or Space while focus is on a toolbar button (such as
+  <strong>View</strong>) activates that button rather than opening or selecting the
+  current image. Open <strong>Keyboard shortcuts</strong> in the header menu, or press
+  <kbd>?</kbd>, to see all shortcuts.</p>
 
   <h2 id="write-back">Where grades go</h2>
   <p>Every grade sets <code>gradingStatus</code> in the active catalog, with undo and

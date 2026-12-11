@@ -236,9 +236,9 @@ function gtag_report_demo() {
   </figure>
 
   <h3 id="optics">Optics</h3>
-  <p>Under <strong>Optics</strong>, enter the unbinned sensor size in pixels, pixel size in micrometres,
-  effective focal length and aperture in millimetres, and how the camera angle
-  changes: a rotator, turned by hand between sessions, or fixed. The field of
+  <p>Under <strong>Optics</strong>, enter the unbinned sensor size in pixels, pixel size in micrometers,
+  effective focal length and aperture in millimeters, and how the camera angle
+  changes: a rotator, turned manually between sessions, or fixed. The field of
   view and pixel scale update as you type.</p>
   <p><strong>Use frame headers</strong> copies sensor size, pixel size, focal length,
   aperture and site from the newest frame the server can find. The form shows the source file.
@@ -249,8 +249,8 @@ function gtag_report_demo() {
   <h3 id="sites">Sites and horizons</h3>
   <p>A site defines a location (latitude, east-positive longitude, elevation) and a
   horizon. Add and edit sites under <strong>Settings › Presets › Sites</strong>. Each rig
-  picks its <strong>Planning site</strong> and takes the site's location and horizon,
-  unless its own fields say otherwise: a location typed into the rig, or a horizon
+  picks its <strong>Planning site</strong> and uses that site's location and horizon,
+  unless its own fields override them: a location entered on the rig, or a horizon
   pasted there or reported by the plugin.</p>
   <p>A horizon is a N.I.N.A. <code>.hrz</code> file: one <code>azimuth altitude</code>
   pair per line in degrees, <code>#</code> for comments. Paste or upload it, and
@@ -308,26 +308,26 @@ function gtag_report_demo() {
   site</a>.</p>
 
   <h3 id="missed-activation">When a site misses an activation</h3>
-  <p>A remote site can miss an activation: it was offline at
-  <strong>Activate</strong>, the push failed, or it has not run yet. The plan
-  then reads <strong>Needs activating</strong> even when the rows here match it,
-  and says why, here for a site named observatory-pi:</p>
+  <p>A remote site can miss an activation if it was offline at
+  <strong>Activate</strong>, the push failed, or the push has not run yet. The plan
+  then displays <strong>Needs activating</strong> even when the local rows match it,
+  and explains why (shown here for a site named observatory-pi):</p>
   <ul>
-    <li>the summary's tooltip and the bar at the top: "observatory-pi hasn't
+    <li>the summary tooltip and top banner: "observatory-pi hasn't
       received this activation";</li>
-    <li>the rig's line on the Rigs tab: <em>behind · not sent to
+    <li>the rig's row on the Rigs tab: <em>behind · not sent to
       observatory-pi</em>.</li>
   </ul>
-  <p>The bar and the activation dialog offer <strong>Send to observatory-pi
+  <p>The banner and the activation dialog offer <strong>Send to observatory-pi
   again</strong> (without "again" before a first try). The dialog lists each
-  such rig with the error and when it was tried. Neither shows the button once
-  every site has the activation.</p>
-  <p>The server also sends it on its own once the site answers: a successful
+  affected rig with the error and the time of the last attempt. The button disappears
+  from both places once every site has received the activation.</p>
+  <p>The server also retries automatically once the site responds—after a successful
   <strong>Test connection</strong> under Settings › Sync, a sync with that peer other
   than a pull that writes, or another push that reaches it. It sends only the latest
   activation of each plan, never one the site already applied. A pull that writes does
-  not send, since the site's rows may have replaced the ones here; the plan may then ask
-  to be activated again first. The server log records what it sent and what failed.</p>
+  not send because the site's rows may have replaced the ones here; the plan may then require
+  reactivation first. The server log records what it sent and what failed.</p>
   <!-- SHOT: plan-send-again.png | P3. Carried from 0.12; capture only when its prerequisites are available. Planning workspace for a plan whose rig has Remote site set to a Sync peer that was offline at the last activation (any rig and peer; the peer name shows in the text): crop to the bar at the top reading "<peer> hasn't received this activation" with the "Send to <peer> again" button, and the plan summary under it. | A remote site missed the activation: the bar says so and offers to send it again. -->
 
   <h2 id="live">Follow your rigs on Live</h2>

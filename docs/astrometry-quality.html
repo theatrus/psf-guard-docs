@@ -213,9 +213,9 @@ function gtag_report_demo() {
     <tr><td><strong>Pointing Drift</strong></td><td>A robust Theil-Sen trend within one framing segment passes the field or scatter threshold.</td><td>Tail frames capped at 0.30; rejection recommended.</td></tr>
     <tr><td><strong>Rotation Skew</strong></td><td>A short run sits more than 2° from the rotation the rotator held, or the field turned more than 5° while the rotator reported no turn. See <a href="#rotation">Rotation skew</a>.</td><td>Total capped at 0.30; rejection recommended; stacks leave the frame out.</td></tr>
     <tr><td><strong>Plate Solve Failed</strong></td><td>The pixels decoded and the solver had what it needed, but no field matched or too few stars were found.</td><td>Small score cut. Rejection only when separate cloud, obstruction or tracking evidence agrees.</td></tr>
-    <tr><td>Solve unavailable (no flag)</td><td>Missing catalogs or index, a decode error, an unsupported image, a cancelled solve, or an internal failure.</td><td>Operational error only: no flag and no grade.</td></tr>
+    <tr><td>Solve unavailable (no flag)</td><td>Missing catalogs or index, a decode error, an unsupported image, a canceled solve, or an internal failure.</td><td>Operational error only: no flag and no grade.</td></tr>
   </table></div>
-  <p>Solved centers are clustered before any offset, jump or drift call. A lasting reframe (<code>A → B</code>, or a mosaic <code>A → B → C</code>) starts a new framing segment, so later frames are not called off target and no false drift spans the session. A short <code>A → B → A</code> excursion is a pointing jump. Drift is fitted inside each segment.</p>
+  <p>Solved centers are clustered before any offset, jump or drift check. A lasting reframe (<code>A → B</code>, or a mosaic <code>A → B → C</code>) starts a new framing segment, so later frames are not flagged as off target and no false drift spans the session. A short <code>A → B → A</code> excursion is a pointing jump. Drift is fitted inside each segment.</p>
   <div class="callout info">
     <strong>Fresh pixels decide.</strong> Embedded FITS WCS helps display and overlays but is not grading evidence: a scan always solves the current pixels. Coordinate-only catalog matches stay separate from pixel evidence.
   </div>
@@ -223,15 +223,15 @@ function gtag_report_demo() {
   <h2 id="rotation">Rotation skew</h2>
   <p>Each solve gives the field's rotation: the direction of celestial north from image up, and whether the field is mirrored. Within a framing segment, frames whose rotation agrees within 2° form a run. Rotations are compared modulo a half turn, so a meridian flip is the same framing.</p>
   <ul>
-    <li><strong>Held framing.</strong> A run of three or more frames is framing the rotator held. A re-rotation in mid-session is not a fault.</li>
+    <li><strong>Held framing.</strong> A run of three or more frames establishes the angle held by the rotator. A deliberate re-rotation in mid-session is not flagged as a fault.</li>
     <li><strong>Short skew.</strong> A run shorter than three frames, or one that leaves the held angle and comes back to it, is skew. PSF Guard measures it against the nearest held framing.</li>
     <li><strong>Rotator slip.</strong> However long the run, a field that turned more than 5° from the framing the rest of the target shares, while the rotator's reported angle (N.I.N.A. <code>RotatorPosition</code>) did not turn with it, is skew. This catches a slip, a lost sync, or a camera turned by hand.</li>
   </ul>
   <p>PSF Guard treats a rotation reported by the rotator as intentional framing. A
   changed rotator reading does not imply that the field rotated if the pixels remain
-  aligned. A rotator N.I.N.A. records as disconnected gives no reading. Skewed frames
+  aligned. When N.I.N.A. records a rotator as disconnected, no reading is reported. Skewed frames
   overlap the rest less and crop the stack, so they are capped, recommended for
-  rejection and left out of stacks. The 2° tolerance is fixed.</p>
+  rejection and excluded from stacks. The 2° tolerance is fixed.</p>
   <figure>
     <img src="../assets/stack-frame-weights.png" alt="A stack's frame decisions listing two frames excluded for rotation skew, at +89.7° and −89.2° from the sequence" loading="lazy">
     <figcaption>Two frames whose field turned about 90° while the rotator reported no turn,
@@ -249,7 +249,7 @@ function gtag_report_demo() {
     <li>Click <strong>Review rejection</strong>. The review lists every selected image with its score, the proposed <code>[Auto]</code> reason and the evidence.</li>
     <li>Click <strong>Reject selected</strong> to write the grades, or <strong>Cancel</strong>.</li>
   </ol>
-  <p>Images already rejected stay as they are, and grading uses the normal undo and redo. Reasons give the evidence:</p>
+  <p>Images already rejected stay as they are, and grading uses the normal undo and redo. Each reject reason includes the supporting evidence:</p>
   <pre><code>[Auto] Astrometry: Off target - score 0.20; offset 36% of field
 [Auto] Astrometry: Tracking lost - score 0.30; pointing jump 420 arcsec
 [Auto] Astrometry: Tracking drift - score 0.30; 95 arcsec/hour

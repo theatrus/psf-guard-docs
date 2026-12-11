@@ -304,9 +304,9 @@ psf-guard empty-reject-trash --db my-db    <span class="c"># files past their ti
 psf-guard purge-removed --db my-db         <span class="c"># saved rows of emptied batches</span></code></pre>
 
   <h2 id="existing-database">Direct database access (deprecated)</h2>
-  <p>Your current direct Target Scheduler connection keeps working in 0.14,
-  including direct CLI/API access. Direct access is deprecated; this release does
-  not automatically replace it. For a new connection, import the database into
+  <p>Your current direct Target Scheduler connection continues to work in 0.14,
+  including direct CLI and API access. Direct access is deprecated and is not
+  replaced automatically. For a new connection, import the database into
   a PSF Guard catalog and keep the source connected, or use PSF Guard Sync.</p>
   <p>For new Target Scheduler databases, choose <strong>Settings › Databases &amp; rigs › New / import ›
   Import from Target Scheduler</strong> to import the database and set up sync.</p>
@@ -349,10 +349,10 @@ psf-guard purge-removed --db my-db         <span class="c"># saved rows of empti
       <tr><td><strong>Send reviewed grades</strong></td><td>Grades and reject reasons. Pending grades stay out by default.</td></tr>
     </table>
   </div>
-  <p>Each direction makes a preview on the server first. The preview keeps a
-  frozen copy of the source and comes back after a page reload. Apply refuses
-  if the destination changed since the preview. The Sync tab needs an
-  editor.</p>
+  <p>Each direction builds a preview on the server first. The preview keeps a
+  frozen copy of the source and remains available after a page reload.
+  <strong>Apply</strong> rejects the transfer if the destination changed after the
+  preview was generated. The Sync tab requires an editor account.</p>
 
   <h3 id="calibration-sync">Calibration travels with a merge</h3>
   <div class="callout info"><strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> A merge carries
@@ -367,7 +367,7 @@ psf-guard purge-removed --db my-db         <span class="c"># saved rows of empti
     <li><strong>Keep out</strong> and <strong>Use anyway</strong> on
       calibration frames. When both catalogs hold a choice for a frame, the
       later one wins. A choice made on the destination stays with its file
-      when the source catalogued that file under another ID.</li>
+      when the source cataloged that file under another ID.</li>
     <li>Flat groups split or joined by hand, and lights put on a side of a
       change or given one group's flats, matched by flat and light GUID. The
       later choice or reset wins.</li>
@@ -380,13 +380,13 @@ psf-guard purge-removed --db my-db         <span class="c"># saved rows of empti
     <img src="../assets/data-transfer-calibration-choices.png" loading="lazy" alt="Merge preview with zero new rows, two updated rows, one calibration frame kept out and one used anyway." width="2000" height="320">
     <figcaption>The merge preview includes one Keep out choice and one Use anyway choice. Apply this preview would update two rows.</figcaption>
   </figure>
-  <p>An import catalogues a calibration frame that is on disk twice, such as
-  a copy a filer has not yet cleaned out of the drop folder, once; when the
-  original goes, its row moves to the copy and keeps its grade and marks. A
+  <p>An import catalogs a calibration frame that is on disk twice (such as
+  a copy a filer has not yet cleaned out of the drop folder) only once; when the
+  original is removed, its row moves to the copy and keeps its grade and marks. A
   later pull does not undo a <a href="cli.html#repair-duplicates">duplicate
-  repair</a>: a row a repair merged here is never brought back from a catalog
-  that still holds it, and a row the source's repair merged is merged here
-  too, its masters built again. The source keeps its own duplicates until it
+  repair</a>: a row merged by a repair here is never brought back from a catalog
+  that still holds it, and a row merged by the source's repair is merged here
+  too, with its masters rebuilt. The source keeps its own duplicates until it
   is repaired there. See <a href="calibration.html#transfer">Calibration
   Libraries</a>.</p>
 
@@ -428,8 +428,8 @@ psf-guard sync grades --from my-db --to telescope.sqlite --dry-run</code></pre>
       <tr><th>Row</th><th>Matched by</th><th>Result</th></tr>
       <tr><td>Project, target, template, plan</td><td>GUID</td><td>The source wins in the direction you chose</td></tr>
       <tr><td>Captured frame</td><td>GUID</td><td>Inserted, or its capture fields updated</td></tr>
-      <tr><td>A frame PSF Guard catalogued itself (import or upload) before the telescope's row arrived</td><td>Target, file name, and capture time within 2 s</td><td>Updated in place: it takes the telescope's GUID and keeps a reviewed grade</td></tr>
-      <tr><td>A frame catalogued from its calibrated copy before the raw file arrived</td><td>Target, capture time, exposure and filter</td><td>Updated in place: the raw file becomes the light, and a reviewed grade stays</td></tr>
+      <tr><td>A frame PSF Guard cataloged itself (import or upload) before the telescope's row arrived</td><td>Target, file name, and capture time within 2 s</td><td>Updated in place: it takes the telescope's GUID and keeps a reviewed grade</td></tr>
+      <tr><td>A frame cataloged from its calibrated copy before the raw file arrived</td><td>Target, capture time, exposure and filter</td><td>Updated in place: the raw file becomes the light, and a reviewed grade stays</td></tr>
       <tr><td>Reviewed grade during a merge</td><td>GUID</td><td>The destination wins</td></tr>
       <tr><td>Keep out or Use anyway on a calibration frame</td><td>Frame ID</td><td>The later choice wins; a destination choice stays with its file</td></tr>
       <tr><td>Flat-group split or join, a light's flat side</td><td>Flat and light GUID</td><td>The later choice or reset wins</td></tr>
@@ -437,7 +437,7 @@ psf-guard sync grades --from my-db --to telescope.sqlite --dry-run</code></pre>
       <tr><td>Grade push</td><td>GUID</td><td>The source grade and reason win</td></tr>
       <tr><td>Row only at the destination</td><td></td><td>Kept</td></tr>
       <tr><td>Duplicate or empty GUID</td><td></td><td>Skipped and reported</td></tr>
-      <tr><td>Same name or coordinates, another GUID</td><td></td><td>Warned about, never merged</td></tr>
+      <tr><td>Same name or coordinates, another GUID</td><td></td><td>Triggers a warning and is never merged</td></tr>
     </table>
   </div>
   <div class="callout">
@@ -497,13 +497,13 @@ psf-guard sync grades --from my-db --to telescope.sqlite --dry-run</code></pre>
   <p>The command line does the same, for a terminal or a cron job:</p>
   <pre><code>psf-guard sync remote --direction pull \
   --local review --peer https://telescope.example:3000 --token-file key.txt</code></pre>
-  <p><code>--direction</code> takes <code>pull</code>,
+  <p><code>--direction</code> accepts <code>pull</code>,
   <code>push-planning</code> or <code>push-grades</code>. Every direction
-  previews first. A push is reviewed by the peer, which writes nothing until
+  previews first. The peer reviews any push and writes nothing until
   the preview it issued is applied. <code>--dry-run</code> stops after the
   preview. <code>push-grades</code> sends only reviewed grades unless you pass
   <code>--all-grades</code>. The key comes from <code>--token-file</code>, then
-  <code>PSF_GUARD_SYNC_TOKEN</code>, then <code>--token</code>; an argument is
+  <code>PSF_GUARD_SYNC_TOKEN</code>, then <code>--token</code>; passing it as an argument is
   visible to every process on the machine.</p>
   <p>The peer appends every remote action, refusals included, to
   <code>remote-sync-audit.jsonl</code> in its cache folder.</p>

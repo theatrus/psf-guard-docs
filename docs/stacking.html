@@ -191,19 +191,19 @@ function gtag_report_demo() {
   refresh, signal-to-noise by depth, and color previews.</p>
 
   <div class="callout info"><strong><a href="new-in-0.12.html">New in 0.12</a>.</strong> Processing runs wait
-  in the build line, show in the header's background jobs and survive a
-  restart, and a refreshed stack gets its card's processing again. Stacks take
+  in the build queue, appear in the header's background jobs and survive a
+  restart, and a refreshed stack reapplies its card's processing automatically. Stacks also select
   flats by flat group.</div>
 
   <h2 id="view">Open Stacks</h2>
   <p><strong>Stacks</strong> sits beside <strong>Images</strong> and
   <strong>Sequence</strong> in the header. It stacks every frame of the project
-  chosen in the header, or of one target when a target is chosen. Each project
-  row in the <strong>Library</strong> has a <strong>Stacks</strong> button too;
-  a project with one target opens at that target.</p>
+  selected in the header, or of a single target when one is selected. Each project
+  row in the <strong>Library</strong> also has a <strong>Stacks</strong> button;
+  a project with one target opens directly to that target.</p>
   <p>To stack a hand-picked set, select two or more images in
   <strong>Images</strong> and click <strong>Stack selected</strong>. Stacks opens
-  with that set. <strong>Stack every image instead</strong> goes back to the
+  with that set. Click <strong>Stack every image instead</strong> to return to the
   whole project.</p>
 
 
@@ -214,11 +214,11 @@ function gtag_report_demo() {
 
   <p><strong>Card size</strong>, at the top of the view, sets how wide the stack
   and color cards are, from 300 to 1600&nbsp;px. By default the cards fill the
-  row: one to a row, or two on a wide screen. A size you choose stays in this
-  browser and in the page address; <strong>Fit</strong> goes back to filling the
+  row: one per row, or two on a wide screen. A chosen size is saved in this
+  browser and in the URL; <strong>Fit</strong> returns to filling the
   row.</p>
-  <p>Click the panel's <strong>Stacks</strong> title to fold the whole panel. A
-  collapsed panel shows the channel count, or that a build is running.</p>
+  <p>Click the panel's <strong>Stacks</strong> title to collapse the whole panel. A
+  collapsed panel shows the channel count, or indicates that a build is running.</p>
 
   <h2 id="gpu">Choose GPU passes</h2>
 <p>Open <strong>Settings → Performance → GPU</strong>. Supported computers use Metal on macOS, Vulkan on Linux or Direct3D 12 on Windows for debayering, star detection, resampling, live stacking and the final pass. Computers without a supported GPU, and frames under about a million pixels, use the CPU.</p>
@@ -250,9 +250,9 @@ function gtag_report_demo() {
   <p>You can stop preparation before channel builds are queued. A preparation
   failure shows the reason. If the server restarts during preparation, the request returns
   to its place in the queue and PSF Guard prepares it again.</p>
-  <p>Once the project has stacks, the button reads <strong>Build current
-  set</strong>, and <strong>Rebuild current set</strong> builds every channel
-  again even when nothing changed. Each card keeps its channel's last good
+  <p>Once the project has stacks, the button changes to <strong>Build current
+  set</strong>, and <strong>Rebuild current set</strong> rebuilds every channel
+  even when nothing has changed. Each card keeps its channel's last good
   stack. Rebuilding one channel leaves the others alone, and a failed build
   never replaces a good one.</p>
   <p>What goes in:</p>
@@ -274,9 +274,9 @@ function gtag_report_demo() {
   Sequence's <strong>Scoring</strong> was changed for this project,
   <strong>Scoring (changed)</strong> beside the build buttons shows that builds
   use those values. Click <strong>Reset to default</strong> to use the server’s defaults.</p>
-  <p>The server log lists each frame a build leaves out or Seiza rejects, and
-  why. The desktop app writes this log to a daily file; <strong>Open
-  logs</strong> in Settings opens the folder.</p>
+  <p>The server log lists every frame excluded from a build or rejected by Seiza, and
+  why. The desktop app writes this log to a daily file; click <strong>Open
+  logs</strong> in Settings to open the folder.</p>
   <p>Expand <strong>Frame decisions</strong> on a card to audit the build: each
   frame's quality score and decision, and for admitted frames the matched
   stars, registration RMS, drift, overlap and weight. Excluded and rejected
@@ -329,9 +329,9 @@ function gtag_report_demo() {
   <ul>
     <li><strong>Final pass.</strong> Reintegrate reads every admitted frame
       again and rejects outliers against all the others, so a
-      satellite trail in the reference or an early frame goes too. Draft
+      satellite trail in the reference or an early frame is also removed. Draft
       publishes the live stack as it stands: much faster, but such a trail can
-      stay.</li>
+      remain.</li>
     <li><strong>Normalization.</strong> Local background keeps one gain per
       frame, measured from star photometry, and matches each 256-pixel tile's
       background to the reference, so frames with different sky gradients
@@ -340,16 +340,16 @@ function gtag_report_demo() {
       push far enough to reject the frame.</li>
     <li><strong>Frame weights.</strong> By noise lets quieter frames count for
       more. A frame's weight is <code>(reference noise / frame noise)²</code>,
-      clamped to 0.05–20, so a frame twice as noisy as the reference weighs
+      clamped to 0.05–20, so a frame twice as noisy as the reference receives a weight of
       0.25. A weighted card adds a <strong>Weight</strong> column to Frame
-      decisions; hover a weight to see the noise behind it.</li>
+      decisions; hover over a weight to see the noise behind it.</li>
     <li><strong>Reference frame.</strong> Chosen by Seiza scores each frame by
       its brightest unsaturated stars against its sky noise. A reference needs
-      stars to register the other frames to, so Seiza considers only the frames
+      stars to register the other frames to, so Seiza considers only frames
       with at least half as many stars as the group's best-starred frames. A
       frame taken through cloud or behind an obstruction has few stars or none,
-      and is not chosen while a frame with stars is there. Among the frames
-      considered, Seiza takes the flattest sky of those within 70% of the best
+      and is skipped whenever a frame with stars is available. Among the frames
+      considered, Seiza selects the flattest sky among those within 70% of the best
       score. Scores are cached, so a rebuild reads only new frames. Best graded
       uses PSF Guard's quality grade.</li>
     <li><strong>Orientation group margin.</strong> With <strong>Chosen by Seiza</strong>,
@@ -367,11 +367,11 @@ function gtag_report_demo() {
     <li><strong>Resampling.</strong> Lanczos-3 gives sharper stars and clamps
       ringing at edges that stand above the noise. Faint sky is left
       unclamped, so frames rotated slightly against each other leave no
-      cross-hatch, and the stack's noise is the sky's own. Bilinear is
+      cross-hatch, and the stack retains natural sky noise. Bilinear is
       faster.</li>
     <li><strong>Bayer drizzle.</strong> For color cameras. Each registered
       pixel takes only the nearest photosite of its own color, so nothing is
-      interpolated. It pays only when frames are dithered by several pixels;
+      interpolated. It helps only when frames are dithered by several pixels;
       with little movement it lowers SNR. A drizzled stack skips the final
       pass.</li>
   </ul>
@@ -388,24 +388,24 @@ function gtag_report_demo() {
     <figcaption>The saved settings use Reintegrate, Local background, By noise and Chosen by Seiza, with a 1° orientation margin and Bayer drizzle off.</figcaption>
   </figure>
 
-  <p>The stack panel shows the method in use beside <strong>Method:</strong>;
+  <p>The stack panel displays the active method beside <strong>Method:</strong>;
   click it to open Settings. A change applies to the next build, automatic
-  refreshes included. Cards built another way read <strong>Out of date —
-  stacking method changed</strong>, and cards from before the method could be
-  chosen read <strong>Out of date — built before the stacking method could be
-  chosen</strong>. Both stay visible until rebuilt.</p>
+  refreshes included. Cards built with another method show <strong>Out of date —
+  stacking method changed</strong>, and cards built before the method could be
+  chosen show <strong>Out of date — built before the stacking method could be
+  chosen</strong>. Both remain visible until rebuilt.</p>
 
 
-  <p>A build runs Seiza, masters included, on the cores it was given: the
-  share for work you wait on, or the background share for an automatic
-  refresh. Within a channel it prepares several frames at once while it
+  <p>A build runs Seiza, including calibration masters, using its allocated cores: the
+  share for interactive work you are waiting on, or the background share for an automatic
+  refresh. Within a channel it prepares several frames concurrently while it
   integrates earlier ones. See <a href="storage.html#processor">Processor
   use</a>.</p>
   <h3 id="final-pass">Final rejection pass and scratch space</h3>
   <p>The final <strong>Rejecting transients</strong> pass reads each frame once
   and integrates it in sections to use less memory. Temporary files under
   <code>stack-scratch</code> in the stack folder need four bytes per sample per
-  frame and are removed when the pass ends. Progress shows reading and integrating.
+  frame and are removed when the pass ends. Progress updates show reading and integrating.
   If scratch space is unavailable, PSF Guard reads each frame three times instead.</p>
 
   <h3 id="engine-updates">Keep stacks through engine updates</h3>
@@ -423,8 +423,8 @@ function gtag_report_demo() {
   stretch output version unless you rebuild the stack. Color combinations and
   WBPP previews keep their previous stretch until you create them again.</p>
   <p>The new resampling removes cross-hatched bands from stacks of frames
-  rotated slightly between nights. Reported SNR on a faint sky may be about
-  a tenth lower because it measures the sky's real noise; the old resampling
+  rotated slightly between nights. Reported SNR on faint sky may be roughly
+  10% lower because it reflects the sky's true noise; the old resampling
   smoothed that noise without gaining signal.</p>
   <p>On the command line, <code>psf-guard stack-snr --weight-by-noise</code>
   applies the same noise weights; see <a href="#cli">below</a>.</p>
@@ -443,13 +443,13 @@ function gtag_report_demo() {
   <div class="table-wrap">
     <table>
       <tr><th>Mode</th><th>What it does</th></tr>
-      <tr><td><strong>Auto</strong></td><td>Default. Applies the safe masters. Holds back a flat that has no bias or dark master unless the pedestal can be fitted from the lights.</td></tr>
+      <tr><td><strong>Auto</strong></td><td>Default. Applies safe masters. Skips a flat that lacks a bias or dark master unless the pedestal can be fitted from the lights.</td></tr>
       <tr><td><strong>Force on</strong></td><td>Applies every master that can be built, including those Auto holds back. The card warns what to expect.</td></tr>
       <tr><td><strong>Off</strong></td><td>Stacks the raw frames.</td></tr>
     </table>
   </div>
-  <p>The project-wide choice is saved. Each card has its own select that
-  overrides it for that channel; <strong>Project</strong> follows the panel. A
+  <p>The project-wide choice is saved. Each card has its own selector that
+  overrides it for that channel; <strong>Project</strong> follows the panel setting. A
   stack built under another mode shows as out of date.</p>
   <p><strong>Settings &rarr; Calibration</strong> sets the rules every stack
   matches by: the matching tolerances, the dark-master choices such as
@@ -470,11 +470,11 @@ function gtag_report_demo() {
   calibration sessions, and the build swaps masters between them. A master
   that fails to build does not fail the stack: the card shows the skipped
   master and why, and the build goes on with the rest.</p>
-  <p>While masters build, the card and the header queue show which master, what
-  Seiza is doing with it, and the frame or tile under way, for example
-  <em>Master dark · integrating frame 4/20</em>. The bar moves with it.
-  <strong>Stop</strong> ends a master build part way, and a master stopped part
-  way writes nothing.</p>
+  <p>While masters build, the card and the header queue show which master is building, what
+  Seiza is doing, and the current frame or tile, for example
+  <em>Master dark · integrating frame 4/20</em>. The progress bar updates alongside it.
+  <strong>Stop</strong> cancels a master build part way, and a canceled master
+  build writes nothing.</p>
 
 
   <p><strong>Masters</strong> on a finished stack opens the bias, dark,
@@ -506,18 +506,18 @@ function gtag_report_demo() {
   stack, and channels already finished keep theirs.</p>
   <p>A build belongs to the server, not to the page that started it. Leave the page or
   reload it and the cards pick up the running build. The header's background jobs chip
-  shows overall progress and a count of running, queued and waiting jobs; hover or click
-  it to see the list. Builds you started sit under <strong>Started by you</strong>,
-  automatic refreshes under <strong>Automatic</strong>. Both share one build line, so a
-  queued build shows its position in the queue and the number of jobs ahead, as
+  shows overall progress and counts of running, queued and waiting jobs; hover or click
+  it to see the list. Builds you start appear under <strong>Started by you</strong>, and
+  automatic refreshes under <strong>Automatic</strong>. Both share one build queue, so a
+  queued build shows its position in the queue and the number of jobs ahead, such as
   <code>queued · 4 · 3 ahead</code>. <strong>↑</strong> and <strong>↓</strong> move a
   queued build one place. Under <strong>Started by you</strong>,
-  <strong>Move to top</strong> moves a task to the front, including past
+  <strong>Move to top</strong> moves a task to the front, ahead of
   automatic builds; it runs after the current task finishes. The button is
   disabled when the task is already next. <strong>×</strong> removes a queued
-  task, and <strong>Stop</strong> ends the running task after asking once.
+  task, and <strong>Stop</strong> ends the running task after confirming.
   Click a build's target to open its stacks.
-  Progress keeps moving through the final rejection pass, for example <code>Rejecting
+  Progress continues updating through the final rejection pass, for example <code>Rejecting
   transients · pass 2/3 · frame 4/14</code>.</p>
 
   <figure>
@@ -543,39 +543,39 @@ function gtag_report_demo() {
   channel whose frames only grew reopens it and registers just the new
   frames; the frame counter marks the restored ones <code>resumed</code>. The
   result is the same as a build from scratch.</p>
-  <p>The checkpoint is reused only when every earlier frame is still there,
+  <p>The checkpoint is reused only when every earlier frame is still present and
   unchanged, and the calibration, Accepted-only policy, scoring, stacking
-  method, frame order and pipeline version all match. Otherwise the card says
+  method, frame order and pipeline version all match. Otherwise the card explains
   why, for example <code>Full restack: the scoring policy changed</code>, and
-  the old checkpoint is deleted as the restack starts. A checkpoint no build
-  has written or resumed from for 30 days is deleted; the stack it led to
-  stays. See <a href="storage.html#disk-use">Disk use</a>.</p>
+  deletes the old checkpoint as the restack starts. Any checkpoint that has not been
+  written or resumed from for 30 days is deleted; the resulting stack
+  remains. See <a href="storage.html#disk-use">Disk use</a>.</p>
 
-  <h2 id="refresh">Keep stacks current on their own</h2>
+  <h2 id="refresh">Keep stacks updated automatically</h2>
   <p>Turn on <strong>Rebuild stack previews on their own</strong> under
   <strong>Settings &rarr; Stacking &rarr; Stack previews</strong>. It is off by
-  default and covers every database on the server. A project whose stacks were
-  built once then restacks the channels whose frames or grades changed, one
-  build per channel, with the same settings. Other channels are left
+  default and applies to every database on the server. Once a project's stacks are
+  built, PSF Guard restacks any channels whose frames or grades changed, one
+  build per channel, using the same settings. Unchanged channels are left
   alone.</p>
   <div class="table-wrap">
     <table>
       <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
-      <tr><td><strong>Wait after new frames (minutes)</strong></td><td>5</td><td>New frames from an import, upload, sync or quality scan settle this long. Each arrival pushes the refresh out again, up to four delays.</td></tr>
-      <tr><td><strong>Wait after grade changes (minutes)</strong></td><td>15</td><td>Grading waits longer, since it is interactive. Each change pushes the refresh out again, up to four delays.</td></tr>
-      <tr><td><strong>Also stack channels that have no stack yet</strong></td><td>Off</td><td>Stacks a channel with two or more usable frames before anyone opens the project.</td></tr>
-      <tr><td><strong>A new channel needs a frame from the last (days)</strong></td><td>7</td><td>Leaves older channels alone, so turning the option on does not stack a whole catalog.</td></tr>
-      <tr><td><strong>Also stack old channels, of any age</strong></td><td>Off</td><td>Drops the day limit. On a large catalog this keeps the stacker busy for a long time.</td></tr>
+      <tr><td><strong>Wait after new frames (minutes)</strong></td><td>5</td><td>Waits this many minutes after new frames arrive via import, upload, sync or quality scan. Each new arrival resets the timer, up to four delays.</td></tr>
+      <tr><td><strong>Wait after grade changes (minutes)</strong></td><td>15</td><td>Waits longer after grading changes because grading is interactive. Each change resets the timer, up to four delays.</td></tr>
+      <tr><td><strong>Also stack channels that have no stack yet</strong></td><td>Off</td><td>Stacks channels with two or more usable frames before anyone opens the project.</td></tr>
+      <tr><td><strong>A new channel needs a frame from the last (days)</strong></td><td>7</td><td>Skips older channels so turning this option on does not stack an entire catalog at once.</td></tr>
+      <tr><td><strong>Also stack old channels, of any age</strong></td><td>Off</td><td>Removes the day limit. On a large catalog this keeps the stacker busy for a long time.</td></tr>
     </table>
   </div>
-  <p>Automatic builds use the background share of the processor and step aside
+  <p>Automatic builds use the background processor share and yield
   when you start a build, a color composition, a stretch or an artifact
-  search. A refresh still settling stays out of the header's background jobs.
+  search. A refresh that is still waiting out its settle timer stays out of the header's background jobs.
   Once due, it starts when the stacker is free and nothing you started has run
-  for 30 seconds. While your work, another build or a quality analysis of its
+  for 30 seconds. While interactive work, another build or a quality analysis on its
   database holds it back, the header lists it under
-  <strong>Automatic</strong> as <strong>Refreshing stacks</strong>, waiting,
-  with what it waits for and how many channels it will stack.</p>
+  <strong>Automatic</strong> as <strong>Refreshing stacks</strong>, showing
+  what it is waiting on and how many channels it will stack.</p>
   <p>A build you start pauses a running automatic build, which returns to the
   queue behind your work. It resumes from its checkpoint when your builds
   finish. If frames or grades changed, PSF Guard rebuilds the affected results.
@@ -595,7 +595,7 @@ function gtag_report_demo() {
     <figure>
       <img src="../assets/stack-snr-curve.png" alt="A 90-frame H-alpha stack with measured signal-to-noise by depth and an ideal square-root comparison" loading="lazy">
       <figcaption>Quality order: the best frames go in first, so the curve starts
-      above the ideal and settles towards it.</figcaption>
+      above the ideal line and settles toward it.</figcaption>
     </figure>
     <figure>
       <img src="../assets/stack-card-ha.jpg" alt="A 100-frame H-alpha stack card in capture order: integrated, rejected and excluded counts, and a curve marked Still improving" loading="lazy">
@@ -610,29 +610,29 @@ function gtag_report_demo() {
       registration reference and adds the other frames in capture order. Use
       it to judge whether more nights of the same data will help.</li>
     <li><strong>Quality</strong> adds the best-graded frames first. The depth
-      where the curve leaves the ideal is where weaker frames stop paying for
-      themselves. A quality build always restacks every frame and never
-      resumes.</li>
+      at which the curve diverges from the ideal line shows where weaker frames stop
+      improving the stack. A quality build always restacks every frame and never
+      resumes from a checkpoint.</li>
   </ul>
-  <p>With enough measurements, the card gives one verdict:</p>
+  <p>With enough measurements, the card reports a verdict:</p>
   <div class="table-wrap">
     <table>
       <tr><th>Verdict</th><th>Meaning</th></tr>
-      <tr><td><strong>Still improving</strong></td><td>Noise falls at three quarters of the ideal rate or better. More frames pay.</td></tr>
-      <tr><td><strong>Diminishing returns</strong></td><td>Noise still falls, but each frame buys well under what it should.</td></tr>
-      <tr><td><strong>Plateau</strong></td><td>Noise has all but stopped falling. More frames like these will not help.</td></tr>
+      <tr><td><strong>Still improving</strong></td><td>Noise falls at three-quarters of the ideal rate or better. More frames will improve the stack.</td></tr>
+      <tr><td><strong>Diminishing returns</strong></td><td>Noise still falls, but each frame adds noticeably less improvement than ideal averaging.</td></tr>
+      <tr><td><strong>Plateau</strong></td><td>Noise has nearly stopped falling. More frames like these will not help.</td></tr>
       <tr><td><strong>Getting worse</strong></td><td>Noise rose over the deeper part of the run.</td></tr>
-      <tr><td><strong>Inconclusive</strong></td><td>The deeper points do not settle on one trend, so there is no projection.</td></tr>
+      <tr><td><strong>Inconclusive</strong></td><td>The deeper points do not follow one clear trend, so no projection is shown.</td></tr>
     </table>
   </div>
-  <p>For equal exposures the card also estimates how many more frames a
-  further 5% or 10% would take. A plateau usually means a floor the frames
-  cannot get under, such as a gradient, fixed-pattern noise from an
-  undithered run, or walking noise: change the acquisition rather than shoot
+  <p>For equal exposures, the card also estimates how many more frames a
+  further 5% or 10% noise reduction would take. A plateau usually indicates a noise floor
+  that frames cannot get under—such as a gradient, fixed-pattern noise from an
+  undithered run, or walking noise—so adjust your acquisition rather than shooting
   more of the same.</p>
-  <p>Click <strong>Signal-to-noise vs depth</strong> to fold the chart on every
-  card. The heading keeps the order and verdict. The curve is also saved beside
-  the stack, in the resume checkpoint, and in the FITS as
+  <p>Click <strong>Signal-to-noise vs depth</strong> to collapse the chart on every
+  card. The collapsed heading still shows the order and verdict. The curve is also saved beside
+  the stack, in the resume checkpoint, and in the FITS header as
   <code>SNRORDER</code>, <code>SNRNOISE</code>, <code>SNRVALUE</code>,
   <code>SNRSLOPE</code> and <code>SNRVERDT</code>.</p>
   <p id="cli"><a href="cli.html#snr"><code>psf-guard stack-snr</code></a> runs the
@@ -643,7 +643,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
 
   <h2 id="inspect">Inspect and download a stack</h2>
 <p><strong>Inspect</strong> opens the full-resolution stack in a full-window image viewer. The narrower sidebar shows details, available FITS files, <strong>Sky context</strong>, artifact search, shortcuts and zoom controls. Scroll to zoom, drag to pan, press <kbd>F</kbd> or <kbd>0</kbd> to fit, or <kbd>1</kbd> for one image pixel per screen pixel. Calibration masters use the same layout.</p>
-<p>In <strong>Sky context</strong>, click <strong>Solve field</strong> to solve the stack's own pixels, using its frames as starting hints. <kbd>S</kbd> marks stars with HFR; <kbd>P</kbd> opens the PSF view. Turn on <strong>Value</strong> or <strong>RA/Dec</strong>, or press <kbd>M</kbd> or <kbd>R</kbd>, for a pointer-following readout of position, linear file values and solved sky coordinates. Color stacks show one value per channel. The server reads only nearby pixels.</p>
+<p>In <strong>Sky context</strong>, click <strong>Solve field</strong> to solve the stack's own pixels, using its frames as starting hints. <kbd>S</kbd> marks stars with HFR; <kbd>P</kbd> opens the PSF view. Turn on <strong>Value</strong> or <strong>RA/Dec</strong>, or press <kbd>M</kbd> or <kbd>R</kbd>, for a live readout under the pointer showing pixel position, linear file values and solved sky coordinates. Color stacks show one value per channel. The server reads only nearby pixels.</p>
 <p><strong>Download linear FITS</strong> retrieves the unstretched 32-bit float integration. Available processed FITS files stay separate in the sidebar.</p>
 <figure>
 <img src="../assets/stack-inspector-013.png" alt="California Nebula RGB stack with FITS downloads and a pixel-value readout" width="3044" height="1894" loading="lazy">
@@ -691,25 +691,25 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
   <p>Layered preserves the existing color balance. Calibrate color first if the
   image has a color cast.</p>
 
-  <h2 id="orientation">Keep channels the same way up</h2>
-  <p>A German equatorial mount turns the field 180° at a meridian flip.
-  Registration aligns both halves on one grid, but the reference frame sets
-  which way up the stack comes out, and two channels can disagree. PSF Guard
-  turns a finished stack by a half turn when its reference faces the wrong
-  way. The turn reverses the pixel order: no resampling, and the camera angle
-  is kept.</p>
-  <p>It decides by the strongest evidence it has:</p>
+  <h2 id="orientation">Keep channel orientations aligned</h2>
+  <p>A German equatorial mount rotates the field 180° at a meridian flip.
+  Registration aligns both halves on one grid, but the reference frame determines
+  which way up the stack faces, and two channels can disagree. PSF Guard
+  rotates a finished stack by 180° when its reference faces the wrong
+  way. This rotation reverses the pixel order without resampling, preserving the
+  exact camera angle.</p>
+  <p>PSF Guard chooses the orientation from the strongest available evidence:</p>
   <ol>
     <li>A cached plate solve or a valid WCS on the reference frame: north goes
       in the upper half. No new plate solve is run.</li>
-    <li>The reference frame's <code>PIERSIDE</code> header, read against any
-      channel in the build that was solved.</li>
-    <li>The side most of that stack's exposure time faced.</li>
+    <li>The reference frame's <code>PIERSIDE</code> header, compared against any
+      solved channel in the build.</li>
+    <li>The pier side on which most of that stack's exposure time was captured.</li>
   </ol>
   <p>The first two give every channel of a target the same answer. The third
-  only knows one stack, so solve one frame per channel or record
-  <code>PIERSIDE</code> to tie channels together. A night that never flipped
-  is never turned.</p>
+  only sees one stack, so solve at least one frame per channel or record
+  <code>PIERSIDE</code> to keep channels consistent. A sequence that never flipped
+  is never rotated.</p>
 
   <h2 id="studio">Open a target in PSF Studio</h2>
   <p>Install PSF Studio on the computer where you want to edit. When a target has
@@ -731,12 +731,12 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
       HOO. SII adds SHO, SOH, HSO, HOS, OSH, OHS and Foraxx
       SHO.</li>
   </ul>
-  <p>Color follows its channels. Once a build leaves none of a target's
-  channels waiting, PSF Guard composes the target's color previews again from
-  the newest stacks, with the same palette, crop and processing; a preview
+  <p>Color previews follow their channel stacks. Once all of a target's queued
+  channel builds finish, PSF Guard recomposes the target's color previews from
+  the newest stacks using the same palette, crop and processing; any preview
   whose channels did not change is left alone. A target with no color preview
-  yet gets its first after a build started from Stacks: LRGB when it has L, R,
-  G and B, else RGB, else the first narrowband palette its channels allow.
+  yet gets its first one after a manual build from Stacks: LRGB when it has L, R,
+  G and B; otherwise RGB; otherwise the first narrowband palette its channels support.
   Automatic refreshes also create the first color preview once its channels are stacked. New previews use the Color setup marked as the default; existing previews keep their choices.</p>
   <p>With exposure groups on, each card matches channels of one exposure band,
   so 30&nbsp;s and 300&nbsp;s RGB give two cards. A band missing a channel
@@ -803,7 +803,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
   <p>PSF Guard does not automatically mix its stacks with WBPP masters. Choose
   each input yourself when you want a mixed combination.</p>
   <figure>
-    <img src="../assets/wbpp-color-card.jpg" alt="Heart and Soul RGB cards from PSF Guard stacks and WBPP masters, with separate sources labelled by their 10 second sub-exposure" width="2036" height="1336" loading="lazy">
+    <img src="../assets/wbpp-color-card.jpg" alt="Heart and Soul RGB cards from PSF Guard stacks and WBPP masters, with separate sources labeled by their 10 second sub-exposure" width="2036" height="1336" loading="lazy">
     <figcaption>The <strong>WBPP</strong> card (right) keeps imported 10 s masters
     separate from PSF Guard's stacks (left). The left preview is out of date;
     WBPP color calibration was skipped because its reference frame was not solved.</figcaption>
@@ -919,10 +919,10 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
   Star removal keeps both halves, with a <strong>Starless</strong> /
   <strong>Stars</strong> switch and a stars FITS. PSF Guard searches RC-Astro's installer folders as well as <code>PATH</code>.
   Set <code>PSF_GUARD_RC_ASTRO</code> to select a different executable.</p>
-  <p>Each field takes the range the installed tool accepts. A value outside it
-  is marked with that range, and <strong>Apply processing</strong> or
-  <strong>Apply processing stack</strong> stops and says which field is wrong.
-  When the server refuses a color card's build or processing, the reason shows
+  <p>Each field accepts the range supported by the installed tool. A value outside that range
+  is highlighted with the allowed range, and <strong>Apply processing</strong> or
+  <strong>Apply processing stack</strong> stops and identifies the invalid field.
+  When the server rejects a color card's build or processing, the reason appears
   beside the button you pressed.</p>
 
   <h3 id="channel-processing">Use channel processing in a color composition</h3>
@@ -995,16 +995,16 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
     <img src="../assets/stack-processing-waiting.png" loading="lazy" alt="The jobs list shows which stack build the waiting processing jobs depend on." width="2242" height="1350">
     <figcaption>The jobs list shows which stack build the waiting processing jobs depend on.</figcaption>
   </figure>
-  <p>The header's background jobs list each run beside the builds: what it does
+  <p>The header's background jobs list shows each run alongside the stack builds: what it does
   (<code>BlurXTerminator</code>, <code>Deconvolution</code>, <code>Stretch</code>, or a
-  chain's steps joined with <code>+</code>), the target and channel, and its place in
-  the line or its progress. Click the target to open its stacks. <strong>↑</strong> and
-  <strong>↓</strong> move a queued run and <strong>×</strong> takes it out of the line.
-  <strong>Stop</strong> ends a running RC-Astro run: the tool is killed, the steps
+  chain's steps joined with <code>+</code>), the target and channel, and its queue position
+  or progress. Click the target to open its stacks. <strong>↑</strong> and
+  <strong>↓</strong> move a queued run and <strong>×</strong> removes it from the queue.
+  <strong>Stop</strong> ends a running RC-Astro run: the tool is stopped, the steps
   already finished stay cached, and the button shows <code>Processing was
-  stopped</code>. A running stretch or deconvolution has no Stop; it finishes in
-  moments. A build you start waits behind processing runs asked for earlier unless you
-  move it.</p>
+  stopped</code>. A running stretch or deconvolution has no Stop button because it finishes in
+  moments. A build you start waits behind earlier processing runs unless you
+  reorder it.</p>
   <p>Processing runs survive a restart. A server stop kills a running RC-Astro
   tool rather than wait minutes for it. After the restart the run comes back
   in its place in the line and resumes after the last tool step that
@@ -1039,9 +1039,9 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
       status. The new result then becomes the card's processing.</li>
     <li>Only the newest stack is processed. A newer stack cancels any queued or running
     re-apply for the older stack.</li>
-    <li>A re-apply that fails keeps the previous result, says
-      <code>reprocessing failed</code> with the reason, and is not tried again
-      on its own.</li>
+    <li>A failed reprocessing run keeps the previous result, displays
+      <code>reprocessing failed</code> with the reason, and does not retry
+      automatically.</li>
     <li>Your own <strong>Apply processing</strong> or <strong>Revert
       processing</strong> on the new stack replaces the re-apply.</li>
     <li>Turning the setting off cancels reprocessing that has not started. A
@@ -1072,11 +1072,11 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
     <figcaption>The selected region cropped from each source frame, ranked by
     how far it differs from the others.</figcaption>
   </figure>
-  <p>Each result gives its peak sigma, whether it is brighter or darker, and a
+  <p>Each result shows its peak sigma, whether it is brighter or darker, and a
   shape: compact spot, trail, ring, or broad shadow. Weak results stay
-  unlabeled. The search never changes a grade. It cannot find a defect that
-  sits in the same registered place on every frame, since that becomes the
-  baseline. The box must be at least 8 pixels a side and stops at 512.</p>
+  unlabeled. The search never changes a grade. It cannot detect a defect that
+  sits in the same registered place on every frame, since that becomes part of the
+  baseline. The box must be between 8 and 512 pixels on each side.</p>
 
   <h2 id="mosaic">Build integrated mosaics</h2>
 <p>Select the project's mosaic in the header and choose <strong>Build stacks</strong>. PSF Guard integrates source frames into one FITS image per filter and exposure group. Each frame keeps its calibration masters, and Seiza aligns it against overlapping panels. Local background normalization matches panel backgrounds across the canvas.</p>
