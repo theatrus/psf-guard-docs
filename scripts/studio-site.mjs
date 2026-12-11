@@ -4,6 +4,7 @@ const chapters = [
   ["guide.html", "First picture"],
   ["hdr.html", "HDR editing and export"],
   ["walkthroughs.html", "Walkthroughs"],
+  ["recipes.html", "Recipes and palettes"],
   ["stretches.html", "Stretches"],
   ["workspace.html", "Workspace"],
   ["processing.html", "Processing"],

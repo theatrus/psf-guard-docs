@@ -7,7 +7,7 @@
   <meta name="description" content="Choose processing steps and settings for background extraction, color calibration, stretches, masks, pixel math and HDR.">
   <link rel="canonical" href="https://psf.studio/processing.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <link rel="stylesheet" href="studio.css?v=b3d13e0d28852db4">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -38,6 +38,7 @@
         <a href="guide.html">First picture</a>
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="recipes.html">Recipes and palettes</a>
         <a href="stretches.html">Stretches</a>
         <a href="workspace.html">Workspace</a>
         <a href="processing.html" aria-current="page">Processing</a>
@@ -76,11 +77,13 @@
   <details class="function-index">
     <summary>Find an adjustment by name</summary>
     <ul>
+      <li><a href="#adjust-black-point">Black point</a></li>
       <li><a href="#adjust-color-grading">Color grading</a></li>
       <li><a href="#adjust-color-mixer">Color mixer</a></li>
       <li><a href="#adjust-compress-highlights">Compress highlights</a></li>
       <li><a href="#adjust-curves">Curves</a></li>
       <li><a href="#adjust-exposure">Exposure</a></li>
+      <li><a href="#adjust-glow">Glow</a></li>
       <li><a href="#adjust-green-reduction">Green reduction</a></li>
       <li><a href="#adjust-hdr-to-sdr">HDR to SDR</a></li>
       <li><a href="#adjust-multiscale-hdr">Multiscale HDR</a></li>
@@ -115,7 +118,23 @@
 
   <h2 id="calibration">Match channels and calibrate color</h2>
   <h3 id="linear-fit">Linear fit</h3>
-  <p>Select an input in the RGB or narrowband group. Open <strong>Step</strong> and choose the <strong>Linear fit</strong> entry for the group. Studio matches each input's sky level and extended signal to green in an RGB group, or to H-alpha in a group of emission lines. It discounts stars that differ between channels. The fit has no sliders. Switch it off to compare the result after preparation. With color calibration enabled, the fit levels the skies and the measured star colors determine the channel balance.</p>
+  <p>A <strong>Linear fit</strong> step brings the inputs of a color group—R, G and B, or SII, Ha and OIII—to a common brightness and sky level while they are still linear. Select one of the group’s inputs under <strong>Inputs</strong>, click <strong>Step</strong> and choose the group’s <strong>Linear fit</strong> entry (one per group). Then select the <strong>Linear fit</strong> step and choose a reference channel under <strong>Fit to</strong>. New steps default to <strong>G</strong> for RGB or <strong>Ha</strong> for narrowband; choose the strongest line (for example, <strong>OIII</strong> on an oxygen-dominated target).</p>
+  <p>For each other input in the group, Studio applies two adjustments while leaving the reference input unchanged:</p>
+  <ul>
+    <li><strong>Gain:</strong> multiplies the input using a least-squares fit so shared signal matches the reference input’s brightness while discounting stars that differ between channels.</li>
+    <li><strong>Sky shift:</strong> measures each input’s sky from the darkest part of the frame and shifts it to match the reference sky. Skies still align when one line fills the frame with faint emission while another is mostly empty; if no empty sky exists anywhere, the faintest signal of each input aligns instead.</li>
+  </ul>
+  <p>Linear fit matters most when inputs are stretched together—either with <a href="stretches.html#link-stretches">linked stretches</a> or inside a group set to <strong>Stretch</strong>: <strong>After combining</strong>. An input stretched alone lands at the same sky brightness with or without a fit. Fitting adds no new signal: scaling a faint input up to a bright reference amplifies its noise as well. With color calibration enabled, the fit levels the skies while measured star colors determine the RGB channel balance. Changes apply the next time the tools run.</p>
+
+  <!-- SHOT: psf-studio/assets/processing-linear-fit.webp | Linear fit step inspector under Ha showing Fit to choices (SII, Ha, OIII) and the step status | Choose Fit to on a Linear fit step to match the other channels in the group to your strongest line before stretching them together. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/processing-linear-fit.webp</code>
+      <p>Capture the <strong>Linear fit</strong> step inspector for a narrowband group showing the <strong>Fit to</strong> buttons (<strong>SII</strong>, <strong>Ha</strong>, <strong>OIII</strong>) with <strong>Ha</strong> selected.</p>
+    </div>
+    <figcaption>Select a reference input under <strong>Fit to</strong> so Studio scales and shifts the group’s other linear stacks to match it.</figcaption>
+  </figure>
   <h3 id="color-calibration">Color calibration</h3>
   <p>Studio needs a plate solution for the first stack, <strong>Gaia photometry</strong> in <strong>Settings</strong>, and enough usable stars in the field. It measures stars in the registered stacks before star removal. You can use the resulting gains on a starless nebula.</p>
   <ol>
@@ -135,48 +154,106 @@
     <dt><strong>Deconvolution</strong></dt><dd>Select the input and choose <strong>Step</strong>, then <strong>Deconvolution</strong>. This runs Seiza's damped Richardson–Lucy deconvolution. Set <strong>Star width</strong> to the full width at half maximum of a few unsaturated stars, in pixels. <strong>Passes</strong> controls the iteration count, and <strong>Amount</strong> blends the sharpened result with the input. <strong>Noise floor</strong> damps small corrections. <strong>Max change</strong> limits each pass. Inspect the result at 100%. If stars acquire dark rings, reduce <strong>Amount</strong> or <strong>Passes</strong>.</dd>
     <dt><strong>Sharpening</strong></dt><dd>Choose <strong>Seiza sharpen model</strong> or BlurXTerminator. The Seiza model measures stars in the image it sharpens. Place it before star removal so it has stars to measure. For tile seams from BlurXTerminator, try <strong>Second pass, shifted</strong>. Studio averages the shifted and unshifted results, which takes longer.</dd>
     <dt><strong>Noise reduction</strong></dt><dd>Choose <strong>Seiza noise model</strong> or NoiseXTerminator. Compare a dark sky patch and faint structure at 100% after the run. Seiza's noise and sharpen models each need their model files and <strong>ONNX Runtime</strong> on this computer. Install them in <strong>Settings</strong> under <strong>Catalogs and models</strong>.</dd>
-    <dt><strong>Star removal</strong></dt><dd>Choose StarXTerminator for an input or its color group. A group run uses one registered color image. Studio keeps the removed stars as separate inputs under <strong>Stars and lines</strong>. A star removal added above layers can also return its stars on a separate layer. For a tool nested inside a layer, choose whether to add the stars back immediately after that step.</dd>
+    <dt><strong>Star removal</strong></dt><dd>Choose StarXTerminator for an input or its color group. A group run processes one registered color image. Under <strong>Removes stars</strong>, choose whether star removal runs <strong>Before the stretch</strong> (on linear stacks, producing separate star inputs under <strong>Stars and lines</strong>) or <strong>After the stretch</strong> (directly in the layer stack with a <strong>Stars it took out</strong> layer above it).</dd>
   </dl>
   <p>The RC-Astro tools require the licensed <code>rc-astro</code> command-line program on the computer running Studio. If a tool cannot run, inspect its status. Under <strong>Runs</strong>, choose <strong>Automatically</strong> to prepare after changes, or <strong>When I click</strong> to make several changes before you click <strong>Run tools</strong>. Studio reuses results whose inputs and settings still match. If you stop a run or it fails, click <strong>Run tools</strong> to retry.</p>
+
+  <h3 id="star-removal-timing">Remove stars before or after the stretch</h3>
+  <p>Select a <strong>Star removal</strong> step and choose when it runs under <strong>Removes stars</strong>:</p>
+  <ul>
+    <li><strong>Before the stretch:</strong> runs on the linear stacks and places the extracted stars under <strong>Stars and lines</strong> (such as <strong>Ha stars</strong>). Stretch them independently with <strong>Star stretch</strong> or their own curve.</li>
+    <li><strong>After the stretch:</strong> runs on the stretched layers as you see them and returns the stars with the <strong>screen</strong> blend—unscreened below the picture’s SDR or HDR peak—so the returned stars match the picture’s brightness and palette colors exactly without manual balancing.</li>
+  </ul>
+  <ol>
+    <li>Select the <strong>Star removal</strong> step under one of its inputs.</li>
+    <li>Under <strong>Removes stars</strong>, click <strong>After the stretch</strong>. For a group of stacks (such as Ha, OIII and SII), Studio moves the step into the layer tree as a <strong>Star removal</strong> layer above those input layers and places a <strong>Stars it took out</strong> layer directly above it. For a single input shown by one layer, the step attaches to that layer and returns its stars over it.</li>
+    <li>Click <strong>Run tools</strong> if automatic runs are off.</li>
+  </ol>
+  <p>When the picture already displayed those stars, <strong>Stars it took out</strong> starts visible; when the picture uses separate broadband RGB stars instead, <strong>Stars it took out</strong> starts hidden (click its eye to show it). Switching to <strong>After the stretch</strong> removes the now-unused star input layers, any empty stars part, and any <strong>Star stretch</strong> that belonged only to them; <strong>Undo</strong> restores everything.</p>
+  <ul>
+    <li><strong>Edit the starless image:</strong> place adjustments such as <strong>Curves</strong> or <strong>Saturation</strong> between <strong>Star removal</strong> and <strong>Stars it took out</strong>.</li>
+    <li><strong>Soften or dim returned stars:</strong> lower <strong>Opacity</strong> on <strong>Stars it took out</strong> or attach a <strong>Curves</strong> step to it.</li>
+    <li><strong>Keep sky above black before removal:</strong> pixels already clipped to black before <strong>Star removal</strong> stay black afterward. Keep the input stretches gentle and add contrast above the <strong>Star removal</strong> layer.</li>
+    <li><strong>Automatic re-runs and reverting:</strong> because post-stretch star removal reads the stretched layers beneath it, changing those layers or stretches triggers a new run. Select the <strong>Star removal</strong> layer and click <strong>Before the stretch</strong> to move the step back onto the linear inputs. Note that star restoration is exact over a standalone <strong>Star removal</strong> layer; a layer-attached step screens its stars over the whole stack beneath it, which is exact when that layer covers the image beneath (such as a luminance layer).</li>
+  </ul>
+
+  <!-- SHOT: psf-studio/assets/processing-star-removal-after.webp | Layer tree showing a Star removal layer with a Curves adjustment between it and the Stars it took out layer, beside the Removes stars: After the stretch control in the inspector | Removing stars after the stretch places Star removal and Stars it took out directly in the layer stack so edits between them affect only the starless nebula. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/processing-star-removal-after.webp</code>
+      <p>Capture the layer tree showing <strong>Star removal</strong>, an adjustment (such as <strong>Curves</strong> or <strong>Saturation</strong>) stacked above it, and <strong>Stars it took out</strong> on top, beside the inspector showing <strong>Removes stars</strong> set to <strong>After the stretch</strong>.</p>
+    </div>
+    <figcaption>With <strong>Removes stars</strong> set to <strong>After the stretch</strong>, insert adjustments between <strong>Star removal</strong> and <strong>Stars it took out</strong> to shape the nebula without touching the stars.</figcaption>
+  </figure>
 
   <h2 id="stretch">Stretch a channel or the combined picture</h2>
   <p>Select <strong>Stretch</strong> under an input to change how its faint and bright values appear everywhere that channel is used. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>, to work on the picture built by the layers below. Press <kbd>S</kbd> for the separate <strong>View stretch</strong> used to inspect a linear row.</p>
   <p><a href="stretches.html">Compare stretch curves on the same Iris luminance stack</a>, <a href="stretches.html#models">choose a model for your target</a>, or <a href="stretches.html#mix-stretches">combine a nebula stretch with a separate star stretch</a>. For stars you have removed, see <a href="#stars">Stretch and reduce separated stars</a>.</p>
 
   <h2 id="recipes">Compose with recipes, palettes and layers</h2>
-  <p>To start a new picture, <a href="guide.html#choose-recipe">choose a built-in recipe for your stacks</a>. Open <strong>Recipe</strong> beside <strong>Combine</strong> or choose the recipe in <strong>Picture setup</strong>. Studio rebuilds the groups and their input layers. Separate adjustment layers move above the new groups. Studio removes the steps attached to each group or input layer it replaces. For example, applying a recipe to the finished Iris picture removes the white balance attached to <strong>Color</strong>. Use <strong>Undo</strong> to restore the previous arrangement.</p>
-  <ul>
-    <li><strong>RGB</strong> uses red, green and blue. <strong>LRGB</strong> adds lightness from L. <strong>RGB with RGB stars</strong> separates the stars so you can stretch them independently. <strong>RGB with emission lines</strong> and <strong>LRGB with emission lines</strong> add the line inputs over broadband color.</li>
-    <li><strong>Narrowband</strong> builds a nebula from line inputs. Choose <strong>Narrowband with RGB stars</strong> for stars from a broadband RGB set, or <strong>Narrowband with its own stars</strong> to add back the stars separated from a line input. Star separation needs a working star-removal tool.</li>
-  </ul>
-  <p>Select the nebula group and choose its <strong>Palette</strong>. SHO maps SII to red, Ha to green and OIII to blue. HSO, SOH, HOS, OSH and OHS reorder those assignments. HOO maps Ha to red and OIII to green and blue. Choose <strong>SHO, gold and teal</strong>, <strong>SHO, orange and blue</strong>, <strong>HOO, red and teal</strong> or <strong>HOO, orange and blue</strong> for tinted layers. <strong>SHO, Foraxx</strong> and <strong>HOO, Foraxx</strong> use masks calculated from the strength of the emission at each pixel and suit stretched, starless inputs. A palette replaces the layers it created. Use its input menus to change which channel fills a slot.</p>
+  <p>Open <strong>Picture setup</strong> at the foot of the tree or open the <strong>Recipe</strong> menu beside <strong>Combine</strong> to choose a full starting recipe or add a single component under <strong>Add to this picture</strong>. Studio previews every replacement before applying changes and lets you confirm with <strong>Use this recipe</strong> or <strong>Make these changes</strong>. For every full recipe, all 11 <strong>Add to this picture</strong> choices, super and synthetic luminance sums, sulfur in gold, Ha/OIII stars and narrowband cores, see <a href="recipes.html">Recipes, palettes and luminance</a>.</p>
+  <p>Select a <strong>Nebula</strong> group and choose its <strong>Palette</strong>. SHO maps SII to red, Ha to green and OIII to blue; HSO, SOH, HOS, OSH and OHS reorder those assignments. HOO maps Ha to red and OIII to green and blue. Choose <strong>SHO, gold and teal</strong>, <strong>SHO, orange and blue</strong>, <strong>HOO, red and teal</strong>, <strong>HOO, orange and blue</strong>, <strong>HOO, green from both</strong> (red from Ha, blue from OIII, green from 0.3 Ha + 0.7 OIII), <strong>HOO, SII in gold</strong> or <strong>SOO, Ha in gold</strong> for tinted or screened mixes. <strong>SHO, Foraxx</strong> and <strong>HOO, Foraxx</strong> use masks calculated from the strength of the emission at each pixel and suit stretched, starless inputs. A palette replaces the layers it created; use its input menus to reassign channels.</p>
   <p>For a document with <strong>Narrowband balance and stars</strong>, turn on <strong>Balance</strong> to match stretched OIII and SII to Ha. Use <strong>OIII boost</strong> and <strong>SII boost</strong> to tune the contributions. <strong>Shadow protection</strong> preserves the darkest sky.</p>
-  <p>Use <strong>Layer</strong> to add an input or file to the composition. Select an input layer to set its color and <strong>Opacity</strong>. Under <strong>Blend</strong>, <strong>normal</strong> overlays the layer, <strong>add</strong> sums light and <strong>screen</strong> lightens, which is useful for adding stars. <strong>multiply</strong> darkens. <strong>lighten</strong> and <strong>darken</strong> choose the brighter or darker contribution. <strong>luminance</strong> applies lightness to the color beneath. Groups normally blend their layers together first. With <strong>Layers pass through</strong>, each layer blends with the image beneath the group and the group's own adjustments have no effect.</p>
+  <p>Use <strong>Layer</strong> to add an input or file to the composition. Select an input layer to set its color and <strong>Opacity</strong>. Under <strong>Blend</strong>:</p>
+  <ul>
+    <li><strong>normal</strong> overlays the layer, <strong>add</strong> sums light and <strong>screen</strong> lightens (ideal for returning stars or adding gold sulfur).</li>
+    <li><strong>multiply</strong> darkens; <strong>lighten</strong> and <strong>darken</strong> keep the brighter or darker contribution; <strong>luminance</strong> applies lightness to the color beneath.</li>
+    <li><strong>soft light</strong> and <strong>overlay</strong> add contrast from the layer while leaving mid gray unchanged—<strong>soft light</strong> gently and <strong>overlay</strong> more strongly—and preserve HDR values at or above SDR white. Because a layer that is black over the sky darkens the whole background with either mode, mask the layer to the region you want to boost.</li>
+  </ul>
+  <p>Groups normally blend their layers together first. With <strong>Layers pass through</strong>, each layer blends directly with the image beneath the group and the group’s own adjustments have no effect.</p>
 
   <h3 id="stars">Stretch and reduce separated stars</h3>
-  <p>Select a stars input under <strong>Stars and lines</strong>. Choose <strong>As the input</strong> to return the stars with the source input's stretch, <strong>Own Stretch step</strong> for an independent curve, or <strong>Star stretch</strong> to brighten stars by <strong>Amount</strong>. On an RGB stars group, one star stretch can act on the three channels together.</p>
+  <p>Select a stars input under <strong>Stars and lines</strong>. Choose <strong>As the input</strong> to return the stars with the source input's stretch, <strong>Own Stretch step</strong> for an independent curve, or <strong>Star stretch</strong> to brighten stars by <strong>Amount</strong>. On an RGB stars group or a <strong>Stars from Ha and OIII</strong> group, one <strong>Star stretch</strong> acts on the channels together so stars keep their color ratios. Recipes that place colored stars over a narrowband nebula start <strong>Amount</strong> at 3 instead of 5 so dense star fields do not cover the nebula.</p>
   <p>Increase <strong>Preserve highlights</strong> to retain differences between bright cores. <strong>Keep star color</strong> measures a star's color outside its core and uses it throughout the star. In HDR, lower <strong>Headroom from</strong> to extend the effect to fainter stars. Raise <strong>Headroom amount</strong> to take bright stars above SDR white. On a stars layer or stars group, <strong>Star reduction</strong> reduces apparent star size. At 100%, stars are about half their size and the faintest fade out. Give Studio time to recompute the stars after changing the amount.</p>
 
   <h2 id="adjustments">Adjust brightness, color and detail</h2>
   <p>Open <strong>Adjustment</strong> and look under <strong>Tone</strong>, <strong>Color</strong>, <strong>HDR</strong> or <strong>More</strong>. PSF Guard uses the same order when you add a step in the browser.</p>
   <p>Choose <strong>Adjustment</strong> above the layer list. Check the new row's <strong>Applies to</strong> setting, then select the row to adjust it. A brightness control with an eyedropper can sample the picture at the input to that step. Click the eyedropper, then click the part of the picture you want to measure.</p>
   <dl>
+    <dt id="adjust-black-point"><strong>Black point</strong></dt><dd>Clip values at or below <strong>Amount</strong> (0 to 0.9) to black and spread the remaining range up to SDR white. HDR values above SDR white stay unchanged. Attach it to a single layer (by setting <strong>Applies to</strong> to that layer) to keep only bright emission—such as bright sulfur on <strong>SII as gold</strong>—or place it on <strong>Final picture</strong> to darken sky and add contrast.</dd>
     <dt id="adjust-exposure"><strong>Exposure</strong></dt><dd>Raise or lower all channels by <strong>Amount</strong> in stops. A change of one stop doubles or halves the light.</dd>
     <dt id="adjust-curves"><strong>Curves</strong></dt><dd>Adjust the tonal response with one <strong>Amount</strong> slider. Set it to zero for the original tones. For control over individual brightness ranges or points, add <strong>Tone curve</strong>.</dd>
     <dt id="adjust-saturation"><strong>Saturation</strong></dt><dd>Set <strong>Amount</strong> to 0 for gray, 1 for the original color, or above 1 for stronger color.</dd>
     <dt id="adjust-green-reduction"><strong>Green reduction</strong></dt><dd>Use <strong>Amount</strong> to reduce excess green, for example a green cast after combining narrowband lines.</dd>
     <dt id="adjust-white-balance"><strong>White balance</strong></dt><dd>Raise <strong>Temperature</strong> for yellower colors or lower it for bluer colors. Raise <strong>Tint</strong> for magenta or lower it for green. Zero on both controls preserves the original balance.</dd>
-    <dt id="adjust-tone-and-color"><strong>Tone and color</strong></dt><dd>Use <strong>Exposure</strong> and <strong>Contrast</strong> for the overall tone. Adjust <strong>Highlights</strong> or <strong>Shadows</strong> to change those regions while retaining local detail. <strong>Whites</strong> and <strong>Blacks</strong> move the endpoints. Under <strong>Presence</strong>, <strong>Texture</strong> changes fine detail and <strong>Clarity</strong> changes local contrast in larger midtone structures. Use <strong>Dehaze</strong> for a gray veil, <strong>Vibrance</strong> for weaker colors and <strong>Saturation</strong> for overall color strength.</dd>
+    <dt id="adjust-tone-and-color"><strong>Tone and color</strong></dt><dd>Use <strong>Exposure</strong> and <strong>Contrast</strong> for the overall tone. Adjust <strong>Highlights</strong> or <strong>Shadows</strong> to change those regions while retaining local detail. <strong>Whites</strong> and <strong>Blacks</strong> move the endpoints. Under <strong>Presence</strong>, <strong>Texture</strong> changes fine detail with <strong>Texture scale</strong> (1 to 12 pixels, default 3), and <strong>Clarity</strong> changes local contrast in larger structures with <strong>Clarity scale</strong> (8 to 256 pixels, default 48—lower for thin dust lanes, higher for broad clouds). Each scale slider has no effect while its slider above it is at 0; mask the step to keep sky noise unchanged. Use <strong>Dehaze</strong> for a gray veil, <strong>Vibrance</strong> for weaker colors and <strong>Saturation</strong> for overall color strength.</dd>
     <dt id="adjust-tone-curve"><strong>Tone curve</strong></dt><dd>Set <strong>Shadows</strong>, <strong>Darks</strong>, <strong>Lights</strong> and <strong>Highlights</strong> and adjust where the regions meet. The graph runs from input brightness across to output brightness up. Click to add a point, drag to reposition it, or drag it outside the graph to remove it. Apply the curve to <strong>Luminance</strong> to keep the hue, or <strong>RGB</strong> to curve the channels individually.</dd>
     <dt id="adjust-color-mixer"><strong>Color mixer</strong></dt><dd>Select the hue range to change, from <strong>Red</strong> through <strong>Magenta</strong>. Adjust <strong>Hue</strong> to shift nearby colors, <strong>Saturation</strong> for their strength and <strong>Luminance</strong> for their brightness. The ranges overlap to keep color transitions smooth.</dd>
     <dt id="adjust-color-grading"><strong>Color grading</strong></dt><dd>Choose <strong>Shadows</strong>, <strong>Midtones</strong>, <strong>Highlights</strong> or <strong>Whole picture</strong>. Choose a <strong>Hue</strong> and raise <strong>Saturation</strong> to see the tint. Use <strong>Luminance</strong> to adjust brightness, <strong>Blending</strong> for overlap between ranges and <strong>Balance</strong> to shift the division toward shadows or highlights.</dd>
     <dt id="adjust-unsharp-mask"><strong>Unsharp mask</strong></dt><dd>Adjust <strong>Radius</strong> in image pixels to the scale of the feature to sharpen. <strong>Amount</strong> sets how much local detail to add. Raise <strong>Threshold</strong> to leave small differences such as sky noise alone. Increase <strong>Masking</strong> to concentrate sharpening on edges.</dd>
-    <dt id="adjust-multiscale-hdr"><strong>Multiscale HDR</strong></dt><dd>Control a bright core while retaining smaller details. <strong>Starts at</strong> sets the lower brightness limit and <strong>Scale</strong> sets the size of the large structures in pixels. Increase <strong>Amount</strong> to move their brightness and <strong>Detail</strong> to strengthen fine detail there. At zero, <strong>Into headroom</strong> compresses bright areas beneath white. At one, with picture HDR on, it lifts them into the headroom.</dd>
+    <dt id="adjust-glow"><strong>Glow</strong></dt><dd>Found under <strong>More</strong> in the <strong>Adjustment</strong> menu (and in web Studio under <strong>Add step</strong>). Blurs light brighter than <strong>Black point</strong> (0 to 0.95) with a Gaussian radius of <strong>Radius</strong> (1 to 64 pixels) and screens it back at <strong>Amount</strong> (0 to 1, starts at 0). Apply it to a starless part such as <strong>Nebula</strong> so stars do not bloom. Raise <strong>Black point</strong> until empty sky stays dark. Glow never pushes pixels above SDR white and leaves HDR values above SDR white unchanged. A zoomed canvas previews the glow of the visible region, while exports compute the glow across the entire image.</dd>
+    <dt id="adjust-multiscale-hdr"><strong>Multiscale HDR</strong></dt><dd>Choose what the step targets beside <strong>Areas</strong>:
+      <ul>
+        <li><strong>Bright</strong> (default): compresses large bright cores while retaining fine detail. <strong>Starts at</strong> sets the lower brightness limit, <strong>Scale</strong> sets structure size in pixels, <strong>Amount</strong> controls compression strength and <strong>Detail</strong> boosts fine contrast inside compressed areas. At 0, <strong>Into headroom</strong> compresses beneath white; at 1 with picture HDR on, it lifts bright areas into headroom.</li>
+        <li><strong>Dark structure</strong>: deepens dark nebulae and dust lanes relative to their brighter surroundings without brightening any pixel. Set <strong>Amount</strong> for depth, <strong>Scale</strong> for the neighborhood size in pixels (larger for broad clouds, smaller for thin lanes), and <strong>Protect below</strong> (with its eyedropper to click empty sky) so the darkest background does not turn blotchy. You can add two <strong>Multiscale HDR</strong> steps—one set to <strong>Bright</strong> and one set to <strong>Dark structure</strong>—in the same picture.</li>
+      </ul>
+    </dd>
     <dt id="adjust-hdr-to-sdr"><strong>HDR to SDR</strong></dt><dd>Bring light above white back into an SDR picture. Set <strong>Starts at</strong> for the brightness where compression begins. Use <strong>Scale</strong> and <strong>Detail</strong> to retain structure in a bright nebula or galaxy core. Turn picture HDR off when exporting the SDR result.</dd>
     <dt id="adjust-compress-highlights"><strong>Compress highlights</strong></dt><dd>Set <strong>Compress to</strong> for the brightness ceiling, where 1.00 is SDR white. <strong>Knee</strong> sets the start of compression as a fraction of that ceiling. Lower the knee for a gentler transition across more of the bright range. Pixels below the knee keep their values.</dd>
     <dt id="adjust-output-stretch"><strong>Output stretch</strong></dt><dd>Add another stretch at this point in the composition. Use the <a href="#stretch">stretch models and channel controls</a> to choose the curve.</dd>
     <dt id="adjust-pixel-math"><strong>Pixel math</strong></dt><dd>Write a channel expression that can read both the picture underneath and the stretched inputs. Use the <a href="#pixel-math">pixel math editor</a> to enter it.</dd>
   </dl>
+
+  <!-- SHOT: psf-studio/assets/processing-dark-structure.webp | Multiscale HDR inspector set to Areas: Dark structure showing Amount, Scale and Protect below with its eyedropper, beside a before/after crop deepening dark dust lanes | Multiscale HDR set to Dark structure deepens dust lanes against brighter nebulosity while Protect below keeps empty sky smooth. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/processing-dark-structure.webp</code>
+      <p>Capture the <strong>Multiscale HDR</strong> inspector switched to <strong>Areas</strong>: <strong>Dark structure</strong> (highlighting <strong>Amount</strong>, <strong>Scale</strong> and the <strong>Protect below</strong> eyedropper) beside a before/after crop of a dark dust lane in a nebula.</p>
+    </div>
+    <figcaption>In <strong>Multiscale HDR</strong>, switch <strong>Areas</strong> to <strong>Dark structure</strong> to darken dust lanes while using the <strong>Protect below</strong> eyedropper to leave empty sky untouched.</figcaption>
+  </figure>
+
+  <!-- SHOT: psf-studio/assets/processing-glow-blackpoint.webp | Glow (Amount, Radius, Black point) and Black point inspectors alongside a starless nebula crop showing a subtle halo around bright emission | Glow screens a soft Gaussian halo around bright starless emission without lifting the sky below Black point. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/processing-glow-blackpoint.webp</code>
+      <p>Capture the <strong>Glow</strong> inspector (<strong>Amount</strong>, <strong>Radius</strong>, <strong>Black point</strong>) and a <strong>Black point</strong> inspector alongside a before/after crop of a starless nebula showing soft glow around bright ridges with a dark sky.</p>
+    </div>
+    <figcaption><strong>Glow</strong> blurs light above its <strong>Black point</strong> and screens it back over a starless part, while <strong>Black point</strong> trims dark background on a single layer or the whole picture.</figcaption>
+  </figure>
 
   <h3 id="pixel-math">Write a pixel math expression</h3>
   <p>The <a href="pixel-math.html">Pixel math reference</a> covers every operator, function and template, plus worked examples for color and masks.</p>
@@ -187,7 +264,7 @@
   </ol>
 
   <h2 id="masks">Limit an edit to part of the image</h2>
-  <p>A mask controls how much of an adjustment reaches each pixel. Choose a <a href="#paint-iris">brush for a single dust fold</a>, a <a href="#radial-gulf">radial gradient for a soft fade</a>, a <a href="#brightness-iris">brightness range for midtones across the frame</a>, or an <a href="#oxygen-snr">input mask for an emission line</a>.</p>
+  <p>A mask controls how much of an adjustment reaches each pixel. Choose a <a href="#paint-iris">brush for a single dust fold</a>, a <a href="#radial-gulf">radial gradient for a soft fade</a>, a <a href="#brightness-iris">brightness range for midtones across the frame</a>, an <a href="#oxygen-snr">input mask for an emission line</a>, or <a href="#color-mask">Select a color</a> and <a href="#grow-mask">Grow by</a> on a computed mask.</p>
   <p>Start each edit on a <a href="workspace.html#save">variant</a>. Add the adjustment at the top of <strong>Combine</strong>. Each pair marks the same pixels before and after the edit.</p>
 
   <section class="mask-study" aria-labelledby="paint-iris">
@@ -296,10 +373,62 @@
     <dt><strong>Mask brush</strong> and <strong>Mask gradient</strong></dt><dd>Select a layer or adjustment and paint where it should apply. For a gradual fade, drag a linear gradient from the start of the transition to full strength, or choose <strong>Radial</strong> and drag out from the center. Use <strong>Feather</strong> to soften the radial transition. Use <strong>Strength</strong> to limit how much a gradient adds or subtracts. At 40% strength, an additive gradient on an empty mask reaches 40% coverage. A subtractive gradient on a full mask leaves 60% coverage. Gradients sit beneath brush strokes. <strong>Invert</strong> reverses a gradient. To relocate it, choose <strong>Remove</strong> and draw it again.</dd>
     <dt><strong>Input tool mask</strong></dt><dd>On an input's processing tool or deconvolution step, paint the region you want to <em>protect</em>. Inside that mask, the input keeps its pixels from before the step. For example, paint over a small planetary nebula that sharpening mistakes for a star. Put down the brush and let Studio prepare the result, or click <strong>Run tools</strong>. Studio can reuse the tool result when only the mask changes.</dd>
     <dt><strong>Mask by brightness</strong></dt><dd>Select a layer or step with no conflicting mask. Choose <strong>Mask by brightness</strong>. <strong>From</strong> and <strong>To</strong> select a brightness interval and <strong>Softness</strong> feathers the transition beyond it. On an input layer the mask reads that layer's brightness. On an adjustment it reads the picture being adjusted. In HDR, set <strong>From</strong> to 1.00 to isolate highlights above SDR white.</dd>
-    <dt><strong>Computed from inputs</strong></dt><dd>Select a layer and choose <strong>New mask for this layer</strong>. Pick inputs and a <strong>Shape</strong>, or enter the mask's <strong>Pixel math</strong>. The input shortcut multiplies the chosen stretched channels and replaces the previous expression. Use <strong>Lift faint</strong> to include weak signal. Lower <strong>Reach</strong> below 1 to extend coverage, or raise it above 1 for stronger signal alone. <strong>Smoothing</strong> blurs the mask in pixels. Touch up the result with the brush. <a href="pixel-math.html#oxygen-mask">Build an oxygen mask with an expression</a>.</dd>
+    <dt><strong>Computed from inputs</strong></dt><dd>Select a layer and choose <strong>New mask for this layer</strong>. Pick inputs and a <strong>Shape</strong>, use <a href="#color-mask">Select a color</a>, or enter the mask's <strong>Pixel math</strong>. The input shortcut multiplies the chosen stretched channels and replaces the previous expression. Use <strong>Lift faint</strong> to include weak signal. Lower <strong>Reach</strong> below 1 to extend coverage, or raise it above 1 for stronger signal alone. Use <a href="#grow-mask">Grow by</a> to expand or shrink the mask in pixels, then <strong>Smoothing</strong> to blur its edge. Touch up the result with the brush. <a href="pixel-math.html#oxygen-mask">Build an oxygen mask with an expression</a>.</dd>
     <dt><strong>Strong</strong> and <strong>Weak</strong></dt><dd>Several layers can share a computed mask. For each layer, choose <strong>Strong</strong> to show it where the mask is white or <strong>Weak</strong> to show it where the mask is black. Editing the shared mask changes every layer that uses it. To give one layer its own version, right-click the computed mask's row, choose <strong>Duplicate</strong>, then assign the copy to that layer.</dd>
   </dl>
   <p>To see the effective mask, select the layer's mask row under <strong>Masks</strong>. A shared mask, painted strokes and clipping to another layer can all limit coverage. A brightness range follows the image being processed and is omitted from the gray mask preview. Use the picture view to inspect its effect.</p>
+
+  <h3 id="color-mask">Limit a layer to one color with a mask</h3>
+  <p>Use <strong>Select a color</strong> on a computed mask to isolate a single hue, weak desaturated regions, or stars of one color—for example, boosting saturation on weak colors without over-saturating strong emission, or protecting blue reflection dust when adding H-alpha.</p>
+  <ol>
+    <li>Select the layer or adjustment to limit. Under <strong>Mask</strong> → <strong>Computed from inputs</strong>, click <strong>New mask for this layer</strong>. Studio creates and selects the mask.</li>
+    <li>Under <strong>1 · Computed from</strong>, click <strong>Select a color</strong>. The mask starts on blue.</li>
+    <li>Choose a hue preset beside <strong>Hue</strong> (such as <strong>Red</strong>) or drag the <strong>Hue</strong> slider.</li>
+    <li>Set <strong>Width</strong> for the hue span in degrees: 60° isolates one color; 360° selects every hue so only saturation and brightness filter the mask.</li>
+    <li>Set <strong>Saturation from</strong> and <strong>Saturation to</strong> (0 is gray, 1 is pure color). For weak color alone, set <strong>Saturation to</strong> near 0.25.</li>
+    <li>Raise <strong>Brightness from</strong> (starts at 0.25) until noisy dark sky turns black in the mask preview; dark sky has only color noise and causes speckles if included.</li>
+    <li>Adjust <strong>Soft edge</strong> to feather the transition beyond those limits (0% produces a hard edge).</li>
+  </ol>
+  <p>While the mask is selected, the canvas displays the mask beside the picture (white shows where the layer applies). To invert the mask so the layer applies everywhere <em>except</em> that color, select the layer and choose <strong>Weak</strong> under its mask.</p>
+  <p><strong>Select a color</strong> computes color from three stretched inputs—by default R, G and B; otherwise SII, Ha and OIII (as in SHO); otherwise Ha as red and OIII as green and blue. Reassign them with <strong>Red from</strong>, <strong>Green from</strong> and <strong>Blue from</strong>. Because the mask reads those stretched inputs rather than the finished composite, downstream color edits such as <strong>Color mixer</strong> or <strong>Saturation</strong> do not move the mask—check the preview against the picture whenever your final palette diverges strongly from the stretched inputs.</p>
+  <p>Behind the scenes, <strong>Select a color</strong> writes a <a href="pixel-math.html#color-functions">Pixel math</a> expression using HSV hue (<code>hue</code>, <code>saturation</code>, <code>near_hue</code>, <code>within</code>). Editing the expression manually, or switching back to <strong>Inputs</strong> or a <strong>Shape</strong>, turns the color controls off; clicking <strong>Select a color</strong> again resets to blue.</p>
+
+  <!-- SHOT: psf-studio/assets/mask-select-color.webp | Computed mask inspector with Select a color active (Hue, Width, Saturation from/to, Brightness from/to, Soft edge, Red/Green/Blue from) alongside the mask and color picture | Select a color builds a computed mask from three stretched inputs using hue, saturation and brightness limits. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/mask-select-color.webp</code>
+      <p>Capture the computed mask inspector with <strong>Select a color</strong> selected (showing <strong>Hue</strong>, <strong>Width</strong>, <strong>Saturation from/to</strong>, <strong>Brightness from/to</strong>, <strong>Soft edge</strong> and <strong>Red/Green/Blue from</strong>) beside the split canvas displaying the mask next to the picture.</p>
+    </div>
+    <figcaption><strong>Select a color</strong> isolates a hue, saturation and brightness range directly from your stretched inputs while leaving dark sky black.</figcaption>
+  </figure>
+
+  <h3 id="grow-mask">Grow or shrink a mask</h3>
+  <p>Any computed mask can expand or contract by up to 32 pixels—useful for expanding a star mask to cover star halos or shrinking a nebula mask away from noisy edges. Painted masks and brightness masks cannot be grown.</p>
+  <p>Select the mask under <strong>Masks</strong> and drag <strong>Grow by</strong> under <strong>2 · Adjust</strong>:</p>
+  <ul>
+    <li>Drag right to expand white regions by up to 32 pixels.</li>
+    <li>Drag left—the label changes to <strong>Shrink by</strong>—to contract white regions by up to 32 pixels.</li>
+  </ul>
+  <p>Studio applies computed-mask refinements in fixed order: <strong>Reach</strong> → <strong>Grow by</strong> → <strong>Smoothing</strong> → painted strokes. Because growth runs along eight directions, large values give isolated points an eight-sided outline; raise <strong>Smoothing</strong> afterward to round them and soften the edge.</p>
+  <p><strong>Make a star mask that covers halos:</strong></p>
+  <ol>
+    <li>Run star removal on an input such as luminance so the tree contains its separated stars (such as <strong>L stars</strong>).</li>
+    <li>Click <strong>New mask</strong> under <strong>Masks</strong>. Under <strong>Inputs</strong>, enable the stars row and disable the other input.</li>
+    <li>Set <strong>Shape</strong> to <strong>As stretched</strong> so faint stars stay fainter in the mask.</li>
+    <li>Raise <strong>Grow by</strong> until the mask covers star halos, then raise <strong>Smoothing</strong> to soften the edge.</li>
+  </ol>
+  <p>Apply the mask to a layer to target only stars, or choose <strong>Weak</strong> on the layer to protect stars while editing the nebula. In crowded star fields where growing every star covers most of the frame, threshold the mask in Pixel math first—such as <code>luminance@stars &gt; 0.3</code>—before growing.</p>
+
+  <!-- SHOT: psf-studio/assets/mask-grow-stars.webp | Computed mask inspector showing Grow by and Smoothing on an L stars mask beside a zoomed comparison of un-grown vs. grown+smoothed star mask covering halos | Grow by expands a computed star mask outward to cover star halos before Smoothing rounds and feathers the edge. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/mask-grow-stars.webp</code>
+      <p>Capture the mask inspector under <strong>2 · Adjust</strong> showing <strong>Grow by</strong> and <strong>Smoothing</strong> on an <strong>L stars</strong> mask, paired with a zoomed crop comparing the mask at 0 px vs. grown and smoothed over star halos.</p>
+    </div>
+    <figcaption>Raise <strong>Grow by</strong> to cover star halos, then add <strong>Smoothing</strong> to round eight-sided shapes and soften the mask edge.</figcaption>
+  </figure>
 
   <h3 id="heal">Heal a local defect</h3>
   <p>Select the input, image layer or <strong>Final picture</strong> you want to retouch. Choose <strong>Heal</strong> and paint the defect. For a chosen source, select <strong>Pick a point</strong> and click where the stroke should copy from. On a layer or the picture, <strong>Matched</strong> adjusts the copied pixels to the brightness and color around the stroke. <strong>Exact</strong> copies the source values directly. A heal on an input always copies the source directly. Select the heal row later to inspect its source or change the match.</p>
@@ -350,7 +479,7 @@
   </div>
   <p>Switch to <strong>Clipping</strong> to check for lost separation. Red marks pixels where a channel reaches or nearly reaches the picture peak. Blue marks pixels at black. A broad red patch across a core is a reason to inspect the stretch or try <strong>Roll off</strong>. An isolated star center may be an acceptable trade for the surrounding faint detail.</p>
   <h3 id="hdr-histogram">Read the sampled histogram</h3>
-  <p>Select <strong>Final picture</strong> and wait for the histogram to finish. Studio counts pixels with a channel above SDR white separately from pixels at the picture peak. The cropped Iris contains both faint dust and a small bright core, so the percentage alone can be easy to miss.</p>
+  <p>Select <strong>Final picture</strong> and wait for the histogram to finish. Studio counts pixels with a channel above SDR white separately from pixels at the picture peak. On a color picture, the histogram also displays a <strong>Bright</strong> line reporting the percentage of pixels with at least one channel above 0.8 and none clipped to white—the zone where little room remains for color saturation. Stars always contribute a small share, while a large percentage across a nebula warns that stretches are pushing colored gas toward white. The cropped Iris contains both faint dust and a small bright core, so the percentage alone can be easy to miss.</p>
   <fieldset class="explore pair hdr-stages"><legend>Compare the settled Iris histograms</legend>
     <input type="radio" name="hdr-compare" class="view-before" id="sdr-view" checked><label for="sdr-view">SDR finish</label>
     <input type="radio" name="hdr-compare" class="view-after" id="hdr-view"><label for="hdr-view">HDR finish</label>

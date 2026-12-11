@@ -7,7 +7,7 @@
   <meta name="description" content="Install PSF Studio, open your stacks and choose a built-in recipe. Follow a channel into the picture, adjust its stretch and export the result.">
   <link rel="canonical" href="https://psf.studio/guide.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <link rel="stylesheet" href="studio.css?v=b3d13e0d28852db4">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -38,6 +38,7 @@
         <a href="guide.html" aria-current="page">First picture</a>
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="recipes.html">Recipes and palettes</a>
         <a href="stretches.html">Stretches</a>
         <a href="workspace.html">Workspace</a>
         <a href="processing.html">Processing</a>
@@ -182,7 +183,7 @@
   <h2 id="choose-recipe">Choose a starting recipe</h2>
   <p>Once your stacks open, choose how their light should build the picture. Use <strong>RGB</strong> for a first color image, or <strong>LRGB</strong> if you also have a luminance stack for detail. Studio offers the recipes your inputs can fill. With R, G and B plus lines that fit a narrowband palette, a new picture already starts with <strong>Narrowband with RGB stars</strong>.</p>
   <ol class="illustrated-steps">
-    <li>Click <strong>Recipe</strong> beside <strong>Combine</strong> and choose your starting arrangement. You can also choose it in <strong>Picture setup</strong> at the foot of the tree. In a saved picture, check the existing groups first. Choosing a recipe again replaces its groups and input layers. Studio removes steps attached to those rows and moves separate adjustment layers above the new groups. Your input stretches stay in place. <strong>Undo</strong> restores the previous arrangement.
+    <li>Click <strong>Recipe</strong> beside <strong>Combine</strong> and choose your starting arrangement, or open <strong>Picture setup</strong> at the foot of the tree and click a recipe card. Studio previews what the recipe replaces and what stays; click <strong>Use this recipe</strong> to apply it or <strong>Cancel</strong> to keep the picture as it is. Choosing a recipe replaces its groups and input layers, removes steps attached to those rows, and moves separate adjustment layers above the new groups while keeping your input stretches. To add just one component—such as super luminance, RGB stars or a bright-core second stretch—without rebuilding your other parts, use <strong>Add to this picture</strong> instead. <strong>Undo</strong> restores the previous arrangement.
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-recipe.webp"><span>Open the Recipe menu</span><img src="assets/step-recipe.webp" width="582" height="601" alt="Recipe outlined beside Combine, above the available recipes in a picture with broadband and emission-line inputs." loading="lazy"></a>
@@ -213,7 +214,7 @@
       <tr><th scope="row">LRGB with emission lines</th><td>Combine broadband color with line emission and use a separate L stack for the lightness of the result.</td></tr>
     </tbody>
   </table>
-  <p>A recipe with a separate stars group needs a star-removal tool. Studio sets up separation when a provider is available. Check <strong>Stars and lines</strong> for the results before judging the group’s brightness. If all three RGB star inputs already exist, Studio also returns them when you apply a recipe with a <strong>Color</strong> group. <a href="processing.html#recipes">See how palettes and layers work within a recipe</a>.</p>
+  <p>A recipe with a separate stars group needs a star-removal tool. Studio sets up separation when a provider is available. Check <strong>Stars and lines</strong> for the results before judging the group’s brightness. If all three RGB star inputs already exist, Studio also returns them when you apply a recipe with a <strong>Color</strong> group. For additional recipes—including <strong>LRGB with a Masked stretch</strong>, <strong>LRGB with a super luminance</strong>, <strong>Narrowband with sulfur in gold</strong>, <strong>Narrowband with a synthetic luminance</strong>, <strong>Narrowband with stars colored from Ha and OIII</strong> and <strong>RGB with a narrowband core</strong>—plus all 11 <strong>Add to this picture</strong> choices, see <a href="recipes.html">Recipes, palettes and luminance</a>.</p>
 
   <h2 id="inspect">Compare a channel with the picture</h2>
   <ol class="illustrated-steps">
@@ -326,7 +327,8 @@
 
   <h2 id="export">Export the finished image</h2>
   <ol class="illustrated-steps">
-    <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration. Choose <strong>Whole</strong> if you want to keep the entire frame.
+    <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration, <strong>Trimmed</strong> removes completely empty outer rows and columns while keeping irregular mosaic edges, and <strong>Whole</strong> keeps the entire frame; see <a href="workspace.html#crop">Crop and rotate</a>.
+      <!-- RESHOOT: psf-studio/assets/step-export-crop.webp | Update capture to show the new Trimmed option between Auto and Whole in the Crop row -->
       <figure class="step-shot">
         <div class="step-views">
           <a href="assets/step-export-crop.webp"><span>Check the output frame</span><img src="assets/step-export-crop.webp" width="622" height="135" alt="Crop choices Auto, Whole and Drawn above the dimensions used for export." loading="lazy"></a>

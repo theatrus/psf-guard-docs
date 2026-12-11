@@ -147,3 +147,9 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 #hdr .study-links img { max-height: 1.54in; }
 
 #hdr .color-finish img { max-height: 3.15in; }
+
+.shot-placeholder { margin: 8pt 0 10pt; break-inside: avoid; }
+.shot-box { padding: 8pt 10pt; border: 1pt dashed #8b9a98; background: #f4f7f6; border-radius: 3pt; }
+.shot-box .shot-label { display: block; font-size: 8pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #15564f; margin-bottom: 2pt; }
+.shot-box .shot-file { display: block; font-size: 8.5pt; color: #465457; margin-bottom: 3pt; }
+.shot-box p { margin: 0; font-size: 9pt; }

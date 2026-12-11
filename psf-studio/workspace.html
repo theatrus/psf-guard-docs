@@ -7,7 +7,7 @@
   <meta name="description" content="Find PSF Studio canvas tools, layer controls, keyboard shortcuts, save options and export formats.">
   <link rel="canonical" href="https://psf.studio/workspace.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <link rel="stylesheet" href="studio.css?v=b3d13e0d28852db4">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -38,6 +38,7 @@
         <a href="guide.html">First picture</a>
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="recipes.html">Recipes and palettes</a>
         <a href="stretches.html">Stretches</a>
         <a href="workspace.html" aria-current="page">Workspace</a>
         <a href="processing.html">Processing</a>
@@ -95,8 +96,31 @@
   <p><strong>Open picture</strong> is disabled while the list cannot make a picture, and Studio shows the reason above the button: for example, a file needs a channel, or two files are stacks of the same channel. Opening the same files with the same choices again opens the same picture with its edits.</p>
 
   <h3 id="inputs">Add a channel or change a color-camera split</h3>
-  <p>For a picture made from files or from light frames, click <strong>Add input from a file…</strong> at the foot of <strong>Inputs</strong> and choose one or more stack files. A stack of a channel the picture lacks, a stars file or a stack with comet headers is added at once. Any other file goes on the <strong>Stack files</strong> list in <strong>Setup</strong>: choose its <strong>Channel</strong> and what it <strong>Holds</strong>, then click <strong>Prepare the picture again</strong>. Studio keeps the picture’s layers and steps. Add a layer for a new input to see it in the final picture. For a server picture, add the stack to the target’s build in PSF Guard, then reopen the target.</p>
+  <p>For a picture made from files or from light frames, click <strong>Add input from a file…</strong> at the foot of <strong>Inputs</strong> and choose one or more stack files. A stack of a channel the picture lacks, a stars file or a stack with comet headers is added at once. Any other file goes on the <strong>Stack files</strong> list in <strong>Picture setup</strong>: choose its <strong>Channel</strong> and what it <strong>Holds</strong>, then click <strong>Prepare the picture again</strong>. Studio keeps the picture’s layers and steps. Add a layer for a new input to see it in the final picture. For a server picture, add the stack to the target’s build in PSF Guard, then reopen the target.</p>
   <p>A three-plane color stack can supply red, green and blue, H-alpha and OIII, or SII and OIII. Studio chooses the split from the filter. To change it for a local stack, open <strong>Picture setup</strong> and choose a mode under <strong>One-shot-color stacks: what each is split into</strong>. Studio opens a second picture from the same files. For a server stack, change <strong>Split into</strong> on its card in PSF Guard.</p>
+
+  <h3 id="empty-edges">Leave out a stack’s empty edges</h3>
+  <p>Stacks from mosaics, rotated fields or dithered nights often contain border pixels with no image data. Stacks built by PSF Guard or PSF Studio mark missing samples explicitly, whereas many other programs fill border areas with 0.</p>
+  <p>Studio automatically detects solid zero-filled regions that touch a stack’s border and excludes them during preparation—whether recorded as missing samples or filled with 0. Scattered sky pixels clipped to 0 and interior zeros stay in the picture. Excluded border pixels are left out of stretches, background extraction, <strong>Linear fit</strong>, <strong>Weighted sum</strong> and <strong>Auto</strong> crop; processing tools receive the stack’s sky level there during processing and restore the empty border afterward.</p>
+  <p><strong>Color coverage rule.</strong> R, G and B form one color group and Ha, OIII and SII form another. Wherever one visible stack in a color group lacks a sample, Studio draws none of that color’s layers so partial coverage cannot produce colored fringes (such as teal margins where SII is missing in SHO). Inside <strong>Auto</strong> crop every stack covers every pixel; outside it—under <strong>Trimmed</strong> or <strong>Whole</strong> crop—uncovered pixels draw black:</p>
+  <ul>
+    <li>Only stacks shown by visible layers count: hiding every SII layer draws Ha and OIII wherever both have samples.</li>
+    <li>A standalone stack does not clip another color group: adding Ha over RGB leaves RGB intact and adds Ha where it has samples.</li>
+    <li>A layer blended as <strong>luminance</strong> follows the colors beneath it: where either the luminance or a color stack lacks a sample, neither is drawn.</li>
+    <li>Stars layers and file layers draw wherever their own input has samples. An input viewed alone draws everywhere it has samples.</li>
+  </ul>
+  <p><strong>Check or override.</strong> Expand an input and select its bottom <strong>Stack</strong> row to read the excluded share under <strong>Empty edges</strong> (the preparation report also lists each stack whose zeros were excluded). Choose <strong>Kept</strong> only if real image pixels along the border equal 0 and were excluded by mistake, then run the tools; choose <strong>Left out</strong> to revert. Each stack stores its own choice. Borders filled with a non-zero pedestal or residual gradient-removal noise are not detected automatically—crop those with the <a href="#crop">Crop tool</a>.</p>
+  <p>When you open a picture prepared by an earlier Studio version, Studio scans its stacks: if any stack has zero-filled borders, Studio marks the inputs for re-preparation (stretches and <strong>Auto</strong> crop may update once the borders are excluded); if none do, <strong>Stack</strong> rows display <strong>Not looked for yet</strong> until the next tool run.</p>
+
+  <!-- SHOT: psf-studio/assets/workspace-empty-edges.webp | Input Stack inspector showing Empty edges share and Left out / Kept toggle beside a rotated or mosaic border rendered cleanly in black without colored fringes | Studio automatically leaves out zero-filled border areas and draws color stacks together so uncovered edges never show colored fringes. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/workspace-empty-edges.webp</code>
+      <p>Capture an input’s <strong>Stack</strong> inspector showing the <strong>Empty edges</strong> percentage and the <strong>Left out</strong> / <strong>Kept</strong> control beside a mosaic or rotated stack under <strong>Trimmed</strong> crop showing clean black margins with no color fringe.</p>
+    </div>
+    <figcaption>Select an input’s <strong>Stack</strong> row to see how much empty border Studio excluded and switch between <strong>Left out</strong> and <strong>Kept</strong> if needed.</figcaption>
+  </figure>
 
   <h3 id="comet">Open a comet from files</h3>
   <p>A comet picture needs two stacks of each channel from the same frames: one made on the stars and one made on the comet.</p>
@@ -105,7 +129,7 @@
     <li>A stack whose headers record the comet, such as one from PSF Guard or Seiza’s <code>stack --comet</code>, shows <strong>A comet stack</strong> beside <strong>Holds</strong>. For a stack from another program, such as PixInsight’s CometAlignment, click <strong>A comet stack</strong> in its row.</li>
     <li>Click <strong>Open picture</strong>. The picture starts from the <strong>Comet over its stars</strong> recipe: the comet with its stars removed, under the stars of the star stacks. The recipe needs StarXTerminator.</li>
   </ol>
-  <p>For a comet stack without comet headers, Studio finds the nucleus as the brightest coma and moves each channel’s comet onto the first channel’s, so channels taken at different times show one comet. To process the star stacks alone, choose another recipe in <strong>Setup</strong>.</p>
+  <p>For a comet stack without comet headers, Studio finds the nucleus as the brightest coma and moves each channel’s comet onto the first channel’s, so channels taken at different times show one comet. To process the star stacks alone, choose another recipe in <strong>Picture setup</strong>.</p>
 
   <h3 id="server">Open a target on a PSF Guard server</h3>
   <ol>
@@ -117,7 +141,7 @@
   <p>You can also start in a project’s <strong>Stacks</strong> view in PSF Guard. Click <strong>Open <em>target</em> in PSF Studio</strong> for a target, or <strong>Open in PSF Studio</strong> for a saved document.</p>
 
   <h3 id="server-updates">Update a picture’s stacks from the server</h3>
-  <p>A picture you open from <strong>Recent pictures</strong> opens as it is, without asking the server. To check its stacks, click <strong>Setup</strong>. Under <strong>Stacks from the PSF Guard server</strong>, Setup lists each stack, and <strong>On the server</strong> shows whether the stack is <strong>Up to date</strong>, <strong>Built again</strong>, <strong>New</strong> or <strong>No longer listed</strong>. Click <strong>Update stacks</strong> to download the stacks that changed. Your layers, steps and masks are kept. When the target has stacks PSF Guard made and stacks WBPP made, click the other choice beside <strong>Opened from</strong> to switch. A stack built again can be registered to another frame or have another size, so check masks, heals and the crop afterwards.</p>
+  <p>A picture you open from <strong>Recent pictures</strong> opens as it is, without asking the server. To check its stacks, click <strong>Picture setup</strong>. Under <strong>Stacks from the PSF Guard server</strong>, Picture setup lists each stack, and <strong>On the server</strong> shows whether the stack is <strong>Up to date</strong>, <strong>Built again</strong>, <strong>New</strong> or <strong>No longer listed</strong>. Click <strong>Update stacks</strong> to download the stacks that changed. Your layers, steps and masks are kept. When the target has stacks PSF Guard made and stacks WBPP made, click the other choice beside <strong>Opened from</strong> to switch. A stack built again can be registered to another frame or have another size, so check masks, heals and the crop afterwards.</p>
 
   <h2 id="stack-lights">Stack light frames into a picture</h2>
   <p>PSF Studio can stack a target’s light frames itself, without master stacks or a PSF Guard server. Studio matches calibration frames and stacks the way PSF Guard does. Before you start, put the light frames and their bias frames, darks, dark flats and flats, or masters of them, in folders on this computer. Calibration frames are optional.</p>
@@ -136,7 +160,7 @@
   <p>Each panel of a mosaic is a target with its own <code>OBJECT</code> header, such as <code>M31 Panel 1</code>. Add the folders with every panel’s lights and the calibration frames. Beside <strong>Picture of</strong>, click <strong>Mosaic</strong>, then click each panel beside <strong>Panels</strong>. A mosaic needs at least two panels, and neighboring panels must overlap. Click <strong>Stack and open</strong>. Studio stacks each filter’s lights of every panel onto one canvas. A filter needs lights of every panel; a filter that one panel lacks is not stacked.</p>
 
   <h3 id="stack-update">Add new frames to the stacks</h3>
-  <p>A picture stacked from light frames keeps its folders and a record of how each stack was built. After a new night, copy the new frames into the folders and click <strong>Setup</strong>. Under <strong>Light frames</strong>, Setup shows whether the folders have new or changed frames, and highlights <strong>Update stacks</strong> when they have. Click <strong>Update stacks</strong>. Studio adds new frames to a stack without stacking the earlier frames again when they use the same masters, and builds a stack again from every frame when frames were removed or changed. Your layers, steps and masks are kept. To build every stack from every frame, click <strong>Stack everything again</strong>. You can also add and remove folders in Setup. An exported workspace file includes the stacks, the folders and the record, but no light frames.</p>
+  <p>A picture stacked from light frames keeps its folders and a record of how each stack was built. After a new night, copy the new frames into the folders and click <strong>Picture setup</strong>. Under <strong>Light frames</strong>, Picture setup shows whether the folders have new or changed frames, and highlights <strong>Update stacks</strong> when they have. Click <strong>Update stacks</strong>. Studio adds new frames to a stack without stacking the earlier frames again when they use the same masters, and builds a stack again from every frame when frames were removed or changed. Your layers, steps and masks are kept. To build every stack from every frame, click <strong>Stack everything again</strong>. You can also add and remove folders in Picture setup. An exported workspace file includes the stacks, the folders and the record, but no light frames.</p>
 
   <h2 id="tree">Read and edit the layer tree</h2>
   <p>Read the tree from the bottom up. An input’s <strong>Stack</strong> row shows the registered stack before its steps, with its filter, dimensions and available exposure information in the inspector. The input row shows the result of its enabled steps. A change there affects every layer that uses that input. <strong>Stars and lines</strong> lists the stars or emission lines extracted during processing. <strong>Masks</strong> lists the masks available to layers.</p>
@@ -147,8 +171,8 @@
     <figcaption>Read upward from <strong>Nebula</strong> through <strong>RGB stars</strong> to the adjustments that affect both.</figcaption>
   </figure>
   <h3 id="setup">Choose a recipe and arrange the parts</h3>
-  <p>Click <strong>Picture setup</strong> at the foot of the tree. The input list shows which tools process each channel and where the channel contributes to the picture. Under <strong>Recipe</strong>, choose a starting arrangement for the available inputs. Applying a recipe replaces the groups and their input layers, including steps attached to those rows. Separate adjustment layers stay above the new groups. Click <strong>Undo</strong> to restore the previous arrangement.</p>
-  <p>Under <strong>Parts, top first</strong>, use <strong>Add part</strong> to add a component such as a group of stars. Change a part’s <strong>Blend</strong> or order there. <strong>Remove part</strong> removes the part from the composition. Click <strong>Show the canvas</strong> to inspect the result.</p>
+  <p>Click <strong>Picture setup</strong> at the foot of the tree. The input list shows which tools process each channel and where the channel contributes to the picture. Under <strong>Recipe</strong>, click a recipe card to preview what it replaces and what stays, then click <strong>Use this recipe</strong> (or <strong>Cancel</strong>). To add or swap a single workflow component—such as super luminance, RGB stars, a Masked stretch or a bright-core second stretch—without rebuilding your other parts, use the cards under <strong>Add to this picture</strong> and confirm with <strong>Make these changes</strong>. One <strong>Undo</strong> reverses the change. <a href="recipes.html">See every recipe and Add to this picture choice</a>.</p>
+  <p>Under <strong>Parts, top first</strong>, use <strong>Add part</strong> to add a component such as a group of stars. Change a part’s <strong>Blend</strong> or order there. <strong>Remove part</strong> removes the part from the composition. Click <strong>Show the canvas</strong> or select any row in the tree to return to the canvas.</p>
 
   <h3 id="layers">Change layer order and choose what a step affects</h3>
   <ul>
@@ -190,7 +214,7 @@
   <ul>
     <li><strong>Fit</strong> shows the entire image. <strong>Fill</strong> fills the pane and can hide the edges. <strong>100%</strong> maps each image pixel to one screen pixel. Press <kbd>Z</kbd> to switch between the last fitted view and the last zoom you chose.</li>
     <li><strong>View stretch</strong> makes a linear row easier to see. It changes the preview and is independent of the document’s stretch steps. A linear row still exports its linear values.</li>
-    <li><strong>Histogram</strong> shows the brightness distribution for the indicated row. Click the chart to switch between linear and logarithmic counts. The log scale makes small populations easier to see. Read the percentages clipped to black and white below the chart.</li>
+    <li><strong>Histogram</strong> shows the brightness distribution for the indicated row. Click the chart to switch between linear and logarithmic counts. The log scale makes small populations easier to see. Read the percentages clipped to black and white below the chart; on a color picture, the <strong>Bright</strong> line also reports the percentage of pixels with a channel above 0.8 and none clipped to white, where little room remains for color.</li>
     <li><strong>Clipping</strong> marks clipped blacks in blue and clipped whites in red. <strong>HDR</strong> permits values above SDR white in the picture. Adjust headroom in half stops. With HDR on, <strong>In HDR range</strong> marks values above SDR white from amber to magenta. If <strong>Shown in SDR</strong> appears, the picture keeps its above-white values for HDR export. On Linux, and on a Windows display that is not in HDR mode, the canvas previews in SDR. <a href="processing.html#hdr-display">Check the screen and viewer for HDR</a>.</li>
     <li><strong>Loupe</strong> magnifies the pixels under the pointer and shows their red, green and blue values. Where an inspector control offers an eyedropper, click it, then the picture to set the control from the brightness at that point. Press <kbd>Escape</kbd> to cancel the pick.</li>
   </ul>
@@ -215,10 +239,30 @@
     <li>Use <strong>Ratio</strong> to constrain the shape, <strong>Swap</strong> to exchange its width and height, or <strong>Guides</strong> to align an object. Set <strong>Angle</strong> for fine rotation or use <strong>90° left</strong> and <strong>90° right</strong> for quarter turns.</li>
     <li>Click <strong>Commit crop</strong> or press Return to apply the crop as one edit. To discard the proposed crop, click <strong>Cancel crop</strong> or press Escape. Switching to another tool commits the current frame.</li>
   </ol>
-  <p>The crop stays within the area covered by all inputs. Export the result to judge detail after a rotation. At angles between quarter turns, Studio uses finer interpolation for the export than for the preview. Under <strong>Final picture</strong>, choose <strong>Auto</strong> to trim registration edges to the common coverage of all inputs, <strong>Whole</strong> for the full frame, or <strong>Drawn</strong> to edit the crop yourself.</p>
+  <p>The crop stays within the area covered by all inputs. Export the result to judge detail after a rotation. At angles between quarter turns, Studio uses finer interpolation for the export than for the preview. Under <strong>Final picture</strong>, choose what the picture keeps under <strong>Crop</strong>:</p>
+  <table class="recipe-options">
+    <thead><tr><th scope="col">Crop choice</th><th scope="col">What the picture keeps</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Auto</th><td>The largest upright rectangle covered by every stack, leaving no empty edge. New pictures start here.</td></tr>
+      <tr><th scope="row">Trimmed</th><td>The smallest upright rectangle containing every pixel covered by all stacks. Removes all-black outer rows and columns while preserving irregular overlap shapes such as mosaics.</td></tr>
+      <tr><th scope="row">Whole</th><td>Every pixel in the canvas frame.</td></tr>
+      <tr><th scope="row">Drawn</th><td>The frame you commit with the Crop tool.</td></tr>
+    </tbody>
+  </table>
+  <p>Stretches and the histogram measure the area kept by the selected crop. On a picture prepared before Studio recorded the trimmed bounds, choosing <strong>Trimmed</strong> measures the stacks in about a second (displaying the whole frame until complete) and reports the resulting dimensions in the status line. <strong>Trimmed</strong> and <strong>Whole</strong> display the picture upright; turning a picture by 90° while either is selected switches the crop to <strong>Auto</strong>.</p>
+
+  <!-- SHOT: psf-studio/assets/workspace-trimmed-crop.webp | Final picture Crop selector with Trimmed active beside a mosaic or rotated stack showing outer empty margins trimmed while preserving the irregular common footprint | Trimmed removes completely empty outer rows and columns while keeping every pixel that all stacks share. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/workspace-trimmed-crop.webp</code>
+      <p>Capture the <strong>Final picture</strong> inspector showing the four <strong>Crop</strong> choices (<strong>Auto</strong>, <strong>Trimmed</strong>, <strong>Whole</strong>, <strong>Drawn</strong>) with <strong>Trimmed</strong> active beside a mosaic or rotated field where empty outer margins are trimmed away while irregular edges stay visible.</p>
+    </div>
+    <figcaption>Choose <strong>Trimmed</strong> under <strong>Crop</strong> to discard empty outer rows and columns while keeping the full overlapping footprint of a mosaic or rotated stack.</figcaption>
+  </figure>
 
   <h3 id="turn">Turn a picture by 90°</h3>
-  <p>A stack opens the way its frames were captured, so a picture can open on its side or upside down. Click <strong>Turn 90° left</strong> or <strong>Turn 90° right</strong> in the top bar, beside the zoom buttons. Click twice for 180°. Each click is one edit, which Undo takes back. The canvas and every export show the turned picture. Studio does not crop or resample the picture, and masks, heals and protected regions turn with it.</p>
+  <p>A stack opens the way its frames were captured, so a picture can open on its side or upside down. Click <strong>Turn 90° left</strong> or <strong>Turn 90° right</strong> in the top bar, beside the zoom buttons. Click twice for 180°. Each click is one edit, which Undo takes back. The canvas and every export show the turned picture. Studio does not crop or resample the picture, and masks, heals and protected regions turn with it. A picture set to <strong>Trimmed</strong> or <strong>Whole</strong> switches to <strong>Auto</strong> when turned; choosing <strong>Auto</strong> later keeps the turn, while choosing <strong>Trimmed</strong> or <strong>Whole</strong> returns the picture upright.</p>
 
   <h3 id="protect">Protect sky structure during background extraction</h3>
   <p>Select an input’s <strong>Background extraction</strong> step. For <strong>Surface</strong> or <strong>Multiscale</strong>, choose <strong>Protect</strong> and drag from the center of a nebula or halo to draw an ellipse around it. Studio excludes that region the next time it measures the background. GraXpert uses its own background model.</p>
@@ -268,7 +312,7 @@
   <ol>
     <li><a href="guide.html#install">Install PSF Studio 0.15</a> on the computer where your assistant runs. Open your picture and leave its window open.</li>
     <li>Connect your assistant to Studio’s helper as a local stdio server. On macOS the helper is inside the Studio app. On Windows use <code>psf-studio-mcp.exe</code> beside <code>psf-studio.exe</code> in the PSF Guard installation folder. Follow the <a href="walkthroughs.html#assistant">assistant connection walkthrough</a>. Use <code>studio_list</code> to find the window by title.</li>
-    <li>Use <code>studio_state</code> to read the selected row and view. <code>studio_capture</code> returns the canvas, and <code>studio_sample</code> renders a region at full resolution. Commands that change a layer or step edit the selected picture. Use a separate document when you want to keep an experiment.</li>
+    <li>Use <code>studio_state</code> to read the selected row and view. <code>studio_capture</code> returns the canvas, and <code>studio_sample</code> renders a region at full resolution. Commands that change a layer or step edit the selected picture—including <code>studio_use_recipe</code> (which previews or applies full and partial recipes), <code>studio_link_stretches</code>, <code>studio_unlink_stretch</code>, <code>studio_set_before_stretch</code>, <code>studio_match_edge</code>, <code>studio_set_star_removal_runs</code> and <code>studio_crop</code> (with <code>trimmed</code>). Use a separate document when you want to keep an experiment.</li>
   </ol>
   <p>For client setup and the available commands, see <a href="https://github.com/theatrus/psf-guard/tree/main/studio#drive-studio-from-an-assistant">Drive Studio from an assistant</a>.</p>
 

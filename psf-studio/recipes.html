@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipes, palettes and luminance · PSF Studio 0.15</title>
+  <meta name="description" content="Choose a starting recipe, add a single workflow step without rebuilding your layers, build super or synthetic luminance, and compose narrowband sulfur-in-gold, Ha/OIII star and bright-core pictures.">
+  <link rel="canonical" href="https://psf.studio/recipes.html">
+  <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
+  <link rel="stylesheet" href="studio.css?v=b3d13e0d28852db4">
+  <script src="contents.js" defer></script>
+  <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
+</head>
+<body>
+<!-- studio-header:start -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="Products">
+      <a href="https://psf-guard.com/"><img src="assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="./" aria-current="true"><img src="assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+      <a href="https://seiza.fyi/"><img src="assets/seiza.png" width="24" height="24" alt="">Seiza</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="index.html#live-stretch">Watch a live edit</a>
+        <a href="index.html#examples-title">Processing gallery</a>
+        <a href="hdr.html">HDR editing and export</a>
+        <a href="index.html#about">About PSF Studio</a>
+        <a href="https://psf-guard.com/">PSF Guard</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="guide.html">First picture</a>
+        <a href="hdr.html">HDR editing and export</a>
+        <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="recipes.html" aria-current="page">Recipes and palettes</a>
+        <a href="stretches.html">Stretches</a>
+        <a href="workspace.html">Workspace</a>
+        <a href="processing.html">Processing</a>
+        <a href="pixel-math.html">Pixel math</a>
+        <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="index.html#download">Download</a>
+  </nav>
+  <script defer src="navigation-menus.js"></script>
+</header>
+<!-- studio-header:end -->
+<main class="reader" id="main">
+  <!-- contents:start -->
+  <details class="contents" open>
+    <summary>On this page</summary>
+    <nav aria-label="On this page">
+      <a href="#choose">Choose a recipe</a>
+      <a href="#add-to-picture">Add one thing without starting over</a>
+      <a href="#super-luminance">Build a super luminance or synthetic RGB luminance</a>
+      <a href="#narrowband-luminance">Add luminance to a narrowband picture</a>
+      <a href="#sulfur-in-gold">Add sulfur in gold to a narrowband picture</a>
+      <a href="#ha-oiii-stars">Color narrowband stars from Ha and OIII</a>
+      <a href="#narrowband-core">Fill a burnt-out RGB center from narrowband</a>
+    </nav>
+  </details>
+  <!-- contents:end -->
+  <article>
+  <h1>Recipes, palettes and luminance</h1>
+  <p>A recipe builds the layer groups and input layers for your channels so you can start processing right away. When you already have an edit in progress, use <strong>Add to this picture</strong> to add a luminance sum, separated stars, a Masked stretch or a bright-core second stretch without rebuilding the rest of the picture.</p>
+
+  <h2 id="choose">Choose a recipe</h2>
+  <p>A recipe chooses which inputs the picture shows, arranges them into parts and sets how those parts combine. PSF Studio lists only the recipes that your open inputs can fill.</p>
+  <ol>
+    <li>Click <strong>Picture setup</strong> at the foot of the tree. Under <strong>Recipe</strong>, each card shows a recipe name and what it builds. The active recipe is highlighted and labeled <strong>In use</strong>.</li>
+    <li>Click anywhere on a card. Its status changes to <strong>Chosen. Confirm below.</strong> Beneath the cards, Studio lists what the recipe will replace and what it will keep. Nothing changes yet.</li>
+    <li>Click <strong>Use this recipe</strong> to apply it, or click <strong>Cancel</strong> to keep the picture as it is.</li>
+  </ol>
+  <p>The <strong>Recipe</strong> menu above the layer list offers the same recipes and confirmation step. On the web Studio page, click <strong>Recipe</strong>, select a recipe, then click <strong>Use this recipe</strong>.</p>
+  <p>Applying a recipe replaces the groups and layers that display your inputs, along with steps attached to those replaced rows. Separate adjustment layers and each input’s own steps stay in place unless a recipe notes otherwise in its confirmation summary. One <strong>Undo</strong> restores the previous arrangement.</p>
+  <p>Recipes that place colored stars over a narrowband nebula start their <strong>Star stretch</strong> step at an <strong>Amount</strong> of 3 rather than 5. Deep narrowband fields often contain dense star fields that overpower the nebula at 5. Raise <strong>Amount</strong> for larger or brighter stars. An existing <strong>Star stretch</strong> keeps its current <strong>Amount</strong>.</p>
+
+  <!-- SHOT: psf-studio/assets/recipes-picture-setup.webp | Picture setup showing clickable Recipe cards with one card highlighted as In use, another selected as Chosen. Confirm below., and the confirmation summary above Use this recipe and Cancel | Picture setup lists the recipes available for the open stacks and previews what changes before you click Use this recipe. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-picture-setup.webp</code>
+      <p>Capture <strong>Picture setup</strong> on a mixed LRGB + narrowband picture with one recipe marked <strong>In use</strong>, another clicked (<strong>Chosen. Confirm below.</strong>), and the confirmation panel showing what will be replaced, what stays, and the <strong>Use this recipe</strong> and <strong>Cancel</strong> buttons.</p>
+    </div>
+    <figcaption>In <strong>Picture setup</strong>, select a card to inspect what the recipe replaces and what it keeps before confirming with <strong>Use this recipe</strong>.</figcaption>
+  </figure>
+
+  <h3 id="recipe-reference">Available recipes</h3>
+  <table class="recipe-options">
+    <thead><tr><th scope="col">Recipe</th><th scope="col">Inputs needed</th><th scope="col">What it builds</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RGB</th><td>R, G, B</td><td>A single <strong>Color</strong> part combining red, green and blue.</td></tr>
+      <tr><th scope="row">RGB with RGB stars</th><td>R, G, B</td><td>Starless <strong>Color</strong> beneath a separate <strong>RGB stars</strong> part with a <strong>Star stretch</strong>.</td></tr>
+      <tr><th scope="row">RGB with a synthetic luminance</th><td>R, G, B</td><td><strong>Color</strong> beneath a <strong>Synthetic luminance from RGB</strong> part built from a linear <strong>Weighted sum</strong> of R, G and B.</td></tr>
+      <tr><th scope="row">LRGB</th><td>L, R, G, B</td><td><strong>Color</strong> beneath a <strong>Luminance</strong> part using your L stack.</td></tr>
+      <tr><th scope="row">LRGB with a Masked stretch</th><td>L, R, G, B</td><td><strong>LRGB</strong> layers with the first Stretch step of L, R, G and B set to <strong>Masked</strong> (<strong>Background</strong> 0.20) and a top <strong>Curves</strong> layer for contrast. <a href="stretches.html#masked-stretch">Learn how Masked stretch works</a>.</td></tr>
+      <tr><th scope="row">LRGB with a super luminance</th><td>L and at least one of R, G, B</td><td><strong>Color</strong> beneath a <strong>Super luminance</strong> part built from a linear <strong>Weighted sum</strong> of L, R, G and B.</td></tr>
+      <tr><th scope="row">RGB with emission lines / LRGB with emission lines</th><td>R, G, B (and L), plus Ha, OIII or SII</td><td>Adds your narrowband stacks over broadband color in an <strong>Emission lines</strong> part.</td></tr>
+      <tr><th scope="row">RGB with a narrowband core</th><td>R, G, B, Ha, OIII</td><td><strong>Color</strong>, an <strong>HOO, red and teal</strong> <strong>Nebula</strong> part limited by a <strong>Bright core</strong> mask, and <strong>RGB stars</strong> on top.</td></tr>
+      <tr><th scope="row">Narrowband</th><td>Narrowband lines</td><td>A <strong>Nebula</strong> part using the default palette for your lines (HOO or SHO).</td></tr>
+      <tr><th scope="row">Narrowband with RGB stars</th><td>Lines + R, G, B</td><td>Starless <strong>Nebula</strong> beneath separated <strong>RGB stars</strong> starting at <strong>Star stretch</strong> Amount 3.</td></tr>
+      <tr><th scope="row">Narrowband with its own stars</th><td>Narrowband lines</td><td>Starless <strong>Nebula</strong> beneath white stars separated from one line input.</td></tr>
+      <tr><th scope="row">Narrowband with stars colored from Ha and OIII</th><td>Ha, OIII</td><td>Starless <strong>Nebula</strong> beneath a <strong>Stars from Ha and OIII</strong> part colored with <strong>HOO, green from both</strong>.</td></tr>
+      <tr><th scope="row">Narrowband with hydrogen as luminance</th><td>Ha (plus other lines)</td><td><strong>Nebula</strong> beneath a <strong>Luminance from Ha</strong> part blended as <strong>luminance</strong> at 70% opacity.</td></tr>
+      <tr><th scope="row">Narrowband with a synthetic luminance</th><td>Ha and at least one of OIII, SII</td><td><strong>Nebula</strong> beneath a <strong>Synthetic luminance</strong> part built from a linear <strong>Weighted sum</strong> of your lines at 70% opacity.</td></tr>
+      <tr><th scope="row">Narrowband with a synthetic luminance and RGB stars</th><td>Ha, OIII/SII, R, G, B</td><td><strong>Nebula</strong>, <strong>Synthetic luminance</strong> at 70% opacity, and separated <strong>RGB stars</strong> on top.</td></tr>
+      <tr><th scope="row">Narrowband with sulfur in gold</th><td>Ha, OIII, SII</td><td><strong>Nebula</strong> with <strong>HOO, SII in gold</strong>, a <strong>Linear fit</strong> to Ha, linked Ha and OIII stretches, <strong>Multiscale HDR</strong> and <strong>Color mixer</strong>.</td></tr>
+      <tr><th scope="row">Narrowband with sulfur in gold and RGB stars</th><td>Ha, OIII, SII, R, G, B</td><td>The same sulfur-in-gold setup with separated <strong>RGB stars</strong> on top.</td></tr>
+      <tr><th scope="row">Comet over its stars</th><td>Star stacks + comet stacks</td><td>Starless comet layers over the star stacks, with stars masked around the comet. <a href="workspace.html#comet">Open a comet from files</a>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="add-to-picture">Add one thing without starting over</h2>
+  <p>A full recipe rebuilds the picture’s parts from scratch. To add or swap one piece while keeping your other parts, layers, masks and steps, use <strong>Add to this picture</strong>.</p>
+  <ol>
+    <li>Click <strong>Picture setup</strong> at the foot of the tree and scroll to <strong>Add to this picture</strong>. Each card shows what it adds. A card already present in your document is marked <strong>In the picture</strong>.</li>
+    <li>Click anywhere on a card. Studio lists every change it will make to the open document. Changes shown in bold remove or replace an existing item. Nothing changes yet.</li>
+    <li>Click <strong>Make these changes</strong> to apply them, or <strong>Cancel</strong> to leave the document untouched.</li>
+  </ol>
+  <p>If you edit the picture after clicking a card and before confirming, Studio refreshes the change list on your next click of <strong>Make these changes</strong> and waits for a second click so you never apply an outdated plan. The <strong>Recipe</strong> menu above the layer list provides the same items under <strong>Add to this picture</strong>. One <strong>Undo</strong> reverses every change the choice made.</p>
+
+  <!-- SHOT: psf-studio/assets/recipes-add-to-picture.webp | Add to this picture cards in Picture setup showing an In the picture badge on one card and a selected card's itemized change list with a bold replacement line above Make these changes | Add to this picture previews every addition and highlights any replacement in bold before applying the changes as one undoable edit. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-add-to-picture.webp</code>
+      <p>Capture the <strong>Add to this picture</strong> section in <strong>Picture setup</strong> showing cards (including one marked <strong>In the picture</strong>) and an expanded preview list below with at least one bold removal/replacement line above <strong>Make these changes</strong> and <strong>Cancel</strong>.</p>
+    </div>
+    <figcaption><strong>Add to this picture</strong> lists every addition and highlights replacements in bold. One <strong>Undo</strong> reverses the entire set of changes.</figcaption>
+  </figure>
+
+  <table class="recipe-options">
+    <thead><tr><th scope="col">Choice</th><th scope="col">What it changes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Super luminance</th><td>Switches your luminance part from the L stack to a <strong>Super luminance</strong> weighted sum of L, R, G and B. Keeps the part’s position, opacity, mask and steps, and copies the L stack’s Stretch settings so overall brightness stays close.</td></tr>
+      <tr><th scope="row">Luminance</th><td>Switches the luminance part back to your L stack alone. Removes an unused luminance sum input and its steps when no layer or mask references it.</td></tr>
+      <tr><th scope="row">Synthetic luminance from RGB</th><td>For pictures with no L stack. Adds a luminance part above <strong>Color</strong> showing a weighted sum of R, G and B.</td></tr>
+      <tr><th scope="row">Synthetic luminance</th><td>For narrowband pictures. Adds a luminance part above <strong>Nebula</strong> showing a weighted sum of Ha, OIII and SII at 70% opacity.</td></tr>
+      <tr><th scope="row">Hydrogen as luminance</th><td>For narrowband pictures. Adds a luminance part above <strong>Nebula</strong> showing Ha at 70% opacity.</td></tr>
+      <tr><th scope="row">RGB stars</th><td>Places separated R, G and B stars on their own layers above the picture’s other parts with a <strong>Star stretch</strong> step.</td></tr>
+      <tr><th scope="row">Stars from Ha and OIII</th><td>Places separated Ha and OIII stars on their own layers using the <strong>HOO, green from both</strong> palette and one <strong>Star stretch</strong> step.</td></tr>
+      <tr><th scope="row">Stars on a layer of their own</th><td>Places separated stars from one input on top in white.</td></tr>
+      <tr><th scope="row">Emission lines</th><td>Adds your narrowband stacks over broadband color, each tinted in its own color, at 50% opacity.</td></tr>
+      <tr><th scope="row">Masked stretch with a Curves layer</th><td>Changes the first Stretch step of L, R, G and B (and any super luminance) to <strong>Masked</strong> with <strong>Background</strong> 0.20, and adds a top <strong>Curves</strong> layer unless one already exists outside every part. Previous settings on those Stretch steps are replaced.</td></tr>
+      <tr><th scope="row">Second stretch for a bright core</th><td>For pictures with a luminance part. Adds a gently stretched <strong>Masked</strong> layer showing the luminance input <strong>Before stretch</strong>, behind a soft bright-core mask. Leaves every other layer and step untouched. <a href="stretches.html#second-stretch">Match the second stretch at the edge</a>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How new parts are placed and existing edits are preserved</h3>
+  <ul>
+    <li><strong>Placement.</strong> A new luminance part goes above <strong>Color</strong> or <strong>Nebula</strong> and beneath any stars part. If a luminance part already exists, Studio keeps that part and switches its input. A new stars part goes above all other content parts, leaving top-level adjustment layers on top. <strong>Emission lines</strong> goes beneath the luminance part, or above <strong>Color</strong> when there is no luminance part.</li>
+    <li><strong>Replacing stars.</strong> Adding <strong>RGB stars</strong>, <strong>Stars from Ha and OIII</strong> or <strong>Stars on a layer of their own</strong> replaces any existing stars: Studio removes prior stars-only parts and unused <strong>Star stretch</strong> steps, hides any <strong>Stars it took out</strong> layer created by post-stretch star removal, and adds a star-removal tool to any input that still needs one.</li>
+    <li><strong>Names and opacity.</strong> A part you renamed keeps its custom name, and a luminance part whose opacity you changed keeps that opacity.</li>
+    <li><strong>Web Studio differences.</strong> The web <strong>Recipe</strong> dialog offers the same choices except that the three stars choices are hidden when their stars have not been separated yet (the web page cannot run star removal), and <strong>Second stretch for a bright core</strong> is desktop-only because <strong>Match at the edge</strong> runs in PSF Studio.</li>
+  </ul>
+
+  <h2 id="super-luminance">Build a super luminance or synthetic RGB luminance</h2>
+  <p>Your R, G and B stacks record the same broadband light as your L stack. Adding all four together while they are still linear produces a <strong>Super luminance</strong> input with lower noise than the L stack alone.</p>
+  <p>To start fresh, choose the <strong>LRGB with a super luminance</strong> recipe (requires L and at least one of R, G and B). In an LRGB picture you have already edited, choose <strong>Super luminance</strong> under <strong>Add to this picture</strong> to keep your parts, layers and steps.</p>
+  <p>Studio creates a <strong>Super luminance</strong> part above <strong>Color</strong> blended as <strong>luminance</strong>, and adds three items under <strong>Inputs</strong>:</p>
+  <ul>
+    <li>the <strong>Super luminance</strong> input;</li>
+    <li>a <strong>Weighted sum</strong> linear step that controls how each stack contributes;</li>
+    <li>a <strong>Stretch</strong> step of the same default kind as other inputs.</li>
+  </ul>
+  <p>The sum is computed when the tools run. Until then, the part stays empty and the toolbar flags the input; click <strong>Run tools</strong> if automatic runs are off. Your original L stack remains under <strong>Inputs</strong> because the sum reads its light, even though no layer displays L directly. Switching later to a recipe that does not use <strong>Super luminance</strong> removes the derived input and its steps.</p>
+
+  <h3>Adjust stack weights</h3>
+  <p>Select the <strong>Weighted sum</strong> step under <strong>Super luminance</strong> to inspect or change the mix:</p>
+  <ul>
+    <li><strong>Measured</strong> (default) matches R, G and B to the L stack’s brightness and sky level, measures each stack’s noise, and assigns inverse-variance weights that minimize noise in the sum. A deep L stack receives most of the weight. Brightness is matched from shared stars and bright signal so star brightness matches the L stack.</li>
+    <li><strong>Set by hand</strong> lets you enter relative weights directly (starting near 0.4 for L and 0.2 for each color). Weights act as shares, so 0.5 and 0.5 behave the same as 1 and 1. Set a stack’s weight to 0 to exclude it.</li>
+  </ul>
+  <p>Beneath the controls, Studio displays the weights used in the last run and the noise ratio relative to the L stack. A ratio of 0.80 means the sum has 0.8 times the noise of L alone. Changing weights rebuilds the sum on the next tool run.</p>
+
+  <!-- SHOT: psf-studio/assets/recipes-weighted-sum.webp | Inspector for the Weighted sum step under Super luminance showing Weights (Measured / Set by hand), the per-channel weights used, and the noise ratio vs. luminance stack alongside the Super luminance part in the tree | Weighted sum reports the exact weights applied and how much noise drops compared with the luminance stack alone. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-weighted-sum.webp</code>
+      <p>Capture the <strong>Weighted sum</strong> inspector under <strong>Super luminance</strong> with <strong>Measured</strong> selected, highlighting the reported channel weights and noise ratio (for example, 0.80×) beside the <strong>Super luminance</strong> input and part in the layer tree.</p>
+    </div>
+    <figcaption>Select <strong>Weighted sum</strong> to check the weights Studio calculated and how much noise the sum removes relative to the L stack alone.</figcaption>
+  </figure>
+
+  <h3>Keep the sum clean and balanced</h3>
+  <ul>
+    <li><strong>Linear steps run first.</strong> The sum combines each stack after its own linear steps. Sharpen and denoise the source stacks as usual. Remove stars from all four stacks or from none; mixing starless and starred stacks leaves ghost stars in the sum.</li>
+    <li><strong>Saturated star cores.</strong> Where a bright star saturates in the L stack, Studio holds the sum at the L stack’s brightest value so star centers stay white rather than taking on color artifacts.</li>
+    <li><strong>Color-dependent brightness shifts.</strong> Because a cleaner color stack receives higher weight than a noisy one, an object bright in that color can look slightly brighter than in L alone, while stars keep their brightness. Compare against the standard <strong>LRGB</strong> recipe and adjust weights by hand if needed.</li>
+    <li><strong>Soft color stars.</strong> If a color stack has much softer stars than L, it can soften the sum’s stars. Check at 100% and set that stack’s weight to 0 if needed.</li>
+    <li><strong>Keep narrowband out.</strong> Narrowband stacks record different emission and alter relative brightness across the frame. Use <strong>LRGB with emission lines</strong> or <strong>Emission lines</strong> under <strong>Add to this picture</strong> to blend Ha into broadband.</li>
+    <li><strong>Manual creation.</strong> You can also add a super luminance through <strong>Picture setup → Add part → Super luminance</strong>, or select L, R, G or B under <strong>Inputs</strong> and choose <strong>Step → Super luminance</strong> to create the input without adding a layer.</li>
+  </ul>
+
+  <h3 id="synthetic-rgb">Make a luminance when you have no L stack</h3>
+  <p>If your picture has only R, G and B stacks, choose <strong>RGB with a synthetic luminance</strong> (or <strong>Synthetic luminance from RGB</strong> under <strong>Add to this picture</strong>). Studio creates a <strong>Synthetic luminance from RGB</strong> input with a <strong>Weighted sum</strong> step (matching G and B to R) and a <strong>Stretch</strong> step, and places a luminance part above <strong>Color</strong>. You can then sharpen and lightly denoise the synthetic luminance while applying stronger noise reduction to the color layers beneath it.</p>
+
+  <h2 id="narrowband-luminance">Add luminance to a narrowband picture</h2>
+  <p>Narrowband sets have no broadband L stack, but you can still separate detail from color so you can denoise the color layers more strongly and shape contrast independently.</p>
+
+  <h3 id="hydrogen-luminance">Use hydrogen as luminance</h3>
+  <p>Hydrogen is often the deepest, cleanest narrowband channel. Choose <strong>Narrowband with hydrogen as luminance</strong> (or <strong>Hydrogen as luminance</strong> under <strong>Add to this picture</strong>, or <strong>Picture setup → Add part → Luminance from Ha</strong>). Studio places a <strong>Luminance from Ha</strong> part above <strong>Nebula</strong> showing Ha in white with the <strong>luminance</strong> blend at an <strong>Opacity</strong> of 0.7.</p>
+  <ul>
+    <li><strong>Tune Opacity carefully.</strong> At 1.0, brightness comes entirely from Ha and regions that glow only in OIII or SII turn dark. Lower <strong>Opacity</strong> to preserve oxygen- and sulfur-only structure.</li>
+    <li><strong>Denoise and saturate separately.</strong> With Ha supplying fine structure, you can reduce noise more strongly on the <strong>Nebula</strong> part. If the palette looks paler after adding luminance, add a <strong>Saturation</strong> adjustment with <strong>Applies to</strong> set to <strong>Nebula</strong>.</li>
+    <li><strong>Shape luminance contrast.</strong> Add a <strong>Curves</strong> or <strong>Multiscale HDR</strong> adjustment with <strong>Applies to</strong> set to <strong>Luminance from Ha</strong> to push structural contrast without shifting color.</li>
+  </ul>
+
+  <h3 id="synthetic-nb">Make a synthetic luminance from all narrowband lines</h3>
+  <p>When your target has bright oxygen or sulfur filaments that hydrogen misses, combine the lines instead. Choose <strong>Narrowband with a synthetic luminance</strong> or <strong>Narrowband with a synthetic luminance and RGB stars</strong> (requires Ha and at least one of OIII or SII), or choose <strong>Synthetic luminance</strong> under <strong>Add to this picture</strong>.</p>
+  <p>Studio creates a <strong>Synthetic luminance</strong> input with a <strong>Weighted sum</strong> linear step and its own <strong>Stretch</strong> step, and places a <strong>Synthetic luminance</strong> part above <strong>Nebula</strong> blended as <strong>luminance</strong> at <strong>Opacity</strong> 0.7.</p>
+  <ul>
+    <li><strong>Measured weights.</strong> By default, Studio subtracts each line’s sky level, matches each line to Ha’s brightness, and measures signal-to-noise ratio using 8 × 8 block medians so stars do not count as nebula signal. Clean lines get larger weights and noisy lines get smaller ones; because each line is scaled to Ha before summing, a faint OIII stack contributes according to its weight rather than its raw brightness. The sum keeps Ha’s sky level.</li>
+    <li><strong>Manual weights.</strong> Choose <strong>Set by hand</strong> to dial in shares directly—for example, starting near 0.45 for Ha, 0.45 for OIII and 0.1 for SII—and lower any channel whose noise shows through. Setting a weight to 0 omits that line.</li>
+    <li><strong>Readout and tools.</strong> Under the <strong>Weighted sum</strong> controls, Studio shows the weights used and each input’s measured signal-to-noise ratio. The sum reads Ha, OIII and SII after their own linear steps and runs no processing tools of its own; put star removal, sharpening or denoising on the source lines.</li>
+    <li><strong>Independent stretch and adjustments.</strong> Shape the <strong>Synthetic luminance</strong> input’s own <strong>Stretch</strong> steps, or attach <strong>Curves</strong> or <strong>Multiscale HDR</strong> to the <strong>Synthetic luminance</strong> part.</li>
+  </ul>
+
+  <!-- SHOT: psf-studio/assets/recipes-nb-synthetic-lum.webp | Side-by-side comparison of Luminance from Ha vs. Synthetic luminance on an OIII-rich narrowband region, with an inset of the Weighted sum inspector showing measured SNR per narrowband line | Synthetic luminance keeps OIII-rich structures bright while weighting each line by its measured signal-to-noise ratio. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-nb-synthetic-lum.webp</code>
+      <p>Capture the narrowband <strong>Weighted sum</strong> inspector showing <strong>Measured</strong> weights and each line’s SNR readout, paired with a crop comparing <strong>Luminance from Ha</strong> against <strong>Synthetic luminance</strong> where an OIII filament would otherwise darken.</p>
+    </div>
+    <figcaption>A narrowband <strong>Synthetic luminance</strong> weights Ha, OIII and SII by their measured signal-to-noise ratios so oxygen- and sulfur-rich regions stay bright.</figcaption>
+  </figure>
+
+  <h2 id="sulfur-in-gold">Add sulfur in gold to a narrowband picture</h2>
+  <p>Instead of mapping Ha to green and removing the green cast later, you can build a three-line narrowband image from red hydrogen, teal oxygen and bright sulfur added on top in gold. Because no green channel dominates the mix, the picture needs no <strong>Green reduction</strong>.</p>
+  <p>Choose <strong>Narrowband with sulfur in gold</strong> (requires Ha, OIII and SII) or <strong>Narrowband with sulfur in gold and RGB stars</strong> (adds broadband RGB stars on top). Inside the <strong>Nebula</strong> part, Studio builds three layers:</p>
+  <ul>
+    <li><strong>Ha as red</strong> and <strong>OIII as teal</strong>, added together. Equal levels of red and teal sum to neutral gray, so empty sky stays neutral while faint hydrogen reads as red.</li>
+    <li><strong>SII as gold</strong> on top with the <strong>screen</strong> blend, carrying two layer-level steps: a <strong>Black point</strong> at 0.25 and a <strong>Curves</strong> step at 0.5 so gold appears only on brighter sulfur ridges.</li>
+  </ul>
+  <p>These same three layers are available as the <strong>HOO, SII in gold</strong> palette in a <strong>Nebula</strong> part’s <strong>Palette</strong> menu. The companion palette <strong>SOO, Ha in gold</strong> maps sulfur to red and screens hydrogen on top in gold.</p>
+  <p>Unlike switching palettes alone, the two sulfur-in-gold recipes also configure four processing steps automatically:</p>
+  <ol>
+    <li><strong>Linear fit of the lines with Fit to set to Ha.</strong> Brings fainter OIII and SII up to Ha’s brightness and matches their skies so oxygen shows in teal where it dominates and empty sky stays neutral. Without this fit, the picture turns overwhelmingly red. <a href="processing.html#linear-fit">See Linear fit</a>.</li>
+    <li><strong>Linked first Stretch steps on Ha and OIII.</strong> Stretches Ha and OIII together as one image while leaving SII on its own stretch. Switching later to a non-gold recipe ends this automatic link unless you edited the link yourself. <a href="stretches.html#link-stretches">See Link the stretches of inputs</a>.</li>
+    <li><strong>Multiscale HDR on Nebula.</strong> Starts with <strong>Starts at</strong> set to 0.5 (lower than a new step’s 0.6) so adding gold on top does not wash out detail in the bright core.</li>
+    <li><strong>Color mixer on Nebula.</strong> Sets <strong>Aqua</strong> <strong>Hue</strong> to 0.5, shifting oxygen’s teal toward pale blue without creating violet patches where red hydrogen overlaps.</li>
+  </ol>
+  <p>When you switch away to another recipe, the <strong>Linear fit</strong> stays on the inputs (unlinked stretches look almost identical with or without it); select <strong>Linear fit</strong> under a line input and click <strong>Remove</strong> if you no longer want it.</p>
+
+  <!-- SHOT: psf-studio/assets/recipes-sulfur-gold.webp | Nebula part tree for Narrowband with sulfur in gold showing SII as gold with Black point and Curves nested under it, plus Multiscale HDR and Color mixer on Nebula, beside the rendered red/blue/gold nebula | Narrowband with sulfur in gold combines linked Ha and OIII beneath a screened SII gold layer, finished with Multiscale HDR and Color mixer. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-sulfur-gold.webp</code>
+      <p>Capture the layer tree for <strong>Narrowband with sulfur in gold</strong> expanded to show <strong>Ha as red</strong>, <strong>OIII as teal</strong>, <strong>SII as gold</strong> (with its <strong>Black point</strong> and <strong>Curves</strong> steps), <strong>Multiscale HDR</strong>, and <strong>Color mixer</strong> beside the canvas preview.</p>
+    </div>
+    <figcaption>In <strong>Narrowband with sulfur in gold</strong>, <strong>SII as gold</strong> sits on top in <strong>screen</strong> mode with its own <strong>Black point</strong> and <strong>Curves</strong>, while <strong>Multiscale HDR</strong> and <strong>Color mixer</strong> shape the combined <strong>Nebula</strong> part.</figcaption>
+  </figure>
+
+  <h3>Make the sky red or neutral</h3>
+  <p>The recipe starts with a neutral sky. In fields filled wall-to-wall with hydrogen emission, a faint red background can look more natural:</p>
+  <ul>
+    <li><strong>For a red sky:</strong> add a <strong>Black point</strong> step to the <strong>OIII as teal</strong> layer and raise <strong>Amount</strong> (around 0.15, where a stretch places sky) until teal drops out of the background, leaving hydrogen’s red glow.</li>
+    <li><strong>For a darker neutral sky:</strong> add a <strong>Black point</strong> step to the <strong>Nebula</strong> part so both lines darken together and the background stays neutral.</li>
+  </ul>
+  <p>Older pictures created with an earlier version of the gold recipe keep their <strong>Black point</strong> on <strong>OIII as teal</strong> and their red sky. Remove that step and run the tools to re-fit the lines if you want a neutral sky.</p>
+
+  <h3>Control how much gold shows</h3>
+  <p>Expand the <strong>SII as gold</strong> layer in the tree to refine the sulfur highlight:</p>
+  <ul>
+    <li><strong>Threshold faint vs. bright sulfur:</strong> select the layer’s <strong>Black point</strong> step and adjust <strong>Amount</strong>. Lower values bring gold into fainter sulfur (below about 0.2, sulfur’s background starts tinting the sky); higher values restrict gold to the brightest filaments.</li>
+    <li><strong>Spread or concentrate ridges:</strong> select the layer’s <strong>Curves</strong> step and adjust <strong>Amount</strong>. Lower values spread gold more broadly; higher values keep gold tight on bright ridges.</li>
+    <li><strong>Adjust strength or hue:</strong> add an <strong>Exposure</strong> step to the layer to brighten gold, lower the layer’s <strong>Opacity</strong> to soften it everywhere, or change the layer’s <strong>Color</strong> (orange pairs well with strongly red fields).</li>
+  </ul>
+
+  <h3>Shift oxygen bluer or greener and watch highlight room</h3>
+  <p>Select the <strong>Color mixer</strong> step under <strong>Nebula</strong> and adjust <strong>Aqua</strong>:</p>
+  <ul>
+    <li><strong>Hue</strong> at 0 keeps oxygen pure teal; 0.5 (recipe default) gives pale blue; pushing toward 1 can turn the brightest oxygen patches violet; values below 0 shift oxygen toward green.</li>
+    <li><strong>Saturation</strong> strengthens or softens oxygen without affecting hydrogen or sulfur.</li>
+  </ul>
+  <p>Use <strong>Color mixer</strong> on <strong>Nebula</strong> rather than changing the <strong>OIII as teal</strong> layer’s own color; a bluer OIII layer adds to violet wherever hydrogen is bright.</p>
+  <p>If bright regions wash out toward white, select <strong>Final picture</strong> and check the <strong>Bright</strong> line under the histogram. It reports the percentage of pixels with a channel above 0.8 and none clipped to white, where little headroom remains for color. Stars always contribute a small percentage, but a large share of nebula means the inputs are stretched too bright—adjust the stretches, tune <strong>Multiscale HDR</strong> on <strong>Nebula</strong> (<strong>Amount</strong>, <strong>Starts at</strong>, <strong>Scale</strong>, <strong>Detail</strong>), or try a <a href="stretches.html#masked-stretch">Masked stretch</a>.</p>
+
+  <h3>Compare HOO, SII in gold with SHO, Foraxx</h3>
+  <p>Both palettes produce gold and teal with no green cast, but they work differently:</p>
+  <ul>
+    <li><strong>SHO, Foraxx</strong> blends lines dynamically by their local brightness—gold appears where hydrogen and oxygen overlap—and exposes no palette sliders.</li>
+    <li><strong>HOO, SII in gold</strong> starts from red hydrogen and teal oxygen and adds gold only where sulfur is bright, leaving pure hydrogen red and giving you full control over how much sulfur enters the image. Choose it especially when your SII stack is faint or noisy.</li>
+  </ul>
+
+  <h2 id="ha-oiii-stars">Color narrowband stars from Ha and OIII</h2>
+  <p>Even without broadband R, G and B stacks, you can give a narrowband picture natural-looking colored stars. Choose <strong>Narrowband with stars colored from Ha and OIII</strong> (requires Ha, OIII and a star-removal tool), or add the part to an existing edit using <strong>Stars from Ha and OIII</strong> under <strong>Add to this picture</strong> or <strong>Picture setup → Add part → Stars from Ha and OIII</strong>.</p>
+  <p>Studio creates a <strong>Stars from Ha and OIII</strong> part above <strong>Nebula</strong>:</p>
+  <ul>
+    <li>Displays the separated Ha and OIII stars with the <strong>screen</strong> blend so dark star sky adds no light to the nebula.</li>
+    <li>Uses the <strong>HOO, green from both</strong> palette: red comes from Ha, blue from OIII, and green from 0.3 Ha + 0.7 OIII. Stars equally bright in both lines appear white, while others range from warm orange to blue. (You can also choose <strong>HOO, green from both</strong> in a <strong>Nebula</strong> part’s <strong>Palette</strong> menu.)</li>
+    <li>Applies one shared <strong>Star stretch</strong> to both star inputs together so every star keeps its Ha-to-OIII ratio (its color). Raise <strong>Amount</strong> for larger, brighter stars, or attach a <strong>Saturation</strong> adjustment to the <strong>Stars from Ha and OIII</strong> part for richer star color.</li>
+  </ul>
+
+  <!-- SHOT: psf-studio/assets/recipes-ha-oiii-stars.webp | Stars from Ha and OIII part in the layer tree using HOO, green from both alongside a 100% crop showing orange, white and blue stars over a narrowband nebula | Stars from Ha and OIII uses the HOO, green from both palette and a shared Star stretch to give narrowband-only targets colored stars. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-ha-oiii-stars.webp</code>
+      <p>Capture the <strong>Stars from Ha and OIII</strong> group expanded in the tree (showing <strong>HOO, green from both</strong> and its shared <strong>Star stretch</strong>) next to a zoomed crop displaying orange, white and blue stars over the nebula.</p>
+    </div>
+    <figcaption><strong>Stars from Ha and OIII</strong> blends separated Ha and OIII stars with <strong>HOO, green from both</strong> and stretches both channels together so star colors stay intact.</figcaption>
+  </figure>
+
+  <h2 id="narrowband-core">Fill a burnt-out RGB center from narrowband</h2>
+  <p>Long broadband exposures of bright emission nebulae such as M42 often blow out the core while narrowband stacks of the same target still record clean core structure. Choose <strong>RGB with a narrowband core</strong> (requires R, G, B, Ha and OIII).</p>
+  <p>Studio builds three parts:</p>
+  <ul>
+    <li><strong>Color</strong> from R, G and B;</li>
+    <li><strong>Nebula</strong> above it in <strong>HOO, red and teal</strong>—whose colors sit close to broadband emission—limited by a shared mask named <strong>Bright core</strong>;</li>
+    <li><strong>RGB stars</strong> on top.</li>
+  </ul>
+  <p>The <strong>Bright core</strong> mask is computed from the product of stretched R, G and B and smoothed by 32 pixels so it is white only where all three broadband channels approach white and fades seamlessly outward. Select <strong>Bright core</strong> under <strong>Masks</strong> to tune the transition:</p>
+  <ul>
+    <li>Raise <strong>Reach</strong> above 1 to confine narrowband detail to the very brightest core, or lower it below 1 to spread farther out.</li>
+    <li>Adjust <strong>Smoothing</strong> to control edge softness, or paint directly on the mask to include or exclude areas by hand.</li>
+    <li>Adjust the <strong>Nebula</strong> part’s <strong>Opacity</strong> or the Ha and OIII stretches until the narrowband center blends naturally with the surrounding RGB cloud.</li>
+  </ul>
+
+  <!-- SHOT: psf-studio/assets/recipes-narrowband-core.webp | Side-by-side view of the Bright core computed mask and the blended RGB-with-narrowband-core canvas restoring detail in a bright nebula center | The Bright core mask limits the HOO Nebula part to pixels where broadband R, G and B approach white. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/recipes-narrowband-core.webp</code>
+      <p>Capture a side-by-side comparison of the <strong>Bright core</strong> mask (white only on the saturated RGB core, softly feathered outward) and the finished <strong>RGB with a narrowband core</strong> canvas showing detail restored in the center.</p>
+    </div>
+    <figcaption>The <strong>Bright core</strong> mask isolates pixels where stretched R, G and B approach white so the <strong>HOO, red and teal</strong> nebula fills only the blown-out center.</figcaption>
+  </figure>
+
+  <nav class="next" aria-label="Other chapters"><a href="stretches.html">Stretch a channel or a picture</a><a href="processing.html">Processing reference</a></nav>
+  </article>
+</main>
+<!-- studio-footer:start -->
+<footer><div class="foot"><span>PSF Studio 0.15</span>
+  <nav aria-label="More from PSF Studio">
+    <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
+    <a href="https://psf-guard.com/">PSF Guard</a>
+    <a href="https://github.com/theatrus/psf-guard">Source on GitHub</a>
+  </nav>
+</div></footer>
+<!-- studio-footer:end -->
+</body>
+</html>

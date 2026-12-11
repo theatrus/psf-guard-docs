@@ -7,7 +7,7 @@
   <meta name="description" content="Compare stretch curves on real luminance data and learn how to expose faint dust, protect bright cores and balance color.">
   <link rel="canonical" href="https://psf.studio/stretches.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <link rel="stylesheet" href="studio.css?v=b3d13e0d28852db4">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -38,6 +38,7 @@
         <a href="guide.html">First picture</a>
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="recipes.html">Recipes and palettes</a>
         <a href="stretches.html" aria-current="page">Stretches</a>
         <a href="workspace.html">Workspace</a>
         <a href="processing.html">Processing</a>
@@ -60,6 +61,9 @@
       <a href="#placement">Choose where to put the stretch</a>
       <a href="#first-stretch">Set the sky, the faint detail and the bright core</a>
       <a href="#models">Choose a stretch model</a>
+      <a href="#masked-stretch">Hold bright stars and cores below white with a Masked stretch</a>
+      <a href="#second-stretch">Give a bright core a second stretch</a>
+      <a href="#link-stretches">Link the stretches of inputs</a>
       <a href="#stack-ghs">Stack two GHS passes on Iris</a>
       <a href="#mix-stretches">Mix stretches across the nebula and star layers</a>
       <a href="#color">Keep luminance and color in balance</a>
@@ -97,7 +101,7 @@
     <dt>Inspect a linear row with View stretch</dt><dd>Select <strong>Stack</strong> and press <kbd>S</kbd> to open <strong>View stretch</strong>. Use it to see structure before processing. It changes how an unstretched row appears in the panes. The document and the exported linear row keep their values.</dd>
     <dt>Prepare one channel with Stretch</dt><dd>Expand a channel under <strong>Inputs</strong> and select its <strong>Stretch</strong> row. The first stretch follows the linear processing. Every layer that uses that processed input receives the new result. An R stretch changes how much red that input contributes. An L stretch changes the lightness supplied by a layer that uses L.</dd>
     <dt>Refine an already stretched channel</dt><dd>Add another <strong>Stretch</strong> under the same input. It receives the first stretch’s output. This is a good place for a gentle lift around the brightness of a faint filament after you have established the sky and core. New later stretches start with <strong>Generalized hyperbolic</strong>.</dd>
-    <dt>Adjust the composition with Output stretch</dt><dd>Select the part of the picture you want to work on. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>, and check <strong>Applies to</strong>. Above the whole picture it sees the blended nebula and stars. Inside a group it sees that group at that step. Changes beneath it feed into the stretch as the picture updates.</dd>
+    <dt>Adjust the composition with Output stretch</dt><dd>Select the part of the picture you want to work on. Choose <strong>Adjustment</strong>, then <strong>Output stretch</strong>, and check <strong>Applies to</strong>. Above the whole picture it sees the blended nebula and stars. Inside a group it sees that group at that step. You can also set a group to <strong>Stretch</strong>: <strong>After combining</strong> to combine linear inputs first and stretch the result as one image, or set a layer with its own <strong>Output stretch</strong> to show its input <strong>Before stretch</strong>; see <a href="#second-stretch">Give a bright core a second stretch</a> and <a href="#link-stretches">Link the stretches of inputs</a>.</dd>
     <dt>Control the stars separately</dt><dd>After star removal, select the stars input under <strong>Stars and lines</strong>. <strong>As the input</strong> follows the source stretch. <strong>Own Stretch step</strong> gives the stars an independent curve. <strong>Star stretch</strong> lets you raise faint stars and protect bright cores. Group opacity then sets how much of the entire star field returns. <a href="processing.html#stars">Stretch and reduce separated stars</a>.</dd>
   </dl>
 
@@ -162,6 +166,7 @@
     <dt id="percentile-asinh">Asinh, by percentiles</dt><dd>Choose this when a hot pixel or a few very bright stars make manual endpoints unhelpful. <strong>Black percentile</strong> and <strong>White percentile</strong> set the endpoints from the distribution of this image. A white percentile of 0.99 puts the 99th percentile at white in SDR. Inspect star cores for clipping. Raise the white percentile if you need more detail there. In a dark nebula, inspect faint lanes before raising the black percentile.<figure class="model-pair"><a href="assets/model-example-percentile-asinh.webp"><img src="assets/model-example-percentile-asinh.webp" width="1032" height="293" alt="The Gulf’s marked gas bank with fixed Asinh endpoints and with percentile endpoints." loading="lazy"></a><figcaption><strong>Gulf of Mexico.</strong> Both views use Strength 10. The second sets the endpoints from percentiles 0.001 and 0.999 of the whole input. Check what happens to the bright bank at left.</figcaption></figure></dd>
     <dt id="midtones">Midtones</dt><dd>Use this for a simple first lift, or for a broad correction when the whole middle of the picture is too dark. Leave <strong>Shadows</strong> at 0 and <strong>Highlights</strong> at 1. A <strong>Midtone</strong> of 0.50 gives no lift. Lower it to brighten intermediate tones or raise it to darken them. The two end controls shift the input to this curve. Moving Shadows up and Highlights down by equal amounts cancels the shifts.<figure class="model-pair"><a href="assets/model-example-midtones.webp"><img src="assets/model-example-midtones.webp" width="1032" height="293" alt="The dust around the marked Iris fold before and after lowering Midtone." loading="lazy"></a><figcaption><strong>Iris Nebula.</strong> Midtone 0.22 brings out structure around the notch. Shadows stay at 0 and Highlights at 1.</figcaption></figure></dd>
     <dt id="ghs">Generalized hyperbolic</dt><dd>Choose GHS when you can point to the tones that still need separation. It can distinguish a dust lane from its surroundings after an initial lift, or bring out two folds in a brighter part of the nebula. <strong>Symmetry point</strong> places the steepest part of the curve at an input brightness. <strong>Stretch factor</strong> changes its strength. A higher positive <strong>Local intensity</strong> concentrates the contrast closer to the chosen value. A lower setting spreads it over more tones. <a href="#stack-ghs">Work through two GHS passes on Iris</a>.<figure class="model-pair"><a href="assets/model-example-ghs.webp"><img src="assets/model-example-ghs.webp" width="1032" height="293" alt="The marked SNR G132 strand after Median anchor alone, then after adding GHS." loading="lazy"></a><figcaption><strong>SNR G132.</strong> On top of Median anchor, a GHS pass sampled on the marked strand increases its contrast against the gap.</figcaption></figure></dd>
+    <dt id="masked">Masked</dt><dd>Choose Masked to brighten faint sky and nebula while holding bright stars and galaxy cores below white without clipping. Set <strong>Background</strong> (0.05–0.5, default 0.125) for the target sky brightness and <strong>Iterations</strong> (10–1,000, default 100) for how many passes reach it. As a first input stretch, Masked works across the input’s entire range up to its brightest sample, hides <strong>Core compression</strong>, and follows the luminance of color-calibrated R, G and B so bright stars keep their color. In HDR, it extends smoothly above the knee to the brightest sample. Most pictures need a <strong>Curves</strong> step or a second stretch afterward for contrast. <a href="#masked-stretch">Use a Masked stretch</a>.</dd>
   </dl>
 
   <h3>Set endpoints or check what earlier steps contributed</h3>
@@ -170,7 +175,97 @@
     <dt id="histogram-transformation">Histogram transformation</dt><dd>Choose this when you want to set the black and white cutoffs explicitly and then adjust the middle separately. In SDR, <strong>Shadows</strong> 0.20 and <strong>Highlights</strong> 0.80 map those values to black and white. <strong>Midtone</strong> 0.50 distributes the values between them evenly. Lower Midtone for a lift. Try it on a picture with a measured empty margin in the histogram. Check <strong>Clipping</strong> before trimming either end.<figure class="model-pair"><a href="assets/model-example-histogram-transformation.webp"><img src="assets/model-example-histogram-transformation.webp" width="1032" height="293" alt="The marked SNR G132 filament beside the result of setting the endpoints and midtone." loading="lazy"></a><figcaption><strong>SNR G132.</strong> Shadows 0.005, Highlights 0.38 and Midtone 0.36 lift the strand and put a firm white limit on its brighter neighbors.</figcaption></figure></dd>
     <dt id="none">None</dt><dd>Use this to see what the preceding steps contribute. For example, select it on a trial copy of a second stretch to judge how much of the dust was already visible after the first pass. On a linear row, check <strong>View stretch</strong> too. For a comparison of the curve alone, leave <strong>Sky floor</strong> and any separate <strong>Core compression</strong> at zero.<figure class="model-pair"><a href="assets/model-example-none.webp"><img src="assets/model-example-none.webp" width="1032" height="293" alt="The marked Iris fold with Midtones applied and with the same row set to None." loading="lazy"></a><figcaption><strong>Iris Nebula.</strong> Changing the first row from Midtones to None reveals how much of the visible fold came from that curve. Both views use Sky floor zero.</figcaption></figure></dd>
   </dl>
-  <p>On input stretches, <strong>Sky floor</strong> sends stretched values up to the chosen level to black and spreads the remaining range back toward white. Start at zero when working on dark dust. On a first, non-layered input stretch, <strong>Core compression</strong> can bring down a broad glow before the curve. <strong>Threshold</strong> sets where it starts in noise sigmas and <strong>Size</strong> sets the scale in pixels. Fine structure smaller than that scale retains its contrast.</p>
+  <p>On input stretches, <strong>Sky floor</strong> sends stretched values up to the chosen level to black and spreads the remaining range back toward white. Start at zero when working on dark dust. On a first, non-layered input stretch other than <strong>Masked</strong>, <strong>Core compression</strong> can bring down a broad glow before the curve. <strong>Threshold</strong> sets where it starts in noise sigmas and <strong>Size</strong> sets the scale in pixels. Fine structure smaller than that scale retains its contrast.</p>
+
+  <h2 id="masked-stretch">Hold bright stars and cores below white with a Masked stretch</h2>
+  <p>A <strong>Masked</strong> stretch lifts faint signal roughly as far as the other stretch models while protecting bright stars and galaxy nuclei from clipping to white. Because it trades midtone punch for highlight protection—and gives bright stars compact cores inside wide halos—pair it with a <strong>Curves</strong> layer or a second <strong>Stretch</strong> step.</p>
+  <ol>
+    <li>Select an input’s <strong>Stretch</strong> step (first stretch, later stretch or <strong>Output stretch</strong>).</li>
+    <li>Under <strong>Stretch</strong>, choose <strong>Masked</strong>.</li>
+    <li>Set <strong>Background</strong> (0.05–0.5; starts at 0.125) to the sky brightness you want.</li>
+    <li>Leave <strong>Iterations</strong> (10–1,000) at 100 to start. Higher counts hold bright peaks back slightly more. On a very dark sky, Studio automatically runs extra passes when the chosen count would otherwise invert midtone order.</li>
+  </ol>
+  <p>As a first input stretch, <strong>Masked</strong> reads the input’s entire dynamic range up to its brightest pixel rather than capping at a percentile. <strong>Core compression</strong> is hidden because the stretch protects cores directly, while <strong>Sky floor</strong> works as usual. In an HDR picture, the curve continues above the HDR knee to the brightest sample. Masked is also available on web Studio pictures.</p>
+  <p>On color-calibrated R, G and B, a first <strong>Masked</strong> stretch follows the combined luminance of the three inputs so bright stars keep their color and noisy sky stays neutral. Choose <strong>Masked</strong> on all three channels; an uncalibrated channel stretched alone loses star color in bright cores.</p>
+  <p>When an LRGB picture uses a non-Masked luminance layer over Masked RGB, the luminance layer lifts color pixels up to its own brightness and can push protected star cores past white. To preserve maximum star color, use <strong>Masked</strong> on the luminance input as well:</p>
+  <ul>
+    <li><strong>Start fresh:</strong> choose the <strong>LRGB with a Masked stretch</strong> recipe in <strong>Picture setup</strong>. It creates the <strong>LRGB</strong> layers, sets the first Stretch of L, R, G and B to <strong>Masked</strong> with <strong>Background</strong> 0.20, and adds a top <strong>Curves</strong> layer (which brings sky from 0.20 down to about 0.15). Adjust <strong>Amount</strong> on the Curves layer to tune contrast. Any Stretch step already set to Masked keeps its settings, and Studio does not add a second top-level Curves layer if one already exists.</li>
+    <li><strong>Update an edit in progress:</strong> choose <strong>Masked stretch with a Curves layer</strong> under <strong>Add to this picture</strong> to apply those same changes (including to any <strong>Super luminance</strong> input) while keeping your layers. See <a href="recipes.html#add-to-picture">Add one thing without starting over</a>.</li>
+  </ul>
+  <p>Switching to another full recipe later keeps those Masked stretches and the top Curves layer. Use <strong>Undo</strong> to revert immediately, or change each Stretch model and remove the Curves layer manually.</p>
+
+  <!-- SHOT: psf-studio/assets/stretch-masked-compare.webp | Side-by-side comparison of Layered, HDR vs. Masked stretch with Curves on bright stars and a galaxy or nebula core, plus the Masked stretch inspector showing Background and Iterations | Masked stretch keeps star colors and core structure below white; a top Curves layer restores sky depth and midtone contrast. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/stretch-masked-compare.webp</code>
+      <p>Capture the <strong>Masked</strong> stretch inspector showing <strong>Background</strong> and <strong>Iterations</strong> (with <strong>Core compression</strong> hidden) beside a before/after crop comparing <strong>Layered, HDR</strong> against <strong>LRGB with a Masked stretch</strong> on bright colored stars and a bright core.</p>
+    </div>
+    <figcaption><strong>Masked</strong> stretch preserves structure and color inside bright stars and galaxy cores; pairing it with a top <strong>Curves</strong> layer restores contrast and brings the sky back near 0.15.</figcaption>
+  </figure>
+
+  <h2 id="second-stretch">Give a bright core a second stretch</h2>
+  <p>When a stretch that reveals faint outer dust blows out a galaxy nucleus or bright nebula center, you can stretch the luminance input a second time—more gently—and blend that second stretch into the core alone. Your picture needs a luminance part; for an RGB-only picture, add <strong>Synthetic luminance from RGB</strong> first under <a href="recipes.html#add-to-picture">Add to this picture</a>.</p>
+  <ol>
+    <li>Click <strong>Picture setup</strong> at the foot of the tree. Under <strong>Add to this picture</strong>, click <strong>Second stretch for a bright core</strong>, then click <strong>Make these changes</strong>.</li>
+    <li>In the luminance part, select the new layer (its name ends in <strong>bright core</strong>).</li>
+    <li>Click <strong>Match at the edge</strong>. Studio measures the picture in the background—a few seconds on a large stack—and sets the second stretch’s <strong>Background</strong> so the join disappears.</li>
+  </ol>
+  <p>Studio adds two items without touching your first stretch or other layers:</p>
+  <ul>
+    <li>A layer above the luminance layer inside the same part, displaying the same input <strong>Before stretch</strong> with its own <strong>Masked</strong> <strong>Output stretch</strong> step.</li>
+    <li>A mask named <strong>Bright core of</strong> the input, built from the input’s first stretch with <strong>Reach</strong> 3 and <strong>Smoothing</strong> 32 pixels so it isolates pixels near white and feathers across a wide transition.</li>
+  </ul>
+  <p><strong>Match at the edge</strong> compares the new layer with the picture beneath where the mask falls between 5% and 25%, searching for the <strong>Background</strong> (0.05–0.50) at which both match so no dark or bright ring forms around the core. Beneath the button, Studio reports the chosen <strong>Background</strong> and edge brightness. If no value in 0.05–0.50 produces an exact match, Studio applies the closest setting, reports which way the layer still differs, and explains what to adjust.</p>
+  <ul>
+    <li>To brighten or flatten the core, adjust the layer’s <strong>Opacity</strong> or edit its <strong>Output stretch</strong> step.</li>
+    <li>To widen or tighten coverage, select the mask under <strong>Masks</strong> and adjust <strong>Reach</strong> (higher confines it to the very brightest peak) or paint on the mask.</li>
+    <li>Click <strong>Match at the edge</strong> again whenever you change the mask or the first stretch; Studio only recalculates when you click.</li>
+  </ul>
+
+  <!-- SHOT: psf-studio/assets/stretch-bright-core-match.webp | Inspector for the bright core layer showing Input shown set to Before stretch and the Match at the edge button with its status readout, beside a crop showing the seamless core transition | Match at the edge tunes the second Masked stretch's Background so the core layer meets the surrounding luminance without a ring. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/stretch-bright-core-match.webp</code>
+      <p>Capture the inspector for the <strong>bright core</strong> layer showing <strong>Input shown</strong> set to <strong>Before stretch</strong>, the <strong>Match at the edge</strong> button, and the readout reporting the matched <strong>Background</strong> and edge brightness, paired with a before/after crop of a bright nebula or galaxy core.</p>
+    </div>
+    <figcaption><strong>Match at the edge</strong> samples the 5%–25% mask transition and sets the second stretch’s <strong>Background</strong> so the gentler core blends without a visible ring.</figcaption>
+  </figure>
+
+  <h3 id="before-stretch">Show an input before its stretch on any layer</h3>
+  <p>Normally a layer reads its input after the input’s <strong>Stretch</strong> steps. Any layer or group that has an enabled <strong>Output stretch</strong> step of its own exposes an <strong>Input shown</strong> choice:</p>
+  <ul>
+    <li><strong>After stretch:</strong> the layer’s <strong>Output stretch</strong> stretches the already-stretched input a second time.</li>
+    <li><strong>Before stretch:</strong> the layer’s <strong>Output stretch</strong> replaces the input’s stretches for that layer, letting you apply two different stretches to one input and blend them with a mask.</li>
+  </ul>
+  <p>A layer set to <strong>Before stretch</strong> also skips any post-stretch steps attached to the input; add those steps to the layer itself if you want them there. Whenever you select one of a masked layer’s own steps, the canvas shows the full unmasked layer because the step—and any automatic stretch computed on it—operates across the entire layer.</p>
+
+  <h2 id="link-stretches">Link the stretches of inputs</h2>
+  <p>By default, each input’s first <strong>Stretch</strong> step is computed from that channel alone and lands its sky at <strong>Background</strong>. That works well when every channel has empty sky, but fails when faint emission fills one channel across the entire frame: stretching Ha alone drags pervasive hydrogen down to match empty OIII sky, turning a red background gray.</p>
+  <p>Linked stretches pool samples from all linked inputs so Studio computes their stretch as one image. A channel that is brighter everywhere stays brighter after the stretch.</p>
+  <ol>
+    <li>Select an input’s first <strong>Stretch</strong> step, such as Ha.</li>
+    <li>Under <strong>Link with</strong>, click each additional input to include, such as <strong>OIII</strong>. Active buttons stay highlighted.</li>
+  </ol>
+  <p>Linked inputs immediately adopt the selected step’s stretch model, settings, <strong>Sky floor</strong> and <strong>Core compression</strong>. Editing any linked step updates the entire group. Click a highlighted input button under <strong>Link with</strong> again to unlink it; the unlinked input keeps its current settings, and a group left with a single input dissolves.</p>
+  <ul>
+    <li>Only an input’s first <strong>Stretch</strong> step can be linked. Later stretches still run on each input’s own result.</li>
+    <li>Turning off an input’s first <strong>Stretch</strong> step temporarily leaves it out of the linked group until you turn the step back on.</li>
+    <li>Color-calibrated R, G and B are already stretched together as a calibrated group; <strong>Link with</strong> does not alter that grouping.</li>
+    <li><strong>Link with</strong> vs. <strong>Stretch</strong>: <strong>After combining</strong>: setting a group to <strong>After combining</strong> blends linear inputs first and runs one stretch on the composite, removing individual input stretches. Linking stretches keeps each input’s own <strong>Stretch</strong> step—so every stretch model stays available—and works across inputs placed in different parts.</li>
+  </ul>
+  <p>Pair linked stretches with <a href="processing.html#linear-fit">Linear fit</a> when one emission line is much fainter than another, as the <a href="recipes.html#sulfur-in-gold">Narrowband with sulfur in gold</a> recipe does for Ha and OIII.</p>
+
+  <!-- SHOT: psf-studio/assets/stretch-link-with.webp | First Stretch step inspector for Ha with Link with showing OIII active, beside a comparison of unlinked Ha/OIII (gray background) vs. linked Ha/OIII (red pervasive Ha glow) | Linking Ha and OIII stretches them from pooled samples so pervasive hydrogen stays brighter than empty oxygen sky. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <span class="shot-label">Screenshot placeholder</span>
+      <code class="shot-file">assets/stretch-link-with.webp</code>
+      <p>Capture the first <strong>Stretch</strong> step inspector for <strong>Ha</strong> with <strong>OIII</strong> toggled on under <strong>Link with</strong>, next to a before/after crop showing how unlinked stretches pull pervasive Ha down to neutral gray while linked stretches keep the red Ha field brighter.</p>
+    </div>
+    <figcaption>Select inputs under <strong>Link with</strong> on a first <strong>Stretch</strong> step to pool their statistics and share one curve across channels.</figcaption>
+  </figure>
 
   <h2 id="stack-ghs">Stack two GHS passes on Iris</h2>
   <p>In a <a href="walkthroughs.html#save">separate variant</a>, expand <strong>L</strong> under <strong>Inputs</strong>. The figures show Studio’s starless L input in SDR. The saved <a href="walkthroughs.html#iris">Iris color walkthrough</a> has its own finish. Start with <strong>Midtones</strong> on the first Stretch row, <strong>Midtone</strong> 0.22, Shadows 0, Highlights 1 and Sky floor zero. On your own picture, you can keep a first stretch you already like.</p>
@@ -257,7 +352,7 @@
   <p>On a starless OIII input, compare a feature with nearby gas and a quieter patch at the same zoom. Each example marks all three places and includes a stronger stretch of the quiet patch so you can see what happens to the grain.</p>
   <div class="study-links"><figure><a href="walkthroughs.html#gulf-oxygen"><img src="assets/study-gulf-ghs.webp" width="1280" height="784" alt="A and B mark a curved gas edge and its dark lip."></a><figcaption><a href="walkthroughs.html#gulf-oxygen">Gulf of Mexico · stretch a broad bank</a>. Start with Asinh, then use GHS on the edge of the gulf.</figcaption></figure><figure><a href="walkthroughs.html#snr-oxygen"><img src="assets/study-snr-ghs.webp" width="1280" height="768" alt="A marks the narrow filament, B the gap next to it and C a quiet patch."></a><figcaption><a href="walkthroughs.html#snr-oxygen">SNR G132 · separate a thin strand</a>. Start with Median anchor, then use GHS on the strand.</figcaption></figure></div>
   <p>A stretch can make both faint emission and noise more visible. Look for a ridge that keeps its shape across neighboring pixels and for darker pixels alongside it. Compare that pattern with the texture at C. If the distinction matters and you have the individual exposures, stack two independent sets and check whether the same bend appears in both. Stretching the same data twice cannot establish that on its own.</p>
-  <nav class="next" aria-label="Other chapters"><a href="walkthroughs.html#iris">Balance Iris with luminance</a><a href="processing.html#hdr">Inspect HDR highlights</a></nav>
+  <nav class="next" aria-label="Other chapters"><a href="recipes.html">Recipes, palettes and luminance</a><a href="walkthroughs.html#iris">Balance Iris with luminance</a><a href="processing.html#hdr">Inspect HDR highlights</a></nav>
   </article>
 </main>
 <!-- studio-footer:start -->
