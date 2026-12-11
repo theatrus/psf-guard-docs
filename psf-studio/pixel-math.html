@@ -7,7 +7,7 @@
   <meta name="description" content="Write Pixel math adjustments and masks with the complete PSF Studio 0.15 language, function signatures, templates and worked examples.">
   <link rel="canonical" href="https://psf.studio/pixel-math.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=7f39039c775c3df9">
+  <link rel="stylesheet" href="studio.css?v=8abec6a82eac419d">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -393,8 +393,7 @@ weight * Ha + ~weight * OIII</code></pre>
   <!-- SHOT: psf-studio/assets/math-color-mask.webp | Mask inspector showing the near_hue/within expression alongside the grayscale mask selecting only blue reflection nebulosity and keeping dark sky black | Combining near_hue and within isolates a target color range while excluding dark noisy sky. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/math-color-mask.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/math-color-mask.webp</code></div>
       <p>Capture a computed mask’s inspector showing <code>near_hue(hue(red, green, blue), 240, 60, 15) * within(max(red, green, blue), 0.25, 1, 0.05)</code> beside the grayscale mask preview isolating a blue nebula while dark sky stays black.</p>
     </div>
     <figcaption><code>near_hue</code> isolates the blue hue band and <code>within</code> removes noisy sky pixels below 0.25.</figcaption>

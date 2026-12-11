@@ -7,7 +7,7 @@
   <meta name="description" content="Compare stretch curves on real luminance data and learn how to expose faint dust, protect bright cores and balance color.">
   <link rel="canonical" href="https://psf.studio/stretches.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=7f39039c775c3df9">
+  <link rel="stylesheet" href="studio.css?v=8abec6a82eac419d">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -199,8 +199,7 @@
   <!-- SHOT: psf-studio/assets/stretch-masked-compare.webp | Side-by-side comparison of Layered, HDR vs. Masked stretch with Curves on bright stars and a galaxy or nebula core, plus the Masked stretch inspector showing Background and Iterations | Masked stretch keeps star colors and core structure below white; a top Curves layer restores sky depth and midtone contrast. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/stretch-masked-compare.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/stretch-masked-compare.webp</code></div>
       <p>Capture the <strong>Masked</strong> stretch inspector showing <strong>Background</strong> and <strong>Iterations</strong> (with <strong>Core compression</strong> hidden) beside a before/after crop comparing <strong>Layered, HDR</strong> against <strong>LRGB with a Masked stretch</strong> on bright colored stars and a bright core.</p>
     </div>
     <figcaption><strong>Masked</strong> stretch preserves structure and color inside bright stars and galaxy cores; pairing it with a top <strong>Curves</strong> layer restores contrast and brings the sky back near 0.15.</figcaption>
@@ -228,19 +227,26 @@
   <!-- SHOT: psf-studio/assets/stretch-bright-core-match.webp | Inspector for the bright core layer showing Input shown set to Before stretch and the Match at the edge button with its status readout, beside a crop showing the seamless core transition | Match at the edge tunes the second Masked stretch's Background so the core layer meets the surrounding luminance without a ring. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/stretch-bright-core-match.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/stretch-bright-core-match.webp</code></div>
       <p>Capture the inspector for the <strong>bright core</strong> layer showing <strong>Input shown</strong> set to <strong>Before stretch</strong>, the <strong>Match at the edge</strong> button, and the readout reporting the matched <strong>Background</strong> and edge brightness, paired with a before/after crop of a bright nebula or galaxy core.</p>
     </div>
     <figcaption><strong>Match at the edge</strong> samples the 5%–25% mask transition and sets the second stretch’s <strong>Background</strong> so the gentler core blends without a visible ring.</figcaption>
   </figure>
 
   <h3 id="before-stretch">Show an input before its stretch on any layer</h3>
-  <p>Normally a layer reads its input after the input’s <strong>Stretch</strong> steps. Any layer or group that has an enabled <strong>Output stretch</strong> step of its own exposes an <strong>Input shown</strong> choice:</p>
-  <ul>
-    <li><strong>After stretch:</strong> the layer’s <strong>Output stretch</strong> stretches the already-stretched input a second time.</li>
-    <li><strong>Before stretch:</strong> the layer’s <strong>Output stretch</strong> replaces the input’s stretches for that layer, letting you apply two different stretches to one input and blend them with a mask.</li>
-  </ul>
+  <p>Normally a layer reads its input after the input’s <strong>Stretch</strong> steps. Any layer or group with an enabled <strong>Output stretch</strong> step of its own exposes an <strong>Input shown</strong> choice:</p>
+  <div class="compare-grid">
+    <section class="compare-card">
+      <span class="compare-kicker">Stacked curve</span>
+      <h4>After stretch</h4>
+      <p>The layer’s <strong>Output stretch</strong> runs on top of the input’s existing stretches, refining the already-stretched signal a second time.</p>
+    </section>
+    <section class="compare-card">
+      <span class="compare-kicker">Independent stretch</span>
+      <h4>Before stretch</h4>
+      <p>The layer’s <strong>Output stretch</strong> is the only stretch applied to that layer, letting you blend two different stretches of one input with a mask.</p>
+    </section>
+  </div>
   <p>A layer set to <strong>Before stretch</strong> also skips any post-stretch steps attached to the input; add those steps to the layer itself if you want them there. Whenever you select one of a masked layer’s own steps, the canvas shows the full unmasked layer because the step—and any automatic stretch computed on it—operates across the entire layer.</p>
 
   <h2 id="link-stretches">Link the stretches of inputs</h2>
@@ -255,15 +261,25 @@
     <li>Only an input’s first <strong>Stretch</strong> step can be linked. Later stretches still run on each input’s own result.</li>
     <li>Turning off an input’s first <strong>Stretch</strong> step temporarily leaves it out of the linked group until you turn the step back on.</li>
     <li>Color-calibrated R, G and B are already stretched together as a calibrated group; <strong>Link with</strong> does not alter that grouping.</li>
-    <li><strong>Link with</strong> vs. <strong>Stretch</strong>: <strong>After combining</strong>: setting a group to <strong>After combining</strong> blends linear inputs first and runs one stretch on the composite, removing individual input stretches. Linking stretches keeps each input’s own <strong>Stretch</strong> step—so every stretch model stays available—and works across inputs placed in different parts.</li>
   </ul>
+  <div class="compare-grid">
+    <section class="compare-card">
+      <span class="compare-kicker">Keep per-input stretches</span>
+      <h4>Link with</h4>
+      <p>Keeps each channel’s own first <strong>Stretch</strong> step—so every stretch model stays available—and works even when linked inputs sit in different parts.</p>
+    </section>
+    <section class="compare-card">
+      <span class="compare-kicker">Stretch one composite</span>
+      <h4>Stretch: After combining</h4>
+      <p>Combines linear layers inside one group first and applies a single stretch to the blended result, removing individual input stretches.</p>
+    </section>
+  </div>
   <p>Pair linked stretches with <a href="processing.html#linear-fit">Linear fit</a> when one emission line is much fainter than another, as the <a href="recipes.html#sulfur-in-gold">Narrowband with sulfur in gold</a> recipe does for Ha and OIII.</p>
 
   <!-- SHOT: psf-studio/assets/stretch-link-with.webp | First Stretch step inspector for Ha with Link with showing OIII active, beside a comparison of unlinked Ha/OIII (gray background) vs. linked Ha/OIII (red pervasive Ha glow) | Linking Ha and OIII stretches them from pooled samples so pervasive hydrogen stays brighter than empty oxygen sky. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/stretch-link-with.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/stretch-link-with.webp</code></div>
       <p>Capture the first <strong>Stretch</strong> step inspector for <strong>Ha</strong> with <strong>OIII</strong> toggled on under <strong>Link with</strong>, next to a before/after crop showing how unlinked stretches pull pervasive Ha down to neutral gray while linked stretches keep the red Ha field brighter.</p>
     </div>
     <figcaption>Select inputs under <strong>Link with</strong> on a first <strong>Stretch</strong> step to pool their statistics and share one curve across channels.</figcaption>

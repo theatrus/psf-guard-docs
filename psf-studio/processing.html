@@ -7,7 +7,7 @@
   <meta name="description" content="Choose processing steps and settings for background extraction, color calibration, stretches, masks, pixel math and HDR.">
   <link rel="canonical" href="https://psf.studio/processing.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=7f39039c775c3df9">
+  <link rel="stylesheet" href="studio.css?v=8abec6a82eac419d">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -131,8 +131,7 @@
   <!-- SHOT: psf-studio/assets/processing-linear-fit.webp | Linear fit step inspector under Ha showing Fit to choices (SII, Ha, OIII) and the step status | Choose Fit to on a Linear fit step to match the other channels in the group to your strongest line before stretching them together. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/processing-linear-fit.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-linear-fit.webp</code></div>
       <p>Capture the <strong>Linear fit</strong> step inspector for a narrowband group showing the <strong>Fit to</strong> buttons (<strong>SII</strong>, <strong>Ha</strong>, <strong>OIII</strong>) with <strong>Ha</strong> selected.</p>
     </div>
     <figcaption>Select a reference input under <strong>Fit to</strong> so Studio scales and shifts the group’s other linear stacks to match it.</figcaption>
@@ -162,10 +161,18 @@
 
   <h3 id="star-removal-timing">Remove stars before or after the stretch</h3>
   <p>Select a <strong>Star removal</strong> step and choose when it runs under <strong>Removes stars</strong>:</p>
-  <ul>
-    <li><strong>Before the stretch:</strong> runs on the linear stacks and places the extracted stars under <strong>Stars and lines</strong> (such as <strong>Ha stars</strong>). Stretch them independently with <strong>Star stretch</strong> or their own curve.</li>
-    <li><strong>After the stretch:</strong> runs on the stretched layers as you see them and returns the stars with the <strong>screen</strong> blend—unscreened below the picture’s SDR or HDR peak—so the returned stars match the picture’s brightness and palette colors exactly without manual balancing.</li>
-  </ul>
+  <div class="compare-grid">
+    <section class="compare-card">
+      <span class="compare-kicker">Linear inputs</span>
+      <h4>Before the stretch</h4>
+      <p>Runs on linear stacks and creates separate star inputs under <strong>Stars and lines</strong> (such as <strong>Ha stars</strong>) so you can stretch stars independently with <strong>Star stretch</strong> or another curve.</p>
+    </section>
+    <section class="compare-card">
+      <span class="compare-kicker">Stretched layers</span>
+      <h4>After the stretch</h4>
+      <p>Runs on the stretched layers as you see them and returns stars via <strong>screen</strong> below the SDR or HDR peak, matching brightness and palette colors exactly with no manual balancing.</p>
+    </section>
+  </div>
   <ol>
     <li>Select the <strong>Star removal</strong> step under one of its inputs.</li>
     <li>Under <strong>Removes stars</strong>, click <strong>After the stretch</strong>. For a group of stacks (such as Ha, OIII and SII), Studio moves the step into the layer tree as a <strong>Star removal</strong> layer above those input layers and places a <strong>Stars it took out</strong> layer directly above it. For a single input shown by one layer, the step attaches to that layer and returns its stars over it.</li>
@@ -182,8 +189,7 @@
   <!-- SHOT: psf-studio/assets/processing-star-removal-after.webp | Layer tree showing a Star removal layer with a Curves adjustment between it and the Stars it took out layer, beside the Removes stars: After the stretch control in the inspector | Removing stars after the stretch places Star removal and Stars it took out directly in the layer stack so edits between them affect only the starless nebula. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/processing-star-removal-after.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-star-removal-after.webp</code></div>
       <p>Capture the layer tree showing <strong>Star removal</strong>, an adjustment (such as <strong>Curves</strong> or <strong>Saturation</strong>) stacked above it, and <strong>Stars it took out</strong> on top, beside the inspector showing <strong>Removes stars</strong> set to <strong>After the stretch</strong>.</p>
     </div>
     <figcaption>With <strong>Removes stars</strong> set to <strong>After the stretch</strong>, insert adjustments between <strong>Star removal</strong> and <strong>Stars it took out</strong> to shape the nebula without touching the stars.</figcaption>
@@ -240,8 +246,7 @@
   <!-- SHOT: psf-studio/assets/processing-dark-structure.webp | Multiscale HDR inspector set to Areas: Dark structure showing Amount, Scale and Protect below with its eyedropper, beside a before/after crop deepening dark dust lanes | Multiscale HDR set to Dark structure deepens dust lanes against brighter nebulosity while Protect below keeps empty sky smooth. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/processing-dark-structure.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-dark-structure.webp</code></div>
       <p>Capture the <strong>Multiscale HDR</strong> inspector switched to <strong>Areas</strong>: <strong>Dark structure</strong> (highlighting <strong>Amount</strong>, <strong>Scale</strong> and the <strong>Protect below</strong> eyedropper) beside a before/after crop of a dark dust lane in a nebula.</p>
     </div>
     <figcaption>In <strong>Multiscale HDR</strong>, switch <strong>Areas</strong> to <strong>Dark structure</strong> to darken dust lanes while using the <strong>Protect below</strong> eyedropper to leave empty sky untouched.</figcaption>
@@ -250,8 +255,7 @@
   <!-- SHOT: psf-studio/assets/processing-glow-blackpoint.webp | Glow (Amount, Radius, Black point) and Black point inspectors alongside a starless nebula crop showing a subtle halo around bright emission | Glow screens a soft Gaussian halo around bright starless emission without lifting the sky below Black point. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/processing-glow-blackpoint.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-glow-blackpoint.webp</code></div>
       <p>Capture the <strong>Glow</strong> inspector (<strong>Amount</strong>, <strong>Radius</strong>, <strong>Black point</strong>) and a <strong>Black point</strong> inspector alongside a before/after crop of a starless nebula showing soft glow around bright ridges with a dark sky.</p>
     </div>
     <figcaption><strong>Glow</strong> blurs light above its <strong>Black point</strong> and screens it back over a starless part, while <strong>Black point</strong> trims dark background on a single layer or the whole picture.</figcaption>
@@ -398,8 +402,7 @@
   <!-- SHOT: psf-studio/assets/mask-select-color.webp | Computed mask inspector with Select a color active (Hue, Width, Saturation from/to, Brightness from/to, Soft edge, Red/Green/Blue from) alongside the mask and color picture | Select a color builds a computed mask from three stretched inputs using hue, saturation and brightness limits. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/mask-select-color.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/mask-select-color.webp</code></div>
       <p>Capture the computed mask inspector with <strong>Select a color</strong> selected (showing <strong>Hue</strong>, <strong>Width</strong>, <strong>Saturation from/to</strong>, <strong>Brightness from/to</strong>, <strong>Soft edge</strong> and <strong>Red/Green/Blue from</strong>) beside the split canvas displaying the mask next to the picture.</p>
     </div>
     <figcaption><strong>Select a color</strong> isolates a hue, saturation and brightness range directly from your stretched inputs while leaving dark sky black.</figcaption>
@@ -425,8 +428,7 @@
   <!-- SHOT: psf-studio/assets/mask-grow-stars.webp | Computed mask inspector showing Grow by and Smoothing on an L stars mask beside a zoomed comparison of un-grown vs. grown+smoothed star mask covering halos | Grow by expands a computed star mask outward to cover star halos before Smoothing rounds and feathers the edge. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
-      <span class="shot-label">Screenshot placeholder</span>
-      <code class="shot-file">assets/mask-grow-stars.webp</code>
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/mask-grow-stars.webp</code></div>
       <p>Capture the mask inspector under <strong>2 · Adjust</strong> showing <strong>Grow by</strong> and <strong>Smoothing</strong> on an <strong>L stars</strong> mask, paired with a zoomed crop comparing the mask at 0 px vs. grown and smoothed over star halos.</p>
     </div>
     <figcaption>Raise <strong>Grow by</strong> to cover star halos, then add <strong>Smoothing</strong> to round eight-sided shapes and soften the mask edge.</figcaption>
