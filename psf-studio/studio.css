@@ -26,7 +26,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { transform: none; }
 .bar {
   position: relative;
-  z-index: 2;
+  z-index: 10;
   background: var(--panel);
   border-bottom: 1px solid var(--line);
   --nav-surface: var(--panel);
@@ -37,6 +37,45 @@ a:hover { text-decoration-thickness: 2px; }
   --nav-button: var(--selected);
   --nav-button-ink: var(--on-selected);
   --nav-width: var(--width);
+}
+.bar:has(.doc-subnav) {
+  position: sticky;
+  top: 0;
+}
+.doc-subnav {
+  background: var(--inset);
+  border-top: 1px solid var(--line);
+}
+.doc-subnav-inner {
+  width: min(calc(100% - 2.5rem), var(--width));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  padding-block: .4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.doc-subnav-inner::-webkit-scrollbar { display: none; }
+.doc-subnav a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: .3rem .65rem;
+  border-radius: .4rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 560;
+  text-decoration: none;
+}
+.doc-subnav a:hover, .doc-subnav a:focus-visible {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 8%, var(--inset));
+}
+.doc-subnav a[aria-current="page"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--inset));
+  box-shadow: inset 0 -2px var(--accent);
+  font-weight: 630;
 }
 .foot, .section, .reader { width: min(100% - 2 * var(--gutter), var(--width)); margin-inline: auto; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -98,6 +137,8 @@ footer { background: var(--panel); border-top: 1px solid var(--line); }
 .reader h2 { margin: 2.8rem 0 .8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-weight: 580; line-height: 1.2; font-size: clamp(1.55rem, 2.8vw, 2.1rem); letter-spacing: -.035em; }
 .reader h3 { margin: 1.6rem 0 .4rem; font-size: 1.18rem; line-height: 1.35; }
 .reader :is(h2, h3)[id] { scroll-margin-top: 1.5rem; }
+body:has(.doc-subnav) .contents { top: 7.4rem; max-height: calc(100vh - 8.4rem); }
+body:has(.doc-subnav) .reader :is(h2, h3)[id] { scroll-margin-top: 7.4rem; }
 .reader p { margin: .7rem 0; }
 .reader li { padding-left: .25rem; margin: .5rem 0; }
 .reader :is(ol,ul) { padding-left: 1.6rem; }
