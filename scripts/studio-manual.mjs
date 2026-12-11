@@ -41,11 +41,11 @@ try {
       <p class="caption">Gulf of Mexico region · Narrowband with RGB stars</p>
       <h2>Contents</h2>
       <ol><li><a href="#guide">Process your first picture</a></li>
+      <li><a href="#walkthroughs">Broadband and narrowband walkthroughs</a></li>
       <li><a href="#how-to">I want to… (task and idea guide)</a></li>
       <li><a href="#recipes">Recipes, palettes and luminance</a></li>
-      <li><a href="#hdr">Edit in HDR, deliver in HDR or SDR</a></li>
-      <li><a href="#walkthroughs">Broadband and narrowband walkthroughs</a></li>
       <li><a href="#stretches">Stretch a channel or a picture</a></li>
+      <li><a href="#hdr">Edit in HDR, deliver in HDR or SDR</a></li>
       <li><a href="#processing">Tools &amp; processing reference</a></li>
       <li><a href="#pixel-math">Pixel math reference</a></li></ol>
       <p class="web">Online manual · <a href="https://psf.studio/">psf.studio</a></p>
