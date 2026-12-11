@@ -41,7 +41,6 @@
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
         <a href="stretches.html">Stretches</a>
-        <a href="workspace.html">Workspace</a>
         <a href="processing.html" aria-current="page">Tools & processing</a>
         <a href="pixel-math.html">Pixel math</a>
         <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
@@ -59,7 +58,6 @@
       <a href="hdr.html">HDR editing and export</a>
       <a href="walkthroughs.html">Walkthroughs</a>
       <a href="stretches.html">Stretches</a>
-      <a href="workspace.html">Workspace</a>
       <a href="processing.html" aria-current="page">Tools & processing</a>
       <a href="pixel-math.html">Pixel math</a>
     </div>
@@ -124,7 +122,7 @@
   <div class="tool-catalog">
     <section class="tool-item">
       <div class="tool-head">
-        <span class="tool-name"><a href="workspace.html#stack-lights">Light-frame &amp; mosaic stacker</a></span>
+        <span class="tool-name"><a href="#stack-lights">Light-frame &amp; mosaic stacker</a></span>
         <span class="meta-pill">Open → New picture from light frames · Picture setup → Update stacks</span>
         <span class="meta-pill req req-builtin">Built-in (Seiza)</span>
       </div>
@@ -136,27 +134,27 @@
         <li><strong>Frame selection:</strong> Set <strong>Lenient</strong>, <strong>Standard</strong> or <strong>Strict</strong>, then fine-tune <strong>Selection limits</strong> against each filter’s median light: <strong>Fewest stars</strong> (clouds), <strong>Star signal</strong> (haze/focus), <strong>Elongation</strong> and <strong>Star size</strong> (wind/guiding/seeing). Picture setup lists every rejected frame and its failed metric.</li>
         <li><strong>Mosaics &amp; incremental updates:</strong> Switch <strong>Picture of</strong> to <strong>Mosaic</strong> and select overlapping <code>OBJECT</code> panels (each filter needs frames in every panel). After a new night, click <strong>Update stacks</strong> in <strong>Picture setup</strong> to append compatible frames without re-stacking earlier nights, or <strong>Stack everything again</strong> for a clean rebuild.</li>
       </ul>
-      <div class="tool-foot"><span><strong>Progress &amp; recovery:</strong> 3-step run view with <strong>Stop</strong> (keeps completed filter stacks)</span><a href="workspace.html#stack-lights">Full stacking reference →</a></div>
+      <div class="tool-foot"><span><strong>Progress &amp; recovery:</strong> 3-step run view with <strong>Stop</strong> (keeps completed filter stacks)</span><a href="#stack-lights">Step-by-step stacking →</a></div>
     </section>
 
     <section class="tool-item">
       <div class="tool-head">
-        <span class="tool-name"><a href="workspace.html#stack-files">Stack files, OSC split &amp; comet loader</a></span>
+        <span class="tool-name"><a href="#stack-files">Stack files, OSC split &amp; comet loader</a></span>
         <span class="meta-pill">Open → Add stack files… · Inputs → Add input from a file…</span>
         <span class="meta-pill req req-builtin">Built-in</span>
       </div>
       <p>Loads FITS or XISF master stacks, detects <strong>Channel</strong> from <code>FILTER</code> headers or filenames, and assigns what each file <strong>Holds</strong>: <strong>A stack</strong>, <strong>Stars only</strong> (for stars removed in StarXTerminator/StarNet), or <strong>A comet stack</strong>. Three-plane one-shot-color stacks split automatically into <strong>Red, green and blue</strong>, <strong>H-alpha and OIII</strong> (dual-band filters), or <strong>SII and OIII</strong>—changeable anytime under <strong>One-shot-color stacks</strong> in <strong>Picture setup</strong>.</p>
-      <div class="tool-foot"><span><strong>Server option:</strong> Switch between <strong>Stacks PSF Guard made</strong> and <strong>Stacks WBPP made</strong></span><a href="workspace.html#inputs">Manage stack files →</a></div>
+      <div class="tool-foot"><span><strong>Server option:</strong> Switch between <strong>Stacks PSF Guard made</strong> and <strong>Stacks WBPP made</strong></span><a href="#inputs">Manage stack files →</a></div>
     </section>
 
     <section class="tool-item">
       <div class="tool-head">
-        <span class="tool-name"><a href="workspace.html#empty-edges">Empty edges detector</a></span>
+        <span class="tool-name"><a href="#empty-edges">Empty edges detector</a></span>
         <span class="meta-pill">Input → Stack → Empty edges</span>
         <span class="meta-pill req req-builtin">Built-in</span>
       </div>
       <p>Automatically detects solid zero-filled borders (common in mosaics, rotated fields and WBPP outputs) and excludes them from stretches, background extraction, <strong>Linear fit</strong>, <strong>Weighted sum</strong>, tools and <strong>Auto</strong> crop while keeping scattered clipped sky pixels and interior zeros. Color groups (RGB or Ha/OIII/SII) are drawn together so uncovered borders never show colored fringes.</p>
-      <div class="tool-foot"><span><strong>Override:</strong> Switch between <strong>Left out</strong> (default) and <strong>Kept</strong> per stack</span><a href="workspace.html#empty-edges">Full reference →</a></div>
+      <div class="tool-foot"><span><strong>Override:</strong> Switch between <strong>Left out</strong> (default) and <strong>Kept</strong> per stack</span><a href="#empty-edges">Full reference →</a></div>
     </section>
 
     <section class="tool-item">
@@ -187,6 +185,61 @@
     </div>
     <figcaption>Expand <strong>Method details</strong> and <strong>Selection limits</strong> to inspect or customize Seiza’s stacking parameters and review which frames were excluded.</figcaption>
   </figure>
+
+  <h3 id="open">Open a picture</h3>
+  <p>Click <strong>Open</strong> in the top bar. Choose a picture under <strong>Recent pictures</strong> to resume work. Studio saves edits automatically and reopens the last picture when you start the app. To rename a picture, click its name in the top bar, enter the new name and press Return. The start page warns when <strong>Star catalog</strong>, <strong>Blind index</strong> or <strong>Gaia photometry</strong> is not installed; a picture whose first stack could not be plate solved shows the reason with <strong>Colors not calibrated</strong>.</p>
+
+  <h4 id="stack-files">Start a picture from stack files</h4>
+  <ol>
+    <li>Click <strong>Open</strong>. Under <strong>New picture from stack files</strong>, click <strong>Add stack files…</strong> and choose one stacked FITS or XISF file for each filter.</li>
+    <li>Check each file’s row. <strong>Channel</strong> shows the channel Studio read from the file’s <code>FILTER</code> header or filename; click another channel to change it. For a color camera’s stack, <strong>Split into</strong> replaces <strong>Channel</strong>.</li>
+    <li>Choose what the file <strong>Holds</strong>: <strong>A stack</strong>, <strong>Stars only</strong> (auto-set when the filename contains <code>stars</code>), or <strong>A comet stack</strong> (auto-set when comet headers are present).</li>
+    <li>Click <strong>Open picture</strong> (disabled with an explanation above it while the list cannot form a picture). Opening the same files with the same choices reopens that picture with its edits.</li>
+  </ol>
+
+  <h4 id="inputs">Add a channel or change a color-camera split</h4>
+  <p>For a picture made from files or light frames, click <strong>Add input from a file…</strong> at the foot of <strong>Inputs</strong>. A stack of a new channel, a stars file or a stack with comet headers is added immediately. Any other file goes on the <strong>Stack files</strong> list in <strong>Picture setup</strong>: choose its <strong>Channel</strong> and what it <strong>Holds</strong>, then click <strong>Prepare the picture again</strong> (your layers and steps stay). For a server picture, add the stack to the target’s build in PSF Guard and reopen it.</p>
+  <p>A three-plane color stack can supply red, green and blue, H-alpha and OIII, or SII and OIII. To change the split for a local stack, open <strong>Picture setup</strong> and choose a mode under <strong>One-shot-color stacks: what each is split into</strong> (opens a second picture from the same files). For a server stack, change <strong>Split into</strong> on its card in PSF Guard.</p>
+
+  <h4 id="empty-edges">Leave out a stack’s empty edges</h4>
+  <p>Studio automatically detects solid zero-filled regions that touch a stack’s border and excludes them from stretches, background extraction, <strong>Linear fit</strong>, <strong>Weighted sum</strong>, tools and <strong>Auto</strong> crop while keeping scattered clipped sky pixels and interior zeros. R, G and B form one color group and Ha, OIII and SII form another; wherever one visible stack in a color group lacks a sample (seen under <strong>Trimmed</strong> or <strong>Whole</strong> crop), Studio draws none of that color’s layers so uncovered edges never show colored fringes. Select an input’s bottom <strong>Stack</strong> row to inspect the excluded share under <strong>Empty edges</strong> and switch between <strong>Left out</strong> and <strong>Kept</strong> if real image pixels equal 0. Borders filled with a non-zero pedestal or gradient noise must be cropped with the <a href="#crop">Crop tool</a>.</p>
+
+  <!-- SHOT: psf-studio/assets/workspace-empty-edges.webp | Input Stack inspector showing Empty edges share and Left out / Kept toggle beside a rotated or mosaic border rendered cleanly in black without colored fringes | Studio automatically leaves out zero-filled border areas and draws color stacks together so uncovered edges never show colored fringes. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/workspace-empty-edges.webp</code></div>
+      <p>Capture an input’s <strong>Stack</strong> inspector showing the <strong>Empty edges</strong> percentage and the <strong>Left out</strong> / <strong>Kept</strong> control beside a mosaic or rotated stack under <strong>Trimmed</strong> crop showing clean black margins with no color fringe.</p>
+    </div>
+    <figcaption>Select an input’s <strong>Stack</strong> row to see how much empty border Studio excluded and switch between <strong>Left out</strong> and <strong>Kept</strong> if needed.</figcaption>
+  </figure>
+
+  <h4 id="comet">Open a comet from files</h4>
+  <p>Add each channel’s star-aligned stack and comet-aligned stack under <strong>Add stack files…</strong>. Stacks with comet headers (from PSF Guard or Seiza’s <code>stack --comet</code>) auto-select <strong>A comet stack</strong>; for stacks from other tools such as PixInsight’s CometAlignment, click <strong>A comet stack</strong> in the row. Click <strong>Open picture</strong> to start with <strong>Comet over its stars</strong> (requires StarXTerminator). For stacks without comet headers, Studio aligns each channel’s brightest coma onto the first channel’s nucleus and masks stars around it. Choose another recipe in <strong>Picture setup</strong> to process the star stacks alone.</p>
+
+  <h4 id="server">Open and update stacks on a PSF Guard server</h4>
+  <p>Click <strong>PSF Guard</strong> in the top bar, enter the server address, connect (allowing sign-in in the browser if prompted), and choose a server, database, project, target (or mosaic), and <strong>New document</strong> or a saved picture. When both exist, choose <strong>Stacks PSF Guard made</strong> or <strong>Stacks WBPP made</strong>. You can also launch Studio directly from <strong>Open in PSF Studio</strong> in PSF Guard.</p>
+  <p id="server-updates">To check a picture opened from <strong>Recent pictures</strong> against the server, open <strong>Picture setup</strong>: under <strong>Stacks from the PSF Guard server</strong>, <strong>On the server</strong> reports <strong>Up to date</strong>, <strong>Built again</strong>, <strong>New</strong> or <strong>No longer listed</strong>. Click <strong>Update stacks</strong> to pull changed channels while keeping layers, steps and masks (or switch <strong>Opened from</strong> between PSF Guard and WBPP stacks, checking masks, heals and crop afterward if dimensions changed).</p>
+
+  <h4 id="stack-lights">Stack light frames, mosaics and new nights</h4>
+  <ol>
+    <li>Click <strong>Open</strong> → <strong>New picture from light frames</strong> → <strong>Add folders…</strong> (or <strong>Add frame files…</strong>) and choose your light and calibration folders.</li>
+    <li>When frames cover multiple targets, choose <strong>One target</strong> beside <strong>Picture of</strong> or switch to <strong>Mosaic</strong> (<span id="stack-mosaic">select at least two overlapping <code>OBJECT</code> panels; every filter needs frames in every panel</span>).</li>
+    <li>Choose <strong>Stack</strong> or <strong>Leave out</strong> per filter, pick <strong>Calibration</strong> (<strong>Automatic</strong>, <strong>Every master</strong>, <strong>Off</strong>), choose <strong>Method</strong>, <strong>Drizzle</strong>, <strong>Color cameras</strong> and <strong>Frame selection</strong>, and click <strong>Stack and open</strong>.</li>
+  </ol>
+  <p id="stack-update">After a new night, copy new lights (and flats) into the folders, open <strong>Picture setup</strong>, and click <strong>Update stacks</strong> to integrate only what changed while keeping all layers, steps and masks (or click <strong>Stack everything again</strong> for a full rebuild).</p>
+
+  <h3 id="tree">Read and edit the layer tree</h3>
+  <p>Read the tree from the bottom up. An input’s <strong>Stack</strong> row shows the registered stack before its steps; the input row shows the result of its enabled steps. <strong>Stars and lines</strong> lists extracted stars or emission lines; <strong>Masks</strong> lists shared and layer masks; <strong>Combine</strong> lists layers with the last one drawn on top (choose <strong>Only</strong> in the inspector to view a layer alone, or <strong>Stack</strong> to return it to context); <strong>Final picture</strong> includes final crop and output settings.</p>
+  <figure class="detail">
+    <a href="assets/layers.webp"><img src="assets/layers.webp" width="754" height="1374" alt="The RGB stars group contains three color layers. Tone and color, Tone curve and Unsharp mask sit above the group." loading="lazy"></a>
+    <figcaption>Read upward from <strong>Nebula</strong> through <strong>RGB stars</strong> to the adjustments that affect both.</figcaption>
+  </figure>
+  <p id="setup"><strong>Picture setup &amp; parts:</strong> Click <strong>Picture setup</strong> at the foot of the tree to pick a <strong>Recipe</strong>, apply an <strong>Add to this picture</strong> upgrade, or add/reorder/remove parts under <strong>Parts, top first</strong>. Click <strong>Show the canvas</strong> or select any tree row to return to the canvas.</p>
+  <ul id="layers">
+    <li><strong>Add &amp; toggle:</strong> Above the layer list, choose <strong>Part</strong>, <strong>Layer</strong>, <strong>Adjustment</strong> or <strong>Tool</strong>. Click a layer’s eye to show or hide it; switch a step off to bypass it.</li>
+    <li><strong>Move &amp; scope:</strong> Drag layers to reorder or place into a group, or use <strong>Move up</strong> / <strong>Move down</strong>. Use <strong>Applies to</strong> on any layer adjustment/tool to target one layer, its group, layers beneath it in the group, or everything beneath it.</li>
+    <li><strong>Group &amp; clip:</strong> Groups blend children first unless set to <strong>Layers pass through</strong>. <strong>Ungroup</strong> keeps children and removes group adjustments; <strong>Clip to layer below</strong> restricts a layer to the lower layer’s mask.</li>
+  </ul>
 
   <h3 id="scope">Choose what a step changes</h3>
   <p>Read each list from the bottom up. Under <strong>Inputs</strong>, <strong>Stack</strong> shows the registered channel before processing. Select a step to see the channel after that step. Press <kbd>Y</kbd> to compare the picture before the step, the selected row and the final picture. Press <kbd>Y</kbd> again to return. <a href="guide.html#input-layer-model">Follow an edit from its input to the final picture</a>.</p>
@@ -527,31 +580,41 @@
   </ol>
 
   <h2 id="masks">Stage 05 · Mask, crop &amp; retouch</h2>
-  <p>Interactive canvas tools sit in the vertical strip along the left edge of the canvas (press <kbd>?</kbd> / <kbd>F1</kbd> for inline control help). A mask controls how much of an adjustment or layer reaches each pixel: choose a <a href="#paint-iris">brush for a single dust fold</a>, a <a href="#radial-gulf">radial gradient for a soft fade</a>, a <a href="#brightness-iris">brightness range for midtones across the frame</a>, an <a href="#oxygen-snr">input mask for an emission line</a>, or <a href="#color-mask">Select a color</a> and <a href="#grow-mask">Grow by</a> on a computed mask.</p>
+  <p id="canvas-tools">Interactive canvas tools sit in the vertical strip along the left edge of the canvas (hover any icon for its name, or press <kbd>?</kbd> / <kbd>F1</kbd> for inline control help). A mask controls how much of an adjustment or layer reaches each pixel: choose a <a href="#paint-iris">brush for a single dust fold</a>, a <a href="#radial-gulf">radial gradient for a soft fade</a>, a <a href="#brightness-iris">brightness range for midtones across the frame</a>, an <a href="#oxygen-snr">input mask for an emission line</a>, or <a href="#color-mask">Select a color</a> and <a href="#grow-mask">Grow by</a> on a computed mask.</p>
 
   <div class="tool-catalog">
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#pan">Pan</a></span><kbd>V</kbd><span class="meta-pill">Left tool strip</span></div>
+    <section class="tool-item" id="pan">
+      <div class="tool-head"><span class="tool-name">Pan</span><kbd>V</kbd><span class="meta-pill">Left tool strip</span></div>
       <p>Drag to move across the canvas. Hold <kbd>Space</kbd> while using another tool to pan temporarily, then release to resume.</p>
     </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#crop">Crop &amp; rotate</a></span><kbd>R</kbd><span class="meta-pill">Left tool strip · Final picture → Crop</span></div>
-      <p>Resize, move or rotate (−45° to +45°) the crop frame inside shared stack coverage; exports resample rotated crops with Lanczos-3 while keeping masks, heals and protected regions aligned on the sky. Under <strong>Final picture</strong>, choose <strong>Auto</strong>, <strong>Trimmed</strong>, <strong>Whole</strong> or <strong>Drawn</strong>, or use top-bar <strong>Turn 90°</strong> buttons.</p>
-      <div class="tool-foot"><span><strong>Key controls:</strong> Ratio, Swap, Guides (Rule of thirds, Golden spiral…), Angle, Commit (<kbd>Return</kbd>) / Cancel (<kbd>Esc</kbd>)</span><a href="workspace.html#crop">Full reference →</a></div>
+    <section class="tool-item" id="crop">
+      <div class="tool-head"><span class="tool-name">Crop &amp; rotate</span><kbd>R</kbd><span class="meta-pill">Left tool strip · Final picture → Crop</span></div>
+      <p>Choose <strong>Crop</strong> (<kbd>R</kbd>) to resize, move or rotate (−45° to +45°) the crop frame inside shared stack coverage, using <strong>Ratio</strong>, <strong>Swap</strong>, <strong>Guides</strong> (Rule of thirds, Grid, Diagonals, Golden ratio, Golden spiral + <strong>Flip spiral</strong>, Center cross), <strong>Angle</strong> and <strong>90° left/right</strong>. Press <kbd>Return</kbd> or click <strong>Commit crop</strong> to apply (<kbd>Esc</kbd> to cancel; switching tools commits automatically). Exports resample rotated crops with Lanczos-3 while masks, heals and protected regions stay aligned on the sky.</p>
+      <p id="turn"><strong>Top-bar 90° turns &amp; Crop modes:</strong> Click <strong>Turn 90° left</strong> or <strong>Turn 90° right</strong> in the top bar for lossless quarter turns. Under <strong>Final picture → Crop</strong>, choose <strong>Auto</strong> (largest clean rectangle covered by all stacks), <strong>Trimmed</strong> (smallest upright rectangle holding every pixel all stacks share—removes all-black outer rows/columns while keeping irregular mosaic edges), <strong>Whole</strong> (full canvas frame), or <strong>Drawn</strong> (committed Crop tool frame). Turning by 90° while on <strong>Trimmed</strong> or <strong>Whole</strong> switches to <strong>Auto</strong>.</p>
     </section>
     <section class="tool-item">
       <div class="tool-head"><span class="tool-name"><a href="#heal">Heal</a></span><kbd>Q</kbd><span class="meta-pill">Left tool strip</span></div>
       <p>Paints out residual satellite trails, dust motes or artifacts on an input, image layer or <strong>Final picture</strong> using <strong>Matched</strong> or <strong>Exact</strong> copy modes and <strong>Automatic</strong> or <strong>Pick a point</strong> sources.</p>
     </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="#mask-options">Mask brush</a> &amp; <a href="#mask-options">Mask gradient</a></span><kbd>K</kbd> <kbd>M</kbd><span class="meta-pill">Left tool strip</span></div>
-      <p><strong>Mask brush</strong> (<kbd>K</kbd>) paints or erases coverage on any layer mask, shared mask, or input tool protection mask without stacking past the chosen opacity. <strong>Mask gradient</strong> (<kbd>M</kbd>) draws smooth <strong>Linear</strong> or <strong>Radial</strong> fades beneath painted strokes.</p>
+    <section class="tool-item" id="mask-brush">
+      <div class="tool-head"><span class="tool-name">Mask brush</span> &amp; <span class="tool-name" id="mask-gradient">Mask gradient</span><kbd>K</kbd> <kbd>M</kbd><span class="meta-pill">Left tool strip</span></div>
+      <p><strong>Mask brush</strong> (<kbd>K</kbd>) paints or erases coverage on any layer mask, shared mask, or input tool protection mask without stacking past the chosen opacity (<strong>Size</strong>, <strong>Feather</strong>, <strong>Opacity</strong> <kbd>1</kbd>–<kbd>9</kbd>/<kbd>0</kbd>, <strong>Overlay</strong>, <strong>Blur</strong>). <strong>Mask gradient</strong> (<kbd>M</kbd>) draws smooth <strong>Linear</strong> or <strong>Radial</strong> fades beneath painted strokes with <strong>Add</strong> / <strong>Subtract</strong>, <strong>Strength</strong>, <strong>Feather</strong>, <strong>Invert</strong> and <strong>Remove</strong>.</p>
     </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#protect">Protect</a> &amp; <a href="workspace.html#highlight">Highlight</a></span><span class="meta-pill">Left tool strip</span></div>
+    <section class="tool-item" id="protect">
+      <div class="tool-head"><span class="tool-name">Protect</span> &amp; <span class="tool-name" id="highlight">Highlight</span><span class="meta-pill">Left tool strip</span></div>
       <p><strong>Protect</strong> draws exclusion ellipses over galaxies or bright nebulosity on <strong>Surface</strong> / <strong>Multiscale</strong> background steps. <strong>Highlight</strong> marks numbered regions for a connected <code>psf-studio-mcp</code> assistant without altering pixels.</p>
+      <figure><a href="assets/highlight-region.webp"><img src="assets/highlight-region.webp" width="720" height="528" alt="A yellow ellipse numbered 1 marks a patch of emission in Sh2 157." loading="lazy"></a><figcaption>Either you or an assistant can mark a numbered highlight on the canvas.</figcaption></figure>
     </section>
   </div>
+
+  <!-- SHOT: psf-studio/assets/workspace-trimmed-crop.webp | Final picture Crop selector with Trimmed active beside a mosaic or rotated stack showing outer empty margins trimmed while preserving the irregular common footprint | Trimmed removes completely empty outer rows and columns while keeping every pixel that all stacks share. -->
+  <figure class="shot-placeholder">
+    <div class="shot-box">
+      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/workspace-trimmed-crop.webp</code></div>
+      <p>Capture the <strong>Final picture</strong> inspector showing the four <strong>Crop</strong> choices (<strong>Auto</strong>, <strong>Trimmed</strong>, <strong>Whole</strong>, <strong>Drawn</strong>) with <strong>Trimmed</strong> active beside a mosaic or rotated field where empty outer margins are trimmed away while irregular edges stay visible.</p>
+    </div>
+    <figcaption>Choose <strong>Trimmed</strong> under <strong>Crop</strong> to discard empty outer rows and columns while keeping the full overlapping footprint of a mosaic or rotated stack.</figcaption>
+  </figure>
 
   <!-- SHOT: psf-studio/assets/tools-canvas-strip.webp | Left canvas tool strip with callout labels for Pan, Crop, Heal, Mask brush, Mask gradient, Protect and Highlight alongside the active tool options bar above the canvas | The vertical tool strip switches interactive canvas tools while the bar above the canvas shows the selected tool's options. -->
   <figure class="shot-placeholder">
@@ -562,7 +625,7 @@
     <figcaption>Choose an interactive tool from the left strip; its settings appear directly above the canvas.</figcaption>
   </figure>
 
-  <p>Start each mask edit below on a <a href="workspace.html#save">variant</a> and add the adjustment at the top of <strong>Combine</strong>. Each image pair marks the same pixels before and after the edit.</p>
+  <p>Start each mask edit below on a <a href="#save">variant</a> and add the adjustment at the top of <strong>Combine</strong>. Each image pair marks the same pixels before and after the edit.</p>
 
   <section class="mask-study" aria-labelledby="paint-iris">
     <h3 id="paint-iris">Paint one dust fold in Iris</h3>
@@ -729,28 +792,16 @@
   <p>Select the input, image layer or <strong>Final picture</strong> you want to retouch. Choose <strong>Heal</strong> (<kbd>Q</kbd>) and paint the defect. For a chosen source, select <strong>Pick a point</strong> and click where the stroke should copy from. On a layer or the picture, <strong>Matched</strong> adjusts the copied pixels to the brightness and color around the stroke. <strong>Exact</strong> copies the source values directly. A heal on an input always copies the source directly. Select the heal row later to inspect its source or change the match.</p>
 
   <h2 id="inspection">Stage 06 · Inspect, proof, collaborate &amp; export</h2>
-  <p>Top-bar controls, histogram readouts, snapshots and export tools let you compare any step, verify HDR headroom and gamut limits, branch safely and deliver calibrated SDR or HDR files.</p>
+  <p>Top-bar controls, histogram readouts, snapshots, workspaces and export tools let you compare any step, verify HDR headroom and gamut limits, branch safely and deliver calibrated SDR or HDR files.</p>
 
   <div class="tool-catalog">
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#views">Compare layouts &amp; Second window</a></span><kbd>E</kbd> <kbd>P</kbd> <kbd>D</kbd> <kbd>\</kbd> <kbd>Y</kbd> <kbd>F11</kbd><span class="meta-pill">Top bar</span></div>
-      <p>Switch between <strong>Selected row only</strong> (<kbd>E</kbd>), <strong>Final picture only</strong> (<kbd>P</kbd>), side-by-side <strong>Selected row and final picture</strong> (<kbd>D</kbd>), interactive <strong>Wipe</strong> (<kbd>\</kbd>), and 3-pane <strong>Before, selected row and final picture</strong> (<kbd>Y</kbd>). Click <strong>Pin</strong> on any pane or open a <strong>Second window</strong> (<kbd>F11</kbd>) on another display.</p>
+    <section class="tool-item" id="views">
+      <div class="tool-head"><span class="tool-name">Compare layouts &amp; Second window</span><kbd>E</kbd> <kbd>P</kbd> <kbd>D</kbd> <kbd>\</kbd> <kbd>Y</kbd> <kbd>F11</kbd><span class="meta-pill">Top bar</span></div>
+      <p>Switch between <strong>Selected row only</strong> (<kbd>E</kbd>), <strong>Final picture only</strong> (<kbd>P</kbd>), side-by-side <strong>Selected row and final picture</strong> (<kbd>D</kbd>), interactive <strong>Wipe</strong> (<kbd>\</kbd>), and 3-pane <strong>Before, selected row and final picture</strong> (<kbd>Y</kbd>). Click <strong>Pin</strong> on any pane to lock it while selecting other rows, or press <kbd>F11</kbd> for a <strong>Second window</strong> on another monitor (with <strong>Follow selection</strong>, <strong>Final picture</strong> or <strong>Pin</strong>).</p>
     </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#inspect">Zoom, View stretch &amp; Loupe</a></span><kbd>Z</kbd> <kbd>S</kbd> <kbd>L</kbd><span class="meta-pill">Top bar &amp; inspector eyedroppers</span></div>
-      <p>Use <strong>Fit</strong>, <strong>Fill</strong>, <strong>100%</strong> and <kbd>Z</kbd> to jump between views. Toggle <strong>View stretch</strong> (<kbd>S</kbd>) to inspect linear rows without changing saved values. Turn on <strong>Loupe</strong> (<kbd>L</kbd>) for live RGB pixel values, or click any slider’s <strong>eyedropper</strong> to sample the image entering that step.</p>
-    </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#export">Gamut &amp; Proof</a></span><kbd>Shift+G</kbd> <kbd>Shift+S</kbd><span class="meta-pill">Top bar &amp; Pick color</span></div>
-      <p><strong>Gamut</strong> (<kbd>Shift+G</kbd>) marks pixels outside your export <strong>Color space</strong> in green and outside your screen gamut in yellow. <strong>Proof</strong> (<kbd>Shift+S</kbd>) previews exported colors and <strong>Relative</strong> vs. <strong>Perceptual</strong> rendering intent live on the canvas.</p>
-    </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#snapshots">Snapshots, Variants &amp; Workspaces (.psfstudio)</a></span><span class="meta-pill">Left pane · Final picture</span></div>
-      <p><strong>Snapshots</strong> preserve complete edit + history states with automatic <strong>Before “…”</strong> safety snapshots; <strong>Save as a variant</strong> forks server documents; <strong>Export workspace…</strong> bundles stacks, history, snapshots and file layers into one portable <code>.psfstudio</code> archive.</p>
-    </section>
-    <section class="tool-item">
-      <div class="tool-head"><span class="tool-name"><a href="workspace.html#export">Full-resolution Export, External editor &amp; MCP</a></span><span class="meta-pill">Final picture · psf-studio-mcp</span></div>
-      <p>Export 16-bit / 32-bit float TIFF, 16-bit PNG, JPEG (SDR or <strong>With a gain map</strong>), <strong>AVIF, HDR</strong> (10-bit Rec. 2020 PQ), FITS and XISF in Display P3, sRGB, Adobe RGB or Rec. 2020. Round-trip a live-synced layer via <strong>Open in external editor</strong>, or connect a local assistant through <code>psf-studio-mcp</code> (edits marked <strong>MCP</strong> in <strong>History</strong>).</p>
+    <section class="tool-item" id="inspect">
+      <div class="tool-head"><span class="tool-name">Zoom, View stretch, Loupe, Clipping, Gamut &amp; Proof</span><kbd>Z</kbd> <kbd>S</kbd> <kbd>L</kbd> <kbd>J</kbd> <kbd>Shift+G</kbd> <kbd>Shift+S</kbd><span class="meta-pill">Top bar &amp; eyedroppers</span></div>
+      <p>Use <strong>Fit</strong>, <strong>Fill</strong>, <strong>100%</strong> and <kbd>Z</kbd> to jump between views. Toggle <strong>View stretch</strong> (<kbd>S</kbd>) to inspect linear rows without changing saved values, <strong>Loupe</strong> (<kbd>L</kbd>) for live RGB readouts, <strong>Clipping</strong> (<kbd>J</kbd>) for black/peak clipping overlays, <strong>Gamut</strong> (<kbd>Shift+G</kbd>) for out-of-space (green) and out-of-screen (yellow) pixels, and <strong>Proof</strong> (<kbd>Shift+S</kbd>) to preview exported colors with <strong>Relative</strong> or <strong>Perceptual</strong> intent.</p>
     </section>
   </div>
 
@@ -763,6 +814,32 @@
     <figcaption>Top-bar inspection controls switch comparison layouts and toggle live clipping, HDR range, gamut and soft-proofing overlays.</figcaption>
   </figure>
 
+  <h3 id="snapshots">Snapshots &amp; History</h3>
+  <p id="history">Scroll to <strong>History</strong> at the bottom of the tree to click any earlier edit and inspect the document at that point (later entries appear dimmed; making a new edit replaces dimmed entries). To preserve competing treatments without losing history, scroll to <strong>Snapshots</strong> just above <strong>History</strong>, click <strong>Take snapshot</strong>, and name it. Restoring a snapshot automatically saves your current state as <strong>Before “…”</strong>. A picture holds up to 100 snapshots (removing the oldest automatic snapshot first), syncs them to PSF Guard projects, and bundles them in exported <code>.psfstudio</code> workspaces.</p>
+  <div class="study-links">
+    <figure><a href="assets/iris-edit-history.webp"><img src="assets/iris-edit-history.webp" width="1312" height="592" alt="The selected Iris dust-stretch edit in History beside the final picture at that point. Later edits are dimmed." loading="lazy"></a><figcaption>Select an entry in <strong>History</strong> to inspect the picture at that step.</figcaption></figure>
+    <figure><a href="assets/snapshot-restore.webp"><img src="assets/snapshot-restore.webp" width="585" height="470" alt="The automatic Before “Full nebula” snapshot is selected. History shows the H-alpha layer opacity changing from 100% to 65%." loading="lazy"></a><figcaption>Restoring a snapshot preserves the state you left in an automatic <strong>Before “…”</strong> entry.</figcaption></figure>
+  </div>
+
+  <h3 id="settings">Settings, problems &amp; saving</h3>
+  <p>Open <strong>Settings</strong> in the top bar to install <strong>Star catalog</strong>, <strong>Blind index</strong>, <strong>Gaia photometry</strong>, optional <strong>Gaia spectra</strong>, <strong>Seiza noise model</strong>, <strong>Seiza sharpen model</strong> and <strong>ONNX Runtime</strong> (or read/download them from a connected PSF Guard server), choose <strong>16-bit</strong> vs. <strong>32-bit</strong> <strong>Canvas</strong> sample precision, and configure <strong>External editor</strong> format and app. <span id="problems">Click the warning triangle in the top bar</span> to inspect any unfinished tool run, missing catalog or failed save.</p>
+  <p id="save"><strong>Save, variants &amp; workspaces:</strong> Local edits auto-save under <strong>Recent pictures</strong>. Linked server pictures save to PSF Guard (or choose <strong>Save this picture to the target</strong> in the PSF Guard panel); click the cloud save mark beside the picture name and choose <strong>Save as a variant</strong> to fork a treatment, or <strong>Open the newer version</strong> / <strong>Save as a copy</strong> when another session saved a newer revision. To move a complete editable picture (document, history, snapshots, stacks and file layers) to another computer, click <strong>Export workspace…</strong> under <strong>Final picture</strong> and open the <code>.psfstudio</code> file via <strong>Open → Import workspace…</strong>.</p>
+
+  <h3 id="export">Export, external editor &amp; MCP assistant</h3>
+  <p>Select <strong>Final picture</strong> (or any row) and choose a format under <strong>Export</strong> (enable <strong>Also save to the project</strong> on server documents to attach a copy):</p>
+  <dl>
+    <dt>TIFF</dt><dd><strong>16-bit</strong> for integer editors or <strong>32-bit float</strong> to retain values above SDR white; embeds the chosen <strong>Color space</strong> profile.</dd>
+    <dt>PNG and JPEG</dt><dd>16-bit PNG or 8-bit JPEG (for HDR pictures, choose <strong>With a gain map</strong> for displays that support HDR highlights alongside SDR base compatibility, or <strong>SDR only</strong>).</dd>
+    <dt>AVIF, HDR</dt><dd>10-bit Rec. 2020 with the PQ transfer function.</dd>
+    <dt>FITS and XISF</dt><dd>32-bit float samples (single-channel preserved for mono inputs and masks; select a row before its stretch to export linear pixels).</dd>
+  </dl>
+  <figure class="detail">
+    <a href="assets/export.webp"><img src="assets/export.webp" width="630" height="1262" alt="The Final picture inspector shows the format, TIFF bit depth, crop and resulting pixel dimensions." loading="lazy"></a>
+    <figcaption>Choose the format, color space and crop before clicking <strong>Export…</strong>.</figcaption>
+  </figure>
+  <p id="external-editor"><strong>External editor &amp; file layers:</strong> Click <strong>Open in external editor</strong> to write the full upright frame (16-bit/32-bit TIFF, XISF or FITS), add a synced file layer on top, and open it in Photoshop, Affinity Photo or PixInsight—saving in the external app updates Studio live. Or choose <strong>Layer → From a file…</strong> to load an existing TIFF, PNG, FITS or XISF (full frame or upright crop size, interpreted in Rec. 2020 / sRGB curve).</p>
+  <p id="assistant"><strong>MCP assistant (macOS &amp; Windows):</strong> Register <code>psf-studio-mcp</code> as a local stdio server with your assistant, leave your picture open, and use <code>studio_list</code>, <code>studio_state</code>, <code>studio_capture</code>, <code>studio_sample</code>, <code>studio_use_recipe</code>, <code>studio_link_stretches</code>, <code>studio_unlink_stretch</code>, <code>studio_set_before_stretch</code>, <code>studio_match_edge</code>, <code>studio_set_star_removal_runs</code> and <code>studio_crop</code> (including <code>trimmed</code>). Every edit made by the assistant is marked <strong>MCP</strong> in <strong>History</strong>; see the <a href="walkthroughs.html#assistant">assistant walkthrough</a>.</p>
+
   <!-- SHOT: psf-studio/assets/tools-export-workspace.webp | Final picture inspector showing HDR headroom, Crop (Auto/Trimmed/Whole/Drawn), Export format/Color space/Intent and Export workspace / Import workspace controls | Final picture collects HDR headroom, crop selection, color-managed export and portable workspace packaging in one inspector. -->
   <figure class="shot-placeholder">
     <div class="shot-box">
@@ -771,6 +848,75 @@
     </div>
     <figcaption>Select <strong>Final picture</strong> to inspect the sampled histogram, set HDR headroom and crop bounds, and export calibrated SDR, gain-map JPEG or PQ HDR files.</figcaption>
   </figure>
+
+  <h3 id="shortcuts">Keyboard shortcuts</h3>
+  <p>Use these keys outside a text field (on macOS, <kbd>Cmd</kbd> means Command).</p>
+  <table class="shortcuts">
+    <caption><strong>Documents and the layer tree</strong></caption>
+    <thead><tr><th scope="col">Action</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Show the start page or return to the picture</th><td><kbd>Cmd + O</kbd></td><td><kbd>Ctrl + O</kbd></td></tr>
+      <tr><th scope="row">Open or close the PSF Guard server browser</th><td><kbd>Cmd + Shift + O</kbd></td><td><kbd>Ctrl + Shift + O</kbd></td></tr>
+      <tr><th scope="row">Open or close Settings</th><td><kbd>Cmd + comma</kbd></td><td><kbd>Ctrl + comma</kbd></td></tr>
+      <tr><th scope="row">Save a variant of a picture already saved to a server target</th><td><kbd>Cmd + apostrophe</kbd></td><td><kbd>Ctrl + apostrophe</kbd></td></tr>
+      <tr><th scope="row">Show or hide Help under the controls</th><td><kbd>?</kbd> or <kbd>F1</kbd></td><td><kbd>?</kbd> or <kbd>F1</kbd></td></tr>
+      <tr><th scope="row">Undo an edit</th><td><kbd>Cmd + Z</kbd></td><td><kbd>Ctrl + Z</kbd></td></tr>
+      <tr><th scope="row">Redo an edit</th><td><kbd>Cmd + Shift + Z</kbd></td><td><kbd>Ctrl + Y</kbd> or <kbd>Ctrl + Shift + Z</kbd></td></tr>
+      <tr><th scope="row">Select the row above or below</th><td><kbd>Up</kbd> or <kbd>Down</kbd></td><td><kbd>Up</kbd> or <kbd>Down</kbd></td></tr>
+      <tr><th scope="row">Remove the selected step</th><td><kbd>Delete</kbd></td><td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td></tr>
+      <tr><th scope="row">Quit Studio</th><td><kbd>Cmd + Q</kbd></td><td><span aria-label="No Studio shortcut">—</span></td></tr>
+    </tbody>
+  </table>
+  <table class="shortcuts">
+    <caption><strong>Canvas tools</strong></caption>
+    <thead><tr><th scope="col">Action</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Select Pan</th><td><kbd>V</kbd></td><td><kbd>V</kbd></td></tr>
+      <tr><th scope="row">Pan temporarily with another tool selected</th><td>Hold <kbd>Space</kbd> and drag</td><td>Hold <kbd>Space</kbd> and drag</td></tr>
+      <tr><th scope="row">Select Crop</th><td><kbd>R</kbd></td><td><kbd>R</kbd></td></tr>
+      <tr><th scope="row">Apply the crop</th><td><kbd>Return</kbd></td><td><kbd>Enter</kbd></td></tr>
+      <tr><th scope="row">Cancel the crop (close an open crop menu first)</th><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
+      <tr><th scope="row">Select Heal</th><td><kbd>Q</kbd></td><td><kbd>Q</kbd></td></tr>
+      <tr><th scope="row">Select Mask brush for a layer, layer adjustment, Finish step or shared mask</th><td><kbd>K</kbd></td><td><kbd>K</kbd></td></tr>
+      <tr><th scope="row">Select Mask gradient for a layer, layer adjustment or Finish step</th><td><kbd>M</kbd></td><td><kbd>M</kbd></td></tr>
+      <tr><th scope="row">Decrease or increase brush size with Heal or Mask brush</th><td><kbd>[</kbd> or <kbd>]</kbd></td><td><kbd>[</kbd> or <kbd>]</kbd></td></tr>
+      <tr><th scope="row">Soften or harden the brush edge with Heal or Mask brush</th><td><kbd>Shift + [</kbd> or <kbd>Shift + ]</kbd></td><td><kbd>Shift + [</kbd> or <kbd>Shift + ]</kbd></td></tr>
+      <tr><th scope="row">Set Mask brush opacity from 10% to 90%, in 10% increments</th><td><kbd>1–9</kbd></td><td><kbd>1–9</kbd></td></tr>
+      <tr><th scope="row">Set Mask brush opacity to 100%</th><td><kbd>0</kbd></td><td><kbd>0</kbd></td></tr>
+    </tbody>
+  </table>
+  <table class="shortcuts">
+    <caption><strong>Inspect and compare the picture</strong></caption>
+    <thead><tr><th scope="col">Action</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Show the result of the selected row alone</th><td><kbd>E</kbd></td><td><kbd>E</kbd></td></tr>
+      <tr><th scope="row">Show the final picture alone</th><td><kbd>P</kbd></td><td><kbd>P</kbd></td></tr>
+      <tr><th scope="row">Show the selected row beside the final picture</th><td><kbd>D</kbd></td><td><kbd>D</kbd></td></tr>
+      <tr><th scope="row">Compare before and after the selected row with a wipe. Press again to return</th><td><kbd>\</kbd></td><td><kbd>\</kbd></td></tr>
+      <tr><th scope="row">Show before, after and the final picture side by side. Press again to return</th><td><kbd>Y</kbd></td><td><kbd>Y</kbd></td></tr>
+      <tr><th scope="row">Open or close View stretch</th><td><kbd>S</kbd></td><td><kbd>S</kbd></td></tr>
+      <tr><th scope="row">Show or hide Clipping</th><td><kbd>J</kbd></td><td><kbd>J</kbd></td></tr>
+      <tr><th scope="row">Show or hide the Loupe</th><td><kbd>L</kbd></td><td><kbd>L</kbd></td></tr>
+      <tr><th scope="row">Turn HDR on or off</th><td><kbd>H</kbd></td><td><kbd>H</kbd></td></tr>
+      <tr><th scope="row">Highlight pixels above SDR white with HDR on</th><td><kbd>Shift + J</kbd></td><td><kbd>Shift + J</kbd></td></tr>
+      <tr><th scope="row">Lower or raise HDR headroom by half a stop with HDR on</th><td><kbd>comma</kbd> or <kbd>period</kbd></td><td><kbd>comma</kbd> or <kbd>period</kbd></td></tr>
+    </tbody>
+  </table>
+  <table class="shortcuts">
+    <caption><strong>Zoom and arrange the workspace</strong></caption>
+    <thead><tr><th scope="col">Action</th><th scope="col">macOS</th><th scope="col">Windows</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fit the whole picture inside its pane</th><td><kbd>Cmd + 0</kbd></td><td><kbd>Ctrl + 0</kbd></td></tr>
+      <tr><th scope="row">Fill the pane with the picture</th><td><kbd>Cmd + Shift + 0</kbd></td><td><kbd>Ctrl + Shift + 0</kbd></td></tr>
+      <tr><th scope="row">Zoom to 100%</th><td><kbd>Cmd + 1</kbd> or <kbd>Cmd + Option + 0</kbd></td><td><kbd>Ctrl + 1</kbd> or <kbd>Ctrl + Alt + 0</kbd></td></tr>
+      <tr><th scope="row">Switch between the fitted view and the last chosen zoom</th><td><kbd>Z</kbd></td><td><kbd>Z</kbd></td></tr>
+      <tr><th scope="row">Zoom in</th><td><kbd>Cmd + =</kbd></td><td><kbd>Ctrl + =</kbd></td></tr>
+      <tr><th scope="row">Zoom out</th><td><kbd>Cmd + minus</kbd></td><td><kbd>Ctrl + minus</kbd></td></tr>
+      <tr><th scope="row">Hide or show the layer tree and inspector together</th><td><kbd>Tab</kbd></td><td><kbd>Tab</kbd></td></tr>
+      <tr><th scope="row">Enter or leave full screen</th><td><kbd>F</kbd></td><td><kbd>F</kbd></td></tr>
+      <tr><th scope="row">Open or close the second window</th><td><kbd>F11</kbd></td><td><kbd>F11</kbd></td></tr>
+    </tbody>
+  </table>
 
   <h2 id="hdr">Understand SDR white and HDR headroom</h2>
   <p>In a stretched picture, <strong>0 is black and 1 is SDR reference white</strong>. The range from 0 to 1 can carry the sky, faint dust, and most of a bright nebula. Turn on <strong>HDR</strong> to give brighter details room above 1. Two neighboring highlights that would both end at white in SDR can then keep different brightnesses. A red, green or blue channel can cross 1 before the others, so a colored star can use headroom too.</p>
@@ -834,10 +980,10 @@
     </figure>
     <div>
       <p>Studio writes the AVIF in 10-bit Rec. 2020 with PQ, an encoding for absolute display luminance. Its encoder maps SDR white to 203 nits. Four times that light is 812 nits, the peak light level recorded in this Iris file. The number describes the file. The brightness you see depends on your viewer, screen and settings. <a href="assets/iris-display-hdr.avif">View the full-resolution HDR Iris export (AVIF, 13 MB)</a>.</p>
-      <p>For one JPEG that works on both kinds of screen, choose <strong>JPEG</strong> and <strong>With a gain map</strong>. An SDR viewer shows the base rendition. A compatible HDR viewer uses the gain map to restore highlight brightness. For more processing, choose 32-bit float TIFF, FITS or XISF to keep above-white values. Use the compressed Iris variant for a separate SDR finish. <a href="workspace.html#export">Compare export formats</a>.</p>
+      <p>For one JPEG that works on both kinds of screen, choose <strong>JPEG</strong> and <strong>With a gain map</strong>. An SDR viewer shows the base rendition. A compatible HDR viewer uses the gain map to restore highlight brightness. For more processing, choose 32-bit float TIFF, FITS or XISF to keep above-white values. Use the compressed Iris variant for a separate SDR finish. <a href="#export">Compare export formats</a>.</p>
     </div>
   </div>
-<nav class="next" aria-label="Other chapters"><a href="how-to.html">I want to…</a><a href="recipes.html">Recipes, palettes and luminance</a><a href="workspace.html">Workspace reference</a></nav>
+<nav class="next" aria-label="Other chapters"><a href="how-to.html">I want to…</a><a href="recipes.html">Recipes, palettes and luminance</a><a href="guide.html">Process your first picture</a></nav>
 </article>
 </main>
 <!-- studio-footer:start -->

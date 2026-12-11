@@ -41,7 +41,6 @@
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html" aria-current="page">Walkthroughs</a>
         <a href="stretches.html">Stretches</a>
-        <a href="workspace.html">Workspace</a>
         <a href="processing.html">Tools & processing</a>
         <a href="pixel-math.html">Pixel math</a>
         <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
@@ -59,7 +58,6 @@
       <a href="hdr.html">HDR editing and export</a>
       <a href="walkthroughs.html" aria-current="page">Walkthroughs</a>
       <a href="stretches.html">Stretches</a>
-      <a href="workspace.html">Workspace</a>
       <a href="processing.html">Tools & processing</a>
       <a href="pixel-math.html">Pixel math</a>
     </div>
@@ -437,7 +435,7 @@
       </figure></li>
   </ol>
   <h3>Give the assistant an image-processing brief</h3>
-  <p>Replace the bracketed title in the prompt with the name you gave your variant. Check the window title before you start. To compare the assistant’s result with the current edit, <a href="workspace.html#snapshots">take a snapshot</a> in the variant. Describe a visible feature the assistant can use to judge the result.</p>
+  <p>Replace the bracketed title in the prompt with the name you gave your variant. Check the window title before you start. To compare the assistant’s result with the current edit, <a href="processing.html#snapshots">take a snapshot</a> in the variant. Describe a visible feature the assistant can use to judge the result.</p>
   <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open variant named [your variant title]. List the windows and match that title before editing. If several windows match, ask me which to use. Use that instance for every edit. Read its inputs, layers and tool status. For this Iris edit, look for L, R, G and B. On fresh stacks, start with the built-in RGB with RGB stars recipe. If the variant already has Color and RGB stars, keep those groups and their settings. Show me where the RGB inputs and their separated stars go. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
     <p>Show me the starless color and compare the dust with the L input. Use L as luminance inside Color, above the three color layers. Add it if the group lacks that layer. Compare two luminance opacities and keep the one that reveals texture while retaining the blue around the core. Keep the dark dust distinct around the blue core. Bring back the separated RGB stars on their own group. Compare two star opacities over the same patch, keep the subtler one that still shows the small stars, and check the brightest cores. Show the same crop before and after, list the settings you kept and verify the variant has saved.</p></blockquote>
   <figure class="step-shot">

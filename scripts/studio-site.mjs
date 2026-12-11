@@ -7,7 +7,6 @@ const chapters = [
   ["hdr.html", "HDR editing and export"],
   ["walkthroughs.html", "Walkthroughs"],
   ["stretches.html", "Stretches"],
-  ["workspace.html", "Workspace"],
   ["processing.html", "Tools & processing"],
   ["pixel-math.html", "Pixel math"],
 ];

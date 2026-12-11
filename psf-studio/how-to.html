@@ -41,7 +41,6 @@
         <a href="hdr.html">HDR editing and export</a>
         <a href="walkthroughs.html">Walkthroughs</a>
         <a href="stretches.html">Stretches</a>
-        <a href="workspace.html">Workspace</a>
         <a href="processing.html">Tools & processing</a>
         <a href="pixel-math.html">Pixel math</a>
         <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
@@ -59,7 +58,6 @@
       <a href="hdr.html">HDR editing and export</a>
       <a href="walkthroughs.html">Walkthroughs</a>
       <a href="stretches.html">Stretches</a>
-      <a href="workspace.html">Workspace</a>
       <a href="processing.html">Tools & processing</a>
       <a href="pixel-math.html">Pixel math</a>
     </div>
@@ -104,7 +102,7 @@
         <li>If a clean wider-field linear frame or survey image of the same sky is available, click <strong>Choose…</strong> beside <strong>Reference image</strong> so Studio models only the gradient your frame has and the reference lacks.</li>
         <li>Run the tools, then tune <strong>Amount</strong> live while comparing empty sky against the outer halo.</li>
       </ol>
-      <p class="goal-links"><a href="processing.html#background">Remove a sky gradient</a> · <a href="workspace.html#protect">Protect sky structure</a></p>
+      <p class="goal-links"><a href="processing.html#background">Remove a sky gradient</a> · <a href="processing.html#protect">Protect sky structure</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-empty-edges">
@@ -115,7 +113,7 @@
         <li>Select <strong>Final picture</strong> and choose <strong>Auto</strong> under <strong>Crop</strong> for the largest clean rectangle, or <strong>Trimmed</strong> to remove empty outer margins while keeping irregular mosaic shapes—Studio draws color stacks together so uncovered borders never show colored fringes.</li>
         <li>If an external program filled the border with a non-zero pedestal or residual noise instead of 0, frame the clean interior with the <strong>Crop</strong> tool (<kbd>R</kbd>).</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#empty-edges">Leave out a stack’s empty edges</a> · <a href="workspace.html#crop">Crop and rotate</a></p>
+      <p class="goal-links"><a href="processing.html#empty-edges">Leave out a stack’s empty edges</a> · <a href="processing.html#crop">Crop and rotate</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-star-color">
@@ -377,7 +375,7 @@
         <li>Open each channel’s star-aligned stack together with its comet-aligned stack (marking stacks from external tools as <strong>A comet stack</strong> beside <strong>Holds</strong> if they lack comet headers).</li>
         <li>Confirm the <strong>Comet over its stars</strong> recipe (requires StarXTerminator). Studio aligns the comet channels, transfers color calibration from the star stacks, removes stars from the comet layers and masks stars around the comet.</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#comet">Open a comet from files</a></p>
+      <p class="goal-links"><a href="processing.html#comet">Open a comet from files</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-heal">
@@ -387,7 +385,7 @@
         <li>Select the layer or <strong>Final picture</strong>, press <kbd>Q</kbd> (<strong>Heal</strong>), set <strong>Size</strong> (<kbd>[</kbd>/<kbd>]</kbd>) and <strong>Feather</strong>, and paint over the defect—Studio finds a matching nearby patch automatically and adjusts its brightness and color in the background.</li>
         <li>For tricky regions near nebula edges, click <strong>Pick a point</strong> first to choose the exact source area.</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#heal">Heal</a></p>
+      <p class="goal-links"><a href="processing.html#heal">Heal</a></p>
     </section>
   </div>
 
@@ -400,7 +398,7 @@
         <li>Scroll to <strong>Snapshots</strong> above <strong>History</strong> and click <strong>Take snapshot</strong> with a descriptive name. Switching back later automatically saves a <strong>Before “…”</strong> snapshot so nothing is lost.</li>
         <li>On a PSF Guard server target, click the cloud save mark beside the picture name and choose <strong>Save as a variant</strong> to keep two independent documents side by side.</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#snapshots">Snapshots and History</a> · <a href="workspace.html#save">Save a document, a variant or a workspace</a></p>
+      <p class="goal-links"><a href="processing.html#snapshots">Snapshots and History</a> · <a href="processing.html#save">Save a document, a variant or a workspace</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-add-night">
@@ -410,7 +408,7 @@
         <li>For a picture stacked from light frames, copy the new lights (and any new flats) into the target’s folders, open <strong>Picture setup</strong>, and click <strong>Update stacks</strong>. Studio integrates only what changed and preserves all layers, steps and masks.</li>
         <li>For a PSF Guard server picture, rebuild the stacks on the server, open <strong>Picture setup</strong> in Studio, and click <strong>Update stacks</strong> to pull only the updated channels.</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#stack-update">Add new frames to the stacks</a> · <a href="workspace.html#server-updates">Update a picture’s stacks from the server</a></p>
+      <p class="goal-links"><a href="processing.html#stack-update">Add new frames to the stacks</a> · <a href="processing.html#server-updates">Update a picture’s stacks from the server</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-external">
@@ -420,7 +418,7 @@
         <li>Set your preferred format (<strong>16-bit TIFF</strong>, <strong>32-bit TIFF</strong>, <strong>XISF</strong> or <strong>FITS</strong>) and app under <strong>Settings → External editor</strong>.</li>
         <li>Select <strong>Final picture</strong> (or any row) and click <strong>Open in external editor</strong>. Studio writes the full upright frame, adds a synced file layer on top and opens it—every save in the external app updates the layer live inside Studio.</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#external-editor">Use a file as a layer</a></p>
+      <p class="goal-links"><a href="processing.html#external-editor">Use a file as a layer</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-proof">
@@ -430,7 +428,7 @@
         <li>Select <strong>Final picture</strong> and choose your target <strong>Color space</strong> (<strong>Display P3</strong>, <strong>sRGB</strong>, <strong>Adobe RGB</strong> or <strong>Rec. 2020</strong>).</li>
         <li>Press <kbd>Shift+G</kbd> (<strong>Gamut</strong>) to locate out-of-gamut pixels (green = outside export space; yellow = outside your screen), then press <kbd>Shift+S</kbd> (<strong>Proof</strong>) and compare <strong>Relative</strong> vs. <strong>Perceptual</strong> rendering intent before exporting.</li>
       </ol>
-      <p class="goal-links"><a href="workspace.html#export">Export an image</a> · <a href="processing.html#inspection">Inspection and proofing tools</a></p>
+      <p class="goal-links"><a href="processing.html#export">Export an image</a> · <a href="processing.html#inspection">Inspection and proofing tools</a></p>
     </section>
 
     <section class="goal-card" aria-labelledby="goal-assistant">
@@ -440,7 +438,7 @@
         <li>Register <code>psf-studio-mcp</code> with your assistant, leave your picture open, and drag a numbered ellipse with the <strong>Highlight</strong> tool around the feature you want to discuss.</li>
         <li>Ask the assistant to sample that highlight and test adjustments; every change it makes is logged in <strong>History</strong> with an <strong>MCP</strong> mark and is fully undoable.</li>
       </ol>
-      <p class="goal-links"><a href="walkthroughs.html#assistant">Process a variant with an MCP assistant</a> · <a href="workspace.html#assistant">Use a local assistant</a></p>
+      <p class="goal-links"><a href="walkthroughs.html#assistant">Process a variant with an MCP assistant</a> · <a href="processing.html#assistant">Use a local assistant</a></p>
     </section>
   </div>
 
