@@ -40,7 +40,7 @@ export function renderStudioPage(file, html) {
 </header>
 <!-- studio-header:end -->`;
   const footer = `<!-- studio-footer:start -->
-<footer><div class="foot"><span>PSF Studio 0.15</span>
+<footer><div class="foot"><span>PSF Studio 0.16</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
     <a href="https://psf-guard.com/">PSF Guard</a>

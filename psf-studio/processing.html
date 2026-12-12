@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tools &amp; processing reference · PSF Studio 0.15</title>
+  <title>Tools &amp; processing reference · PSF Studio 0.16</title>
   <meta name="description" content="Complete Stage 1 through Stage 6 reference for every tool and processing step in PSF Studio: light-frame and mosaic stacking, linear and AI tools, 12 stretch models, adjustments, canvas tools, masks, HDR and export.">
   <link rel="canonical" href="https://psf.studio/processing.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
@@ -130,7 +130,7 @@
       <ul>
         <li><strong>Calibration modes:</strong> <strong>Automatic</strong> applies every buildable master (skipping a flat without bias/dark unless a light pedestal can be measured, so vignetted corners are not over-brightened); <strong>Every master</strong> enforces all flats; <strong>Off</strong> stacks uncalibrated lights.</li>
         <li><strong>Method presets &amp; Method details:</strong> <strong>Recommended</strong> (Seiza defaults with a final satellite-trail rejection pass), <strong>Draft</strong> (faster, skips final pass and turns off drizzle), or <strong>Classic</strong>. Click <strong>Method details</strong> to expand or collapse <strong>Final pass</strong>, <strong>Normalization</strong>, <strong>Frame weights</strong>, <strong>Orientation group margin</strong> (handles meridian flips and rotator angles within 10°), <strong>Registration</strong> and <strong>Resampling</strong>.</li>
-        <li><strong>Drizzle &amp; Color cameras:</strong> Upsample dithered undersampled data onto a 1×–4× finer grid with tunable <strong>Drop size</strong> (automatically sets <strong>Final pass</strong> to <strong>Reintegrate</strong>; requires at least 3 lights and is disabled for mosaics). For one-shot-color lights, choose <strong>Demosaic</strong> or <strong>Bayer drizzle</strong>.</li>
+        <li><strong>Drizzle.</strong> With dithered frames, choose a 1× to 4× grid and adjust <strong>Drop size</strong>. Studio sets <strong>Final pass</strong> to <strong>Reintegrate</strong>. Drizzle needs at least three accepted lights. It works on mosaics and skips north-up stacks. For color cameras, choose <strong>Demosaic</strong> to use the finer grid. <strong>Bayer drizzle</strong> is a separate choice that skips the final pass on Bayer data and cannot be used for mosaics. See <a href="https://psf-guard.com/docs/stacking.html#drizzle">when to use drizzle</a>.</li>
         <li><strong>Frame selection:</strong> Set <strong>Lenient</strong>, <strong>Standard</strong> or <strong>Strict</strong>, then click <strong>Selection limits</strong> to tune thresholds against each filter’s median light: <strong>Fewest stars</strong> (clouds), <strong>Star signal</strong> (haze/focus), <strong>Elongation</strong> and <strong>Star size</strong> (wind/guiding/seeing). Picture setup lists every rejected frame and its failed metric.</li>
         <li><strong>Filters, folders &amp; updates:</strong> Click <strong>Stacked</strong> at the end of a filter row to toggle it to <strong>Left out</strong> (or back); click the trash can beside a folder or file to remove it from the list without deleting files. For mosaics, switch <strong>Picture of</strong> to <strong>Mosaic</strong> and select overlapping <code>OBJECT</code> panels. After a new night, click <strong>Update stacks</strong> in <strong>Picture setup</strong> to append compatible frames without re-stacking earlier nights, or <strong>Stack everything again</strong> for a clean rebuild.</li>
       </ul>
@@ -225,7 +225,7 @@
   <ol>
     <li>Click <strong>Open</strong> → <strong>New picture from light frames</strong> → <strong>Add folders…</strong> (or <strong>Add frame files…</strong>) and choose your light and calibration folders.</li>
     <li>When frames cover multiple targets, choose <strong>One target</strong> beside <strong>Picture of</strong> or switch to <strong>Mosaic</strong> (<span id="stack-mosaic">select at least two overlapping <code>OBJECT</code> panels; every filter needs frames in every panel</span>).</li>
-    <li>Choose <strong>Stack</strong> or <strong>Leave out</strong> per filter, pick <strong>Calibration</strong> (<strong>Automatic</strong>, <strong>Every master</strong>, <strong>Off</strong>), choose <strong>Method</strong>, <strong>Drizzle</strong>, <strong>Color cameras</strong> and <strong>Frame selection</strong>, and click <strong>Stack and open</strong>.</li>
+    <li>Click <strong>Stacked</strong> to leave a filter out or <strong>Left out</strong> to include it again. Pick <strong>Calibration</strong> (<strong>Automatic</strong>, <strong>Every master</strong>, <strong>Off</strong>), choose <strong>Method</strong>, <strong>Drizzle</strong>, <strong>Color cameras</strong> and <strong>Frame selection</strong>, and click <strong>Stack and open</strong>.</li>
   </ol>
   <p id="stack-update">After a new night, copy new lights (and flats) into the folders, open <strong>Picture setup</strong>, and click <strong>Update stacks</strong> to integrate only what changed while keeping all layers, steps and masks (or click <strong>Stack everything again</strong> for a full rebuild).</p>
 
@@ -311,6 +311,9 @@
     <a href="assets/iris-color-calibration.jpg"><img src="assets/iris-color-calibration.jpg" width="1600" height="1062" alt="The Iris Nebula color calibration panel shows Chroma LRGB and IMX455 mono." loading="lazy"></a>
     <figcaption>For the Iris Nebula’s ZWO ASI6200MM Pro, choose <strong>Chroma LRGB</strong> and <strong>IMX455 mono</strong>. The selected R input is at left and the calibrated picture is at right.</figcaption>
   </figure>
+
+  <p>With the filter and sensor curves, Studio converts broadband colors to Rec. 2020 after matching channel gains. If the report shows “Colors kept as the camera recorded them”, check the missing curves or sensor. If you processed only some RGB channels before calibration, Studio can’t mix the three. Check the preparation report and apply the same steps to all three channels.</p>
+  <p>For stacks from Guard, <a href="https://psf-guard.com/docs/calibration-masters.html#rig-filters">save your rig’s filters</a> before building the stacks. Studio reads the camera from the header when you open a stack file. Rebuild older stacks for updated headers or choose the sensor yourself.</p>
 
   <h4 id="continuum">Subtract continuum</h4>
   <p>For pictures with broadband and emission-line stacks, select a line input and choose <strong>Subtract</strong> under <strong>Continuum</strong>. Studio estimates the broadband light under the emission using R, G and B. The choice applies to Ha, OIII and SII together. Run the tools, then use the resulting line, such as <strong>Ha line</strong>, as a layer input. Select <strong>Keep</strong> for the original continuum. A derived line accepts adjustments. Put processing tools on its source input.</p>
@@ -816,6 +819,18 @@
     <figcaption>Above the canvas, layouts sit to the left of the zoom and rotation controls. The inspection controls farther right open the histogram, clipping and loupe views.</figcaption>
   </figure>
 
+  <h3 id="proof">Proof the colors before you export</h3>
+  <p>Studio combines the layers in Rec. 2020. A bright red filament might fit that space but lose saturation when you share an sRGB file. To see whether that matters, compare the filament with nearby shades of red.</p>
+  <ol>
+    <li>Select <strong>Final picture</strong>. Under <strong>Export → Color space</strong>, choose <strong>sRGB</strong> for sites that ignore profiles, <strong>Display P3</strong> for wide-gamut screens, <strong>Adobe RGB</strong> for a printer that requests it or <strong>Rec. 2020</strong> for Studio’s full range. The picture remembers this choice. New pictures start in Display P3.</li>
+    <li>Press <kbd>Shift+G</kbd> for <strong>Gamut</strong>. Green marks pixels that will lose saturation in the file. Yellow marks colors the file can keep but this screen can’t show. Turn off <strong>Gamut</strong> to see the picture again.</li>
+    <li>Click <strong>Proof</strong> beside <strong>View stretch</strong> and click <strong>Off</strong> to enable it, or press <kbd>Shift+S</kbd>. Compare the same patch with proofing on and off. Your screen still limits the colors you can see.</li>
+    <li>Compare <strong>Proof intent</strong> options. <strong>Relative</strong> preserves colors in range but can make saturated reds look alike. <strong>Perceptual</strong> reduces saturation near the limit so those shades stay distinct. This choice sets <strong>Intent</strong> in the export too. Rec. 2020 needs no conversion, so it has no export intent control. <strong>Screen intent</strong> changes only the canvas on this computer.</li>
+  </ol>
+  <h4 id="pick-color">Choose a layer color</h4>
+  <p>Select a layer and click <strong>Color → Pick color</strong>. Drag sideways to change hue and up to increase saturation. A dotted line marks the display limit when the screen covers less than the export space. <strong>Fit output</strong> or <strong>Fit screen</strong> reduces the layer’s saturation to the corresponding limit. Click <strong>Done</strong> to close the picker.</p>
+  <p>Under <strong>Settings → Colors</strong>, set <strong>Picker</strong> to <strong>Rec. 2020</strong> to see the full range. Hatching marks colors outside the chosen export space. <strong>New RGB</strong> sets the primaries for new RGB layers. Choose <strong>Rec. 2020</strong> for maximum saturation or <strong>Color space</strong> to start within the output range. Existing layers keep their colors.</p>
+
   <h3 id="snapshots">Snapshots &amp; History</h3>
   <p id="history">Scroll to <strong>History</strong> at the bottom of the tree to click any earlier edit and inspect the document at that point (later entries appear dimmed; making a new edit replaces dimmed entries). To preserve competing treatments without losing history, scroll to <strong>Snapshots</strong> just above <strong>History</strong>, click <strong>Take snapshot</strong>, and name it. Restoring a snapshot automatically saves your current state as <strong>Before “…”</strong>. A picture holds up to 100 snapshots (removing the oldest automatic snapshot first), syncs them to PSF Guard projects, and bundles them in exported <code>.psfstudio</code> workspaces.</p>
   <div class="study-links">
@@ -824,15 +839,16 @@
   </div>
 
   <h3 id="settings">Settings, problems &amp; saving</h3>
-  <p>Open <strong>Settings</strong> in the top bar to install <strong>Star catalog</strong>, <strong>Blind index</strong>, <strong>Object catalog</strong> (for catalog object masks and background protection), <strong>Gaia photometry</strong>, optional <strong>Gaia spectra</strong>, <strong>Seiza noise model</strong>, <strong>Seiza sharpen model</strong> and <strong>ONNX Runtime</strong> (or read/download them from a connected PSF Guard server), choose <strong>16-bit</strong> vs. <strong>32-bit</strong> <strong>Canvas</strong> sample precision (exports always use full precision), set <strong>PNG and JPEG color space</strong> (Display P3, sRGB or Rec. 2020), and configure <strong>External editor</strong> format and app. <span id="problems">Click the warning triangle in the top bar</span> to inspect any unfinished tool run, missing catalog or failed save.</p>
+  <p>Open <strong>Settings</strong> in the top bar to install <strong>Star catalog</strong>, <strong>Blind index</strong>, <strong>Object catalog</strong> (for catalog object masks and background protection), <strong>Gaia photometry</strong>, optional <strong>Gaia spectra</strong>, <strong>Seiza noise model</strong>, <strong>Seiza sharpen model</strong> and <strong>ONNX Runtime</strong> (or read/download them from a connected PSF Guard server), choose <strong>16-bit</strong> vs. <strong>32-bit</strong> <strong>Canvas</strong> sample precision (exports always use full precision), choose <a href="#pick-color">color picker defaults</a>, and configure <strong>External editor</strong> format and app. <span id="problems">Click the warning triangle in the top bar</span> to inspect any unfinished tool run, missing catalog or failed save.</p>
   <p id="save"><strong>Save, variants &amp; workspaces:</strong> Local edits auto-save under <strong>Recent pictures</strong>. Linked server pictures save to PSF Guard (or choose <strong>Save this picture to the target</strong> in the PSF Guard panel); click the cloud save mark beside the picture name and choose <strong>Save as a variant</strong> to fork a treatment, or <strong>Open the newer version</strong> / <strong>Save as a copy</strong> when another session saved a newer revision. To move a complete editable picture (document, history, snapshots, stacks and file layers) to another computer, click <strong>Export workspace…</strong> under <strong>Final picture</strong> and open the <code>.psfstudio</code> file via <strong>Open → Import workspace…</strong>.</p>
 
   <h3 id="export">Export, external editor &amp; MCP assistant</h3>
+  <p>Choose the <a href="#proof">color space and rendering intent</a> for this picture. PSF Guard uses those settings too when it exports the picture. TIFF, PNG and JPEG embed an ICC profile. FITS and XISF identify the color space with <code>COLORSPC</code>.</p>
   <p>Select <strong>Final picture</strong> (or any row) and choose a format and <strong>Size</strong> (<strong>Full</strong>, <strong>4096 px</strong>, <strong>2560 px</strong> or <strong>1600 px</strong> long side—lightly sharpened when downsized, or kept as-is if already smaller) under <strong>Export</strong> (enable <strong>Also save to the project</strong> on server documents to attach a copy):</p>
   <dl>
     <dt>TIFF</dt><dd><strong>16-bit</strong> for integer editors or <strong>32-bit float</strong> to retain values above SDR white; embeds the chosen <strong>Color space</strong> profile.</dd>
-    <dt>PNG and JPEG</dt><dd>16-bit PNG or 8-bit JPEG (for HDR pictures, choose <strong>Gain map</strong> for displays that support HDR highlights alongside SDR base compatibility, or <strong>SDR only</strong>).</dd>
-    <dt>AVIF, HDR</dt><dd>10-bit Rec. 2020 with the PQ transfer function.</dd>
+    <dt>PNG and JPEG</dt><dd>16-bit PNG or 8-bit JPEG (for HDR pictures, choose <strong>Gain map</strong> for displays that support HDR highlights alongside SDR base compatibility, or <strong>SDR only</strong>). Adobe RGB JPEGs always contain just the SDR rendition.</dd>
+    <dt>AVIF, HDR</dt><dd>10-bit Rec. 2020 with the PQ transfer function. The file contains only colors in the chosen export space.</dd>
     <dt>FITS and XISF</dt><dd>32-bit float samples (single-channel preserved for mono inputs and masks; select a row before its stretch to export linear pixels).</dd>
   </dl>
   <figure class="detail">
@@ -897,6 +913,8 @@
       <tr><th scope="row">Show or hide Signal to noise</th><td><kbd>Shift + N</kbd></td><td><kbd>Shift + N</kbd></td></tr>
       <tr><th scope="row">Show or hide the Loupe</th><td><kbd>L</kbd></td><td><kbd>L</kbd></td></tr>
       <tr><th scope="row">Show or hide Loupe numbers</th><td><kbd>Shift + L</kbd></td><td><kbd>Shift + L</kbd></td></tr>
+      <tr><th scope="row">Show colors outside the file or screen gamut</th><td><kbd>Shift + G</kbd></td><td><kbd>Shift + G</kbd></td></tr>
+      <tr><th scope="row">Turn export proofing on or off</th><td><kbd>Shift + S</kbd></td><td><kbd>Shift + S</kbd></td></tr>
       <tr><th scope="row">Turn HDR on or off</th><td><kbd>H</kbd></td><td><kbd>H</kbd></td></tr>
       <tr><th scope="row">Highlight pixels above SDR white with HDR on</th><td><kbd>Shift + J</kbd></td><td><kbd>Shift + J</kbd></td></tr>
       <tr><th scope="row">Lower or raise HDR headroom by half a stop with HDR on</th><td><kbd>comma</kbd> or <kbd>period</kbd></td><td><kbd>comma</kbd> or <kbd>period</kbd></td></tr>
@@ -922,7 +940,7 @@
 </article>
 </main>
 <!-- studio-footer:start -->
-<footer><div class="foot"><span>PSF Studio 0.15</span>
+<footer><div class="foot"><span>PSF Studio 0.16</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
     <a href="https://psf-guard.com/">PSF Guard</a>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0.16 Release Notes — PSF Guard</title>
+  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.0. Check picture compatibility, export settings and worker versions, then explore the changes and fixes.">
+  <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
+  <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
+<!-- google-tag:start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1059723840');
+  gtag('config', 'GT-WPLWLB7B');
+</script>
+<!-- Event snippets for Outbound click conversions (call from a link's onclick). -->
+<!-- gtag_report_conversion: Download + GitHub links (same-tab; navigates after the beacon). -->
+<!-- gtag_report_demo: the Live demo link (target=_blank; fire-and-forget so the new tab still opens). -->
+<script>
+function gtag_report_conversion(url) {
+  var done = false;
+  var go = function () {
+    if (done) return;
+    done = true;
+    if (typeof(url) !== 'undefined') { window.location = url; }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/lLNaCJjDgdccEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': go
+  });
+  setTimeout(go, 1000);
+  return false;
+}
+function gtag_report_demo() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/haZMCIXZ6dYcEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD'
+  });
+}
+</script>
+<!-- google-tag:end -->
+  <link rel="stylesheet" href="../psf-studio/navigation.css?v=08eee66f02916884">
+</head>
+<body>
+
+<!-- site-header:start -->
+<header class="site-header">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="Products">
+      <a href="../" aria-current="true"><img src="../psf-studio/assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="https://psf.studio/"><img src="../psf-studio/assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+      <a href="https://seiza.fyi/"><img src="../psf-studio/assets/seiza.png" width="24" height="24" alt="">Seiza</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="../#planning">Plan observations</a>
+        <a href="../#screening">Grade frames</a>
+        <a href="../#stacking">Stack images</a>
+        <a href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+        <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="../docs/">Guard getting started</a>
+        <a href="../docs/install.html">Installation</a>
+        <a href="../docs/planning.html">Planning</a>
+        <a href="../docs/grader.html">Library &amp; Grader</a>
+        <a href="../docs/stacking.html">Stacks</a>
+        <a href="https://psf.studio/guide.html">Studio getting started</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="../#install">Download</a>
+  </nav>
+  <script defer src="../psf-studio/navigation-menus.js"></script>
+</header>
+<!-- site-header:end -->
+
+<div class="docs-wrap">
+<!-- docs-nav:start -->
+<aside class="docs-nav">
+<details class="docs-menu" open>
+  <summary>Browse documentation</summary>
+  <div class="docs-nav-sections">
+  <h4>Start</h4>
+  <ul>
+    <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.16.html">New in 0.16</a></li>
+    <li><a href="release-notes-0.16.html" class="active" aria-current="page">0.16 Release Notes</a></li>
+    <li><a href="new-in-0.15.html">New in 0.15</a></li>
+    <li><a href="release-notes-0.15.html">0.15 Release Notes</a></li>
+    <li><a href="new-in-0.14.html">New in 0.14</a></li>
+    <li><a href="release-notes-0.14.html">0.14 Release Notes</a></li>
+    <li><a href="new-in-0.13.html">New in 0.13</a></li>
+    <li><a href="release-notes-0.13.html">0.13 Release Notes</a></li>
+    <li><a href="new-in-0.12.html">New in 0.12</a></li>
+    <li><a href="release-notes-0.12.html">0.12 Release Notes</a></li>
+    <li><a href="install.html">Installation</a></li>
+    <li><a href="grader.html">Library & Grader</a></li>
+    <li><a href="importing.html">Import Images</a></li>
+  </ul>
+  <h4>Review</h4>
+  <ul>
+    <li><a href="screening.html">Quality Screening</a></li>
+    <li><a href="astrometry.html">Sky Context & Solver</a></li>
+    <li><a href="astrometry-quality.html">Astrometry Quality</a></li>
+    <li><a href="satellites.html">Satellite Tracks</a></li>
+    <li><a href="sky.html">Sky Coverage</a></li>
+  </ul>
+  <h4>Stack</h4>
+  <ul>
+    <li><a href="stacking.html">Stacks</a></li>
+    <li><a href="wbpp.html">WBPP Runs</a></li>
+    <li><a href="calibration.html">Calibration Libraries</a></li>
+    <li><a href="calibration-grading.html">Calibration Grades & Coverage</a></li>
+    <li><a href="calibration-flats.html">Flats & Dust Changes</a></li>
+    <li><a href="calibration-masters.html">Calibration Masters & Settings</a></li>
+    <li><a href="exporting.html">Export & AstroBin</a></li>
+  </ul>
+  <h4>Plan</h4>
+  <ul>
+    <li><a href="planning.html">Planning</a></li>
+    <li><a href="framing.html">Framing</a></li>
+    <li><a href="activation.html">Exposures & Activation</a></li>
+    <li><a href="rigs.html">Rigs, Sites & Live</a></li>
+    <li><a href="collaboration.html">Collaboration</a></li>
+  </ul>
+  <h4>Operate</h4>
+  <ul>
+    <li><a href="storage.html">Storage & Performance</a></li>
+    <li><a href="workers.html">Workers</a></li>
+    <li><a href="backups.html">Backups</a></li>
+  </ul>
+  <h4>Server</h4>
+  <ul>
+    <li><a href="configuration.html">Configuration & API</a></li>
+    <li><a href="authentication.html">Server Accounts</a></li>
+    <li><a href="sync-plugin.html">Connect N.I.N.A.</a></li>
+    <li><a href="mcp.html">MCP for Agents</a></li>
+  </ul>
+  <h4>Advanced workflows</h4>
+  <ul>
+    <li><a href="workflows.html">Rejects & Database Transfer</a></li>
+    <li><a href="cli.html">CLI Reference</a></li>
+  </ul>
+  <h4>PixInsight</h4>
+  <ul>
+    <li><a href="pixinsight.html">PixInsight Scripts</a></li>
+  </ul>
+  <h4>Project</h4>
+  <ul>
+    <li><a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/releases" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases')">Releases</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/issues" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/issues')">Report an issue</a></li>
+    <li><a href="https://theatr.us/software">More at theatr.us</a></li>
+  </ul>
+  </div>
+</details>
+<script>
+  (() => {
+    const menu = document.currentScript.previousElementSibling;
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const sync = () => { menu.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+    const nav = menu.parentElement;
+    const active = menu.querySelector("a.active");
+    if (active && nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+    }
+  })();
+</script>
+</aside>
+<!-- docs-nav:end -->
+
+<main class="docs-main">
+<h1>0.16 Release Notes</h1>
+<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars.</p>
+<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.0</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
+
+<h2 id="upgrading">Before you upgrade</h2>
+<ul>
+<li><strong>Keep a separate copy for older versions.</strong> Once Studio saves a picture in 0.16, earlier versions cannot open it. If you need both versions, use <strong>Final picture → Export workspace…</strong> in the older app first. A snapshot inside a converted picture uses the new format too. Update every computer you edit on and the Guard server that renders the picture.</li>
+<li><strong>Check your export color.</strong> Studio now saves <strong>Color space</strong> with each picture. The default is Display P3. Choose Rec. 2020 under <strong>Final picture → Export</strong> to retain the previous color range for TIFF, FITS or XISF. Pure RGB layers now use the Rec. 2020 primaries. Other existing layer colors stay the same.</li>
+<li><strong>Allow for another processing run.</strong> Guard marks older previews calibrated with sensor curves out of date and recomposes previews made with filter curves. Studio prepares pictures calibrated with curves again when you open them. Click <strong>Run tools</strong> if automatic runs are off. Guard repeats preparation when it next renders the picture.</li>
+<li><strong>Update <a href="workers.html">stack workers</a> with the server.</strong> A worker needs matching PSF Guard and Seiza stacking versions to claim stack builds. If you’re moving from 0.14 or earlier, also read the <a href="release-notes-0.15.html#upgrading">0.15 upgrade notes</a>.</li>
+</ul>
+
+<h2 id="download">Download PSF Guard and PSF Studio 0.16.0</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Computer</th><th>PSF Guard</th><th>PSF Studio</th></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF-Guard-0.16.0-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF.Guard_0.16.0_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
+<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF.Guard_0.16.0_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF.Studio_0.16.0_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
+<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF-Guard-0.16.0-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF.Guard_0.16.0_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/psf-studio-0.16.0-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.0/PSF-Studio-0.16.0-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
+</table>
+</div>
+<p>In the Guard desktop app, choose <strong>Install update</strong> when prompted. To update standalone Studio, install the new download. For Docker, the Fedora RPM and CLI binaries, see <a href="install.html#server">server installation</a>.</p>
+
+<h2 id="v0-16-0">0.16.0</h2>
+<h3 id="stacking">Stack and calibrate</h3>
+<ul>
+<li><a href="stacking.html#drizzle">Drizzle</a> places dithered exposures on a 1× to 4× grid. Mosaics retain their matched panel backgrounds and blended seams. A change to drizzle alone reuses each stack’s checkpoint.</li>
+<li>Studio shares Guard’s method presets. Expand <strong>Method details</strong> for individual settings. <a href="https://psf.studio/processing.html#stack-lights">Frame selection</a> compares each light with others in the same filter and panel. Review excluded lights in <strong>Picture setup</strong> and click <strong>Update stacks</strong> to apply changes.</li>
+<li><a href="calibration-masters.html#rig-filters">Rig filters</a> and the camera model travel with new stacks. Guard previews use sRGB and Studio works in Rec. 2020. Without response curves, calibration adjusts channel gains and reports why colors stayed in the camera’s range. Studio can calibrate narrowband lines without RGB. Their palette still assigns false color.</li>
+</ul>
+<h3 id="recipes">Combine and stretch channels</h3>
+<ul>
+<li><a href="https://psf.studio/recipes.html#choose">Recipes</a> show which layers they replace before you click <strong>Use this recipe</strong>. <strong>Add to this picture</strong> lets you change one part and undo it in one step, including in a browser.</li>
+<li>Build a super luminance from LRGB, synthesize luminance from RGB or narrowband lines, or use Ha alone for brightness. Choose sulfur in gold or color stars from Ha and OIII. New recipes with separate color stars start <strong>Star stretch</strong> at 3.</li>
+<li>Use a <a href="https://psf.studio/stretches.html#masked-stretch">Masked stretch</a> to protect highlights. Select a reference with <strong>Fit to</strong> in Linear fit and link stretches to preserve differences in brightness. New Layered stretches start <strong>Faint light</strong> at 0.5. Existing ones keep 0.</li>
+<li>Give a bright core a second stretch and match its edge, or fill a saturated core from shorter exposures or narrowband channels. <strong>Input shown → Before stretch</strong> lets two layers stretch one source independently.</li>
+</ul>
+<h3 id="editing">Edit and inspect a picture</h3>
+<ul>
+<li><a href="https://psf.studio/processing.html#catalog-mask">Catalog masks</a> protect galaxies, nebulae and clusters. Select by color, grow a mask over halos or shrink it before smoothing. Pixel math adds <code>hue</code>, <code>saturation</code>, <code>near_hue</code>, <code>within</code> and the <strong>Deepen</strong> template.</li>
+<li>Reduce color noise and star fringes, add Glow or a Black point, or use soft light and overlay for contrast. Adjust Texture and Clarity by feature size. Try Local histogram equalization for flat detail and Multiscale HDR on dark structure for dust lanes.</li>
+<li>Remove stars before or after stretching. When you add the stars back, you can change their opacity, blend and mask. <strong>Settings for</strong> replaces <strong>Own settings</strong> on input steps. Move, copy or remove rows from the bottom bar.</li>
+<li><strong>Signal to noise</strong> maps a stack’s signal above the sky. <strong>Loupe numbers</strong> adds per-stack measurements and color coordinates. The histogram shows the sky’s color balance and the fraction of bright pixels that have yet to clip.</li>
+<li><strong>Trimmed</strong> preserves irregular mosaic edges. <strong>Auto</strong> finds a clean rectangle. Studio excludes empty borders from measurements and avoids false colors where a channel has no data.</li>
+</ul>
+<h3 id="export">Preview and export</h3>
+<p>Choose layer colors with <strong>Pick color</strong>. Use <a href="https://psf.studio/processing.html#proof">Gamut and Proof</a> to check what changes on your screen and in the file. Export a smaller copy and choose sRGB, Display P3, Adobe RGB or Rec. 2020. Both apps tag color files and convert colors on multiple cores.</p>
+<h3 id="fixes">Fixes and other changes</h3>
+<p>Check layers with a masked Output stretch after updating. Studio calculates the stretch from the whole layer, so the result can look different. Group stretches now appear in exports, returned stars keep their brightness and a noisy RGB sky stays neutral. Linear fit matches sky levels again. Pictures with empty edges, star removal or Linear fit may need another run.</p>
+<p>Undo and Redo work through older edits again. Saving history no longer pauses editing. Split views, row changes, panning and zooming respond faster on large images. <strong>Shown in SDR</strong> appears only for an HDR picture displayed in SDR. <a href="install.html#updates">Update checks</a> now include the operating system.</p>
+<p>See the <a href="https://github.com/theatrus/psf-guard/releases/tag/v0.16.0">0.16.0 release on GitHub</a> for all packages and the full change list.</p>
+</main>
+</div>
+
+<script src="../js/lightbox.js?v=1" defer></script>
+</body>
+</html>
