@@ -3724,3 +3724,52 @@ export pixels, measured from the top left.
 All inline WebPs use Lanczos filtering when reduced, quality 89 and the
 source ICC profile when present. The grayscale gain-plane crop has no
 contrast adjustment.
+
+
+## Studio recipe, processing and workspace captures · 2026-12-11
+
+Captured the complete macOS Studio window from the 0.15.5-labeled development
+bundle in Applications. The bundle includes the interface from
+[PSF Guard #1218](https://github.com/theatrus/psf-guard/pull/1218).
+The figures were reduced to 1600 px wide in sRGB. Open a figure to
+read the controls at that size. The gold reference is the open SNR G132
+picture, revision 49. The other captures use local documents with snapshots
+before edits. The two recipe confirmation figures show the pending decision.
+
+| Figure | Source and reshoot state |
+|---|---|
+| `processing-blackpoint.jpg` | G132 gold, Starfront UltraCat 131. Add Black point above the composition. Compare the selected layer with the final picture. |
+| `processing-color-noise-equalize.jpg` | G132 gold, Starfront UltraCat 131. Add Color noise reduction. Select the layer and show it with the final picture. |
+| `processing-dark-structure.jpg` | G132 gold, Starfront UltraCat 131. Add Multiscale HDR, choose Dark structure, then compare the selected layer with the final picture. |
+| `processing-glow-blackpoint.jpg` | G132 gold, Starfront UltraCat 131. Add Glow, set Amount 0.22, Radius 26 and Black point 0.21. |
+| `processing-linear-fit.jpg` | G132 gold, Starfront UltraCat 131. Select Linear fit under Ha. Show this input with the final picture. |
+| `processing-local-equalize.jpg` | G132 gold, Starfront UltraCat 131. Add Local histogram equalization and select its layer. |
+| `processing-star-removal-after.jpg` | G132 gold, Starfront UltraCat 131. Select Star removal on Ha. Set Removes stars to After the stretch. |
+| `recipes-add-to-picture.jpg` | G132 gold, Starfront UltraCat 131. Request Synthetic luminance in Add to this picture. Capture the change list and its confirmation. |
+| `recipes-ha-oiii-stars.jpg` | G132 gold, Starfront UltraCat 131. Use Narrowband with stars colored from Ha and OIII. Select the Stars from Ha and OIII group. |
+| `recipes-narrowband-core.jpg` | G132 gold, Starfront UltraCat 131. Use RGB with a narrowband core. Select its Bright core mask and show it beside the final picture. |
+| `recipes-nb-synthetic-lum.jpg` | G132 gold, Starfront UltraCat 131. Use Narrowband with a synthetic luminance. Select Weighted sum after processing. |
+| `recipes-sulfur-gold.jpg` | G132 gold, Starfront UltraCat 131. Capture the open saved G132 gold picture on Final picture with the expanded layer tree. |
+| `stretch-link-with.jpg` | G132 gold, Starfront UltraCat 131. Select the first Stretch under Ha with OIII linked. |
+| `tools-adjustment-menu.jpg` | G132 gold, Starfront UltraCat 131. Select Final picture and open the Adjustment menu under Combine. |
+| `tools-canvas-strip.jpg` | G132 gold, Starfront UltraCat 131. Take the Crop tool in hand. Mark the tool rail alongside the canvas. |
+| `tools-export-workspace.jpg` | G132 gold, Starfront UltraCat 131. Select Final picture and turn on HDR with two stops. Show the crop and export controls at right. |
+| `tools-inspection-bar.jpg` | G132 gold, Starfront UltraCat 131. Select Final picture. Mark the layouts, rotation and inspection controls on the top bar. |
+| `tools-linear-inspector.jpg` | G132 gold, Starfront UltraCat 131. Select Ha and show it beside the final picture. Keep the input inspector visible. |
+| `tools-snr-loupe.jpg` | G132 gold, Starfront UltraCat 131. Show the OIII Signal to noise overlay and Loupe numbers. Sample near the bright knot. |
+| `workspace-empty-edges.jpg` | G132 gold, Starfront UltraCat 131. Select the OIII Stack row. The inspector includes the status of the stack’s empty border. |
+| `workspace-trimmed-crop.jpg` | G132 gold, Starfront UltraCat 131. Select Final picture and Trimmed. Keep the chosen crop and the canvas in view. |
+| `mask-select-color.jpg` | G132 gold, Starfront UltraCat 131. Create a computed mask and set Select a color with hue 211, width 65 and soft edge 0.22. |
+| `mask-grow-stars.jpg` | G132 gold, Starfront UltraCat 131. Use the red stars as the input to a computed mask. Set Grow by to 5 px and Smoothing to 2 px. |
+| `mask-catalog-objects.jpg` | G132 gold, Starfront UltraCat 131. Create a catalog mask for LBN 648 and set Soft edge to 0.30. Use the mask and picture layout. |
+| `math-color-mask.jpg` | G132 gold, Starfront UltraCat 131. Create a computed mask using hue and brightness expressions. Show its inspector beside the mask and picture. |
+| `recipes-picture-setup.jpg` | Iris Nebula, Starfront UltraCat 131. In Picture setup choose LRGB with a Masked stretch. Capture the confirmation before clicking Use this recipe. Mark the confirmation button. |
+| `iris-color-calibration.jpg` | Iris Nebula, Starfront UltraCat 131. Select Color calibration under R. Chroma LRGB and IMX455 mono match the rig’s filters and ASI6200MM Pro. Studio measured 188 calibration stars. |
+| `recipes-weighted-sum.jpg` | Iris Nebula, Starfront UltraCat 131. On the calibrated Iris copy, apply LRGB with a super luminance and finish running the tools. Select the derived input’s Weighted sum. |
+| `stretch-masked-compare.jpg` | Iris Nebula, Starfront UltraCat 131. Apply LRGB with a Masked stretch on the calibrated copy. Confirm the recipe and select the first Stretch under L. Mark the Stretch selector. |
+| `stretch-bright-core-match.jpg` | Iris Nebula, Starfront UltraCat 131. On the calibrated LRGB super-luminance copy, add Second stretch for a bright core. Select the new layer and run Match at the edge. |
+| `tools-stretch-inspector.jpg` | Iris Nebula, Starfront UltraCat 131. Select the first Stretch under L. Keep both the selected input and final color picture in view. |
+| `processing-short-exposures.jpg` | Iris Nebula, Starfront UltraCat 131. Compare the Guard red stacks of 300 s and 120 s from project 1. Prepare both as the red channel in separate exposure groups. Select the 300-second Stack and set Fill from to R 120 s. Capture after the tools finish. |
+| `step-export-crop.jpg` | Heart of the Soul Nebula, Starfront UltraCat 131. From a local copy of saved revision 19, select Final picture and Trimmed. Mark the crop choices and dimensions at right. |
+| `tools-stacker-setup.jpg` | Heart of the Soul Nebula, Starfront UltraCat 131. On Open a picture, scan the 2026-11-05 light folder (26 OIII frames). Scroll to method, drizzle and frame selection. |
+| `tools-stacker-details.jpg` | Heart of the Soul Nebula, Starfront UltraCat 131. On the same scan, scroll up to include the filter table, matching calibration counts and Automatic mode. |

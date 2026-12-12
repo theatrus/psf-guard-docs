@@ -7,7 +7,7 @@
   <meta name="description" content="Complete Stage 1 through Stage 6 reference for every tool and processing step in PSF Studio: light-frame and mosaic stacking, linear and AI tools, 12 stretch models, adjustments, canvas tools, masks, HDR and export.">
   <link rel="canonical" href="https://psf.studio/processing.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=8b96cbb6f43fcfc2">
+  <link rel="stylesheet" href="studio.css?v=7ac578a5fd2876f5">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -168,22 +168,14 @@
     </section>
   </div>
 
-  <!-- SHOT: psf-studio/assets/tools-stacker-setup.webp | New picture from light frames setup screen showing light/calibration folders, target filter table (Lights, Exposure, Bias, Darks, Flats counts), Calibration selector and Method/Drizzle/Frame selection controls | PSF Studio's built-in stacker matches calibration frames, rejects poor lights against per-filter medians, and stacks mosaics or single targets locally. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-stacker-setup.webp</code></div>
-      <p>Capture the <strong>New picture from light frames</strong> page showing added folders, the filter table with <strong>Bias</strong>, <strong>Darks</strong> and <strong>Flats</strong> match counts, <strong>Calibration</strong> (<strong>Automatic</strong>), and the <strong>Stacking</strong> section with <strong>Method</strong>, <strong>Drizzle</strong> and <strong>Frame selection</strong>.</p>
-    </div>
-    <figcaption>Check calibration coverage per filter, choose a stacking method and drizzle scale, and set frame-selection strictness before clicking <strong>Stack and open</strong>.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-stacker-setup.jpg"><img src="assets/tools-stacker-setup.jpg" width="1600" height="1062" alt="Stacking options on the Open a picture page, with calibration mode, method, drizzle and frame selection." loading="lazy"></a>
+    <figcaption>In <strong>Open</strong>, scroll to <strong>New picture from light frames</strong>. The settings below the filter table control which frames Studio stacks and how it combines them.</figcaption>
   </figure>
 
-  <!-- SHOT: psf-studio/assets/tools-stacker-details.webp | Expanded Method details and Selection limits in Picture setup alongside a completed filter run table showing stacked counts, rejected frames and reasons | Method details and Selection limits expose Seiza's normalization, weighting, orientation margin, resampling and quality thresholds. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-stacker-details.webp</code></div>
-      <p>Capture <strong>Picture setup</strong> with <strong>Method details</strong> (<strong>Final pass</strong>, <strong>Normalization</strong>, <strong>Frame weights</strong>, <strong>Orientation group margin</strong>, <strong>Registration</strong>, <strong>Resampling</strong>) and <strong>Selection limits</strong> expanded above the last-run table showing stacked and rejected frame counts.</p>
-    </div>
-    <figcaption>Expand <strong>Method details</strong> and <strong>Selection limits</strong> to inspect or customize Seiza’s stacking parameters and review which frames were excluded.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-stacker-details.jpg"><img src="assets/tools-stacker-details.jpg" width="1600" height="1062" alt="Heart of the Soul OIII lights in the filter table, with match counts and stacking settings below." loading="lazy"></a>
+    <figcaption>Studio found 26 OIII lights in this folder. <strong>None</strong> under <strong>Bias</strong>, <strong>Darks</strong> and <strong>Flats</strong> shows that this scan found no matching calibration frames.</figcaption>
   </figure>
 
   <h3 id="open">Open a picture</h3>
@@ -204,13 +196,9 @@
   <h4 id="empty-edges">Leave out a stack’s empty edges</h4>
   <p>Studio automatically detects solid zero-filled regions that touch a stack’s border and excludes them from stretches, background extraction, <strong>Linear fit</strong>, <strong>Weighted sum</strong>, tools and <strong>Auto</strong> crop while keeping scattered clipped sky pixels and interior zeros. R, G and B form one color group and Ha, OIII and SII form another; wherever one visible stack in a color group lacks a sample (seen under <strong>Trimmed</strong> or <strong>Whole</strong> crop), Studio draws none of that color’s layers so uncovered edges never show colored fringes. Select an input’s bottom <strong>Stack</strong> row to inspect the excluded share under <strong>Empty edges</strong> and switch between <strong>Left out</strong> and <strong>Kept</strong> if real image pixels equal 0. Borders filled with a non-zero pedestal or gradient noise must be cropped with the <a href="#crop">Crop tool</a>.</p>
 
-  <!-- SHOT: psf-studio/assets/workspace-empty-edges.webp | Input Stack inspector showing Empty edges share and Left out / Kept toggle beside a rotated or mosaic border rendered cleanly in black without colored fringes | Studio automatically leaves out zero-filled border areas and draws color stacks together so uncovered edges never show colored fringes. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/workspace-empty-edges.webp</code></div>
-      <p>Capture an input’s <strong>Stack</strong> inspector showing the <strong>Empty edges</strong> percentage and the <strong>Left out</strong> / <strong>Kept</strong> control beside a mosaic or rotated stack under <strong>Trimmed</strong> crop showing clean black margins with no color fringe.</p>
-    </div>
-    <figcaption>Select an input’s <strong>Stack</strong> row to see how much empty border Studio excluded and switch between <strong>Left out</strong> and <strong>Kept</strong> if needed.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/workspace-empty-edges.jpg"><img src="assets/workspace-empty-edges.jpg" width="1600" height="1062" alt="OIII Stack selected in the Studio workspace, with input measurements at right." loading="lazy"></a>
+    <figcaption>Select an input’s <strong>Stack</strong> row. When the stack contains an empty border, <strong>Empty edges</strong> in the inspector shows the excluded area and offers <strong>Left out</strong> and <strong>Kept</strong>.</figcaption>
   </figure>
 
   <h4 id="short-exposures">Fill a saturated core from short exposures</h4>
@@ -222,14 +210,9 @@
   </ol>
   <p>Studio matches the two stacks’ brightness and blends seamlessly across the saturated patch while keeping the lower-noise long stack everywhere else. Beneath <strong>Fill from</strong>, Studio reports how much of the stack came from the short exposures (or why it could not match brightness or found the short core saturated too).</p>
 
-  <!-- SHOT: psf-studio/assets/processing-short-exposures.webp | Long stack Channel stack inspector showing Saturated parts -> Fill from set to the short-exposure stack and the blended share readout, beside a crop showing detail restored in a bright core | Fill from blends a short-exposure stack into saturated cores while keeping the low-noise long stack everywhere else. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-short-exposures.webp</code></div>
-      <p>Capture the <strong>Channel stack</strong> inspector for a long-exposure input showing <strong>Saturated parts → Fill from</strong> set to a short-exposure stack and the reported fill share, alongside a crop showing restored detail inside a previously clipped core.</p>
-    </div>
-    <figcaption>Select a short-exposure stack under <strong>Fill from</strong> on the long stack’s <strong>Channel stack</strong> row to replace saturated cores without losing deep outer signal.</figcaption>
-  </figure>
+
+
+  <figure class="studio-capture"><a href="assets/processing-short-exposures.jpg"><img src="assets/processing-short-exposures.jpg" width="1600" height="1062" alt="The 300-second red Stack selected in the Iris exposure comparison, with the 120-second red stack chosen under Fill from." loading="lazy"></a><figcaption>Select the long <strong>Stack</strong> row. In the inspector, use <strong>Fill from</strong> to choose <strong>R 120 s</strong>. Studio reports that the 120-second exposures filled less than 0.1% of this Iris stack. Check the readout beneath the selector to see whether a fill succeeded.</figcaption></figure>
 
   <h4 id="comet">Open a comet from files</h4>
   <p>Add each channel’s star-aligned stack and comet-aligned stack under <strong>Add stack files…</strong>. Stacks with comet headers (from PSF Guard or Seiza’s <code>stack --comet</code>) auto-select <strong>A comet stack</strong>; for stacks from other tools such as PixInsight’s CometAlignment, click <strong>A comet stack</strong> in the row. Click <strong>Open picture</strong> to start with <strong>Comet over its stars</strong> (requires StarXTerminator). For stacks without comet headers, Studio aligns each channel’s brightest coma onto the first channel’s nucleus and masks stars around it. Choose another recipe in <strong>Picture setup</strong> to process the star stacks alone.</p>
@@ -310,13 +293,9 @@
   </ul>
   <p>Linear fit matters most when inputs are stretched together—either with <a href="stretches.html#link-stretches">linked stretches</a> or inside a group set to <strong>Stretch</strong>: <strong>After combining</strong>. An input stretched alone lands at the same sky brightness with or without a fit. Fitting adds no new signal: scaling a faint input up to a bright reference amplifies its noise as well. With color calibration enabled, the fit levels the skies while measured star colors determine the RGB channel balance. Changes apply the next time the tools run.</p>
 
-  <!-- SHOT: psf-studio/assets/processing-linear-fit.webp | Linear fit step inspector under Ha showing Fit to choices (SII, Ha, OIII) and the step status | Choose Fit to on a Linear fit step to match the other channels in the group to your strongest line before stretching them together. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-linear-fit.webp</code></div>
-      <p>Capture the <strong>Linear fit</strong> step inspector for a narrowband group showing the <strong>Fit to</strong> buttons (<strong>SII</strong>, <strong>Ha</strong>, <strong>OIII</strong>) with <strong>Ha</strong> selected.</p>
-    </div>
-    <figcaption>Select a reference input under <strong>Fit to</strong> so Studio scales and shifts the group’s other linear stacks to match it.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/processing-linear-fit.jpg"><img src="assets/processing-linear-fit.jpg" width="1600" height="1062" alt="The Ha Linear fit inspector shows Fit to with Ha selected." loading="lazy"></a>
+    <figcaption>Select <strong>Linear fit</strong> under a narrowband input. In the inspector, <strong>Fit to</strong> identifies the reference channel.</figcaption>
   </figure>
 
   <h4 id="color-calibration">Color calibration</h4>
@@ -327,6 +306,11 @@
     <li>For line calibration, select the same step under Ha, OIII or SII and choose the matching <strong>Narrowband filters</strong>. Choose the model and bandwidth you used. <strong>None</strong> leaves the line gains alone. Calibration through known passbands and sensor response scales equal emission-line fluxes equally. Use a field with enough bright stars. You can choose the display palette afterward.</li>
     <li>Let Studio prepare the picture, or click <strong>Run tools</strong> if you run tools manually. Check the step's result. If the colors were left as stacked, open the problems list in the top bar for the reason. Use <strong>Open Settings</strong> for a missing catalog, or correct the sensor choice and run again.</li>
   </ol>
+
+  <figure class="studio-capture">
+    <a href="assets/iris-color-calibration.jpg"><img src="assets/iris-color-calibration.jpg" width="1600" height="1062" alt="The Iris Nebula color calibration panel shows Chroma LRGB and IMX455 mono." loading="lazy"></a>
+    <figcaption>For the Iris Nebula’s ZWO ASI6200MM Pro, choose <strong>Chroma LRGB</strong> and <strong>IMX455 mono</strong>. The selected R input is at left and the calibrated picture is at right.</figcaption>
+  </figure>
 
   <h4 id="continuum">Subtract continuum</h4>
   <p>For pictures with broadband and emission-line stacks, select a line input and choose <strong>Subtract</strong> under <strong>Continuum</strong>. Studio estimates the broadband light under the emission using R, G and B. The choice applies to Ha, OIII and SII together. Run the tools, then use the resulting line, such as <strong>Ha line</strong>, as a layer input. Select <strong>Keep</strong> for the original continuum. A derived line accepts adjustments. Put processing tools on its source input.</p>
@@ -384,13 +368,9 @@
     </section>
   </div>
 
-  <!-- SHOT: psf-studio/assets/tools-linear-inspector.webp | Input tree expanded showing Background extraction, Linear fit, Color calibration, Sharpen/Denoise/Stars tools and the Runs Automatically / Run tools bar | Linear processing tools live under each input before its Stretch steps and reuse cached results whenever settings stay unchanged. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-linear-inspector.webp</code></div>
-      <p>Capture the left tree expanded on an input (showing <strong>Stack</strong>, <strong>Background extraction</strong>, <strong>Linear fit</strong>, <strong>Color calibration</strong>, <strong>Tools</strong> and <strong>Stretch</strong>) beside the inspector’s <strong>Tools</strong> section and <strong>Runs</strong> / <strong>Run tools</strong> controls.</p>
-    </div>
-    <figcaption>Linear tools process each stack before its first <strong>Stretch</strong> step; click <strong>Run tools</strong> or leave <strong>Runs</strong> on <strong>Automatically</strong> to keep results up to date.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-linear-inspector.jpg"><img src="assets/tools-linear-inspector.jpg" width="1600" height="1062" alt="The Ha input is selected with the prepared channel next to the color picture and Tools in the inspector." loading="lazy"></a>
+    <figcaption>Select the input row to see its image beside <strong>Final picture</strong>. The inspector shows its processing steps and when Studio runs the tools.</figcaption>
   </figure>
 
   <h4 id="star-removal-timing">Remove stars before or after the stretch</h4>
@@ -420,13 +400,9 @@
     <li><strong>Automatic re-runs and reverting:</strong> because post-stretch star removal reads the stretched layers beneath it, changing those layers or stretches triggers a new run. Select the <strong>Star removal</strong> layer and click <strong>Before the stretch</strong> to move the step back onto the linear inputs. Note that star restoration is exact over a standalone <strong>Star removal</strong> layer; a layer-attached step screens its stars over the whole stack beneath it, which is exact when that layer covers the image beneath (such as a luminance layer).</li>
   </ul>
 
-  <!-- SHOT: psf-studio/assets/processing-star-removal-after.webp | Layer tree showing a Star removal layer with a Curves adjustment between it and the Stars it took out layer, beside the Removes stars: After the stretch control in the inspector | Removing stars after the stretch places Star removal and Stars it took out directly in the layer stack so edits between them affect only the starless nebula. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-star-removal-after.webp</code></div>
-      <p>Capture the layer tree showing <strong>Star removal</strong>, an adjustment (such as <strong>Curves</strong> or <strong>Saturation</strong>) stacked above it, and <strong>Stars it took out</strong> on top, beside the inspector showing <strong>Removes stars</strong> set to <strong>After the stretch</strong>.</p>
-    </div>
-    <figcaption>With <strong>Removes stars</strong> set to <strong>After the stretch</strong>, insert adjustments between <strong>Star removal</strong> and <strong>Stars it took out</strong> to shape the nebula without touching the stars.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/processing-star-removal-after.jpg"><img src="assets/processing-star-removal-after.jpg" width="1600" height="1062" alt="The Ha Star removal inspector shows After the stretch selected next to the channel and final picture." loading="lazy"></a>
+    <figcaption>Select the input’s <strong>Star removal</strong> step and set <strong>Removes stars</strong> to <strong>After the stretch</strong>. Run the tools to calculate the stars at the new stage.</figcaption>
   </figure>
 
   <h2 id="stretch">Stage 03 · Stretch channels, cores &amp; stars</h2>
@@ -450,13 +426,9 @@
     </tbody>
   </table>
 
-  <!-- SHOT: psf-studio/assets/tools-stretch-inspector.webp | Stretch step inspector showing the Stretch model picker (all 12 models), Link with buttons, Sky floor and Core compression controls | Input Stretch steps compute curves live on the GPU and can be stacked, linked across channels, or bypassed with None. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-stretch-inspector.webp</code></div>
-      <p>Capture the <strong>Stretch</strong> step inspector with the model menu open (showing all 12 stretch models) alongside <strong>Link with</strong>, <strong>Background</strong>, <strong>Sky floor</strong> and <strong>Core compression</strong> controls.</p>
-    </div>
-    <figcaption>Choose from 12 stretch curves, link first stretches across channels with <strong>Link with</strong>, or stack additional <strong>Generalized hyperbolic</strong> passes.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-stretch-inspector.jpg"><img src="assets/tools-stretch-inspector.jpg" width="1600" height="1062" alt="The Iris luminance stretch and color picture sit beside the Masked settings." loading="lazy"></a>
+    <figcaption>Select an input’s <strong>Stretch</strong> row. Open the <strong>Stretch</strong> selector in the inspector to choose a model. The controls below change with the model.</figcaption>
   </figure>
 
   <h3 id="stars">Stretch and reduce separated stars</h3>
@@ -570,40 +542,32 @@
     </section>
   </div>
 
-  <!-- SHOT: psf-studio/assets/tools-adjustment-menu.webp | Open Adjustment menu showing Tone, Color, HDR and More groups including Black point, Glow, Multiscale HDR and Pixel math | The Adjustment menu organizes live GPU edits into Tone, Color, HDR and More. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-adjustment-menu.webp</code></div>
-      <p>Capture the open <strong>Adjustment</strong> menu above the layer list showing its <strong>Tone</strong>, <strong>Color</strong>, <strong>HDR</strong> and <strong>More</strong> sections (with <strong>Black point</strong>, <strong>Multiscale HDR</strong>, <strong>Glow</strong> and <strong>Pixel math</strong> clearly readable).</p>
-    </div>
-    <figcaption>Add live GPU adjustments from the <strong>Adjustment</strong> menu and scope them with <strong>Applies to</strong>.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-adjustment-menu.jpg"><img src="assets/tools-adjustment-menu.jpg" width="1600" height="1062" alt="Adjustment menu open under Combine at the left of the G132 picture." loading="lazy"></a>
+    <figcaption>Open <strong>Adjustment</strong> beside <strong>Add</strong> in the <strong>Combine</strong> section. The menu groups adjustments by what they change.</figcaption>
   </figure>
 
-  <!-- SHOT: psf-studio/assets/processing-dark-structure.webp | Multiscale HDR inspector set to Areas: Dark structure showing Amount, Scale and Protect below with its eyedropper, beside a before/after crop deepening dark dust lanes | Multiscale HDR set to Dark structure deepens dust lanes against brighter nebulosity while Protect below keeps empty sky smooth. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-dark-structure.webp</code></div>
-      <p>Capture the <strong>Multiscale HDR</strong> inspector switched to <strong>Areas</strong>: <strong>Dark structure</strong> (highlighting <strong>Amount</strong>, <strong>Scale</strong> and the <strong>Protect below</strong> eyedropper) beside a before/after crop of a dark dust lane in a nebula.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/processing-dark-structure.jpg"><img src="assets/processing-dark-structure.jpg" width="1600" height="1062" alt="Multiscale HDR with Dark structure selected in the right inspector." loading="lazy"></a>
     <figcaption>In <strong>Multiscale HDR</strong>, switch <strong>Areas</strong> to <strong>Dark structure</strong> to darken dust lanes while using the <strong>Protect below</strong> eyedropper to leave empty sky untouched.</figcaption>
   </figure>
 
-  <!-- SHOT: psf-studio/assets/processing-glow-blackpoint.webp | Glow (Amount, Radius, Black point) and Black point inspectors alongside a starless nebula crop showing a subtle halo around bright emission | Glow screens a soft Gaussian halo around bright starless emission without lifting the sky below Black point. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-glow-blackpoint.webp</code></div>
-      <p>Capture the <strong>Glow</strong> inspector (<strong>Amount</strong>, <strong>Radius</strong>, <strong>Black point</strong>) and a <strong>Black point</strong> inspector alongside a before/after crop of a starless nebula showing soft glow around bright ridges with a dark sky.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/processing-glow-blackpoint.jpg"><img src="assets/processing-glow-blackpoint.jpg" width="1600" height="1062" alt="Glow settings in the right inspector with comparison panes beside it." loading="lazy"></a>
     <figcaption><strong>Glow</strong> blurs light above its <strong>Black point</strong> and screens it back over a starless part, while <strong>Black point</strong> trims dark background on a single layer or the whole picture.</figcaption>
   </figure>
+  <figure class="studio-capture">
+    <a href="assets/processing-blackpoint.jpg"><img src="assets/processing-blackpoint.jpg" width="1600" height="1062" alt="Black point selected beside three views of G132." loading="lazy"></a>
+    <figcaption><strong>Black point</strong> has its own <strong>Amount</strong> control. In comparison view, use the pane labels to identify where the layer takes effect.</figcaption>
+  </figure>
 
-  <!-- SHOT: psf-studio/assets/processing-color-noise-equalize.webp | Color noise reduction and Local histogram equalization inspectors beside crops showing sky chroma speckle removed and flat core detail revealed | Color noise reduction cleans stretched sky speckle without smearing grain, while Local histogram equalization brings out contrast inside flat cores and dust lanes. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/processing-color-noise-equalize.webp</code></div>
-      <p>Capture the <strong>Color noise reduction</strong> (<strong>Amount</strong>, <strong>Radius</strong>, <strong>Protect above</strong>) and <strong>Local histogram equalization</strong> (<strong>Amount</strong>, <strong>Contrast limit</strong>, <strong>Radius</strong>) inspectors beside before/after crops showing clean sky grain and heightened core contrast.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/processing-color-noise-equalize.jpg"><img src="assets/processing-color-noise-equalize.jpg" width="1600" height="1062" alt="Color noise reduction settings in the right inspector with three comparison panes." loading="lazy"></a>
     <figcaption>Pair <strong>Color noise reduction</strong> on dark sky with a masked <strong>Local histogram equalization</strong> step on bright cores or dust lanes.</figcaption>
+  </figure>
+  <figure class="studio-capture">
+    <a href="assets/processing-local-equalize.jpg"><img src="assets/processing-local-equalize.jpg" width="1600" height="1062" alt="The Local histogram equalization controls next to comparison panes of SNR G132." loading="lazy"></a>
+    <figcaption><strong>Local histogram equalization</strong> has separate controls for the amount, contrast limit and radius.</figcaption>
   </figure>
 
   <h3 id="pixel-math">Write a pixel math expression</h3>
@@ -642,22 +606,14 @@
     </section>
   </div>
 
-  <!-- SHOT: psf-studio/assets/workspace-trimmed-crop.webp | Final picture Crop selector with Trimmed active beside a mosaic or rotated stack showing outer empty margins trimmed while preserving the irregular common footprint | Trimmed removes completely empty outer rows and columns while keeping every pixel that all stacks share. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/workspace-trimmed-crop.webp</code></div>
-      <p>Capture the <strong>Final picture</strong> inspector showing the four <strong>Crop</strong> choices (<strong>Auto</strong>, <strong>Trimmed</strong>, <strong>Whole</strong>, <strong>Drawn</strong>) with <strong>Trimmed</strong> active beside a mosaic or rotated field where empty outer margins are trimmed away while irregular edges stay visible.</p>
-    </div>
-    <figcaption>Choose <strong>Trimmed</strong> under <strong>Crop</strong> to discard empty outer rows and columns while keeping the full overlapping footprint of a mosaic or rotated stack.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/workspace-trimmed-crop.jpg"><img src="assets/workspace-trimmed-crop.jpg" width="1600" height="1062" alt="Final picture inspector with Trimmed selected next to the G132 canvas." loading="lazy"></a>
+    <figcaption>Select <strong>Final picture</strong>, then <strong>Trimmed</strong> under <strong>Crop</strong>. The dimensions immediately below the buttons are the dimensions Studio will export.</figcaption>
   </figure>
 
-  <!-- SHOT: psf-studio/assets/tools-canvas-strip.webp | Left canvas tool strip with callout labels for Pan, Crop, Heal, Mask brush, Mask gradient, Protect and Highlight alongside the active tool options bar above the canvas | The vertical tool strip switches interactive canvas tools while the bar above the canvas shows the selected tool's options. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-canvas-strip.webp</code></div>
-      <p>Capture the left-edge canvas tool strip and top tool-options bar (for example with <strong>Mask brush</strong> or <strong>Crop</strong> active), annotating each icon in the strip: <strong>Pan</strong>, <strong>Crop</strong>, <strong>Heal</strong>, <strong>Mask brush</strong>, <strong>Mask gradient</strong>, <strong>Protect</strong> and <strong>Highlight</strong>.</p>
-    </div>
-    <figcaption>Choose an interactive tool from the left strip; its settings appear directly above the canvas.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-canvas-strip.jpg"><img src="assets/tools-canvas-strip.jpg" width="1600" height="1062" alt="The Crop tool is active. The left canvas rail and crop options above the picture are visible." loading="lazy"></a>
+    <figcaption>The vertical rail sits between the layer tree and the picture. Select <strong>Crop</strong> there to show the crop controls above the canvas.</figcaption>
   </figure>
 
   <p>Start each mask edit below on a <a href="#save">variant</a> and add the adjustment at the top of <strong>Combine</strong>. Each image pair marks the same pixels before and after the edit.</p>
@@ -788,12 +744,8 @@
   <p><strong>Select a color</strong> computes color from three stretched inputs—by default R, G and B; otherwise SII, Ha and OIII (as in SHO); otherwise Ha as red and OIII as green and blue. Reassign them with <strong>Red from</strong>, <strong>Green from</strong> and <strong>Blue from</strong>. Because the mask reads those stretched inputs rather than the finished composite, downstream color edits such as <strong>Color mixer</strong> or <strong>Saturation</strong> do not move the mask—check the preview against the picture whenever your final palette diverges strongly from the stretched inputs.</p>
   <p>Behind the scenes, <strong>Select a color</strong> writes a <a href="pixel-math.html#color-functions">Pixel math</a> expression using HSV hue (<code>hue</code>, <code>saturation</code>, <code>near_hue</code>, <code>within</code>). Editing the expression manually, or switching back to <strong>Inputs</strong> or a <strong>Shape</strong>, turns the color controls off; clicking <strong>Select a color</strong> again resets to blue.</p>
 
-  <!-- SHOT: psf-studio/assets/mask-select-color.webp | Computed mask inspector with Select a color active (Hue, Width, Saturation from/to, Brightness from/to, Soft edge, Red/Green/Blue from) alongside the mask and color picture | Select a color builds a computed mask from three stretched inputs using hue, saturation and brightness limits. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/mask-select-color.webp</code></div>
-      <p>Capture the computed mask inspector with <strong>Select a color</strong> selected (showing <strong>Hue</strong>, <strong>Width</strong>, <strong>Saturation from/to</strong>, <strong>Brightness from/to</strong>, <strong>Soft edge</strong> and <strong>Red/Green/Blue from</strong>) beside the split canvas displaying the mask next to the picture.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/mask-select-color.jpg"><img src="assets/mask-select-color.jpg" width="1600" height="1062" alt="Select a color controls in the right inspector with the computed mask next to G132." loading="lazy"></a>
     <figcaption><strong>Select a color</strong> isolates a hue, saturation and brightness range directly from your stretched inputs while leaving dark sky black.</figcaption>
   </figure>
 
@@ -814,13 +766,9 @@
   </ol>
   <p>Apply the mask to a layer to target only stars, or choose <strong>Weak</strong> on the layer to protect stars while editing the nebula. In crowded star fields where growing every star covers most of the frame, threshold the mask in Pixel math first—such as <code>luminance@stars &gt; 0.3</code>—before growing.</p>
 
-  <!-- SHOT: psf-studio/assets/mask-grow-stars.webp | Computed mask inspector showing Grow by and Smoothing on an L stars mask beside a zoomed comparison of un-grown vs. grown+smoothed star mask covering halos | Grow by expands a computed star mask outward to cover star halos before Smoothing rounds and feathers the edge. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/mask-grow-stars.webp</code></div>
-      <p>Capture the mask inspector under <strong>2 · Adjust</strong> showing <strong>Grow by</strong> and <strong>Smoothing</strong> on an <strong>L stars</strong> mask, paired with a zoomed crop comparing the mask at 0 px vs. grown and smoothed over star halos.</p>
-    </div>
-    <figcaption>Raise <strong>Grow by</strong> to cover star halos, then add <strong>Smoothing</strong> to round eight-sided shapes and soften the mask edge.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/mask-grow-stars.jpg"><img src="assets/mask-grow-stars.jpg" width="1600" height="1062" alt="Computed mask inspector with Grow by and Smoothing on the red stars input." loading="lazy"></a>
+    <figcaption>On this red-star mask, <strong>Grow by</strong> extends the mask by 5 px and <strong>Smoothing</strong> softens its edge by 2 px.</figcaption>
   </figure>
 
   <h3 id="catalog-mask">Make a mask of a galaxy, nebula or cluster</h3>
@@ -832,13 +780,9 @@
   </ol>
   <p>Because catalog masks use catalog coordinates and shapes (ellipses or nebula outlines) rather than pixel brightness, paint on the mask with the brush if an outline needs manual touch-ups.</p>
 
-  <!-- SHOT: psf-studio/assets/mask-catalog-objects.webp | Catalog mask inspector showing 1 · Catalog objects toggles, Size and Soft edge alongside the mask preview covering a galaxy or nebula | Catalog masks use the picture's plate solution and Object catalog to isolate galaxies, nebulae and clusters with one click. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/mask-catalog-objects.webp</code></div>
-      <p>Capture a catalog mask’s inspector showing <strong>1 · Catalog objects</strong>, <strong>Size</strong> and <strong>Soft edge</strong> beside the split canvas displaying the soft-edged catalog mask over a galaxy or nebula.</p>
-    </div>
-    <figcaption>Click <strong>From catalog</strong> under <strong>Masks</strong> to isolate cataloged galaxies, nebulae and clusters, then tune <strong>Size</strong> and <strong>Soft edge</strong>.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/mask-catalog-objects.jpg"><img src="assets/mask-catalog-objects.jpg" width="1600" height="1062" alt="The LBN 648 catalog mask is visible beside G132, with the catalog object controls to the right." loading="lazy"></a>
+    <figcaption>Select the catalog mask in the tree. The right inspector lists the object used and lets you change <strong>Size</strong> and <strong>Soft edge</strong>.</figcaption>
   </figure>
 
   <h3 id="heal">Heal a local defect</h3>
@@ -862,22 +806,14 @@
   <p>Click <strong>Signal to noise</strong> in the top bar (or press <kbd>Shift+N</kbd>) to color the canvas by how far each pixel of one stack rises above sky noise—computed before noise reduction and stretches (after background extraction only) so it reflects captured signal: dark (&lt; 1, indistinguishable from noise), blue (~3, faint but real), teal (~10, clear for strong contrast), and green to yellow (30+, bright). Use the bottom-left panel to pick the stack, adjust overlay opacity, and read the percentage above 3 and above 10 along with sky level and noise. The overlay never appears in exports.</p>
   <p id="loupe-numbers">Hover with <strong>Loupe</strong> (<kbd>L</kbd>) to magnify pixels, inspect RGB values and read gamut warnings (<strong>Out of Display P3 by X%</strong> in green, <strong>Out of screen by X%</strong> in yellow, and out-of-gamut edge counts). Toggle <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) to add hue and saturation, CIE 1931 <strong>x</strong>, <strong>y</strong>, <strong>Y</strong> and <strong>L*</strong>, <strong>a*</strong>, <strong>b*</strong> coordinates, 11 × 11 patch <strong>Pixel</strong> / <strong>Average</strong> / <strong>Spread</strong> (sky spread shows noise), and each stack’s <strong>Value</strong>, <strong>SNR</strong> and <strong>Avg. SNR</strong>.</p>
 
-  <!-- SHOT: psf-studio/assets/tools-snr-loupe.webp | Canvas with Signal to noise (Shift+N) overlay and bottom-left SNR readout panel alongside the expanded Loupe numbers (Shift+L) grid showing CIE coordinates, gamut warnings and per-stack SNR | Signal to noise maps captured SNR across the field while Loupe numbers reports CIE coordinates, gamut margins and per-stack SNR at the pointer. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-snr-loupe.webp</code></div>
-      <p>Capture the canvas with <strong>Signal to noise</strong> (<kbd>Shift+N</kbd>) active (including the bottom-left stack/opacity/percentage panel) and <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) showing RGB, CIE coordinates, gamut warnings and per-stack <strong>SNR</strong> / <strong>Avg. SNR</strong>.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/tools-snr-loupe.jpg"><img src="assets/tools-snr-loupe.jpg" width="1600" height="1062" alt="Signal-to-noise overlay and expanded Loupe numbers on G132." loading="lazy"></a>
     <figcaption>Use <strong>Signal to noise</strong> (<kbd>Shift+N</kbd>) to see where a stack carries real signal and <strong>Loupe numbers</strong> (<kbd>Shift+L</kbd>) to inspect exact pixel, CIE and SNR values.</figcaption>
   </figure>
 
-  <!-- SHOT: psf-studio/assets/tools-inspection-bar.webp | Top bar with callouts for Layout switches, Second window, View stretch, Proof, Gamut, Clipping, HDR / In HDR range, Loupe and Turn 90° buttons | Top-bar overlays and comparison layouts let you judge clipping, HDR headroom, gamut limits and before/after steps live. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-inspection-bar.webp</code></div>
-      <p>Capture the top bar over an open picture with labeled callouts marking the view layouts, <strong>Turn 90°</strong> buttons, <strong>Zoom</strong>, <strong>View stretch</strong>, <strong>Proof</strong>, <strong>Gamut</strong>, <strong>Clipping</strong>, <strong>HDR</strong> / <strong>In HDR range</strong>, <strong>Loupe</strong> and <strong>Second window</strong>.</p>
-    </div>
-    <figcaption>Top-bar inspection controls switch comparison layouts and toggle live clipping, HDR range, gamut and soft-proofing overlays.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-inspection-bar.jpg"><img src="assets/tools-inspection-bar.jpg" width="1600" height="1062" alt="The Studio toolbar above G132, with callouts for layouts, rotation and inspection." loading="lazy"></a>
+    <figcaption>Above the canvas, layouts sit to the left of the zoom and rotation controls. The inspection controls farther right open the histogram, clipping and loupe views.</figcaption>
   </figure>
 
   <h3 id="snapshots">Snapshots &amp; History</h3>
@@ -906,13 +842,9 @@
   <p id="external-editor"><strong>External editor &amp; file layers:</strong> Click <strong>Open in external editor</strong> to write the full upright frame (16-bit/32-bit TIFF, XISF or FITS), add a synced file layer on top, and open it in Photoshop, Affinity Photo or PixInsight—saving in the external app updates Studio live. Or choose <strong>Layer → From a file…</strong> to load an existing TIFF, PNG, FITS or XISF (full frame or upright crop size, interpreted in Rec. 2020 / sRGB curve).</p>
   <p id="assistant"><strong>MCP assistant (macOS &amp; Windows):</strong> Register <code>psf-studio-mcp</code> as a local stdio server with your assistant, leave your picture open, and use <code>studio_list</code>, <code>studio_state</code>, <code>studio_capture</code>, <code>studio_sample</code>, <code>studio_use_recipe</code>, <code>studio_link_stretches</code>, <code>studio_unlink_stretch</code>, <code>studio_set_before_stretch</code>, <code>studio_match_edge</code>, <code>studio_set_star_removal_runs</code> and <code>studio_crop</code> (including <code>trimmed</code>). Every edit made by the assistant is marked <strong>MCP</strong> in <strong>History</strong>; see the <a href="walkthroughs.html#assistant">assistant walkthrough</a>.</p>
 
-  <!-- SHOT: psf-studio/assets/tools-export-workspace.webp | Final picture inspector showing HDR headroom, Crop (Auto/Trimmed/Whole/Drawn), Export format/Color space/Intent and Export workspace / Import workspace controls | Final picture collects HDR headroom, crop selection, color-managed export and portable workspace packaging in one inspector. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/tools-export-workspace.webp</code></div>
-      <p>Capture the <strong>Final picture</strong> inspector showing the sampled histogram (including the <strong>Bright</strong> line), <strong>HDR</strong> headroom controls, <strong>Crop</strong> (<strong>Auto</strong>, <strong>Trimmed</strong>, <strong>Whole</strong>, <strong>Drawn</strong>), <strong>Export</strong> format/color space/intent, and <strong>Export workspace…</strong>.</p>
-    </div>
-    <figcaption>Select <strong>Final picture</strong> to inspect the sampled histogram, set HDR headroom and crop bounds, and export calibrated SDR, gain-map JPEG or PQ HDR files.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/tools-export-workspace.jpg"><img src="assets/tools-export-workspace.jpg" width="1600" height="1062" alt="The Final picture histogram, crop and export controls in the right inspector." loading="lazy"></a>
+    <figcaption>The right inspector for <strong>Final picture</strong> contains the histogram, <strong>HDR</strong>, <strong>Crop</strong>, and <strong>Export</strong>. Scroll down in this inspector for <strong>Export workspace…</strong>.</figcaption>
   </figure>
 
   <h3 id="shortcuts">Keyboard shortcuts</h3>

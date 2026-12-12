@@ -7,7 +7,7 @@
   <meta name="description" content="Choose a starting recipe, add a single workflow step without rebuilding your layers, build super or synthetic luminance, and compose narrowband sulfur-in-gold, Ha/OIII star and bright-core pictures.">
   <link rel="canonical" href="https://psf.studio/recipes.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=8b96cbb6f43fcfc2">
+  <link rel="stylesheet" href="studio.css?v=7ac578a5fd2876f5">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -109,13 +109,9 @@
   <p>Applying a recipe replaces the groups and layers that display your inputs, along with steps attached to those replaced rows. Separate adjustment layers and each input’s own steps stay in place unless a recipe notes otherwise in its confirmation summary. One <strong>Undo</strong> restores the previous arrangement.</p>
   <p>Recipes that place colored stars over a narrowband nebula start their <strong>Star stretch</strong> step at an <strong>Amount</strong> of 3 rather than 5. Deep narrowband fields often contain dense star fields that overpower the nebula at 5. Raise <strong>Amount</strong> for larger or brighter stars. An existing <strong>Star stretch</strong> keeps its current <strong>Amount</strong>.</p>
 
-  <!-- SHOT: psf-studio/assets/recipes-picture-setup.webp | Picture setup showing clickable Recipe cards with one card highlighted as In use, another selected as Chosen. Confirm below., and the confirmation summary above Use this recipe and Cancel | Picture setup lists the recipes available for the open stacks and previews what changes before you click Use this recipe. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-picture-setup.webp</code></div>
-      <p>Capture <strong>Picture setup</strong> on a mixed LRGB + narrowband picture with one recipe marked <strong>In use</strong>, another clicked (<strong>Chosen. Confirm below.</strong>), and the confirmation panel showing what will be replaced, what stays, and the <strong>Use this recipe</strong> and <strong>Cancel</strong> buttons.</p>
-    </div>
-    <figcaption>In <strong>Picture setup</strong>, select a card to inspect what the recipe replaces and what it keeps before confirming with <strong>Use this recipe</strong>.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/recipes-picture-setup.jpg"><img src="assets/recipes-picture-setup.jpg" width="1600" height="1062" alt="Iris Picture setup displays the chosen Masked recipe, the current Super luminance recipe and the Use this recipe button." loading="lazy"></a>
+    <figcaption>In <strong>Picture setup</strong>, a card marked <strong>In use</strong> identifies the current recipe. Select another card, check the confirmation, then click <strong>Use this recipe</strong> to apply it.</figcaption>
   </figure>
 
   <h3 id="recipe-reference">Available recipes</h3>
@@ -152,13 +148,9 @@
   </ol>
   <p>If you edit the picture after clicking a card and before confirming, Studio refreshes the change list on your next click of <strong>Make these changes</strong> and waits for a second click so you never apply an outdated plan. The <strong>Recipe</strong> menu above the layer list provides the same items under <strong>Add to this picture</strong>. One <strong>Undo</strong> reverses every change the choice made.</p>
 
-  <!-- SHOT: psf-studio/assets/recipes-add-to-picture.webp | Add to this picture cards in Picture setup showing an In the picture badge on one card and a selected card's itemized change list with a bold replacement line above Make these changes | Add to this picture previews every addition and highlights any replacement in bold before applying the changes as one undoable edit. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-add-to-picture.webp</code></div>
-      <p>Capture the <strong>Add to this picture</strong> section in <strong>Picture setup</strong> showing cards (including one marked <strong>In the picture</strong>) and an expanded preview list below with at least one bold removal/replacement line above <strong>Make these changes</strong> and <strong>Cancel</strong>.</p>
-    </div>
-    <figcaption><strong>Add to this picture</strong> lists every addition and highlights replacements in bold. One <strong>Undo</strong> reverses the entire set of changes.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/recipes-add-to-picture.jpg"><img src="assets/recipes-add-to-picture.jpg" width="1600" height="1062" alt="The Synthetic luminance confirmation beside the G132 canvas, with Make these changes and Cancel." loading="lazy"></a>
+    <figcaption>After choosing <strong>Synthetic luminance</strong> under <strong>Add to this picture</strong>, check the proposed changes. <strong>Make these changes</strong> applies them together.</figcaption>
   </figure>
 
   <table class="recipe-options">
@@ -206,13 +198,9 @@
   </ul>
   <p>Beneath the controls, Studio displays the weights used in the last run and the noise ratio relative to the L stack. A ratio of 0.80 means the sum has 0.8 times the noise of L alone. Changing weights rebuilds the sum on the next tool run.</p>
 
-  <!-- SHOT: psf-studio/assets/recipes-weighted-sum.webp | Inspector for the Weighted sum step under Super luminance showing Weights (Measured / Set by hand), the per-channel weights used, and the noise ratio vs. luminance stack alongside the Super luminance part in the tree | Weighted sum reports the exact weights applied and how much noise drops compared with the luminance stack alone. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-weighted-sum.webp</code></div>
-      <p>Capture the <strong>Weighted sum</strong> inspector under <strong>Super luminance</strong> with <strong>Measured</strong> selected, highlighting the reported channel weights and noise ratio (for example, 0.80×) beside the <strong>Super luminance</strong> input and part in the layer tree.</p>
-    </div>
-    <figcaption>Select <strong>Weighted sum</strong> to check the weights Studio calculated and how much noise the sum removes relative to the L stack alone.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/recipes-weighted-sum.jpg"><img src="assets/recipes-weighted-sum.jpg" width="1600" height="1062" alt="The Iris Nebula Super luminance selected at Weighted sum, with Measured weights at the right." loading="lazy"></a>
+    <figcaption>On the Iris Nebula, select <strong>Weighted sum</strong> under <strong>Super luminance</strong>. After the tools run, the inspector shows the measured weights and the noise ratio relative to the L stack.</figcaption>
   </figure>
 
   <h3>Keep the sum clean and balanced</h3>
@@ -249,13 +237,9 @@
     <li><strong>Independent stretch and adjustments.</strong> Shape the <strong>Synthetic luminance</strong> input’s own <strong>Stretch</strong> steps, or attach <strong>Curves</strong> or <strong>Multiscale HDR</strong> to the <strong>Synthetic luminance</strong> part.</li>
   </ul>
 
-  <!-- SHOT: psf-studio/assets/recipes-nb-synthetic-lum.webp | Side-by-side comparison of Luminance from Ha vs. Synthetic luminance on an OIII-rich narrowband region, with an inset of the Weighted sum inspector showing measured SNR per narrowband line | Synthetic luminance keeps OIII-rich structures bright while weighting each line by its measured signal-to-noise ratio. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-nb-synthetic-lum.webp</code></div>
-      <p>Capture the narrowband <strong>Weighted sum</strong> inspector showing <strong>Measured</strong> weights and each line’s SNR readout, paired with a crop comparing <strong>Luminance from Ha</strong> against <strong>Synthetic luminance</strong> where an OIII filament would otherwise darken.</p>
-    </div>
-    <figcaption>A narrowband <strong>Synthetic luminance</strong> weights Ha, OIII and SII by their measured signal-to-noise ratios so oxygen- and sulfur-rich regions stay bright.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/recipes-nb-synthetic-lum.jpg"><img src="assets/recipes-nb-synthetic-lum.jpg" width="1600" height="1062" alt="G132 shown as a narrowband sum next to the color picture, with Weighted sum selected." loading="lazy"></a>
+    <figcaption>The narrowband <strong>Weighted sum</strong> uses Ha, OIII and SII. Select it under <strong>Synthetic luminance</strong> to see the weights Studio measured.</figcaption>
   </figure>
 
   <h2 id="sulfur-in-gold">Add sulfur in gold to a narrowband picture</h2>
@@ -275,13 +259,9 @@
   </ol>
   <p>When you switch away to another recipe, the <strong>Linear fit</strong> stays on the inputs (unlinked stretches look almost identical with or without it); select <strong>Linear fit</strong> under a line input and click <strong>Remove</strong> if you no longer want it.</p>
 
-  <!-- SHOT: psf-studio/assets/recipes-sulfur-gold.webp | Nebula part tree for Narrowband with sulfur in gold showing SII as gold with Black point and Curves nested under it, plus Multiscale HDR and Color mixer on Nebula, beside the rendered red/blue/gold nebula | Narrowband with sulfur in gold combines linked Ha and OIII beneath a screened SII gold layer, finished with Multiscale HDR and Color mixer. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-sulfur-gold.webp</code></div>
-      <p>Capture the layer tree for <strong>Narrowband with sulfur in gold</strong> expanded to show <strong>Ha as red</strong>, <strong>OIII as teal</strong>, <strong>SII as gold</strong> (with its <strong>Black point</strong> and <strong>Curves</strong> steps), <strong>Multiscale HDR</strong>, and <strong>Color mixer</strong> beside the canvas preview.</p>
-    </div>
-    <figcaption>In <strong>Narrowband with sulfur in gold</strong>, <strong>SII as gold</strong> sits on top in <strong>screen</strong> mode with its own <strong>Black point</strong> and <strong>Curves</strong>, while <strong>Multiscale HDR</strong> and <strong>Color mixer</strong> shape the combined <strong>Nebula</strong> part.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/recipes-sulfur-gold.jpg"><img src="assets/recipes-sulfur-gold.jpg" width="1600" height="827" alt="G132 gold beside its expanded Nebula and RGB stars groups, with SII as gold above Ha as red." loading="lazy"></a>
+    <figcaption>The saved G132 gold example shows <strong>SII as gold</strong> over the red and teal base. Expand the Nebula group to find the sulfur adjustments and the steps that affect the whole group.</figcaption>
   </figure>
 
   <h3>Make the sky red or neutral</h3>
@@ -341,12 +321,8 @@
     <li>Applies one shared <strong>Star stretch</strong> to both star inputs together so every star keeps its Ha-to-OIII ratio (its color). Raise <strong>Amount</strong> for larger, brighter stars, or attach a <strong>Saturation</strong> adjustment to the <strong>Stars from Ha and OIII</strong> part for richer star color.</li>
   </ul>
 
-  <!-- SHOT: psf-studio/assets/recipes-ha-oiii-stars.webp | Stars from Ha and OIII part in the layer tree using HOO, green from both alongside a 100% crop showing orange, white and blue stars over a narrowband nebula | Stars from Ha and OIII uses the HOO, green from both palette and a shared Star stretch to give narrowband-only targets colored stars. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-ha-oiii-stars.webp</code></div>
-      <p>Capture the <strong>Stars from Ha and OIII</strong> group expanded in the tree (showing <strong>HOO, green from both</strong> and its shared <strong>Star stretch</strong>) next to a zoomed crop displaying orange, white and blue stars over the nebula.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/recipes-ha-oiii-stars.jpg"><img src="assets/recipes-ha-oiii-stars.jpg" width="1600" height="1062" alt="The Stars from Ha and OIII group selected beside G132 and the group inspector." loading="lazy"></a>
     <figcaption><strong>Stars from Ha and OIII</strong> blends separated Ha and OIII stars with <strong>HOO, green from both</strong> and stretches both channels together so star colors stay intact.</figcaption>
   </figure>
 
@@ -365,12 +341,8 @@
     <li>Adjust the <strong>Nebula</strong> part’s <strong>Opacity</strong> or the Ha and OIII stretches until the narrowband center blends naturally with the surrounding RGB cloud.</li>
   </ul>
 
-  <!-- SHOT: psf-studio/assets/recipes-narrowband-core.webp | Side-by-side view of the Bright core computed mask and the blended RGB-with-narrowband-core canvas restoring detail in a bright nebula center | The Bright core mask limits the HOO Nebula part to pixels where broadband R, G and B approach white. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/recipes-narrowband-core.webp</code></div>
-      <p>Capture a side-by-side comparison of the <strong>Bright core</strong> mask (white only on the saturated RGB core, softly feathered outward) and the finished <strong>RGB with a narrowband core</strong> canvas showing detail restored in the center.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/recipes-narrowband-core.jpg"><img src="assets/recipes-narrowband-core.jpg" width="1600" height="1062" alt="The Bright core mask selected with the final picture visible in a separate pane." loading="lazy"></a>
     <figcaption>The <strong>Bright core</strong> mask isolates pixels where stretched R, G and B approach white so the <strong>HOO, red and teal</strong> nebula fills only the blown-out center.</figcaption>
   </figure>
 

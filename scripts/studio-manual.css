@@ -148,12 +148,7 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 
 #hdr .color-finish img { max-height: 3.15in; }
 
-.shot-placeholder { margin: 8pt 0 10pt; break-inside: avoid; }
-.shot-box { padding: 8pt 10pt; border: 1pt dashed #8b9a98; background: #f4f7f6; border-radius: 3pt; }
-.shot-head { display: flex; justify-content: space-between; gap: 6pt; padding-bottom: 3pt; margin-bottom: 4pt; border-bottom: .5pt solid #c8d1d0; }
-.shot-box .shot-label { font-size: 7.5pt; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #15564f; }
-.shot-box .shot-file { font: 8pt ui-monospace, monospace; color: #465457; }
-.shot-box p { margin: 0; font-size: 9pt; }
+.studio-capture img { width: 100%; max-height: none; }
 
 .jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; list-style: none; padding: 0; margin: 8pt 0 12pt; }
 .jump-grid a { display: block; padding: 6pt 7pt; border: .5pt solid #c8d1d0; background: #f4f7f6; text-decoration: none; color: #1c2426; break-inside: avoid; }

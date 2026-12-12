@@ -7,7 +7,7 @@
   <meta name="description" content="Write Pixel math adjustments and masks with the complete PSF Studio 0.15 language, function signatures, templates and worked examples.">
   <link rel="canonical" href="https://psf.studio/pixel-math.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=8b96cbb6f43fcfc2">
+  <link rel="stylesheet" href="studio.css?v=7ac578a5fd2876f5">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -400,13 +400,9 @@ weight * Ha + ~weight * OIII</code></pre>
   <p>Here <code>near_hue</code> selects hues within 30° of 240° (blue) with a 15° feather, and <code>within</code> excludes pixels whose brightest channel falls below 0.25 with a 0.05 transition. Multiply by <code>within(saturation(red, green, blue), 0, 0.25, 0.05)</code> if you want to isolate weak colors only. Studio’s <a href="processing.html#color-mask">Select a color</a> mask controls generate expressions using these same functions.</p>
   <p>For a star mask in a crowded field where growing every faint star would cover too much of the frame, threshold a separated stars input first—for example, <code>luminance@stars &gt; 0.3</code>—and then use <a href="processing.html#grow-mask">Grow by and Smoothing</a> to cover bright star halos alone.</p>
 
-  <!-- SHOT: psf-studio/assets/math-color-mask.webp | Mask inspector showing the near_hue/within expression alongside the grayscale mask selecting only blue reflection nebulosity and keeping dark sky black | Combining near_hue and within isolates a target color range while excluding dark noisy sky. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/math-color-mask.webp</code></div>
-      <p>Capture a computed mask’s inspector showing <code>near_hue(hue(red, green, blue), 240, 60, 15) * within(max(red, green, blue), 0.25, 1, 0.05)</code> beside the grayscale mask preview isolating a blue nebula while dark sky stays black.</p>
-    </div>
-    <figcaption><code>near_hue</code> isolates the blue hue band and <code>within</code> removes noisy sky pixels below 0.25.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/math-color-mask.jpg"><img src="assets/math-color-mask.jpg" width="1600" height="1062" alt="The mask inspector shows a pixel math expression, with the mask and color picture side by side." loading="lazy"></a>
+    <figcaption>Select the computed mask under <strong>Masks</strong>. The inspector shows its expression and the split canvas shows the mask beside the picture. Use the input names available on your document.</figcaption>
   </figure>
   </section>
   <nav class="next" aria-label="Other chapters"><a href="processing.html#adjustments">Processing reference</a><a href="walkthroughs.html">Image walkthroughs</a></nav>

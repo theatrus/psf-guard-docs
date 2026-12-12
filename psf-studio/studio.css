@@ -297,49 +297,6 @@ input.view-stars:checked ~ .pair-views .view-stars { display: block; }
 .platform-links span { color: var(--muted); font-size: .9rem; }
 .download-section p + p { margin-top: .5rem; }
 
-/* Screenshot placeholders for upcoming captures. */
-.reader .shot-placeholder { margin: 1.35rem 0 1.85rem; }
-.shot-box {
-  display: grid;
-  gap: .65rem;
-  padding: 1.05rem 1.25rem 1.2rem;
-  background: var(--inset);
-  border: 1px dashed var(--line);
-  border-radius: .5rem;
-}
-.shot-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem .8rem;
-  padding-bottom: .55rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
-}
-.shot-box .shot-label {
-  font-size: .75rem;
-  font-weight: 650;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.shot-box .shot-file {
-  font: .82rem ui-monospace, monospace;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  padding: 0;
-}
-.shot-box p {
-  margin: 0;
-  color: color-mix(in srgb, var(--ink) 88%, var(--muted));
-  font-size: .92rem;
-  line-height: 1.55;
-}
-@media print {
-  .shot-box { border-color: #999; background: #f6f7f7; }
-}
-
 /* 3x2 interactive overview / category jump grids. */
 .jump-grid {
   display: grid;

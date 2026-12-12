@@ -7,7 +7,7 @@
   <meta name="description" content="Compare stretch curves on real luminance data and learn how to expose faint dust, protect bright cores and balance color.">
   <link rel="canonical" href="https://psf.studio/stretches.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=8b96cbb6f43fcfc2">
+  <link rel="stylesheet" href="studio.css?v=7ac578a5fd2876f5">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -215,13 +215,9 @@
   </ul>
   <p>Switching to another full recipe later keeps those Masked stretches and the top Curves layer. Use <strong>Undo</strong> to revert immediately, or change each Stretch model and remove the Curves layer manually.</p>
 
-  <!-- SHOT: psf-studio/assets/stretch-masked-compare.webp | Side-by-side comparison of Layered, HDR vs. Masked stretch with Curves on bright stars and a galaxy or nebula core, plus the Masked stretch inspector showing Background and Iterations | Masked stretch keeps star colors and core structure below white; a top Curves layer restores sky depth and midtone contrast. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/stretch-masked-compare.webp</code></div>
-      <p>Capture the <strong>Masked</strong> stretch inspector showing <strong>Background</strong> and <strong>Iterations</strong> (with <strong>Core compression</strong> hidden) beside a before/after crop comparing <strong>Layered, HDR</strong> against <strong>LRGB with a Masked stretch</strong> on bright colored stars and a bright core.</p>
-    </div>
-    <figcaption><strong>Masked</strong> stretch preserves structure and color inside bright stars and galaxy cores; pairing it with a top <strong>Curves</strong> layer restores contrast and brings the sky back near 0.15.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/stretch-masked-compare.jpg"><img src="assets/stretch-masked-compare.jpg" width="1600" height="1062" alt="The Iris luminance after Masked stretch, the combined color image, and the Background and Iterations controls." loading="lazy"></a>
+    <figcaption>On the Iris Nebula, open the first <strong>Stretch</strong> under <strong>L</strong>. The right panel shows <strong>Masked</strong>, <strong>Background</strong> and <strong>Iterations</strong>. The left canvas shows the stretched luminance and the right canvas shows the resulting color picture.</figcaption>
   </figure>
 
   <h2 id="second-stretch">Give a bright core a second stretch</h2>
@@ -243,13 +239,9 @@
     <li>Click <strong>Match at the edge</strong> again whenever you change the mask or the first stretch; Studio only recalculates when you click.</li>
   </ul>
 
-  <!-- SHOT: psf-studio/assets/stretch-bright-core-match.webp | Inspector for the bright core layer showing Input shown set to Before stretch and the Match at the edge button with its status readout, beside a crop showing the seamless core transition | Match at the edge tunes the second Masked stretch's Background so the core layer meets the surrounding luminance without a ring. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/stretch-bright-core-match.webp</code></div>
-      <p>Capture the inspector for the <strong>bright core</strong> layer showing <strong>Input shown</strong> set to <strong>Before stretch</strong>, the <strong>Match at the edge</strong> button, and the readout reporting the matched <strong>Background</strong> and edge brightness, paired with a before/after crop of a bright nebula or galaxy core.</p>
-    </div>
-    <figcaption><strong>Match at the edge</strong> samples the 5%–25% mask transition and sets the second stretch’s <strong>Background</strong> so the gentler core blends without a visible ring.</figcaption>
+  <figure class="studio-capture">
+    <a href="assets/stretch-bright-core-match.jpg"><img src="assets/stretch-bright-core-match.jpg" width="1600" height="1062" alt="The second Iris luminance layer and its Match at the edge control, alongside the Iris core." loading="lazy"></a>
+    <figcaption>Select the bright-core layer inside the luminance group. <strong>Input shown</strong> uses <strong>Before stretch</strong>. Click <strong>Match at the edge</strong> to measure the transition around the core.</figcaption>
   </figure>
 
   <h3 id="before-stretch">Show an input before its stretch on any layer</h3>
@@ -295,12 +287,8 @@
   </div>
   <p>Pair linked stretches with <a href="processing.html#linear-fit">Linear fit</a> when one emission line is much fainter than another, as the <a href="recipes.html#sulfur-in-gold">Narrowband with sulfur in gold</a> recipe does for Ha and OIII.</p>
 
-  <!-- SHOT: psf-studio/assets/stretch-link-with.webp | First Stretch step inspector for Ha with Link with showing OIII active, beside a comparison of unlinked Ha/OIII (gray background) vs. linked Ha/OIII (red pervasive Ha glow) | Linking Ha and OIII stretches them from pooled samples so pervasive hydrogen stays brighter than empty oxygen sky. -->
-  <figure class="shot-placeholder">
-    <div class="shot-box">
-      <div class="shot-head"><span class="shot-label">Planned screenshot</span><code class="shot-file">assets/stretch-link-with.webp</code></div>
-      <p>Capture the first <strong>Stretch</strong> step inspector for <strong>Ha</strong> with <strong>OIII</strong> toggled on under <strong>Link with</strong>, next to a before/after crop showing how unlinked stretches pull pervasive Ha down to neutral gray while linked stretches keep the red Ha field brighter.</p>
-    </div>
+  <figure class="studio-capture">
+    <a href="assets/stretch-link-with.jpg"><img src="assets/stretch-link-with.jpg" width="1600" height="1062" alt="The Ha stretch inspector shows the Link with row with OIII selected." loading="lazy"></a>
     <figcaption>Select inputs under <strong>Link with</strong> on a first <strong>Stretch</strong> step to pool their statistics and share one curve across channels.</figcaption>
   </figure>
 
