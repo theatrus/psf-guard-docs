@@ -34,8 +34,11 @@ export function productNavigation({ studio = false, home, assets, explore, guide
       ${dropdown("Explore", explore)}
       ${dropdown("Docs", guides)}
     </div>
+    <div class="nav-kofi">
+      <a href="https://ko-fi.com/M5X02C9VDK" target="_blank" rel="noopener" aria-label="Support me on Ko-fi">Ko-fi</a>
+    </div>
     <a class="nav-download" href="${download}">Download</a>
   </nav>
   <script defer src="${assets}navigation-menus.js"></script>
-  <script defer src="${assets}kofi.js"></script>`;
+  <script defer src="${assets}kofi-button.js"></script>`;
 }
