@@ -36,5 +36,6 @@ export function productNavigation({ studio = false, home, assets, explore, guide
     </div>
     <a class="nav-download" href="${download}">Download</a>
   </nav>
-  <script defer src="${assets}navigation-menus.js"></script>`;
+  <script defer src="${assets}navigation-menus.js"></script>
+  <script defer src="${assets}kofi.js"></script>`;
 }

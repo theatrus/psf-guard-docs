@@ -114,6 +114,18 @@
   .product-links a { gap: .25rem; padding-inline: .35rem; font-size: .875rem; }
   .product-links img { width: 20px; height: 20px; }
 }
+/* Leave room for Ko-fi's 65px button, bottom inset and sidebar clearance. */
+@media screen {
+  body:has(> [id^="kofi-widget-overlay-"]) {
+    --kofi-space: 96px;
+    padding-bottom: var(--kofi-space);
+  }
+  .floating-chat-kofi-popup-iframe, .floating-chat-kofi-popup-iframe-mobi {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 110px);
+  }
+  body:has(.lightbox.show) > [id^="kofi-widget-overlay-"] { display: none; }
+}
 @media print {
-  .product-nav { display: none; }
+  .product-nav, [id^="kofi-widget-overlay-"] { display: none; }
 }
