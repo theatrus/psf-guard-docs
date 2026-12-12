@@ -83,33 +83,43 @@
   background: color-mix(in srgb, var(--nav-accent) 10%, var(--nav-surface));
   color: var(--nav-accent);
 }
-/* Reserve the button width while Ko-fi loads so the menus stay put. */
-.nav-kofi { min-width: 185px; text-align: center; }
-.nav-kofi > a {
-  color: var(--nav-ink);
-  white-space: nowrap;
-}
-.nav-kofi .kofitext img.kofiimg { animation: none; }
-.nav-kofi span.kofitext { color: #101b2d !important; }
-.nav-download {
-  background: var(--nav-button);
-  color: var(--nav-button-ink);
-  padding: .42rem .9rem;
+.nav-kofi, .nav-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: .375rem .8rem;
   border-radius: .5rem;
   font-weight: 650;
   text-decoration: none;
+  white-space: nowrap;
+}
+.nav-kofi {
+  gap: .5rem;
+  color: var(--nav-ink);
+  font-size: .9rem;
+  background: color-mix(in srgb, var(--nav-ink) 5%, var(--nav-surface));
+  box-shadow: inset 0 0 0 1px var(--nav-border);
+}
+.nav-kofi svg { color: #ff899d; }
+.nav-kofi:hover, .nav-kofi:focus-visible {
+  background: color-mix(in srgb, var(--nav-ink) 12%, var(--nav-surface));
+}
+.nav-download {
+  background: var(--nav-button);
+  color: var(--nav-button-ink);
 }
 .nav-download:hover { text-decoration: underline; }
 .product-nav :focus-visible {
   outline: 2px solid var(--nav-accent);
   outline-offset: 2px;
 }
-/* Keep the cup and the accessible label when the full button won't fit. */
-@media (max-width: 32rem), (48rem < width <= 59rem) {
-  .nav-kofi { min-width: 46px; }
-  .nav-kofi .btn-container, .nav-kofi a.kofi-button { min-width: 0; }
-  .nav-kofi span.kofitext { font-size: 0; }
-  .nav-kofi img.kofiimg { margin: 0 !important; }
+@media (max-width: 37rem), (48rem < width <= 63rem) {
+  .donation-purpose { display: none; }
+}
+@media (48rem < width <= 54rem) {
+  .product-nav { gap: .8rem; }
+  .product-links a { gap: .3rem; padding-inline: .4rem; }
 }
 @media (max-width: 48rem) {
   .product-nav {
@@ -129,9 +139,14 @@
 @media (max-width: 27rem) {
   .product-nav { column-gap: .4rem; }
   .nav-groups { gap: .8rem; }
-  .nav-download { padding-inline: .6rem; }
+  .nav-kofi, .nav-download { padding-inline: .55rem; }
   .product-links a { gap: .25rem; padding-inline: .35rem; font-size: .875rem; }
   .product-links img { width: 20px; height: 20px; }
+}
+@media (max-width: 23rem) {
+  .nav-kofi svg { display: none; }
+  .nav-groups, .nav-download { font-size: .875rem; }
+  .nav-groups { gap: .6rem; }
 }
 @media print {
   .product-nav { display: none; }
