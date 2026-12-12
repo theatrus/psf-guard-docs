@@ -34,11 +34,14 @@ export function productNavigation({ studio = false, home, assets, explore, guide
       ${dropdown("Explore", explore)}
       ${dropdown("Docs", guides)}
     </div>
-    <div class="nav-kofi">
-      <a href="https://ko-fi.com/M5X02C9VDK" target="_blank" rel="noopener" aria-label="Support me on Ko-fi">Ko-fi</a>
-    </div>
+    <a class="nav-kofi" href="https://ko-fi.com/M5X02C9VDK" target="_blank" rel="noopener"
+       aria-label="Donate to support development on Ko-fi" title="Donate to support development on Ko-fi">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21 3.5 12.6C-2 6.9 5.8-.9 11.3 4.8l.7.8.7-.8C18.2-.9 26 6.9 20.5 12.6Z"/>
+      </svg>
+      <span>Donate<span class="donation-purpose"> to support development</span></span>
+    </a>
     <a class="nav-download" href="${download}">Download</a>
   </nav>
-  <script defer src="${assets}navigation-menus.js"></script>
-  <script defer src="${assets}kofi-button.js"></script>`;
+  <script defer src="${assets}navigation-menus.js"></script>`;
 }
