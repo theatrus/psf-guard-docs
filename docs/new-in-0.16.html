@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New in 0.16 — PSF Guard</title>
+  <meta name="description" content="See how to drizzle a dithered stack, calibrate color and protect star and nebula detail in PSF Guard and PSF Studio 0.16.">
+  <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
+<!-- google-tag:start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1059723840');
+  gtag('config', 'GT-WPLWLB7B');
+</script>
+<!-- Event snippets for Outbound click conversions (call from a link's onclick). -->
+<!-- gtag_report_conversion: Download + GitHub links (same-tab; navigates after the beacon). -->
+<!-- gtag_report_demo: the Live demo link (target=_blank; fire-and-forget so the new tab still opens). -->
+<script>
+function gtag_report_conversion(url) {
+  var done = false;
+  var go = function () {
+    if (done) return;
+    done = true;
+    if (typeof(url) !== 'undefined') { window.location = url; }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/lLNaCJjDgdccEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': go
+  });
+  setTimeout(go, 1000);
+  return false;
+}
+function gtag_report_demo() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/haZMCIXZ6dYcEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD'
+  });
+}
+</script>
+<!-- google-tag:end -->
+  <link rel="stylesheet" href="../psf-studio/navigation.css?v=08eee66f02916884">
+</head>
+<body>
+
+<!-- site-header:start -->
+<header class="site-header">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="Products">
+      <a href="../" aria-current="true"><img src="../psf-studio/assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="https://psf.studio/"><img src="../psf-studio/assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+      <a href="https://seiza.fyi/"><img src="../psf-studio/assets/seiza.png" width="24" height="24" alt="">Seiza</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="../#planning">Plan observations</a>
+        <a href="../#screening">Grade frames</a>
+        <a href="../#stacking">Stack images</a>
+        <a href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+        <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="../docs/">Guard getting started</a>
+        <a href="../docs/install.html">Installation</a>
+        <a href="../docs/planning.html">Planning</a>
+        <a href="../docs/grader.html">Library &amp; Grader</a>
+        <a href="../docs/stacking.html">Stacks</a>
+        <a href="https://psf.studio/guide.html">Studio getting started</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-download" href="../#install">Download</a>
+  </nav>
+  <script defer src="../psf-studio/navigation-menus.js"></script>
+</header>
+<!-- site-header:end -->
+
+<div class="docs-wrap">
+<!-- docs-nav:start -->
+<aside class="docs-nav">
+<details class="docs-menu" open>
+  <summary>Browse documentation</summary>
+  <div class="docs-nav-sections">
+  <h4>Start</h4>
+  <ul>
+    <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.16.html" class="active" aria-current="page">New in 0.16</a></li>
+    <li><a href="release-notes-0.16.html">0.16 Release Notes</a></li>
+    <li><a href="new-in-0.15.html">New in 0.15</a></li>
+    <li><a href="release-notes-0.15.html">0.15 Release Notes</a></li>
+    <li><a href="new-in-0.14.html">New in 0.14</a></li>
+    <li><a href="release-notes-0.14.html">0.14 Release Notes</a></li>
+    <li><a href="new-in-0.13.html">New in 0.13</a></li>
+    <li><a href="release-notes-0.13.html">0.13 Release Notes</a></li>
+    <li><a href="new-in-0.12.html">New in 0.12</a></li>
+    <li><a href="release-notes-0.12.html">0.12 Release Notes</a></li>
+    <li><a href="install.html">Installation</a></li>
+    <li><a href="grader.html">Library & Grader</a></li>
+    <li><a href="importing.html">Import Images</a></li>
+  </ul>
+  <h4>Review</h4>
+  <ul>
+    <li><a href="screening.html">Quality Screening</a></li>
+    <li><a href="astrometry.html">Sky Context & Solver</a></li>
+    <li><a href="astrometry-quality.html">Astrometry Quality</a></li>
+    <li><a href="satellites.html">Satellite Tracks</a></li>
+    <li><a href="sky.html">Sky Coverage</a></li>
+  </ul>
+  <h4>Stack</h4>
+  <ul>
+    <li><a href="stacking.html">Stacks</a></li>
+    <li><a href="wbpp.html">WBPP Runs</a></li>
+    <li><a href="calibration.html">Calibration Libraries</a></li>
+    <li><a href="calibration-grading.html">Calibration Grades & Coverage</a></li>
+    <li><a href="calibration-flats.html">Flats & Dust Changes</a></li>
+    <li><a href="calibration-masters.html">Calibration Masters & Settings</a></li>
+    <li><a href="exporting.html">Export & AstroBin</a></li>
+  </ul>
+  <h4>Plan</h4>
+  <ul>
+    <li><a href="planning.html">Planning</a></li>
+    <li><a href="framing.html">Framing</a></li>
+    <li><a href="activation.html">Exposures & Activation</a></li>
+    <li><a href="rigs.html">Rigs, Sites & Live</a></li>
+    <li><a href="collaboration.html">Collaboration</a></li>
+  </ul>
+  <h4>Operate</h4>
+  <ul>
+    <li><a href="storage.html">Storage & Performance</a></li>
+    <li><a href="workers.html">Workers</a></li>
+    <li><a href="backups.html">Backups</a></li>
+  </ul>
+  <h4>Server</h4>
+  <ul>
+    <li><a href="configuration.html">Configuration & API</a></li>
+    <li><a href="authentication.html">Server Accounts</a></li>
+    <li><a href="sync-plugin.html">Connect N.I.N.A.</a></li>
+    <li><a href="mcp.html">MCP for Agents</a></li>
+  </ul>
+  <h4>Advanced workflows</h4>
+  <ul>
+    <li><a href="workflows.html">Rejects & Database Transfer</a></li>
+    <li><a href="cli.html">CLI Reference</a></li>
+  </ul>
+  <h4>PixInsight</h4>
+  <ul>
+    <li><a href="pixinsight.html">PixInsight Scripts</a></li>
+  </ul>
+  <h4>Project</h4>
+  <ul>
+    <li><a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/releases" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases')">Releases</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/issues" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/issues')">Report an issue</a></li>
+    <li><a href="https://theatr.us/software">More at theatr.us</a></li>
+  </ul>
+  </div>
+</details>
+<script>
+  (() => {
+    const menu = document.currentScript.previousElementSibling;
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const sync = () => { menu.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+    const nav = menu.parentElement;
+    const active = menu.querySelector("a.active");
+    if (active && nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+    }
+  })();
+</script>
+</aside>
+<!-- docs-nav:end -->
+
+<main class="docs-main">
+<h1>New in 0.16</h1>
+<p>PSF Guard and PSF Studio now share stacking controls. You can drizzle dithered frames in either app, use your camera and filter curves to calibrate color, then preview how the finished picture will look in the file you share.</p>
+<p><strong>Before you open an older picture,</strong> save a separate copy if you need to edit it in the older version. Read the <a href="release-notes-0.16.html#upgrading">upgrade notes</a> or <a href="release-notes-0.16.html#download">download 0.16.0</a>.</p>
+
+<h2 id="drizzle">Resolve finer detail in a dithered stack</h2>
+<p>If your stars are only a few pixels wide, the small pointing shifts between exposures can help recover detail. In Guard, open <strong>Settings → Processing → Stacking → Stacking method</strong>. In Studio, open <strong>New picture from light frames</strong>. Choose <strong>Drizzle</strong> and compare the result with the original at the same sky scale. With little movement between frames, leave drizzle off.</p>
+<figure><a href="../psf-studio/assets/tools-stacker-setup.jpg"><img src="../psf-studio/assets/tools-stacker-setup.jpg" width="1600" height="1062" alt="The light frame table in Studio with the stacking settings beneath it." loading="lazy"></a><figcaption>Start with <strong>Recommended</strong>. Use <strong>Frame selection</strong> in Studio to exclude lights with unusually few, faint or distorted stars.</figcaption></figure>
+<p>Read <a href="stacking.html#drizzle">when to use drizzle</a> for drop size, mosaics and color cameras.</p>
+
+<h2 id="color">Use the camera and filters that recorded the light</h2>
+<p><a href="calibration-masters.html#rig-filters">Save your rig’s filters</a> in Guard. In a new Studio picture, select <strong>Color calibration</strong> on an RGB input and check the sensor. If the camera is missing from an older stack, select its sensor yourself. With the right curves, Guard converts broadband color to sRGB for previews and Studio keeps the wider Rec. 2020 range for editing.</p>
+<figure><a href="../psf-studio/assets/iris-color-calibration.jpg"><img src="../psf-studio/assets/iris-color-calibration.jpg" width="1600" height="1062" alt="The Iris Nebula in split view, with the red input and the color picture beside the calibration controls." loading="lazy"></a><figcaption>This Iris Nebula image came from an ASI6200MM Pro with Chroma filters. The matching settings are <strong>IMX455 mono</strong> and <strong>Chroma LRGB</strong>. Choose the equipment used for your own exposures.</figcaption></figure>
+
+<h2 id="recipes">Keep the edit you like and change one part</h2>
+<p>Open <strong>Recipe → Add to this picture</strong>. For LRGB, try <a href="https://psf.studio/recipes.html#super-luminance">Super luminance</a> to combine detail from all four stacks. Review the changes and click <strong>Make these changes</strong>. To replace the whole arrangement, select a recipe and click <strong>Use this recipe</strong>.</p>
+<figure><a href="../psf-studio/assets/recipes-sulfur-gold.jpg"><img src="../psf-studio/assets/recipes-sulfur-gold.jpg" width="1600" height="827" alt="G132 with the Nebula and RGB stars groups expanded and SII as gold selected." loading="lazy"></a><figcaption>In <a href="https://psf.studio/recipes.html#sulfur-in-gold">the G132 example</a>, gold marks bright sulfur. The RGB stars have their own group so you can adjust them without changing the gas.</figcaption></figure>
+
+<h2 id="detail">Decide which detail to bring out</h2>
+<p>Press <kbd>Shift+N</kbd> in Studio to <a href="https://psf.studio/processing.html#signal-to-noise">compare the signal with sky noise</a> in one stack. If a faint cloud stands out, try raising <strong>Faint light</strong> in a Layered stretch. If a bright core still has detail in the stack, give it a <a href="https://psf.studio/stretches.html#second-stretch">gentler second stretch</a>. If it saturated during capture, use <a href="https://psf.studio/processing.html#short-exposures">shorter exposures</a> through the same filter.</p>
+<p>Before you share the picture, <a href="https://psf.studio/processing.html#proof">proof the export colors</a>. For all changes and fixes, read the <a href="release-notes-0.16.html">0.16 release notes</a>.</p>
+</main>
+</div>
+
+<script src="../js/lightbox.js?v=1" defer></script>
+</body>
+</html>

@@ -97,6 +97,8 @@ function gtag_report_demo() {
   <h4>Start</h4>
   <ul>
     <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.16.html">New in 0.16</a></li>
+    <li><a href="release-notes-0.16.html">0.16 Release Notes</a></li>
     <li><a href="new-in-0.15.html">New in 0.15</a></li>
     <li><a href="release-notes-0.15.html">0.15 Release Notes</a></li>
     <li><a href="new-in-0.14.html">New in 0.14</a></li>
@@ -302,8 +304,7 @@ function gtag_report_demo() {
 
   <h2 id="method">Choose the stacking method</h2>
   <p><strong>Settings &rarr; Processing &rarr; Stacking &rarr; Stacking method</strong> sets how
-  every stack on the server integrates its frames. Three presets fill in the
-  choices below; each choice can also be changed on its own.</p>
+  every stack on the server integrates its frames. Choose a preset, then expand <strong>Method details</strong> to adjust individual settings. The presets keep your <strong>Drizzle</strong> and <strong>Color cameras</strong> choices, except that <strong>Draft</strong> turns drizzle off.</p>
   <ul>
     <li><strong>Recommended</strong>, the default, follows the Seiza stacking
       command line's defaults: local background normalization, frames
@@ -323,7 +324,9 @@ function gtag_report_demo() {
       <tr><td><strong>Reference frame</strong></td><td>Chosen by Seiza</td><td>Best graded</td><td></td></tr>
       <tr><td><strong>Registration</strong></td><td>Quadratic</td><td>Similarity</td><td>Affine</td></tr>
       <tr><td><strong>Resampling</strong></td><td>Lanczos-3</td><td>Bilinear</td><td></td></tr>
-      <tr><td><strong>Bayer drizzle</strong></td><td>Off</td><td>Off</td><td>On</td></tr>
+      <tr><td><strong>Drizzle</strong></td><td colspan="2">Off by default</td><td>1× to 4×</td></tr>
+      <tr><td><strong>Drop size</strong></td><td colspan="2">Automatic</td><td>Greater than 0 and up to 1</td></tr>
+      <tr><td><strong>Color cameras</strong></td><td colspan="2">Demosaic by default</td><td>Bayer drizzle</td></tr>
     </table>
   </div>
   <ul>
@@ -369,12 +372,16 @@ function gtag_report_demo() {
       unclamped, so frames rotated slightly against each other leave no
       cross-hatch, and the stack retains natural sky noise. Bilinear is
       faster.</li>
-    <li><strong>Bayer drizzle.</strong> For color cameras. Each registered
-      pixel takes only the nearest photosite of its own color, so nothing is
-      interpolated. It helps only when frames are dithered by several pixels;
-      with little movement it lowers SNR. A drizzled stack skips the final
-      pass.</li>
+    <li><strong>Color cameras.</strong> Choose <strong>Demosaic</strong> to interpolate the missing colors at each photosite. <strong>Bayer drizzle</strong> uses only recorded samples for each color. It needs substantial dithering and skips the final pass on Bayer data. Use <strong>Demosaic</strong> for mosaics or to drizzle onto a finer grid.</li>
   </ul>
+  <h3 id="drizzle">Drizzle a dithered stack or mosaic</h3>
+  <p>Try <strong>Drizzle</strong> when stars span only a few pixels and the telescope shifted by several pixels between exposures. Those shifts let different frames sample detail between the original pixels. With little or no dithering, leave <strong>Drizzle</strong> off.</p>
+  <ol>
+    <li>In <strong>Stacking method</strong>, choose a scale from 1× to 4×. At 2× the output has twice the width and height, or four times as many pixels. PSF Guard sets <strong>Final pass</strong> to <strong>Reintegrate</strong> so rejected pixels stay out of the result.</li>
+    <li>Start with <strong>Drop size</strong> set to <strong>Automatic</strong>. It uses 0.9 source pixels for mono frames and 1 for Bayer frames. Smaller drops preserve finer detail but need more dithered exposures to fill gaps.</li>
+    <li>Rebuild the stack and check the card. Changing only drizzle reuses the existing checkpoint. Drizzle needs at least three accepted frames and skips north-up stacks. The card explains when PSF Guard skipped it.</li>
+  </ol>
+  <p>Drizzle preserves the sky coordinates, matched backgrounds and blended seams of a mosaic. In Studio, choose the same settings when you <a href="https://psf.studio/processing.html#stack-lights">stack light frames</a>. Changing an open picture’s settings takes effect at the next <strong>Update stacks</strong>.</p>
   <figure>
     <img src="../assets/stack-frame-weights.png" alt="Frame decisions for a 145-frame H-alpha stack: excluded frames with their reasons, the reference frame at weight 1.00, and accepted frames with registration RMS, star counts and weights" loading="lazy">
     <figcaption>Frame decisions on a noise-weighted H-alpha stack. The reference weighs
@@ -673,7 +680,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
   <h3 id="stretch-modes">Choose a stretch</h3>
   <p>Open <strong>View processing</strong> on a stack card and choose a stretch
   model. Click <strong>Apply processing</strong> to render the preview.
-  <strong>Auto MTF</strong> remains the default; the linear stack stays unchanged.</p>
+  <strong>Layered, HDR</strong> is the starting point for a new first stretch. Existing processing keeps its saved settings. The linear stack stays unchanged.</p>
   <ul>
     <li><strong>Median anchor</strong> sets the background median to
     <strong>Target median</strong>. Adjust <strong>Black point σ</strong> to set the
@@ -688,6 +695,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
     <strong>Saturation boost</strong> increase color while <strong>Lightness mask</strong>
     keeps dark background noise from gaining color.</li>
   </ul>
+  <p>For a galaxy or nebula that fills most of the frame, adjust <strong>Faint light</strong> in <strong>Layered</strong> or <strong>Layered, HDR</strong>. New stretches start at 0.5. Older stretches keep 0. Raise it to reveal faint structure, or lower it if the sky looks too bright.</p>
   <p>Layered preserves the existing color balance. Calibrate color first if the
   image has a color cast.</p>
 
@@ -821,7 +829,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
     palettes reuses the mono stacks.</figcaption>
   </figure>
   <figure>
-    <img src="../assets/stack-foraxx-card.jpg" alt="California Nebula Foraxx SHO card with palette and edges controls, preview, and 918 channel inputs totaling 76 hours 30 minutes" width="1108" height="1306" loading="lazy" style="max-width:640px">
+    <img src="../assets/stack-foraxx-card.jpg" alt="California Nebula Foraxx SHO card with palette and edges controls, preview, and 918 channel inputs totaling 76 hours 30 minutes" width="1108" height="1306" loading="lazy" style="width:640px">
     <figcaption>California Nebula in Foraxx SHO: 181 H-alpha, 577 OIII and 160 SII inputs,
     totaling 76 h 30 m. <strong>Masters</strong> lists the calibration behind each input.</figcaption>
   </figure>
@@ -860,6 +868,15 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
   stacks gain this data when rebuilt. Imported WBPP masters and stacks without
   clipping data keep the previous behavior. Starless results do not apply this
   correction because the star cores have been replaced.</p>
+
+  <h3 id="color-space">Check the sensor and filter curves</h3>
+  <p>Under <strong>Color calibration</strong>, choose the equipment used to capture the frames. The calibration line beneath a preview reports whether Guard converted the camera’s colors to sRGB. Guard embeds the sRGB profile in the preview.</p>
+  <ul>
+    <li><strong>Mono camera with RGB filters.</strong> Select the matching <strong>LRGB filters</strong>. Check <strong>Sensor</strong>. If <strong>From camera</strong> cannot identify the camera from the reference frame, choose its sensor yourself. For example, an ASI6200MM Pro uses <strong>IMX455 mono</strong>.</li>
+    <li><strong>One-shot color.</strong> Check the color sensor. Its red, green and blue photosites provide the response curves, so there is no separate <strong>LRGB filters</strong> choice.</li>
+  </ul>
+  <p>If you see “Colors kept as the camera recorded them”, Guard could still balance the channels against Gaia. It lacked the curves to convert the camera’s response to standard colors. Check the sensor and filter selection, then apply processing again. For new Studio pictures, <a href="calibration-masters.html#rig-filters">save the filters on the rig</a>.</p>
+  <p>Studio uses the same curves to convert broadband data to Rec. 2020 for editing. For emission lines, <a href="https://psf.studio/processing.html#color-calibration">narrowband calibration</a> sets the relative strengths of the lines. The palette determines their display colors.</p>
 
   <h3 id="edges">Trim registration edges</h3>
   <p>Registering one channel onto another leaves blank edges where it did not

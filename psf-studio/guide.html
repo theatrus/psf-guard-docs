@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Process your first picture · PSF Studio 0.15</title>
+  <title>Process your first picture · PSF Studio 0.16</title>
   <meta name="description" content="Install PSF Studio, open your stacks and choose a built-in recipe. Follow a channel into the picture, adjust its stretch and export the result.">
   <link rel="canonical" href="https://psf.studio/guide.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
@@ -88,7 +88,7 @@
   <p>Install Studio, open your stacks and <a href="#choose-recipe">choose a built-in recipe</a> to make your first color picture. Start with red, green and blue stacks of one target. If you have a luminance stack, you can use it for detail in the same picture. You can also use a single three-plane stack from a color camera. You’ll compare an edit and export a full-resolution image.</p>
 
   <h2 id="install">Install PSF Studio</h2>
-  <p>Download PSF Studio 0.15 for your computer from GitHub. You can find other versions in the <a href="https://github.com/theatrus/psf-guard/releases">PSF Guard releases</a>.</p>
+  <p>Choose the PSF Studio 0.16 download for your computer. <strong>Before upgrading</strong>, use <strong>Export workspace…</strong> in your current version to keep an editable copy of any picture you need there. Earlier Studio versions cannot open pictures saved by 0.16. Read the <a href="https://psf-guard.com/docs/release-notes-0.16.html#upgrading">upgrade notes</a>.</p>
   <ul>
     <li><strong>Apple silicon Mac.</strong> Download and open the <a href="https://updates.psf-guard.com/download/studio-macos-dmg">PSF Studio disk image</a>. Drag <strong>PSF Studio</strong> to <strong>Applications</strong> and open it from there. This also lets links from PSF Guard open the app.
       <figure class="step-shot">
@@ -105,6 +105,8 @@
         <figcaption>Choose either the Setup EXE or the MSI for Windows. These are the two x64 packages from the 0.15 development build.</figcaption>
       </figure></li>
   </ul>
+
+  <p><strong>Linux x86-64.</strong> Run the <a href="https://updates.psf-guard.com/download/studio-linux-appimage">Studio AppImage</a> to open files directly. To launch Studio from the applications menu or a Guard project, unpack the <a href="https://updates.psf-guard.com/download/studio-linux-tarball">installer archive</a> and run <code>install.sh</code>.</p>
 
   <p>Browse the source on GitHub for <a href="https://github.com/theatrus/psf-guard/tree/main/studio">PSF Studio</a>, <a href="https://github.com/theatrus/psf-guard">PSF Guard</a> and <a href="https://github.com/theatrus/seiza">Seiza</a>.</p>
 
@@ -193,6 +195,7 @@
   <p>To try an edit in a separate version of a saved server picture, click the cloud icon beside the picture name and choose <strong>Save as a variant</strong>. Studio opens a new document on the same target for your edits.</p>
 
   <h2 id="choose-recipe">Choose a starting recipe</h2>
+  <p>Before you judge the colors, select <strong>Color calibration</strong> on an RGB input. Check <strong>Sensor</strong> and, for a mono camera, <strong>LRGB filters</strong>. See the <a href="processing.html#color-calibration">Iris calibration example</a> for the matching camera and filter settings.</p>
   <p>Once your stacks open, choose how their light should build the picture. Use <strong>RGB</strong> for a first color image, or <strong>LRGB</strong> if you also have a luminance stack for detail. Studio offers the recipes your inputs can fill. With R, G and B plus lines that fit a narrowband palette, a new picture already starts with <strong>Narrowband with RGB stars</strong>.</p>
   <ol class="illustrated-steps">
     <li>Click <strong>Recipe</strong> beside <strong>Combine</strong> and choose your starting arrangement, or open <strong>Picture setup</strong> at the foot of the tree and click a recipe card. Studio previews what the recipe replaces and what stays; click <strong>Use this recipe</strong> to apply it or <strong>Cancel</strong> to keep the picture as it is. Choosing a recipe replaces its groups and input layers, removes steps attached to those rows, and moves separate adjustment layers above the new groups while keeping your input stretches. To add just one component—such as super luminance, RGB stars or a bright-core second stretch—without rebuilding your other parts, use <strong>Add to this picture</strong> instead. <strong>Undo</strong> restores the previous arrangement.
@@ -201,7 +204,7 @@
           <a href="assets/step-recipe.webp"><span>Open the Recipe menu</span><img src="assets/step-recipe.webp" width="582" height="601" alt="Recipe outlined beside Combine, above the available recipes in a picture with broadband and emission-line inputs." loading="lazy"></a>
           <a href="assets/start-recipe-choices.webp"><span>Choose with four broadband stacks</span><img src="assets/start-recipe-choices.webp" width="436" height="318" alt="The three recipe card titles for the Iris stacks. RGB with RGB stars, LRGB and RGB are available. LRGB is selected." loading="lazy"></a>
         </div>
-        <figcaption>The menu on a mixed target includes narrowband recipes. With only the four Iris broadband stacks open, Picture setup offers the three choices shown in the second screenshot. The marked card is LRGB.</figcaption>
+        <figcaption>The menu on a mixed target includes narrowband recipes. The Iris example highlights LRGB. Studio 0.16 also offers <a href="recipes.html#choose">more LRGB recipes and a confirmation step</a>.</figcaption>
       </figure></li>
     <li>If <strong>Picture setup</strong> is open, click <strong>Show the canvas</strong>. Expand the groups under <strong>Combine</strong>. With <strong>RGB</strong>, follow R, G and B into <strong>Color</strong>. With <strong>LRGB</strong>, find <strong>L as gray</strong> inside <strong>Luminance</strong> above <strong>Color</strong>. That group supplies lightness while the RGB channels supply hue. Now select an input’s <strong>Stretch</strong> to begin shaping it.
       <figure class="step-shot">
@@ -338,6 +341,7 @@
   <p>For naming, deletion and moving snapshots to another computer, see <a href="processing.html#snapshots">Snapshots and History</a>.</p>
 
   <h2 id="export">Export the finished image</h2>
+  <p>Studio keeps the export color space with the picture. For an image you’ll post online, choose <strong>sRGB</strong> under <strong>Final picture → Export → Color space</strong>. Press <kbd>Shift+S</kbd> to <a href="processing.html#proof">preview the export colors</a> before saving.</p>
   <ol class="illustrated-steps">
     <li>Select <strong>Final picture</strong>. In its controls, check <strong>Crop</strong>. <strong>Auto</strong> trims the empty edges left by registration, <strong>Trimmed</strong> removes completely empty outer rows and columns while keeping irregular mosaic edges, and <strong>Whole</strong> keeps the entire frame; see <a href="processing.html#crop">Crop and rotate</a>.
       <figure class="studio-capture">
@@ -400,7 +404,7 @@
 </article>
 </main>
 <!-- studio-footer:start -->
-<footer><div class="foot"><span>PSF Studio 0.15</span>
+<footer><div class="foot"><span>PSF Studio 0.16</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
     <a href="https://psf-guard.com/">PSF Guard</a>

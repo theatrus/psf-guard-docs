@@ -90,7 +90,7 @@
   <p>Pick two features before you stretch. Find a faint one you want to reveal and a bright one whose shape or color you want to keep. If both already look right in SDR, you can export. If brightening the faint feature turns the bright one into a patch of white, try HDR while the stack still contains distinct highlight values. A star core saturated in the original exposures has no missing texture for HDR to recover.</p>
   <p>Select <strong>Final picture</strong>, turn on <strong>HDR</strong>, and start with <strong>Headroom</strong> at 2 stops. This gives highlights room for four times the light of SDR reference white. It leaves you free to set the sky brightness with the input stretch. Adjust that stretch until the faint feature reads clearly against the sky beside it.</p>
   <p>Press <kbd>Shift</kbd> + <kbd>J</kbd> for <strong>In HDR range</strong>. Amber marks pixels just above SDR white. Magenta marks pixels near the picture’s peak. If the bright feature is still gray, the current stretch has kept it within SDR. If much of a colored core reaches the peak and looks flat, select <strong>Above white → Roll off</strong> and compare the core again. Roll off eases highlights toward the peak while preserving the proportions of their color channels. Turn the overlay off to judge the result.</p>
-  <p>An SDR screen can show the overlay and the SDR finish. <strong>Shown in SDR</strong> describes the canvas. The HDR file still carries the brighter values. <a href="#hdr-display">Check your display and viewer</a> to see their actual brightness.</p>
+  <p>An SDR screen can show the overlay and the SDR finish. Studio shows <strong>Shown in SDR</strong> only when the picture has HDR enabled and the canvas displays it in SDR. The HDR file still carries the brighter values. <a href="#hdr-display">Check your display and viewer</a> to see their actual brightness.</p>
 
   <h2 id="sdr">Fit the highlights into an SDR image</h2>
   <p>Lowering exposure to fit the brightest star also dims the faint gas. <strong>HDR to SDR</strong> gives you a more selective finish. Choose where to start compressing broad bright areas, then decide how much fine texture to keep there. Under <strong>Snapshots</strong>, choose <strong>Take snapshot</strong> and save “HDR master” before starting the SDR edit.</p>
@@ -213,7 +213,7 @@
       <figcaption>Choose <strong>AVIF, HDR</strong> and <strong>Drawn</strong>, then click <strong>Export…</strong>. These are the settings for the 8,560 × 5,731 Iris image. The inspector’s 0.75 knee belongs to the picture’s HDR stretch. The hidden compression layer has its own knee.</figcaption>
     </figure>
     <div>
-      <p>Studio writes the AVIF in 10-bit Rec. 2020 with PQ, an encoding for absolute display luminance. Its encoder maps SDR white to 203 nits. Four times that light is 812 nits, the peak light level recorded in this Iris file. The number describes the file. The brightness you see depends on your viewer, screen and settings. <a href="assets/iris-display-hdr.avif">View the full-resolution HDR Iris export (AVIF, 13 MB)</a>.</p>
+      <p>The <a href="processing.html#proof">export color space</a> limits the colors in the file. Choose <strong>Rec. 2020</strong> to keep the full range. Studio writes the AVIF in 10-bit Rec. 2020 with PQ, an encoding for absolute display luminance. Its encoder maps SDR white to 203 nits. Four times that light is 812 nits, the peak light level recorded in this Iris file. The number describes the file. The brightness you see depends on your viewer, screen and settings. <a href="assets/iris-display-hdr.avif">View the full-resolution HDR Iris export (AVIF, 13 MB)</a>.</p>
       <p>For one JPEG that works on both kinds of screen, choose <strong>JPEG</strong> and <strong>With a gain map</strong>. An SDR viewer shows the base rendition. A compatible HDR viewer uses the gain map to restore highlight brightness. For more processing, choose 32-bit float TIFF, FITS or XISF to keep above-white values. Use the compressed Iris variant for a separate SDR finish. <a href="processing.html#export">Compare export formats</a>.</p>
     </div>
   </div>
@@ -221,7 +221,7 @@
 </article>
 </main>
 <!-- studio-footer:start -->
-<footer><div class="foot"><span>PSF Studio 0.15</span>
+<footer><div class="foot"><span>PSF Studio 0.16</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
     <a href="https://psf-guard.com/">PSF Guard</a>
