@@ -2,11 +2,12 @@ import { navigationLink, navigationStylesheet, productNavigation } from "./produ
 
 const chapters = [
   ["guide.html", "First picture"],
-  ["hdr.html", "HDR editing and export"],
+  ["processing.html", "Tools & processing"],
+  ["how-to.html", "I want to…"],
   ["walkthroughs.html", "Walkthroughs"],
+  ["recipes.html", "Recipes and palettes"],
   ["stretches.html", "Stretches"],
-  ["workspace.html", "Workspace"],
-  ["processing.html", "Processing"],
+  ["hdr.html", "HDR editing and export"],
   ["pixel-math.html", "Pixel math"],
 ];
 
@@ -31,10 +32,11 @@ export function renderStudioPage(file, html) {
       navigationLink("psf-studio-manual.pdf", "Download manual (PDF)"),
     ],
   });
+  const docSubnav = file === "index.html" ? "" : `\n  <nav class="doc-subnav" aria-label="Documentation chapters">\n    <div class="doc-subnav-inner">\n      ${chapters.map(([href, label]) => navigationLink(href, label, href === file ? ' aria-current="page"' : "")).join("\n      ")}\n    </div>\n  </nav>`;
   const header = `<!-- studio-header:start -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  ${navigation}
+  ${navigation}${docSubnav}
 </header>
 <!-- studio-header:end -->`;
   const footer = `<!-- studio-footer:start -->

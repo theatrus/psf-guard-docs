@@ -120,7 +120,7 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 .hdr-delivery figure { margin: 5pt 0; }
 .hdr-delivery img { max-height: 2.2in; }
 
-#processing-hdr, #processing-hdr-display, #processing-iris-hdr, #processing-hdr-histogram { break-before: page; margin-top: 0; }
+#hdr-hdr, #hdr-hdr-display, #hdr-iris-hdr, #hdr-hdr-histogram { break-before: page; margin-top: 0; }
 
 .math-jump { display: none; }
 .math-template, .math-edit li { break-inside: avoid; }
@@ -147,3 +147,31 @@ table.shortcuts { width: 100%; border-collapse: collapse; margin: 10pt 0; break-
 #hdr .study-links img { max-height: 1.54in; }
 
 #hdr .color-finish img { max-height: 3.15in; }
+
+.studio-capture img { width: 100%; max-height: none; }
+
+.jump-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt; list-style: none; padding: 0; margin: 8pt 0 12pt; }
+.jump-grid a { display: block; padding: 6pt 7pt; border: .5pt solid #c8d1d0; background: #f4f7f6; text-decoration: none; color: #1c2426; break-inside: avoid; }
+.jump-grid .jump-kicker { display: block; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #15564f; }
+.jump-grid strong { display: block; font-size: 9.5pt; }
+.jump-grid span:last-child { display: block; font-size: 8.2pt; color: #465457; margin-top: 1pt; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin: 7pt 0 10pt; }
+.compare-card { padding: 6pt 8pt; border: .5pt solid #c8d1d0; background: #f7f9f9; break-inside: avoid; }
+.compare-card .compare-kicker { display: block; font-size: 7.5pt; font-weight: 700; text-transform: uppercase; color: #15564f; }
+.compare-card h3, .compare-card h4 { margin: 1pt 0 3pt; font-size: 10pt; }
+.tool-catalog { display: grid; gap: 6pt; margin: 7pt 0 11pt; }
+.tool-item { padding: 6pt 8pt; border: .5pt solid #c8d1d0; background: #fafbfb; break-inside: avoid; }
+.tool-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4pt 6pt; margin-bottom: 2pt; }
+.tool-name { font-weight: 700; font-size: 10pt; }
+.meta-pill { font-size: 8pt; padding: 1pt 4pt; border: .5pt solid #c8d1d0; border-radius: 8pt; color: #465457; }
+.meta-pill.req { margin-left: auto; background: #e9eeec; }
+.tool-foot { display: flex; justify-content: space-between; gap: 8pt; margin-top: 3pt; padding-top: 3pt; border-top: .5pt solid #dde4e3; font-size: 8.5pt; color: #465457; }
+.channel-tags { display: inline-flex; flex-wrap: wrap; gap: 2pt; }
+.channel-tag { font: 600 7.5pt ui-monospace, monospace; padding: .5pt 3pt; border: .5pt solid #c8d1d0; background: #e9eeec; }
+.goal-list { display: grid; gap: 7pt; margin: 7pt 0 11pt; }
+.goal-card { padding: 6pt 8pt; border: .5pt solid #c8d1d0; border-left: 2.5pt solid #15564f; background: #fafbfb; break-inside: avoid; }
+.goal-card h3 { margin: 0 0 3pt; font-size: 10.8pt; }
+.path-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 3pt; margin-bottom: 4pt; }
+.chip { font-size: 8pt; font-weight: 600; padding: 1pt 5pt; border: .5pt solid #b8c6c4; border-radius: 8pt; background: #edf2f1; }
+.path-arrow { font-size: 8pt; color: #465457; }
+.goal-card .goal-links { font-size: 8.5pt; color: #465457; margin-top: 4pt; padding-top: 3pt; border-top: .5pt solid #dde4e3; }

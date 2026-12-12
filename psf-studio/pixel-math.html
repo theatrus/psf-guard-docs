@@ -7,7 +7,7 @@
   <meta name="description" content="Write Pixel math adjustments and masks with the complete PSF Studio 0.15 language, function signatures, templates and worked examples.">
   <link rel="canonical" href="https://psf.studio/pixel-math.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <link rel="stylesheet" href="studio.css?v=7ac578a5fd2876f5">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -36,11 +36,12 @@
       <summary>Docs</summary>
       <div class="nav-list">
         <a href="guide.html">First picture</a>
-        <a href="hdr.html">HDR editing and export</a>
+        <a href="processing.html">Tools & processing</a>
+        <a href="how-to.html">I want to…</a>
         <a href="walkthroughs.html">Walkthroughs</a>
+        <a href="recipes.html">Recipes and palettes</a>
         <a href="stretches.html">Stretches</a>
-        <a href="workspace.html">Workspace</a>
-        <a href="processing.html">Processing</a>
+        <a href="hdr.html">HDR editing and export</a>
         <a href="pixel-math.html" aria-current="page">Pixel math</a>
         <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
       </div>
@@ -49,6 +50,18 @@
     <a class="nav-download" href="index.html#download">Download</a>
   </nav>
   <script defer src="navigation-menus.js"></script>
+  <nav class="doc-subnav" aria-label="Documentation chapters">
+    <div class="doc-subnav-inner">
+      <a href="guide.html">First picture</a>
+      <a href="processing.html">Tools & processing</a>
+      <a href="how-to.html">I want to…</a>
+      <a href="walkthroughs.html">Walkthroughs</a>
+      <a href="recipes.html">Recipes and palettes</a>
+      <a href="stretches.html">Stretches</a>
+      <a href="hdr.html">HDR editing and export</a>
+      <a href="pixel-math.html" aria-current="page">Pixel math</a>
+    </div>
+  </nav>
 </header>
 <!-- studio-header:end -->
 <main class="reader" id="main">
@@ -62,7 +75,7 @@
       <a href="#functions">Look up a function</a>
       <a href="#range">Keep or fit the result</a>
       <a href="#templates">Start with a template</a>
-      <a href="#examples">Work through three edits</a>
+      <a href="#examples">Work through four edits</a>
     </nav>
   </details>
   <!-- contents:end -->
@@ -172,9 +185,19 @@ weight * Ha + ~weight * OIII</code></pre>
       <tr><td><code>log2(x)</code></td><td>Base-2 logarithm of a positive value. <code>log2(8)</code> gives 3. A doubling adds 1 to this result.</td></tr>
     </tbody>
   </table>
+  <h3 id="color-functions">Select by hue, saturation and range</h3>
+  <table>
+    <thead><tr><th scope="col">Function</th><th scope="col">Arguments and result</th></tr></thead>
+    <tbody>
+      <tr><td><code>hue(r, g, b)</code></td><td>HSV hue angle in degrees around the color wheel: red at 0, yellow at 60, green at 120, cyan at 180, blue at 240 and magenta at 300. A gray pixel returns 0.</td></tr>
+      <tr><td><code>saturation(r, g, b)</code></td><td>Color purity from 0 (gray) to 1 (pure color).</td></tr>
+      <tr><td><code>near_hue(h, center, width, feather)</code></td><td>Returns 1 where hue <code>h</code> lies within half of <code>width</code> degrees of <code>center</code>, and fades smoothly to 0 over <code>feather</code> degrees past each side. Wraps the short way around 0°/360° so ranges centered on red work.</td></tr>
+      <tr><td><code>within(x, low, high, feather)</code></td><td>Returns 1 where <code>x</code> is between <code>low</code> and <code>high</code>, and fades smoothly to 0 over <code>feather</code> past each bound.</td></tr>
+    </tbody>
+  </table>
 
   <h2 id="range">Keep or fit the result</h2>
-  <p><strong>As computed</strong> passes the adjustment’s result on to the layers above it. In SDR, 1 is white. In HDR, a result above 1 can use the available headroom. In a stretched picture, a neutral result of about 1.35 corresponds to twice the light of SDR white. <a href="processing.html#hdr-stops">Compare pixel values and stops of headroom</a>. Use <strong>Clipping</strong> in <strong>Final picture</strong> to check the finished output. A function such as <code>mtf</code> that caps its own output at 1 will already have discarded values above white.</p>
+  <p><strong>As computed</strong> passes the adjustment’s result on to the layers above it. In SDR, 1 is white. In HDR, a result above 1 can use the available headroom. In a stretched picture, a neutral result of about 1.35 corresponds to twice the light of SDR white. <a href="hdr.html#hdr-stops">Compare pixel values and stops of headroom</a>. Use <strong>Clipping</strong> in <strong>Final picture</strong> to check the finished output. A function such as <code>mtf</code> that caps its own output at 1 will already have discarded values above white.</p>
   <p>Choose <strong>Rescale</strong> under <strong>Result</strong> to fit out-of-range colors into the picture. Studio measures the lowest and highest values across all three channels at full resolution in the area the inputs cover together. Studio measures the expression at full opacity before this layer’s mask and uses one linear scale for all three channels. In SDR, if the minimum is 0.1 and the maximum is 2, Studio halves the values, including the minimum. If the result already fits between black and the picture’s peak, it stays as computed. Edits to the layer or the picture beneath trigger a new measurement. The canvas shows the unscaled result until the measurement finishes.</p>
   <figure class="math-figure math-pair">
       <div class="step-views">
@@ -183,7 +206,7 @@ weight * Ha + ~weight * OIII</code></pre>
       </div>
       <figcaption>The expression is <code>t * 2</code> in both views of the starless Iris group. In SDR, the doubled core reaches white. After Studio measures the full picture, <strong>Rescale</strong> brings the peak back into range. In this crop the median red value falls from 0.562 to 0.268.</figcaption>
     </figure>
-  <p>The <code>rescale(x, low, high)</code> function uses the two bounds you supply at each pixel. Use it when a particular input brightness should always map to a particular amount of coverage. A computed mask always limits its expression result to 0–1 before applying <strong>Reach</strong>, <strong>Smoothing</strong> and touch-ups. With <strong>Strong</strong> selected on the layer, white applies the layer fully, gray partly and black leaves it out. <strong>Weak</strong> reverses that coverage.</p>
+  <p>The <code>rescale(x, low, high)</code> function uses the two bounds you supply at each pixel. Use it when a particular input brightness should always map to a particular amount of coverage. A computed mask always limits its expression result to 0–1 before applying <strong>Reach</strong>, <strong>Grow by</strong>, <strong>Smoothing</strong> and touch-ups. With <strong>Strong</strong> selected on the layer, white applies the layer fully, gray partly and black leaves it out. <strong>Weak</strong> reverses that coverage.</p>
   <p>Calculations use floating-point values. A final result that is NaN, for example from <code>sqrt(-1)</code>, becomes 0. Division by zero or a log of zero can produce an infinite value. Keep denominators away from zero and logs positive. For a nonnegative input such as oxygen, <code>Ha / max(OIII, 0.01)</code> limits the denominator to at least 0.01. The ratio may still exceed 1.</p>
 
   <h2 id="templates">Start with a template</h2>
@@ -329,7 +352,7 @@ weight * Ha + ~weight * OIII</code></pre>
     </figure>
   </section>
 
-  <h2 id="examples">Work through three edits</h2>
+  <h2 id="examples">Work through four edits</h2>
   <section class="math-example">
   <h3 id="rgb-midtones">Lift faint RGB nebulosity</h3>
   <p>On an SDR RGB composition such as the Iris Nebula, choose <strong>One for RGB</strong> and enter <code>mtf(0.4, t)</code>. A channel value of 0.4 moves to 0.5 while black and white stay fixed. This gives the dust more separation from a dark background. Compare the dust with an adjacent dark pocket. If the pocket brightens too much, move 0.4 toward 0.5 or lower the layer’s opacity. If you separated stars, put the adjustment above the starless picture and below the returned stars to preserve their existing stretch.</p>
@@ -369,6 +392,18 @@ weight * Ha + ~weight * OIII</code></pre>
       </div>
       <figcaption>For this example, the top adjustment uses <code>mtf(0.25, t)</code> in <strong>One for RGB</strong>. White and gray in the oxygen mask let it brighten the strand. The black mask at the sky mark keeps the sky at its previous level.</figcaption>
     </figure>
+  </section>
+  <section class="math-example">
+  <h3 id="color-mask-example">Select a color range or bright stars for a mask</h3>
+  <p>To build a color-selective mask from stretched inputs, combine <code>hue</code>, <code>near_hue</code> and <code>within</code>. For example, this expression selects blue pixels brighter than 0.25 while leaving noisy dark sky black:</p>
+  <pre><code>near_hue(hue(red, green, blue), 240, 60, 15) * within(max(red, green, blue), 0.25, 1, 0.05)</code></pre>
+  <p>Here <code>near_hue</code> selects hues within 30° of 240° (blue) with a 15° feather, and <code>within</code> excludes pixels whose brightest channel falls below 0.25 with a 0.05 transition. Multiply by <code>within(saturation(red, green, blue), 0, 0.25, 0.05)</code> if you want to isolate weak colors only. Studio’s <a href="processing.html#color-mask">Select a color</a> mask controls generate expressions using these same functions.</p>
+  <p>For a star mask in a crowded field where growing every faint star would cover too much of the frame, threshold a separated stars input first—for example, <code>luminance@stars &gt; 0.3</code>—and then use <a href="processing.html#grow-mask">Grow by and Smoothing</a> to cover bright star halos alone.</p>
+
+  <figure class="studio-capture">
+    <a href="assets/math-color-mask.jpg"><img src="assets/math-color-mask.jpg" width="1600" height="1062" alt="The mask inspector shows a pixel math expression, with the mask and color picture side by side." loading="lazy"></a>
+    <figcaption>Select the computed mask under <strong>Masks</strong>. The inspector shows its expression and the split canvas shows the mask beside the picture. Use the input names available on your document.</figcaption>
+  </figure>
   </section>
   <nav class="next" aria-label="Other chapters"><a href="processing.html#adjustments">Processing reference</a><a href="walkthroughs.html">Image walkthroughs</a></nav>
   </article>

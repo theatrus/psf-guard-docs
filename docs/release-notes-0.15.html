@@ -244,7 +244,7 @@ function gtag_report_demo() {
 </ul>
 <h3 id="v0-15-2-windows">PSF Studio on Windows</h3>
 <ul>
-<li><strong>HDR and wide color.</strong> On a Windows display in HDR mode, the canvas shows an HDR picture’s highlights brighter than white, and uses Display P3’s colors when the display shows them. Before, the Windows canvas was SDR sRGB on every display. Turn on <strong>Use HDR</strong> in Windows <strong>Settings → System → Display</strong>. This needs a GPU with DirectX 12; without one the canvas stays SDR. See <a href="https://psf.studio/processing.html#hdr-display">View highlights on an HDR display</a>. (<a href="https://github.com/theatrus/psf-guard/pull/1199">#1199</a>)</li>
+<li><strong>HDR and wide color.</strong> On a Windows display in HDR mode, the canvas shows an HDR picture’s highlights brighter than white, and uses Display P3’s colors when the display shows them. Before, the Windows canvas was SDR sRGB on every display. Turn on <strong>Use HDR</strong> in Windows <strong>Settings → System → Display</strong>. This needs a GPU with DirectX 12; without one the canvas stays SDR. See <a href="https://psf.studio/hdr.html#hdr-display">View highlights on an HDR display</a>. (<a href="https://github.com/theatrus/psf-guard/pull/1199">#1199</a>)</li>
 <li><strong>Setup.</strong> Windows Setup explains that it installs PSF Guard and PSF Studio. Select <strong>Open PSF Studio</strong> on the last page to start Studio when setup finishes. <strong>Create desktop shortcuts for both apps</strong> adds a shortcut for each app. (<a href="https://github.com/theatrus/psf-guard/pull/1199">#1199</a>)</li>
 </ul>
 <h3 id="v0-15-2-comets">Comets</h3>
@@ -286,10 +286,10 @@ function gtag_report_demo() {
 <ul>
 <li>Keep <strong>Final picture only</strong> on screen while you edit another row, or open a second window to compare views. To see every layer blended before the final output settings, select the top layer.</li>
 <li>Use a painted mask, a gradient, a brightness range or pixel math to limit where an adjustment applies. For HDR output, you can select highlights above SDR white with a brightness mask or use <strong>Compress highlights</strong> to bring them under a chosen level.</li>
-<li>Choose <strong>Take snapshot</strong> above <strong>History</strong> before trying another edit. Click the snapshot’s name to restore the picture and its undo and redo history. See the <a href="https://psf.studio/workspace.html#snapshots">illustrated snapshot reference</a>. A <code>.psfstudio</code> workspace carries the sources, edits and snapshots to another computer. Opening a workspace with snapshots requires a version of Studio that supports them.</li>
+<li>Choose <strong>Take snapshot</strong> above <strong>History</strong> before trying another edit. Click the snapshot’s name to restore the picture and its undo and redo history. See the <a href="https://psf.studio/processing.html#snapshots">illustrated snapshot reference</a>. A <code>.psfstudio</code> workspace carries the sources, edits and snapshots to another computer. Opening a workspace with snapshots requires a version of Studio that supports them.</li>
 <li>Connect a local assistant on macOS or Windows to inspect the open picture, sample a region or adjust a named variant. See the <a href="https://psf.studio/walkthroughs.html#assistant">assistant setup walkthrough</a>.</li>
 </ul>
-<p>Follow the <a href="https://psf.studio/guide.html">illustrated first-picture guide</a> or look up individual controls in the <a href="https://psf.studio/workspace.html">Studio workspace reference</a>.</p>
+<p>Follow the <a href="https://psf.studio/guide.html">illustrated first-picture guide</a> or look up individual controls in the <a href="https://psf.studio/processing.html">Studio tools &amp; processing reference</a>.</p>
 
 <h2 id="project">Review and edit a Studio picture in PSF Guard</h2>
 <p>Under <strong>Stacks</strong>, choose <strong>Open in PSF Guard</strong> beside a saved document. Select a row to see the server’s rendering at that point. With editor access you can adjust steps, opacity, blend, recipe and HDR settings, then choose <strong>Save</strong> to create a revision. Use the desktop Studio canvas for cropping, healing and painting masks.</p>

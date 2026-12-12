@@ -7,7 +7,7 @@
   <meta name="description" content="Choose a starting recipe and process Iris, Gulf of Mexico or SNR G132. Follow the saved pictures in Studio or use the example MCP prompt.">
   <link rel="canonical" href="https://psf.studio/walkthroughs.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
-  <link rel="stylesheet" href="studio.css?v=93094f6b63fc21bd">
+  <link rel="stylesheet" href="studio.css?v=7ac578a5fd2876f5">
   <script src="contents.js" defer></script>
   <link rel="stylesheet" href="navigation.css?v=08eee66f02916884">
 </head>
@@ -36,11 +36,12 @@
       <summary>Docs</summary>
       <div class="nav-list">
         <a href="guide.html">First picture</a>
-        <a href="hdr.html">HDR editing and export</a>
+        <a href="processing.html">Tools & processing</a>
+        <a href="how-to.html">I want to…</a>
         <a href="walkthroughs.html" aria-current="page">Walkthroughs</a>
+        <a href="recipes.html">Recipes and palettes</a>
         <a href="stretches.html">Stretches</a>
-        <a href="workspace.html">Workspace</a>
-        <a href="processing.html">Processing</a>
+        <a href="hdr.html">HDR editing and export</a>
         <a href="pixel-math.html">Pixel math</a>
         <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
       </div>
@@ -49,6 +50,18 @@
     <a class="nav-download" href="index.html#download">Download</a>
   </nav>
   <script defer src="navigation-menus.js"></script>
+  <nav class="doc-subnav" aria-label="Documentation chapters">
+    <div class="doc-subnav-inner">
+      <a href="guide.html">First picture</a>
+      <a href="processing.html">Tools & processing</a>
+      <a href="how-to.html">I want to…</a>
+      <a href="walkthroughs.html" aria-current="page">Walkthroughs</a>
+      <a href="recipes.html">Recipes and palettes</a>
+      <a href="stretches.html">Stretches</a>
+      <a href="hdr.html">HDR editing and export</a>
+      <a href="pixel-math.html">Pixel math</a>
+    </div>
+  </nav>
 </header>
 <!-- studio-header:end -->
 <main class="reader" id="main">
@@ -66,7 +79,7 @@
   <!-- contents:end -->
   <article>
   <h1>Process a picture with a recipe</h1>
-  <p>Combine luminance with red, green and blue for the Iris Nebula, add broadband stars to a two-filter nebula, or trace a supernova remnant in three emission lines. Switch between views of the same patch of sky in each saved picture. The fourth walkthrough shows how to guide an MCP assistant through an edit.</p>
+  <p>Combine luminance with red, green and blue for the Iris Nebula, add broadband stars to a two-filter nebula, or trace a supernova remnant in three emission lines. Switch between views of the same patch of sky in each saved picture. The fourth walkthrough shows how to guide an MCP assistant through an edit. Looking for a specific goal or workflow idea instead? Try <a href="how-to.html">I want to…</a> or browse the <a href="processing.html">Tools &amp; processing reference</a>.</p>
 
   <p><a href="guide.html#install">Install PSF Studio</a> and open your channel stacks or a saved PSF Guard picture. Start processing by choosing a built-in <strong>Recipe</strong> for your stacks. It creates the groups that carry each input into the picture. On a narrowband <strong>Nebula</strong> group, <strong>Palette</strong> then assigns the lines to colors. The examples below show which recipe to choose before the first stretch. <a href="guide.html#recipe-choices">Match a recipe to your inputs</a>. Change an input’s stretch and every layer that uses it updates. Change the opacity of a stars layer and you can watch the stars fade over the nebula. <a href="guide.html#input-layer-model">See how inputs and layers work together</a>.</p>
   <nav class="case-gallery" aria-label="Choose a processing example">
@@ -189,7 +202,7 @@
         <figcaption>The crop handle marks the upper-left corner of the saved frame. The thirds grid spans the pixels Studio keeps after you press Return.</figcaption>
       </figure></li>
   </ol>
-  <p><strong>For an HDR display,</strong> keep picture <strong>HDR</strong> on at two stops and hide <strong>Compress highlights</strong>. Its ceiling of 1.00 produces the saved SDR finish. With the layer hidden, the bright core can reach four times the light of SDR white. <a href="processing.html#iris-hdr">Inspect the marked core and compare the two finishes</a>. <a href="processing.html#hdr-display">Check your display with HDR reference patches</a>.</p>
+  <p><strong>For an HDR display,</strong> keep picture <strong>HDR</strong> on at two stops and hide <strong>Compress highlights</strong>. Its ceiling of 1.00 produces the saved SDR finish. With the layer hidden, the bright core can reach four times the light of SDR white. <a href="hdr.html#iris-hdr">Inspect the marked core and compare the two finishes</a>. <a href="hdr.html#hdr-display">Check your display with HDR reference patches</a>.</p>
   <fieldset class="explore pair iris-stages"><legend>Compare three stages of the Iris picture</legend>
     <input type="radio" name="iris-view" class="view-before" id="iris-before"><label for="iris-before">Starless nebula</label>
     <input type="radio" name="iris-view" class="view-stars" id="iris-stars"><label for="iris-stars">RGB stars alone</label>
@@ -422,7 +435,7 @@
       </figure></li>
   </ol>
   <h3>Give the assistant an image-processing brief</h3>
-  <p>Replace the bracketed title in the prompt with the name you gave your variant. Check the window title before you start. To compare the assistant’s result with the current edit, <a href="workspace.html#snapshots">take a snapshot</a> in the variant. Describe a visible feature the assistant can use to judge the result.</p>
+  <p>Replace the bracketed title in the prompt with the name you gave your variant. Check the window title before you start. To compare the assistant’s result with the current edit, <a href="processing.html#snapshots">take a snapshot</a> in the variant. Describe a visible feature the assistant can use to judge the result.</p>
   <blockquote class="example-prompt"><p>Use the PSF Studio MCP on my open variant named [your variant title]. List the windows and match that title before editing. If several windows match, ask me which to use. Use that instance for every edit. Read its inputs, layers and tool status. For this Iris edit, look for L, R, G and B. On fresh stacks, start with the built-in RGB with RGB stars recipe. If the variant already has Color and RGB stars, keep those groups and their settings. Show me where the RGB inputs and their separated stars go. Let the running BlurXTerminator, NoiseXTerminator and StarXTerminator jobs finish. If a wait times out, check progress and keep waiting. If a tool fails, show me which input and step need attention.</p>
     <p>Show me the starless color and compare the dust with the L input. Use L as luminance inside Color, above the three color layers. Add it if the group lacks that layer. Compare two luminance opacities and keep the one that reveals texture while retaining the blue around the core. Keep the dark dust distinct around the blue core. Bring back the separated RGB stars on their own group. Compare two star opacities over the same patch, keep the subtler one that still shows the small stars, and check the brightest cores. Show the same crop before and after, list the settings you kept and verify the variant has saved.</p></blockquote>
   <figure class="step-shot">
@@ -443,7 +456,7 @@
         <figcaption>The two studio_sample results cover the same 720 × 420 pixels after rendering finished. Compare the marked stars and the surrounding dust before accepting the opacity change.</figcaption>
       </figure>
   </section>
-  <nav class="next" aria-label="Other chapters"><a href="guide.html">Process your first picture</a><a href="processing.html#recipes">Recipes, palettes and layers</a></nav>
+  <nav class="next" aria-label="Other chapters"><a href="how-to.html">I want to…</a><a href="processing.html">Tools &amp; processing reference</a><a href="recipes.html">Recipes, palettes and luminance</a></nav>
 </article>
 </main>
 <!-- studio-footer:start -->
