@@ -252,6 +252,18 @@ function gtag_report_demo() {
   <p>PSF Guard reads the target from the catalog without changing its schema. Target RA/Dec fields come first; matching target metadata and capture-specific coordinates are fallbacks. Absolute <strong>Off Target</strong> grading runs only for supported epochs (J2000 or unspecified).</p>
   <p>Without a target, solved centers still support relative jump and drift checks, on a tangent plane anchored at the first solved frame. That handles RA 0 wrap and polar fields. No frame is called <strong>Off Target</strong> without a target.</p>
 
+  <h3 id="fix-target-position">Fix a target stored in the wrong place</h3>
+  <p>If every frame of a target is flagged <strong>Off Target</strong> even though the frames show the object, the stored target position is likely wrong. Earlier folder imports stored the telescope position reported by the mount (<code>RA</code> and <code>DEC</code>), and a mount centered by offset rather than synced can report coordinates a degree or more from the sky in its frames.</p>
+  <p>To repair the coordinates, you need grading permission and at least one frame of the target solved from its pixels.</p>
+  <ol>
+    <li>Open a pixel-solved frame of the target (<strong>Hinted solve</strong> or <strong>Blind solve</strong>).</li>
+    <li>In <strong>Sky context</strong>, click <strong>Fix target position</strong> on the <strong>Target</strong> row. The dialog shows the stored coordinates, the position the solved frames agree on, and how many off-target rejections will change.</li>
+    <li>Click <strong>Move target</strong>. PSF Guard updates the target’s J2000 coordinates in place while keeping its frames, exposure plans and reviewed grades.</li>
+  </ol>
+  <p>Frames rejected with <code>[Auto] Astrometry: Off target</code> return to Pending automatically when their own pixel solve agrees with the new position. Off-target frames whose pixel solve points elsewhere, or that have no pixel solve from their own file, keep their rejection. Manual rejections and other grades stay unchanged, and astrometry grading measures pointing from the new coordinates.</p>
+  <p>PSF Guard shows <strong>Fix target position</strong> only when fresh pixel solves support one clear move: at least 80% of the target’s solved frames must point within 25% of the field’s short side of one center, and the stored target must lie at least 10% of the field’s short side away (even if it still falls inside a wide field). Embedded FITS WCS is not used. Targets whose frames point at several places, such as mosaic panels recorded under one target or a session with large drift, are left alone.</p>
+  <p>When N.I.N.A. uses or syncs with the database, Target Scheduler points to the updated coordinates the next time it schedules the target. A saved plan in <a href="planning.html">Planning</a> keeps its own framing; check its center on <a href="framing.html">Framing</a>.</p>
+
   <h2 id="review">Review and apply recommendations</h2>
   <ol>
     <li>In Sequence, choose <strong>Off target</strong>, <strong>Failed plate solve</strong> or <strong>Recommended rejects</strong> under <strong>Select</strong>. The rule stays on as the scores change; see <a href="screening.html#select">Select frames by rule</a>.</li>
@@ -285,8 +297,11 @@ psf-guard screen-fits /path/to/lights --regrade-db my-db</code></pre>
   { target_id, filter_name?, force?, force_spatial?, force_astrometry?, force_satellites? }
 
 GET  /api/db/{db_id}/analysis/quality-scan
-GET  /api/db/{db_id}/analysis/sequence?target_id=...&amp;weight_pointing=...</code></pre>
-  <p>The pointing weight adds to the score and renormalizes when missing, so a database that has not been scanned keeps its earlier scores. <code>/analysis/spatial-scan</code> remains as an alias for older clients.</p>
+GET  /api/db/{db_id}/analysis/sequence?target_id=...&amp;weight_pointing=...
+GET  /api/db/{db_id}/targets/{target_id}/position-from-frames
+POST /api/db/{db_id}/targets/{target_id}/position-from-frames
+  { from: { ra_deg, dec_deg } | null, to: { ra_deg, dec_deg } }</code></pre>
+  <p>The pointing weight adds to the score and renormalizes when missing, so a database that has not been scanned keeps its earlier scores. <code>/analysis/spatial-scan</code> remains as an alias for older clients. <code>position-from-frames</code> previews where a target’s pixel-solved frames agree and moves the target when the previewed positions are still current.</p>
 
   <p>Technical notes: <a href="https://github.com/theatrus/psf-guard/blob/main/docs/ASTROMETRY_QUALITY.md" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/blob/main/docs/ASTROMETRY_QUALITY.md')">docs/ASTROMETRY_QUALITY.md</a>.</p>
 

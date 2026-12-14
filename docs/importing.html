@@ -353,8 +353,14 @@ function gtag_report_demo() {
       or binning never shares a project.</li>
     <li><strong>Mosaic projects</strong> only when panel names share a root, centers lie
       within five degrees, and dates fall within 14 days.</li>
-    <li><strong>Coordinates</strong> from the median header position. Target Scheduler
-      stores RA in decimal hours and Dec in degrees.</li>
+    <li><strong>Coordinates</strong> from the median header position. Each light uses
+      the imaged object’s coordinates (<code>OBJCTRA</code> and <code>OBJCTDEC</code>)
+      when both headers are present, and falls back to the telescope’s coordinates
+      (<code>RA</code> and <code>DEC</code>) otherwise. Using the object headers keeps
+      targets on the imaged sky when a mount is centered by offset rather than synced.
+      Target Scheduler stores RA in decimal hours and Dec in degrees. To repair a
+      target that an earlier import stored at the mount’s position, see
+      <a href="astrometry-quality.html#fix-target-position">Fix a target stored in the wrong place</a>.</li>
     <li><strong>Exposure plans</strong> per filter, gain, offset, binning, readout mode
       and exposure length, with desired and acquired counts seeded from the frames.</li>
     <li><strong>Exposure templates</strong> for those plans. A plan goes on an existing
