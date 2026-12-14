@@ -310,7 +310,7 @@ curl -X POST http://localhost:3000/api/astrometry/catalogs/validate</code></pre>
     <li><strong>Center</strong>: the solved RA and Dec.</li>
     <li><strong>Scale</strong>: arcseconds per pixel.</li>
     <li><strong>Rotation</strong>: the direction of celestial north from image up, positive toward image right, with "mirrored" when the field is flipped left to right against the sky.</li>
-    <li><strong>Target</strong>: <strong>In frame</strong> or <strong>Outside frame</strong>, and how far from center.</li>
+    <li><strong>Target</strong>: <strong>In frame</strong> or <strong>Outside frame</strong>, and how far from center. If you have grading permission and most of the target’s pixel-solved frames agree on a different position, <strong>Fix target position</strong> appears here; see <a href="astrometry-quality.html#fix-target-position">Fix a target stored in the wrong place</a>.</li>
   </ul>
   <p>A failed solve offers <strong>Retry plate solve</strong>. A read-only account can view cached solutions but cannot start a solve.</p>
 
