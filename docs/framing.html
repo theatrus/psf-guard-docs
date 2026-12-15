@@ -354,8 +354,9 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
 
   <h2 id="mosaic">Lay out mosaic panels</h2>
   <p>A framing's panels are placed one by one under <strong>Mosaic
-  panels</strong>. Each keeps its name wherever it moves: <code>r1c2</code> for a
-  panel a grid made, <code>p5</code> for one added since. While no panel is
+  panels</strong>. Each keeps its id wherever it moves: <code>r1c2</code> for a
+  panel a grid made, <code>p5</code> for one added since. From 0.16.2 you can
+  <a href="#panel-names">name the panels</a> as well. While no panel is
   locked, <strong>Rows</strong>, <strong>Columns</strong> and
   <strong>Overlap</strong> lay the panels out as a grid. Once panels are placed
   otherwise, the box shows <strong>Minimum overlap</strong> instead, and
@@ -419,6 +420,44 @@ psf-guard sky-maps list --dir /path/to/sky-maps</code></pre>
   </ul>
   <p>New panels go in at the <strong>Overlap</strong> set beside the pad, never
   less than the minimum.</p>
+
+  <h3 id="panel-names">Name the panels</h3>
+  <p>Target Scheduler shows a panel's name after the target's name: the panel
+  <code>Core</code> of the target <code>M31</code> is the target <code>M31 Core</code>,
+  and N.I.N.A. writes that name into the names of the frames it saves. A panel
+  without a name is called by its id, as in <code>M31 r1c2</code>. Panel names need
+  PSF Guard 0.16.2 or later.</p>
+  <p>To name every panel at once, choose a way under <strong>Panel names</strong>:</p>
+  <table>
+    <thead><tr><th>Panel names</th><th>What each panel is called</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Panel id (r1c2)</strong></td><td>Its id.</td></tr>
+      <tr><td><strong>Numbered (Panel 1)</strong></td><td><code>Panel 1</code>, <code>Panel 2</code> and so on, as N.I.N.A.'s framing assistant names them.</td></tr>
+      <tr><td><strong>Lettered (A)</strong></td><td><code>A</code>, <code>B</code>, <code>C</code> and so on.</td></tr>
+      <tr><td><strong>Your own pattern</strong></td><td>What you type in <strong>Pattern</strong>. <code>{n}</code> becomes the panel's number and <code>{a}</code> its letter: <code>P{n}</code> gives <code>P1</code>, <code>P2</code>. The first names the pattern makes are shown below the field. Press Enter to rename the panels.</td></tr>
+    </tbody>
+  </table>
+  <figure>
+    <img src="../assets/framing-panel-names.png" loading="lazy" alt="Panel names set to Numbered, with Rename in order beside it and one panel named West wing by hand." width="356" height="791">
+    <figcaption>Three numbered panels and one named by hand. <strong>Rename in order</strong> appears because a row added on the north side took the later numbers.</figcaption>
+  </figure>
+  <p>Panels are counted row by row from the top left. A panel you add later takes
+  the next number or letter. When a row added on the north side or a column on the
+  east side leaves the numbers out of order, click <strong>Rename in order</strong>
+  beside <strong>Panel names</strong>. Names you typed yourself stay as they are.</p>
+  <p>To name one panel, choose it, type a <strong>Name</strong> and press Enter.
+  Empty the field to call the panel by its id again. If you later choose another
+  way of naming, PSF Guard lists the names you typed and asks before replacing
+  them.</p>
+  <p>Names reach Target Scheduler at the next activation. The target of a named
+  panel is renamed, and the activation preview lists each rename with the old
+  name. Frames already shot keep their file names. The target of a panel without
+  a name keeps the name it has.</p>
+  <p>A plan made from a Target Scheduler project starts with the names its targets
+  already have. A mosaic made in N.I.N.A.'s framing assistant, with targets
+  <code>M31 Panel 1</code> to <code>M31 Panel 4</code>, opens with the panels
+  <code>Panel 1</code> to <code>Panel 4</code>, and activation renames nothing. The
+  Library's mosaic views show the same names.</p>
 
   <h3 id="drag-panel">Drag a panel</h3>
   <p>With <strong>Panel</strong> chosen at the top of the stage, drag one panel on

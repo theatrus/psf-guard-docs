@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>0.16 Release Notes — PSF Guard</title>
-  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.1. Check picture compatibility, export settings and worker versions, then explore the changes and fixes in 0.16 through 0.16.1.">
+  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.2. Check picture compatibility, export settings and worker versions, then explore the changes and fixes in 0.16 through 0.16.2.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
   <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
@@ -195,8 +195,8 @@ function gtag_report_demo() {
 
 <main class="docs-main">
 <h1>0.16 Release Notes</h1>
-<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars. The current release is 0.16.1; see <a href="#v0-16-1">what 0.16.1 fixes</a>.</p>
-<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.1</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
+<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars. The current release is 0.16.2; see <a href="#v0-16-2">what 0.16.2 adds</a> and <a href="#v0-16-1">what 0.16.1 fixes</a>.</p>
+<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.2</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
 
 <h2 id="upgrading">Before you upgrade</h2>
 <ul>
@@ -206,16 +206,29 @@ function gtag_report_demo() {
 <li><strong>Update <a href="workers.html">stack workers</a> with the server.</strong> A worker needs matching PSF Guard and Seiza stacking versions to claim stack builds. If you’re moving from 0.14 or earlier, also read the <a href="release-notes-0.15.html#upgrading">0.15 upgrade notes</a>.</li>
 </ul>
 
-<h2 id="download">Download PSF Guard and PSF Studio 0.16.1</h2>
+<h2 id="download">Download PSF Guard and PSF Studio 0.16.2</h2>
 <div class="table-wrap">
 <table>
 <tr><th>Computer</th><th>PSF Guard</th><th>PSF Studio</th></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF-Guard-0.16.1-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF.Guard_0.16.1_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
-<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF.Guard_0.16.1_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF.Studio_0.16.1_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
-<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF-Guard-0.16.1-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF.Guard_0.16.1_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/psf-studio-0.16.1-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.1/PSF-Studio-0.16.1-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF-Guard-0.16.2-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Guard_0.16.2_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
+<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Guard_0.16.2_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Studio_0.16.2_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
+<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF-Guard-0.16.2-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Guard_0.16.2_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/psf-studio-0.16.2-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF-Studio-0.16.2-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
 </table>
 </div>
 <p>In the Guard desktop app, choose <strong>Install update</strong> when prompted. To update standalone Studio, install the new download. For Docker, the Fedora RPM and CLI binaries, see <a href="install.html#server">server installation</a>.</p>
+
+<h2 id="v0-16-2">0.16.2</h2>
+<p>PSF Guard 0.16.2 lets you name the panels of a mosaic in the planner, by a numbering or lettering pattern or by hand, and shows the names in Target Scheduler and the Library.</p>
+<p><strong>Before you update:</strong> panel names are stored with each plan. Once 0.16.2 has opened the planning store, 0.16.1 and earlier refuse to open it. Your catalogs, images and Target Scheduler databases are not affected.</p>
+<ul>
+<li><strong>Name every panel at once.</strong> On a plan's <strong>Framing</strong> tab, choose <strong>Numbered</strong>, <strong>Lettered</strong> or <strong>Your own pattern</strong> under <strong>Panel names</strong>. See <a href="framing.html#panel-names">Name the panels</a>.</li>
+<li><strong>Name one panel.</strong> Choose the panel and type its <strong>Name</strong>, such as <code>Core</code>. PSF Guard asks before another way of naming replaces names you typed.</li>
+<li><strong>Target Scheduler shows the name.</strong> A panel's name follows the target's name, as in <code>M31 Panel 2</code>. At the next activation the target of a named panel is renamed, and the preview lists each rename. Frames already shot keep their file names.</li>
+<li><strong>Names from Target Scheduler.</strong> A plan made from a Target Scheduler project starts with the names its targets already have, so a mosaic made in N.I.N.A.'s framing assistant opens with <code>Panel 1</code> to <code>Panel 4</code>.</li>
+<li><strong>Rename in order.</strong> After a row or column is added on the north or east side, <strong>Rename in order</strong> numbers the panels from the top left again.</li>
+<li><strong>The Library shows the names.</strong> A mosaic's panel choices, Sequence cards and Stacks grid show panel names in place of ids.</li>
+</ul>
+<p>See the <a href="https://github.com/theatrus/psf-guard/releases/tag/v0.16.2">0.16.2 release on GitHub</a> for all packages.</p>
 
 <h2 id="v0-16-1">0.16.1</h2>
 <p>PSF Guard 0.16.1 fixes where folder imports place new targets on the sky, and lets you move an existing target that an earlier import stored at the mount’s offset position.</p>
