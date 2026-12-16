@@ -3773,3 +3773,18 @@ before edits. The two recipe confirmation figures show the pending decision.
 | `step-export-crop.jpg` | Heart of the Soul Nebula, Starfront UltraCat 131. From a local copy of saved revision 19, select Final picture and Trimmed. Mark the crop choices and dimensions at right. |
 | `tools-stacker-setup.jpg` | Heart of the Soul Nebula, Starfront UltraCat 131. On Open a picture, scan the 2026-11-05 light folder (26 OIII frames). Scroll to method, drizzle and frame selection. |
 | `tools-stacker-details.jpg` | Heart of the Soul Nebula, Starfront UltraCat 131. On the same scan, scroll up to include the filter table, matching calibration counts and Automatic mode. |
+
+## Tulip Nebula comparison on the Guard and Studio sites
+
+The two 1800 × 1200 WebP images in `psf-studio/assets/tulip-hso-*.webp`
+are model input and output previews. They come from the
+[Seiza model guide](https://github.com/theatrus/seiza-server/tree/f53ae7b56ad0cb307d3e5218e2774c1f8ceab5e5/frontend/public/model-examples/trainer-mtf).
+The Askar 107PHQ stack of Sh2-101 maps Hα, S II and O III to red, green
+and blue. Seiza 0.72.5 ran Sharpen S102 with stars at 0.50, rest at 0.45
+and rolloff at 1. Both previews use the same luminance stretch.
+
+To refresh the pair, copy both original and sharpened WebPs from the
+same guide revision. Keep the 2× view centered on the dust lanes with
+the transform origin at 60% 65%. Check the 50% split and both endpoints
+at 390 × 900 and 1440 × 900 on the Guard home page, its Studio page
+and the Studio home page.

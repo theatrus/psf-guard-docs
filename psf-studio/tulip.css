@@ -1,0 +1,64 @@
+.tulip {
+  max-width: 48rem;
+  margin: 2rem auto;
+  overflow: hidden;
+  border-radius: .5rem;
+  background: #102128;
+  color: #edf5f6;
+  font-size: .875rem;
+}
+.tulip-view {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.tulip-view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(2);
+  transform-origin: 60% 65%;
+}
+.tulip-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--split, 50%)) 0 0);
+}
+.tulip-view::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: #f0d17d;
+}
+.tulip-view span {
+  position: absolute;
+  top: .7rem;
+  padding: .25rem .55rem;
+  border: 1px solid #ffffff80;
+  border-radius: .25rem;
+  background: #102128;
+  font-weight: 700;
+}
+.tulip-left { left: .7rem; }
+.tulip-right { right: .7rem; }
+.tulip-control:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .25rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.tulip-control input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  accent-color: #f0d17d;
+  cursor: ew-resize;
+}
+.tulip-control input:focus-visible { outline: 2px solid #f0d17d; }
+.tulip-copy { padding: .75rem 1rem 1rem; }
+.tulip-copy a { color: #aee4ed; text-decoration: underline; }
