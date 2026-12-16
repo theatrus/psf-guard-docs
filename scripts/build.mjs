@@ -294,12 +294,40 @@ function versionStylesheets(html, pageUrl, siteRoot) {
   });
 }
 
+function tulipComparison(html, file) {
+  const base = file === "psf-studio/index.html" ? "" : guardHome(file) + "psf-studio/";
+  const block = `<!-- tulip:start -->
+  <div class="tulip" role="group" aria-label="Tulip Nebula before and after Seiza Sharpen">
+    <div class="tulip-view">
+      <img src="${base}assets/tulip-hso-original.webp" alt="Tulip Nebula, original" width="1800" height="1200" loading="lazy">
+      <div class="tulip-after">
+        <img src="${base}assets/tulip-hso-sharpened.webp" alt="Tulip Nebula, sharpened" width="1800" height="1200" loading="lazy">
+      </div>
+      <span class="tulip-left" aria-hidden="true">Sharpened</span>
+      <span class="tulip-right" aria-hidden="true">Original</span>
+    </div>
+    <div class="tulip-control" hidden>
+      Sharpened <span>50%</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Compare original and sharpened views of Tulip Nebula">
+    </div>
+    <div class="tulip-copy">
+      Compare the small stars beside the dark dust lanes in the Tulip Nebula (Sh2-101).
+      Both views use the same stretch. <a href="https://seiza.fyi/models">See Seiza Sharpen, Denoise and Star Removal on more targets</a>.
+    </div>
+  </div>
+  <script defer src="${base}tulip.js"></script>
+  <!-- tulip:end -->`;
+  return replaceGeneratedBlock(html, "tulip", /<!-- tulip -->/, block, file);
+}
+
 const stale = [];
 const generatedPages = new Set(pages);
 for (const file of trackedPages) {
   const fullPath = path.join(root, file);
   const original = fs.readFileSync(fullPath, "utf8");
-  let generated = original;
+  let generated = file === "index.html" || file === "studio/index.html"
+    ? tulipComparison(original, file)
+    : original;
 
   if (generatedPages.has(file)) {
     generated = navigationStylesheet(generated, guardHome(file) + "psf-studio/");
@@ -341,7 +369,8 @@ for (const file of studioPages) {
   const name = `psf-studio/${file}`;
   const fullPath = path.join(root, name);
   const html = fs.readFileSync(fullPath, "utf8");
-  const generated = versionStylesheets(renderStudioPage(file, html), new URL(file, studioUrl), path.join(root, "psf-studio"));
+  const content = file === "index.html" ? tulipComparison(html, name) : html;
+  const generated = versionStylesheets(renderStudioPage(file, content), new URL(file, studioUrl), path.join(root, "psf-studio"));
   if (html !== generated) {
     stale.push(name);
     if (!checkOnly) fs.writeFileSync(fullPath, generated);
