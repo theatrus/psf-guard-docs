@@ -573,9 +573,21 @@ psf-guard import archive ./night --exclude '**/Hocus Focus/**'</code></pre>
   and XISF files are never changed.</p>
 
   <h3 id="masters-and-stacks">Import calibration masters, not stacks</h3>
-  <p>Imports recognize Seiza calibration masters, including older masters identified only by <code>SEIZAMST</code>, and add them to the calibration library. Stacks, including files with <code>NCOMBINE = 40</code>, are skipped and counted in the import result. Remote uploads refuse stacks. Existing stack records remain in your catalog.</p>
+  <p>Imports recognize Seiza calibration masters, including older masters identified only by <code>SEIZAMST</code>, and add them to the calibration library. Stacks, including files with <code>NCOMBINE = 40</code>, are skipped and counted in the import result. From 0.16.3 the exception is a <a href="#wbpp-master-lights">WBPP master light</a>, which becomes a WBPP stack. Remote uploads refuse stacks. Existing stack records remain in your catalog.</p>
   <p>To repair Seiza masters previously imported as lights, select the database in <strong>Settings</strong>, open <strong>Import</strong>, then click <strong>Preview import</strong> and <strong>Import N frame(s)</strong>. Automatic import does not reread these files. Once the masters appear in the calibration library, open each <strong>Unknown Target</strong> project containing only those masters in the Library, open <strong>Edit project</strong>, and click <strong>Delete project...</strong>. This removes the light records and keeps the files. Deletion requires an editor account and a server started with <code>--allow-database-management</code>.</p>
   <p>An empty <strong>Include only</strong> scan rule shows <strong>All files</strong> and does not restrict frame type.</p>
+
+  <h3 id="wbpp-master-lights">WBPP master lights</h3>
+  <p>From 0.16.3, an import does not skip a master light that WBPP wrote. WBPP writes its master lights to <code>master/</code> in its output folder, with names such as <code>masterLight_BIN-1_6248x4176_EXPOSURE-60.00s_FILTER-L_mono.xisf</code>, and its log to <code>logs/</code>. After the import, PSF Guard adds each master as a WBPP stack of its target, as it does for a <a href="wbpp.html#stacks">WBPP run that PSF Guard started</a>. The stack appears under <strong>WBPP stacks</strong> in the project's <strong>Stacks</strong> view, and color previews can use it as a channel.</p>
+  <p>Import the lights before the masters, or in the same import. A master's target must already exist; an import does not create a target for a master alone. PSF Guard finds each master's target this way:</p>
+  <ol>
+    <li>When the output folder has a WBPP log, the log lists the lights each master integrated. If those lights are in the catalog, or in the same import, and all belong to one target, the master belongs to that target.</li>
+    <li>Otherwise PSF Guard matches the master's <code>OBJECT</code> name, then its coordinates, as it matches a light to an existing target.</li>
+    <li>A master whose lights belong to several targets, or which matches no target, is listed with the reason and not added.</li>
+  </ol>
+  <p>The import preview lists each master, its target, how the target was found, and how many lights the log lists. When the folder holds only masters, the confirm button reads, for example, <strong>Add 4 WBPP masters</strong>. From each output folder PSF Guard takes one master per filter and exposure: without drizzle first, then cropped. The import result counts the other versions it left out. A master already added is left as it is, so importing the folder again changes nothing. A calibration-only import leaves master lights out.</p>
+  <p>PSF Guard stores a copy of the run's log with each stack; <strong>WBPP log</strong> on the stack's card downloads it.</p>
+  <p><code>psf-guard import</code> adds the masters too, into the database's stack folder. When the server runs with <code>--stack-dir</code> or <code>--cache-dir</code>, pass the same option to <code>psf-guard import</code>. A dry run adds nothing.</p>
 
   <h2 id="organize">Organize projects and targets</h2>
   <p>The Library's <strong>Edit project</strong> renames projects and targets, moves a
