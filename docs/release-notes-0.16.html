@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>0.16 Release Notes — PSF Guard</title>
-  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.2. Check picture compatibility, export settings and worker versions, then explore the changes and fixes in 0.16 through 0.16.2.">
+  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.3. Check picture compatibility, export settings and worker versions, then explore the changes and fixes in 0.16 through 0.16.3.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
   <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
@@ -195,8 +195,8 @@ function gtag_report_demo() {
 
 <main class="docs-main">
 <h1>0.16 Release Notes</h1>
-<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars. The current release is 0.16.2; see <a href="#v0-16-2">what 0.16.2 adds</a> and <a href="#v0-16-1">what 0.16.1 fixes</a>.</p>
-<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.2</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
+<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars. The current release is 0.16.3; see <a href="#v0-16-3">what 0.16.3 adds</a>, <a href="#v0-16-2">what 0.16.2 adds</a> and <a href="#v0-16-1">what 0.16.1 fixes</a>.</p>
+<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.3</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
 
 <h2 id="upgrading">Before you upgrade</h2>
 <ul>
@@ -206,16 +206,27 @@ function gtag_report_demo() {
 <li><strong>Update <a href="workers.html">stack workers</a> with the server.</strong> A worker needs matching PSF Guard and Seiza stacking versions to claim stack builds. If you’re moving from 0.14 or earlier, also read the <a href="release-notes-0.15.html#upgrading">0.15 upgrade notes</a>.</li>
 </ul>
 
-<h2 id="download">Download PSF Guard and PSF Studio 0.16.2</h2>
+<h2 id="download">Download PSF Guard and PSF Studio 0.16.3</h2>
 <div class="table-wrap">
 <table>
 <tr><th>Computer</th><th>PSF Guard</th><th>PSF Studio</th></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF-Guard-0.16.2-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Guard_0.16.2_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
-<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Guard_0.16.2_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Studio_0.16.2_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
-<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF-Guard-0.16.2-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF.Guard_0.16.2_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/psf-studio-0.16.2-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.2/PSF-Studio-0.16.2-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF-Guard-0.16.3-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Guard_0.16.3_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
+<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Guard_0.16.3_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Studio_0.16.3_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
+<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF-Guard-0.16.3-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Guard_0.16.3_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/psf-studio-0.16.3-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF-Studio-0.16.3-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
 </table>
 </div>
 <p>In the Guard desktop app, choose <strong>Install update</strong> when prompted. To update standalone Studio, install the new download. For Docker, the Fedora RPM and CLI binaries, see <a href="install.html#server">server installation</a>.</p>
+
+<h2 id="v0-16-3">0.16.3</h2>
+<p>PSF Guard 0.16.3 adds the WBPP master lights that a folder import finds as WBPP stacks of their target.</p>
+<ul>
+<li><strong>A folder import adds WBPP master lights as WBPP stacks.</strong> A folder import, in the app or with <code>psf-guard import</code>, adds the WBPP master lights it finds as WBPP stacks of their target, for WBPP runs that PSF Guard did not start. The stack appears under <strong>WBPP stacks</strong> in the project's <strong>Stacks</strong> view, and color previews can use it as a channel. See <a href="importing.html#wbpp-master-lights">WBPP master lights</a>.</li>
+<li><strong>PSF Guard finds each master's target from WBPP's log.</strong> The log lists the lights each master integrated. Without a log, PSF Guard matches the master's <code>OBJECT</code> name, then its coordinates. A master whose lights belong to several targets, or which matches no target, is listed with the reason and not added.</li>
+<li><strong>Import the lights first, or in the same import.</strong> A master's target must already exist; an import does not create a target for a master alone.</li>
+<li><strong>The import preview lists each master.</strong> The preview shows each master, its target, how the target was found, and how many lights the log lists. Importing the folder again changes nothing.</li>
+<li><strong>The log stays with the stack.</strong> <strong>WBPP log</strong> on the stack's card downloads the copy PSF Guard keeps.</li>
+</ul>
+<p>See the <a href="https://github.com/theatrus/psf-guard/releases/tag/v0.16.3">0.16.3 release on GitHub</a> for all packages.</p>
 
 <h2 id="v0-16-2">0.16.2</h2>
 <p>PSF Guard 0.16.2 lets you name the panels of a mosaic in the planner, by a numbering or lettering pattern or by hand, and shows the names in Target Scheduler and the Library.</p>
