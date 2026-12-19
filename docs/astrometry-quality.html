@@ -264,6 +264,16 @@ function gtag_report_demo() {
   <p>PSF Guard shows <strong>Fix target position</strong> only when fresh pixel solves support one clear move: at least 80% of the target’s solved frames must point within 25% of the field’s short side of one center, and the stored target must lie at least 10% of the field’s short side away (even if it still falls inside a wide field). Embedded FITS WCS is not used. Targets whose frames point at several places, such as mosaic panels recorded under one target or a session with large drift, are left alone.</p>
   <p>When N.I.N.A. uses or syncs with the database, Target Scheduler points to the updated coordinates the next time it schedules the target. A saved plan in <a href="planning.html">Planning</a> keeps its own framing; check its center on <a href="framing.html">Framing</a>.</p>
 
+  <h3 id="fix-every-target-position">Fix every target's position at once</h3>
+  <p>A catalog imported from a folder of older frames can store many targets in the wrong place. You can fix them all from Settings instead of opening a frame of each target.</p>
+  <ol>
+    <li>Open <strong>Settings › Databases</strong>. Each database lists <strong>Target positions</strong> below its repairs; it shows only for accounts that can edit.</li>
+    <li>Click <strong>Check target positions</strong>. PSF Guard measures every target that has lights from its frames’ plate solves, by the rules in <a href="#fix-target-position">Fix a target stored in the wrong place</a>. The header’s job line shows the check’s progress, and <strong>Stop</strong> ends it.</li>
+    <li>Review the list. Each target shows how far it would move, how many of its solved frames agree, and how many off-target rejects return to Pending. The note below the list counts the targets that stay: those already in place, those with no frame solved from its pixels, and those whose frames point at several places.</li>
+    <li>Click <strong>Move <em>N</em> targets</strong>, where <em>N</em> is the length of the list. PSF Guard measures each target again before it moves it. A target whose position or frames changed since the check stays where it is, and the result lists it; click <strong>Check target positions</strong> again to review it.</li>
+  </ol>
+  <p>Frames that a quality scan has not solved yet do not count. Run a quality scan first when many targets show no solved frames.</p>
+
   <h2 id="review">Review and apply recommendations</h2>
   <ol>
     <li>In Sequence, choose <strong>Off target</strong>, <strong>Failed plate solve</strong> or <strong>Recommended rejects</strong> under <strong>Select</strong>. The rule stays on as the scores change; see <a href="screening.html#select">Select frames by rule</a>.</li>

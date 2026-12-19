@@ -297,6 +297,31 @@ function gtag_report_demo() {
   href="#remote-site">remote site</a> when it has one. A plan's own limits still win for
   its project. Apply is refused when a project or the limits changed since the list was
   read. Nothing applies by itself; a project made later waits for the next Apply.</p>
+  <p><strong>Flats handling</strong> sets when Target Scheduler's flats
+  instructions take flats for a project's lights. The choices match Target
+  Scheduler's: <strong>Off</strong>, <strong>Within 1 day</strong> to
+  <strong>Within 14 days</strong>, <strong>Target completion</strong> and
+  <strong>Immediate flats only</strong>. Set it here, click <strong>Save rig
+  profile</strong>, then click <strong>Apply to N projects</strong> to write it into every
+  project in the rig's database, including projects with no frames yet. Projects
+  PSF Guard creates on the rig take the value too.</p>
+
+  <h4 id="forecast-timings">Forecast timings</h4>
+  <p>Night forecasts and hours owed allow time for each step of a rig's
+  night. Fill in <strong>Forecast timings</strong> and click <strong>Save rig
+  profile</strong>. Leave a field blank to use the site's or every rig's
+  value, which you set on a plan's <strong>Priority and defaults</strong> tab.</p>
+  <div class="table-wrap"><table>
+  <tr><th>Step</th><th>Default</th><th>When the forecast adds it</th></tr>
+  <tr><td><strong>Download</strong></td><td>15 s</td><td>After each exposure</td></tr>
+  <tr><td><strong>Dither</strong></td><td>15 s</td><td>At each exposure template's dither interval, counted per filter</td></tr>
+  <tr><td><strong>Target change</strong></td><td>90 s</td><td>When the rig changes target</td></tr>
+  <tr><td><strong>Filter change</strong></td><td>10 s</td><td>When the rig changes filter</td></tr>
+  <tr><td><strong>Autofocus run</strong></td><td>120 s</td><td>Before the night's first exposure, then at <strong>Autofocus every</strong></td></tr>
+  <tr><td><strong>Autofocus every</strong></td><td>0 (off)</td><td>Minutes between autofocus runs; 0 leaves autofocus out</td></tr>
+  </table></div>
+  <p>The night's panel lists the times its forecast used. The times affect
+  forecasts only; the plugin measures its own on the rig.</p>
 
   <figure>
     <img src="../assets/rig-limits.png" loading="lazy" alt="Planning limits and Target Scheduler limits have separate controls." width="1396" height="1098">
@@ -346,16 +371,34 @@ function gtag_report_demo() {
 <figcaption>Five rigs with their recorded contacts. All are offline or have never reported; ultra cat has a stale stopped sequence. Tonight opens each predicted schedule.</figcaption>
 </figure>
 
+<p>Live shows each rig as a card. Each card shows:</p>
+<ul>
+<li>the rig's connection, the number of problems, and what the Director or Sync plugin reports it doing;</li>
+<li>the newest light in the rig's database. Click the preview to open the light in <strong>Images</strong>;</li>
+<li>that light's guiding RMS, camera temperature, star count and HFR, its altitude and pier side, as N.I.N.A. recorded them. A value the rig does not report is left out;</li>
+<li>a chart of HFR and guiding RMS over the frames of that light's night. The two lines are scaled separately, so compare each line's shape, not their heights;</li>
+<li>the rig's problems, tonight's clear hours and plans, and its weather.</li>
+</ul>
+<p>A new light appears on its rig's card within a minute of the server receiving it. Click <strong>Table</strong> to see the rigs as rows instead; the URL stores the choice. The table also lists each rig's completed operations and plugin history.</p>
 <div class="table-wrap"><table>
 <tr><th>Column</th><th>What to check</th></tr>
 <tr><td>Rig</td><td>Connection state beneath the rig's name. Any plugin call, including uploads, keeps it Online. Quiet, Offline and Never seen distinguish old or absent contact.</td></tr>
 <tr><td>Now</td><td>The reported exposure and count, autofocus, slew or wait; recent frame, dither and autofocus times. Stale reports are marked.</td></tr>
 <tr><td>Weather</td><td>Observed conditions from N.I.N.A. and the site's Forecast. Missing or stale data is identified separately.</td></tr>
-<tr><td>Plugins</td><td>Plugins that contacted the server. History lists recent actions. A failed action remains visible until the same work succeeds.</td></tr>
+<tr><td>Plugins</td><td>Plugins that contacted the server, and problems with their pairing or pulls. History lists recent actions. A failed action remains visible until the same work succeeds.</td></tr>
 <tr><td>Projects</td><td>Active projects in the rig's database. Click to open the filtered Library.</td></tr>
 <tr><td>Tonight</td><td>Predicted work and clear hours. Click to open Night details.</td></tr>
 </table></div>
 <p>The table refreshes every fifteen seconds. The header counts Sync-reported exposures as well as Director exposures. <strong>Sky › Live</strong> places reporting rigs at their mount position, or at the target when no position is reported; predicted positions remain labeled. No report is evidence of missing telemetry, not an equipment failure.</p>
+<h3 id="reach">Check that changes reach each rig</h3>
+<p>A Target Scheduler rig gets the server's plan changes only when its Sync plugin pulls planning, and a Director rig only when its Director plugin pulls its program. Live lists a problem on the rig's card, and in the table's <strong>Plugins</strong> column, when:</p>
+<ul>
+<li>the Sync plugin sent captures in the last three days but pulled no planning in that time. Click <strong>Pull planning</strong> in the Sync plugin, or add the Pull PSF Guard Planning instruction to the N.I.N.A. sequence;</li>
+<li>a Director rig called in during the last day, but its plugin pulled no program for six hours before that call;</li>
+<li>a plugin is paired more than once under one name. Click <strong>Open Rig setup</strong> and remove the pairings the plugin no longer uses on the <strong>Plugins</strong> tab;</li>
+<li>the database accepts the Sync plugin, but neither plugin is paired.</li>
+</ul>
+<p>A rig whose database is on a Sync peer gets planning by push, so Live does not check it for pulls. Click <strong>History</strong> to see when the Sync plugin last pulled planning and grades, and when it last sent captures.</p>
 <p>A read-only account can inspect rig setup and templates beneath Live without editing Settings. Night schedules are estimates, not acquisition commands.</p>
 
 

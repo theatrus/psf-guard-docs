@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>0.16 Release Notes — PSF Guard</title>
-  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.3. Check picture compatibility, export settings and worker versions, then explore the changes and fixes in 0.16 through 0.16.3.">
+  <meta name="description" content="Download PSF Guard and PSF Studio 0.16.4. Check picture compatibility, export settings and worker versions, then explore the changes and fixes in 0.16 through 0.16.4.">
   <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
   <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
@@ -195,8 +195,8 @@ function gtag_report_demo() {
 
 <main class="docs-main">
 <h1>0.16 Release Notes</h1>
-<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars. The current release is 0.16.3; see <a href="#v0-16-3">what 0.16.3 adds</a>, <a href="#v0-16-2">what 0.16.2 adds</a> and <a href="#v0-16-1">what 0.16.1 fixes</a>.</p>
-<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.3</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
+<p>PSF Guard and PSF Studio 0.16 add drizzle stacking, calibrated broadband color and new ways to bring out faint detail without washing out stars. The current release is 0.16.4; see <a href="#v0-16-4">what 0.16.4 changes</a>, <a href="#v0-16-3">what 0.16.3 adds</a>, <a href="#v0-16-2">what 0.16.2 adds</a> and <a href="#v0-16-1">what 0.16.1 fixes</a>.</p>
+<p><a href="new-in-0.16.html">See the illustrated highlights</a> · <a href="#download">Download 0.16.4</a> · <a href="release-notes-0.15.html">0.15 release notes</a></p>
 
 <h2 id="upgrading">Before you upgrade</h2>
 <ul>
@@ -206,16 +206,53 @@ function gtag_report_demo() {
 <li><strong>Update <a href="workers.html">stack workers</a> with the server.</strong> A worker needs matching PSF Guard and Seiza stacking versions to claim stack builds. If you’re moving from 0.14 or earlier, also read the <a href="release-notes-0.15.html#upgrading">0.15 upgrade notes</a>.</li>
 </ul>
 
-<h2 id="download">Download PSF Guard and PSF Studio 0.16.3</h2>
+<h2 id="download">Download PSF Guard and PSF Studio 0.16.4</h2>
 <div class="table-wrap">
 <table>
 <tr><th>Computer</th><th>PSF Guard</th><th>PSF Studio</th></tr>
-<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF-Guard-0.16.3-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Guard_0.16.3_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
-<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Guard_0.16.3_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Studio_0.16.3_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
-<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF-Guard-0.16.3-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF.Guard_0.16.3_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/psf-studio-0.16.3-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.3/PSF-Studio-0.16.3-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
+<tr><td>Windows x64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF-Guard-0.16.4-windows-x64-setup.exe">Setup EXE</a> (recommended) or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF.Guard_0.16.4_x64_en-US.msi">MSI</a></td><td>Included. Open Studio from the Start menu.</td></tr>
+<tr><td>Mac with Apple silicon</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF.Guard_0.16.4_aarch64.dmg">Guard DMG</a> with embedded Studio</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF.Studio_0.16.4_aarch64.dmg">Studio DMG</a> to launch from Applications</td></tr>
+<tr><td>Linux x86-64</td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF-Guard-0.16.4-linux-x86_64.AppImage">Guard AppImage</a> or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF.Guard_0.16.4_amd64.deb">Debian/Ubuntu package</a></td><td><a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/psf-studio-0.16.4-linux-x86_64.tar.gz">Studio installer</a> for links from Guard or <a href="https://github.com/theatrus/psf-guard/releases/download/v0.16.4/PSF-Studio-0.16.4-linux-x86_64.AppImage">Studio AppImage</a></td></tr>
 </table>
 </div>
 <p>In the Guard desktop app, choose <strong>Install update</strong> when prompted. To update standalone Studio, install the new download. For Docker, the Fedora RPM and CLI binaries, see <a href="install.html#server">server installation</a>.</p>
+
+<h2 id="v0-16-4">0.16.4</h2>
+<p>PSF Guard 0.16.4 stops grading darks as stray light when their level drifts by a few ADU, moves to Seiza 0.73, and adds per-filter dithering, per-rig forecast timings and rig cards on Rigs › Live.</p>
+<p><strong>Before you update:</strong> update every <a href="workers.html">remote worker</a> to 0.16.4 too. Seiza’s stacking output changed, so stacks, calibration masters and color previews made before this update are made again the next time they are needed. After the update, the server measures every bias and dark again and grades them with the new limits; a limit you set yourself keeps its value. The planning store is unchanged, so 0.16.3 can still open it.</p>
+<h3>Calibration</h3>
+<ul>
+<li><strong>Darks that drift a few ADU no longer read as stray light or noisy.</strong> The <strong>Dark stray light</strong> limits are now Suspect 2 and Poor 4 of the quietest dark’s pixel spread, up from 0.5 and 1, and a rise of fewer than five sample steps (5 ADU in 16-bit data) is never flagged. A dark’s noise is flagged only when it adds at least one sample step to its peers’ median. Darks where light got in, such as darks shot as dawn came, are still graded Poor. See <a href="calibration-grading.html#stray-light">Darks that caught stray light</a>.</li>
+<li><strong>Each finding gives the number it was compared with.</strong> A dark’s noise is compared with its peers without stray light, which can come from other nights, so a finding now reads, for example, <code>noise 1.52 times the median of 3.95 among its peers without stray light</code>.</li>
+</ul>
+<h3>Seiza 0.73</h3>
+<ul>
+<li>A wide mosaic’s background drifts less from one side to the other, and a wide-field mosaic keeps its lens correction in cases where Seiza used to drop it.</li>
+<li>Star detection is several times faster, with the same results.</li>
+<li>A frame whose header records an exposure of zero (<code>EXPTIME = 0</code>) keeps the exposure its other header cards give, so it stacks and matches darks by that exposure.</li>
+<li>A light taken after a meridian flip can be calibrated with a flat taken before the flip, when the two record opposite pier sides.</li>
+</ul>
+<h3>Planning and rigs</h3>
+<ul>
+<li><strong>Dither each filter at its own interval.</strong> Set <strong>Dither every</strong> on an exposure template. Leave it blank to use the project’s or the Director Session’s interval, or enter 0 to turn dithering off for the filter. When the Director Session dithers, each exposure uses its template’s interval, and night forecasts count dithers for each filter separately. See <a href="planning.html#scheduling">Scheduling limits</a>.</li>
+<li><strong>Forecasts use each rig’s step times.</strong> Set download, dither, target change, filter change and autofocus times under <strong>Rig setup › Limits and delivery › Forecast timings</strong>, or for every rig or a site. Forecasts and hours owed use them in place of the fixed 15 s per exposure. See <a href="rigs.html#forecast-timings">Forecast timings</a>.</li>
+<li><strong>Set Flats handling once for every project.</strong> Set Target Scheduler’s <strong>Flats handling</strong> for a rig, a site or all rigs, then click <strong>Apply</strong> to write it into every project in the rig’s database, including projects with no frames yet. The choices now match Target Scheduler’s, including <strong>Within 10 days</strong> and <strong>Within 14 days</strong>. See <a href="rigs.html#limits">Limits and delivery</a>.</li>
+<li><strong>Plan a locked panel at the angle it was shot at.</strong> When a locked panel’s planned angle differs from its frames’ shot angle by more than a degree, <strong>Plan at the shot angle</strong> sets the target to the shot angle at the next activation, and Sequence stops grading the frames as <strong>Rotation off plan</strong>.</li>
+<li><strong>Smart exposure order</strong> is shown and can be changed in a project’s Target Scheduler settings.</li>
+</ul>
+<h3>Rigs › Live</h3>
+<ul>
+<li><strong>Each rig is a card</strong> with its newest light, guiding RMS, camera temperature, star count and HFR, a chart of HFR and guiding over the night, and the rig’s problems. Click <strong>Table</strong> to see the rigs as rows. See <a href="rigs.html#live">Follow your rigs on Live</a>.</li>
+<li><strong>See whether the server’s changes reach each rig.</strong> Live lists a problem when a rig’s Sync plugin sends captures but has not pulled planning for three days, when a Director rig has not pulled its program for six hours, and when a plugin is paired twice or not at all. See <a href="rigs.html#reach">Check that changes reach each rig</a>.</li>
+</ul>
+<h3>Catalog and settings</h3>
+<ul>
+<li><strong>Images, Sequence and Stacks show every light.</strong> Before, they stopped at 10,000 lights.</li>
+<li><strong>Project lists include projects with no frames yet</strong> in the MCP server’s <code>list_projects</code> and the projects API. Add <code>with_frames=true</code> to list only projects with captured frames.</li>
+<li><strong>Fix every target’s position at once</strong> from <strong>Settings › Databases</strong>. See <a href="astrometry-quality.html#fix-every-target-position">Fix every target’s position at once</a>.</li>
+<li><strong>A rig’s Settings pages use the full width</strong>, so the <strong>Target Scheduler templates</strong> table shows every column on a laptop screen.</li>
+</ul>
+<p>See the <a href="https://github.com/theatrus/psf-guard/releases/tag/v0.16.4">0.16.4 release on GitHub</a> for all packages.</p>
 
 <h2 id="v0-16-3">0.16.3</h2>
 <p>PSF Guard 0.16.3 adds the WBPP master lights that a folder import finds as WBPP stacks of their target.</p>
