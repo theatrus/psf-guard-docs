@@ -391,6 +391,13 @@ function gtag_report_demo() {
   <p>A plan carries Target Scheduler's per-project limits: minimum time,
   minimum and maximum altitude, custom horizon and its offset, meridian window,
   filter switch frequency, dither interval and smart exposure order.</p>
+  <p>Each filter can also dither at its own interval. Set <strong>Dither
+  every</strong> on an exposure template in <strong>Settings → Presets →
+  Exposure templates</strong>, or on a rig's own template. Leave it blank to
+  use the project's or the Director Session's interval, or enter 0 to turn
+  dithering off for that filter. When the Director Session dithers, each
+  exposure uses its template's interval, and night forecasts count dithers
+  for each filter separately.</p>
   <ul>
     <li>Set defaults for every plan, or for one site, on <strong>Priority and
       defaults</strong>.</li>
