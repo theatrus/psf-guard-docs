@@ -104,6 +104,8 @@ function gtag_report_demo() {
   <h4>Start</h4>
   <ul>
     <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.17.html">New in 0.17</a></li>
+    <li><a href="release-notes-0.17.html">0.17 Release Notes</a></li>
     <li><a href="new-in-0.16.html">New in 0.16</a></li>
     <li><a href="release-notes-0.16.html">0.16 Release Notes</a></li>
     <li><a href="new-in-0.15.html">New in 0.15</a></li>
@@ -371,11 +373,15 @@ function gtag_report_demo() {
   rig.</p>
 
   <h2 id="priority">Order projects</h2>
-  <p>Open <strong>Priority and defaults</strong> and unfold <strong>Project
-  priority</strong>. Move projects with the up and down buttons and save the
-  <strong>Global order</strong> once for all rigs. A site or rig override
-  replaces that list for its rigs; tick <strong>Use inherited order</strong> to
-  go back to the parent order.</p>
+  <p>In 0.17, open <strong>Priority and defaults</strong> and click
+  <strong>Show this plan</strong>. To change a site or rig’s inherited order,
+  clear <strong>Use inherited order</strong> first. Click a rank, enter the
+  new position and click <strong>Move</strong>.</p>
+  <p>In 0.16, expand <strong>Project priority</strong>. Use the up and down
+  buttons to move a project one place at a time in either version. Save the
+  <strong>Global order</strong> for all rigs. A site or rig override replaces
+  that list for its rigs. Select <strong>Use inherited order</strong> to
+  return to the parent order.</p>
   <p>The highest eligible project runs first. Finished work, blocked filters,
   horizon and meridian limits still stop acquisition. Goal priorities choose
   work inside a project; they never lift a lower-ranked project. New projects
@@ -391,7 +397,11 @@ function gtag_report_demo() {
   <p>A plan carries Target Scheduler's per-project limits: minimum time,
   minimum and maximum altitude, custom horizon and its offset, meridian window,
   filter switch frequency, dither interval and smart exposure order.</p>
-  <p>Each filter can also dither at its own interval. Set <strong>Dither
+  <p>In 0.17, open <strong>Settings → Presets → Exposure templates</strong>
+  or <strong>Rig setup → Target Scheduler templates</strong>. Click
+  <strong>Edit</strong>. Under <strong>Dithering</strong>, choose
+  <strong>Use default</strong>, <strong>Off</strong> or <strong>Every N frames</strong>.</p>
+  <p>In 0.16.4, set <strong>Dither
   every</strong> on an exposure template in <strong>Settings → Presets →
   Exposure templates</strong>, or on a rig's own template. Leave it blank to
   use the project's or the Director Session's interval, or enter 0 to turn

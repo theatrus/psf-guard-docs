@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0.17 Release Notes — PSF Guard</title>
+  <meta name="description" content="Prepare for PSF Guard and PSF Studio 0.17.0. Back up your plans, check collaboration names and explore the changes to stacking, color calibration and video.">
+  <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
+  <link rel="stylesheet" href="../css/release-notes.css?v=dfb4138af8943fda">
+<!-- google-tag:start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1059723840');
+  gtag('config', 'GT-WPLWLB7B');
+</script>
+<!-- Event snippets for Outbound click conversions (call from a link's onclick). -->
+<!-- gtag_report_conversion: Download + GitHub links (same-tab; navigates after the beacon). -->
+<!-- gtag_report_demo: the Live demo link (target=_blank; fire-and-forget so the new tab still opens). -->
+<script>
+function gtag_report_conversion(url) {
+  var done = false;
+  var go = function () {
+    if (done) return;
+    done = true;
+    if (typeof(url) !== 'undefined') { window.location = url; }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/lLNaCJjDgdccEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': go
+  });
+  setTimeout(go, 1000);
+  return false;
+}
+function gtag_report_demo() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/haZMCIXZ6dYcEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD'
+  });
+}
+</script>
+<!-- google-tag:end -->
+  <link rel="stylesheet" href="../psf-studio/navigation.css?v=4851a6e78d4cf263">
+</head>
+<body>
+
+<!-- site-header:start -->
+<header class="site-header">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="Products">
+      <a href="../" aria-current="true"><img src="../psf-studio/assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="https://psf.studio/"><img src="../psf-studio/assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+      <a href="https://seiza.fyi/"><img src="../psf-studio/assets/seiza.png" width="24" height="24" alt="">Seiza</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="../#planning">Plan observations</a>
+        <a href="../#screening">Grade frames</a>
+        <a href="../#stacking">Stack images</a>
+        <a href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+        <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="../docs/">Guard getting started</a>
+        <a href="../docs/install.html">Installation</a>
+        <a href="../docs/planning.html">Planning</a>
+        <a href="../docs/grader.html">Library &amp; Grader</a>
+        <a href="../docs/stacking.html">Stacks</a>
+        <a href="https://psf.studio/guide.html">Studio getting started</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-kofi" href="https://ko-fi.com/M5X02C9VDK" target="_blank" rel="noopener"
+       aria-label="Donate to support development on Ko-fi" title="Donate to support development on Ko-fi">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21 3.5 12.6C-2 6.9 5.8-.9 11.3 4.8l.7.8.7-.8C18.2-.9 26 6.9 20.5 12.6Z"/>
+      </svg>
+      <span>Donate<span class="donation-purpose"> to support development</span></span>
+    </a>
+    <a class="nav-download" href="../#install">Download</a>
+  </nav>
+  <script defer src="../psf-studio/navigation-menus.js"></script>
+</header>
+<!-- site-header:end -->
+
+<div class="docs-wrap">
+<!-- docs-nav:start -->
+<aside class="docs-nav">
+<details class="docs-menu" open>
+  <summary>Browse documentation</summary>
+  <div class="docs-nav-sections">
+  <h4>Start</h4>
+  <ul>
+    <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.17.html">New in 0.17</a></li>
+    <li><a href="release-notes-0.17.html" class="active" aria-current="page">0.17 Release Notes</a></li>
+    <li><a href="new-in-0.16.html">New in 0.16</a></li>
+    <li><a href="release-notes-0.16.html">0.16 Release Notes</a></li>
+    <li><a href="new-in-0.15.html">New in 0.15</a></li>
+    <li><a href="release-notes-0.15.html">0.15 Release Notes</a></li>
+    <li><a href="new-in-0.14.html">New in 0.14</a></li>
+    <li><a href="release-notes-0.14.html">0.14 Release Notes</a></li>
+    <li><a href="new-in-0.13.html">New in 0.13</a></li>
+    <li><a href="release-notes-0.13.html">0.13 Release Notes</a></li>
+    <li><a href="new-in-0.12.html">New in 0.12</a></li>
+    <li><a href="release-notes-0.12.html">0.12 Release Notes</a></li>
+    <li><a href="install.html">Installation</a></li>
+    <li><a href="grader.html">Library & Grader</a></li>
+    <li><a href="importing.html">Import Images</a></li>
+  </ul>
+  <h4>Review</h4>
+  <ul>
+    <li><a href="screening.html">Quality Screening</a></li>
+    <li><a href="astrometry.html">Sky Context & Solver</a></li>
+    <li><a href="astrometry-quality.html">Astrometry Quality</a></li>
+    <li><a href="satellites.html">Satellite Tracks</a></li>
+    <li><a href="sky.html">Sky Coverage</a></li>
+  </ul>
+  <h4>Stack</h4>
+  <ul>
+    <li><a href="stacking.html">Stacks</a></li>
+    <li><a href="wbpp.html">WBPP Runs</a></li>
+    <li><a href="calibration.html">Calibration Libraries</a></li>
+    <li><a href="calibration-grading.html">Calibration Grades & Coverage</a></li>
+    <li><a href="calibration-flats.html">Flats & Dust Changes</a></li>
+    <li><a href="calibration-masters.html">Calibration Masters & Settings</a></li>
+    <li><a href="exporting.html">Export & AstroBin</a></li>
+  </ul>
+  <h4>Plan</h4>
+  <ul>
+    <li><a href="planning.html">Planning</a></li>
+    <li><a href="framing.html">Framing</a></li>
+    <li><a href="activation.html">Exposures & Activation</a></li>
+    <li><a href="rigs.html">Rigs, Sites & Live</a></li>
+    <li><a href="collaboration.html">Collaboration</a></li>
+  </ul>
+  <h4>Operate</h4>
+  <ul>
+    <li><a href="storage.html">Storage & Performance</a></li>
+    <li><a href="workers.html">Workers</a></li>
+    <li><a href="backups.html">Backups</a></li>
+  </ul>
+  <h4>Server</h4>
+  <ul>
+    <li><a href="configuration.html">Configuration & API</a></li>
+    <li><a href="authentication.html">Server Accounts</a></li>
+    <li><a href="sync-plugin.html">Connect N.I.N.A.</a></li>
+    <li><a href="mcp.html">MCP for Agents</a></li>
+  </ul>
+  <h4>Advanced workflows</h4>
+  <ul>
+    <li><a href="workflows.html">Rejects & Database Transfer</a></li>
+    <li><a href="cli.html">CLI Reference</a></li>
+  </ul>
+  <h4>PixInsight</h4>
+  <ul>
+    <li><a href="pixinsight.html">PixInsight Scripts</a></li>
+  </ul>
+  <h4>Project</h4>
+  <ul>
+    <li><a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/releases" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases')">Releases</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/issues" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/issues')">Report an issue</a></li>
+    <li><a href="https://theatr.us/software">More at theatr.us</a></li>
+  </ul>
+  </div>
+</details>
+<script>
+  (() => {
+    const menu = document.currentScript.previousElementSibling;
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const sync = () => { menu.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+    const nav = menu.parentElement;
+    const active = menu.querySelector("a.active");
+    if (active && nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+    }
+  })();
+</script>
+</aside>
+<!-- docs-nav:end -->
+
+<main class="docs-main">
+<h1>0.17 Release Notes</h1>
+<p id="v0-17-0"><strong>Upcoming release 0.17.0.</strong> PSF Guard 0.17 compares each night's captures with the forecast, and PSF Studio can combine images from several telescopes and turn a picture into a video.</p>
+<p><a href="new-in-0.17.html">New in 0.17</a> · <a href="#upgrading">Before you upgrade</a> · <a href="#download">Downloads</a> · <a href="release-notes-0.16.html">0.16 release notes</a></p>
+<h2 id="upgrading">Before you upgrade</h2>
+<ul>
+<li><strong>Back up your plans if you might return to 0.16.</strong> In 0.16, open <strong>Settings › Storage &amp; backups › Backups</strong> and create a <strong>Settings only</strong> backup. Keep it somewhere safe. When 0.17 opens the planning database, it upgrades it to save night forecasts. Version 0.16 cannot open the upgraded database. To go back, you’ll need the <a href="backups.html">backup</a> from before the upgrade. It won’t include later edits.</li>
+<li><strong>Update remote workers with the server.</strong> Older workers can still run processing tools, but the server only sends stacking work to workers running the same version.</li>
+<li><strong>Check collaboration target names before activation.</strong> Mosaic panels now start at 1, as they do in the N.I.N.A. plugin. At the next activation, PSF Guard renames targets it named automatically. For example, <code>M31 panel 2</code> becomes <code>M31 Panel 3</code>. Single fields use the target name alone. Review the renames in the preview. If <strong>Activate on the rig</strong> is on, the next automatic activation applies them without a preview. Names you entered and existing file names stay the same. N.I.N.A. uses the new names for later captures.</li>
+<li><strong>Allow time for color previews.</strong> PSF Guard recomposes each color preview the first time you open it. Your Gaia DR3 catalogs still work.</li>
+<li><strong>Upgrading from 0.15 or earlier?</strong> Read the <a href="release-notes-0.16.html#upgrading">0.16 upgrade notes</a> first, especially if you need to open pictures in an older PSF Studio.</li>
+</ul>
+<h2 id="night">Compare the plan with the night</h2>
+<p>PSF Guard saves the forecast when it plans a night before dusk. Once the night starts, open <strong>Rigs › Nights</strong> and select the night for your rig. <strong>Planned and captured</strong> compares the forecast with captures by target and filter. Check the counts for accepted, rejected and ungraded frames. Look for <strong>missed</strong> and <strong>not planned</strong> to see where the night differed from the forecast.</p>
+<p>Open <strong>Time between exposures</strong> to find gaps and breaks of 15 minutes or more. For Director rigs, you can see how much time went to centering, filter changes and dithering, and how much the recorded steps leave unexplained.</p>
+<h2 id="planning">Set priorities and review changes</h2>
+<ul>
+<li>In <strong>Planning › Priority and defaults</strong>, click <strong>Show this plan</strong> to find the current project among up to 1,024 plans. Click its rank, enter a position and click <strong>Move</strong>. On wider screens, you can check scheduling defaults beside the list.</li>
+<li>Compare goals under shared headings in <strong>Exposures</strong>. On a phone, open <strong>Details</strong> for coordinates, goals and rig setup warnings. Expand <strong>Unsaved changes</strong> to review edits. <strong>Save and preview…</strong> saves the plan and shows what will change on each rig. Click <strong>Activate</strong> to write the changes to the rig databases.</li>
+<li>Compare templates in <strong>Settings › Presets › Exposure templates</strong> or <strong>Rig setup › Target Scheduler templates</strong>. Click <strong>Edit</strong> for camera and exposure settings. Under <strong>Dithering</strong>, choose <strong>Use default</strong>, <strong>Off</strong> or <strong>Every N frames</strong>.</li>
+<li>If a plan follows a Target Scheduler project, new panels follow the <a href="https://github.com/theatrus/psf-guard/blob/main/docs/DIRECTOR.md#names-from-target-scheduler">current naming pattern</a>. Rename the first two targets to <code>M31 A</code> and <code>M31 B</code> and the next panel will be C.</li>
+</ul>
+<h2 id="calibration">Review frames and manage calibration files</h2>
+<ul>
+<li>In <strong>Calibration</strong>, filter by grade or by a reason such as <strong>Too dim</strong>. <strong>Keep out all</strong> applies to matches on every page. Check the count before confirming. To move manually excluded calibration files to the reject archive, run <code>psf-guard move-rejects --calibration</code>. To bring them back, run <code>psf-guard restore-rejects --calibration</code>.</li>
+<li>Compact Library rows leave more room for project names. View buttons stay in place when their labels appear. <strong>Images</strong> and <strong>Sequence</strong> scroll more smoothly in Safari and the macOS app. Quick keystrokes after an arrow key act on the newly selected frame.</li>
+<li>You can browse a local catalog while a grade is being saved. Paused automatic jobs stay paused after you edit a database in Settings. <strong>Generating previews</strong> counts missing files once and skips them until the folder index finds them again. The startup log shows full paths for cache, stack and calibration folders.</li>
+</ul>
+<h2 id="stacks">Check stacks and calibrate color</h2>
+<ul>
+<li><strong>Find thin coverage and rejected samples.</strong> Open <a href="https://github.com/theatrus/psf-guard/blob/main/docs/STACKING_PREVIEWS.md#coverage-and-rejection-maps">Coverage and rejection maps</a> on a stack card to see how many frames reached each area and how many samples were rejected there. Rebuild older stacks to get maps. In Studio, select an input’s <strong>Stack</strong> row and open <strong>Maps</strong> for stacks built locally or downloaded from Guard.</li>
+<li><strong>Calibrate a narrow field.</strong> On a Guard preview or Studio’s <strong>Color calibration</strong> step, click <strong>Check Gaia DR4</strong>, check the download size, then click <strong>Download Gaia DR4</strong>. The <a href="https://github.com/theatrus/psf-guard/blob/main/docs/STACKING_PREVIEWS.md#calibrate-against-gaia-dr4">sky cell for your picture</a> includes stars down to magnitude 17. Calibration accounts for their motion up to the capture date and falls back to Gaia colors outside DR4 coverage.</li>
+<li><strong>Choose how much to download.</strong> For wider coverage, install a <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#choose-a-smaller-or-a-bigger-set-of-gaia-dr4-catalogs">Gaia DR4 catalog set</a> in Settings. The smaller set goes to magnitude 13 (about 2 GB), the larger to 17 (about 17–18 GB). The optional magnitude 20 star catalog for plate solving adds about 12 GB. Both apps prefer installed DR4 catalogs over DR3.</li>
+<li><strong>Edit pixel math in Guard.</strong> On a Studio picture’s page, add or edit <a href="https://github.com/theatrus/psf-guard/blob/main/docs/STACKING_PREVIEWS.md#write-pixel-math-on-a-pictures-page">Pixel math</a>. Start from a <strong>Template</strong>, enter one expression for all three channels or one per channel, then choose the <strong>Result</strong>. If an expression fails, Guard explains why and leaves the picture unchanged.</li>
+</ul>
+<h2 id="telescopes">Combine telescopes and mosaic panels in PSF Studio</h2>
+<ul>
+<li>With the star catalog installed, Studio can <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#stack-lights-from-several-telescopes">combine lights from several telescopes</a>. For each filter, Studio stacks each telescope’s lights separately, then gives sharper, cleaner stacks more weight. Choose <strong>Stack together</strong> to stack all the lights for a filter in one pass.</li>
+<li>You can also <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#fuse-several-stacks-of-one-channel">combine existing stacks of one channel</a>, even in an open picture. This also requires the star catalog. <strong>Picture setup</strong> shows each file’s contribution. When exposure times are available, <strong>Ha 300 s</strong> and <strong>Ha 60 s</strong> distinguish stacks of the same filter. Each <strong>Stack</strong> row shows its own details. Names you chose stay in place.</li>
+<li>To <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#stack-a-mosaic-from-stacked-panels">join stacked panels</a>, open a folder containing only stacks. Studio uses their positions to tell panels apart and skips calibration. If the folder also contains lights, Studio uses the lights and reports how many stacks it skipped.</li>
+<li>For new mosaics of three or more panels with <code>RA</code> and <code>DEC</code> in the light frame headers, Studio centers the layout on the panel nearest the middle to reduce distortion at the edges. Existing mosaics keep their layout.</li>
+</ul>
+<h2 id="processing">Process stars, dust and sky separately in PSF Studio</h2>
+<ul>
+<li>Install the <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#remove-stars-with-the-seiza-star-removal-model">Seiza star removal model</a> in Settings (about 60 MB, no license required). Choose it in <strong>Star removal</strong> before stretching. Studio uses the deepest installed star catalog and solves the picture if needed. The model runs locally in Studio. Guard servers and workers cannot run it yet.</li>
+<li>Adjust <strong>Halos kept</strong> to leave some halo in the starless image. Turn on <strong>Separate halos</strong>, <strong>Separate spikes</strong> or <strong>Separate galaxies</strong> to get individual inputs and layers you can adjust independently.</li>
+<li>In <strong>Masks</strong>, choose <strong>From depth</strong> to <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#make-a-mask-of-a-cloud-in-front-of-the-nebula-or-behind-it">isolate foreground dust or a more distant nebula</a>. Studio estimates distances using the object catalog and Gaia star distances.</li>
+<li>A new <strong>Black point</strong> step starts with <strong>Amount</strong> just below the measured sky level to preserve faint detail. It starts at zero if the sky is already black and at 0.1 if Studio can’t measure it. You can now set hue to a tenth of a degree.</li>
+</ul>
+<h2 id="video">Make a video in PSF Studio</h2>
+<p>Open <strong>Video</strong> and choose <strong>Plan a tour</strong> to <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#make-a-fly-through-video">fly through a picture</a>. Stars pass at their measured distances and foreground dust moves across the nebula. Drag a stop to move it, its left edge to change travel time or its right edge to change how long the camera stays. A connected assistant can suggest stops using catalog objects and image detail.</p>
+<p>Choose <strong>Steps</strong> to <a href="https://github.com/theatrus/psf-guard/blob/main/studio/README.md#make-a-video-of-the-processing-steps">show how you processed the picture</a>. Compare each step before and after, show the settings you changed and zoom in on the area that changed most. Studio starts fine adjustments such as sharpening at 4× magnification.</p>
+<p>Export H.264, HEVC or PNG frames. HDR pictures can also use HDR10. On macOS and Windows, Studio uses the system encoder and can fall back to ffmpeg if installed. On Linux, install ffmpeg to export a video file.</p>
+<h2 id="other">Other improvements</h2>
+<ul>
+<li>Studio shows <strong>Browse PSF Guard…</strong> alongside recent pictures or above them in narrow windows. Dates distinguish pictures with the same name. Progress and <strong>Stop</strong> stay together below the toolbar.</li>
+<li>On Apple silicon, speed up Seiza noise reduction and sharpening with <a href="https://github.com/theatrus/psf-guard/blob/main/docs/STACKING_PREVIEWS.md#run-the-models-on-the-gpu-and-neural-engine-together">Use the GPU and Neural Engine together</a>. Turn it on in Guard’s <strong>Settings › Processing › Processing tools</strong>, Studio’s <strong>Settings › Models</strong> or the worker settings (<code>--both-engines</code>). It’s off by default. Changing it reruns affected steps. Bright star cores can differ by about 1%.</li>
+<li>We refactored internal code to make PSF Guard and PSF Studio easier to maintain.</li>
+</ul>
+<h2 id="download">Downloads</h2>
+<p>Check <a href="https://github.com/theatrus/psf-guard/releases">GitHub Releases</a> for available versions of PSF Guard and PSF Studio. See the <a href="install.html">installation guide</a> for your platform.</p>
+</main>
+</div>
+
+<script src="../js/lightbox.js?v=1" defer></script>
+</body>
+</html>
