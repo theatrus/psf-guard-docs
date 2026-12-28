@@ -197,7 +197,7 @@ function gtag_report_demo() {
 
 <main class="docs-main">
 <h1>0.17 Release Notes</h1>
-<p id="v0-17-0">PSF Guard 0.17 combines stacks from several rigs and compares each night’s captures with the forecast. PSF Studio aligns images from different telescopes and turns your picture or processing steps into a video.</p>
+<p id="v0-17-0">PSF Guard and PSF Studio 0.17 use Gaia DR4 for color calibration and combine stacks from several telescopes. Guard compares each night’s captures with the forecast. Studio turns your picture or processing steps into a video.</p>
 <p><a href="new-in-0.17.html">New in 0.17</a> · <a href="#upgrading">Before you upgrade</a> · <a href="#download">Downloads</a> · <a href="release-notes-0.16.html">0.16 release notes</a></p>
 <h2 id="upgrading">Before you upgrade</h2>
 <ul>
@@ -234,7 +234,7 @@ function gtag_report_demo() {
 <ul>
 <li><strong>Find thin coverage and rejected samples.</strong> Open <a href="https://github.com/theatrus/psf-guard/blob/v0.17.0/docs/STACKING_PREVIEWS.md#coverage-and-rejection-maps">Coverage and rejection maps</a> on a stack card to see how many frames reached each area and how many samples were rejected there. Rebuild older stacks to get maps. In Studio, select an input’s <strong>Stack</strong> row and open <strong>Maps</strong> for stacks built locally or downloaded from Guard.</li>
 <li><strong>Calibrate a narrow field.</strong> On a Guard preview or Studio’s <strong>Color calibration</strong> step, click <strong>Check Gaia DR4</strong>, check the download size, then click <strong>Download Gaia DR4</strong>. The <a href="https://github.com/theatrus/psf-guard/blob/v0.17.0/docs/STACKING_PREVIEWS.md#calibrate-against-gaia-dr4">sky cell for your picture</a> includes stars down to magnitude 17. Calibration accounts for their motion up to the capture date and falls back to Gaia colors outside DR4 coverage.</li>
-<li><strong>Choose how much to download.</strong> For wider coverage, install a <a href="https://github.com/theatrus/psf-guard/blob/v0.17.0/studio/README.md#choose-a-smaller-or-a-bigger-set-of-gaia-dr4-catalogs">Gaia DR4 catalog set</a> in Settings. The smaller set goes to magnitude 13 (about 2 GB), the larger to 17 (about 17–18 GB). The optional magnitude 20 star catalog for plate solving adds about 12 GB. Both apps prefer installed DR4 catalogs over DR3.</li>
+<li><strong>Choose how much to download.</strong> For wider coverage, install a <a href="https://github.com/theatrus/psf-guard/blob/v0.17.0/studio/README.md#choose-a-smaller-or-a-bigger-set-of-gaia-dr4-catalogs">Gaia DR4 catalog set</a> in Settings. The smaller set goes to magnitude 13 (about 2 GB), the larger to 17 (about 17–18 GB). The optional magnitude 20 star catalog for plate solving adds about 12 GB. Keep your Gaia DR3 catalogs. Color calibration uses DR3 photometry where it reaches fainter stars than the installed DR4 set.</li>
 <li><strong>Edit pixel math in Guard.</strong> On a Studio picture’s page, add or edit <a href="https://github.com/theatrus/psf-guard/blob/v0.17.0/docs/STACKING_PREVIEWS.md#write-pixel-math-on-a-pictures-page">Pixel math</a>. Start from a <strong>Template</strong>, enter one expression for all three channels or one per channel, then choose the <strong>Result</strong>. If an expression fails, Guard explains why and leaves the picture unchanged.</li>
 </ul>
 <h2 id="telescopes">Combine telescopes and mosaic panels in PSF Studio</h2>

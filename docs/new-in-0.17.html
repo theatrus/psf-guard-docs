@@ -209,13 +209,16 @@ function gtag_report_demo() {
 <h2 id="coverage">Check the faint edges of a stack</h2>
 <p>Open <strong>Coverage and rejection maps</strong> on the stack card. Compare the same area in both maps. Did fewer frames reach that edge, or did stacking reject more samples there? Rebuild a stack made before 0.17 to get the maps. In Studio, select the input’s <strong>Stack</strong> row and open <strong>Maps</strong>.</p>
 
+<h2 id="gaia-dr4">Calibrate a narrow field with Gaia DR4</h2>
+<p>PSF Guard and PSF Studio 0.17 use Gaia DR4 to measure star colors. If your field contains only a few bright reference stars, the DR4 data for that part of the sky adds fainter stars down to magnitude 17. On a solved Guard preview or in Studio’s <strong>Color calibration</strong> step, choose <strong>Check Gaia DR4</strong> to see whether a local download covers the field and how large it is.</p>
+
 <h2 id="combine">Use data from another telescope</h2>
 <p>If both rigs captured H-alpha, <a href="stacking.html#fused-projects">fuse their projects in Guard</a> to get one H-alpha stack. Check how many frames each rig contributed, then open the result in Studio. Each rig keeps its own grades and files.</p>
 <p>With a star catalog installed, add a second H-alpha stack to the same channel in Studio. Studio gives sharper, cleaner data more weight. Check each file’s share in <strong>Picture setup</strong>. You can also <a href="release-notes-0.17.html#telescopes">start with light frames or join finished mosaic panels</a>.</p>
 
 <h2 id="video">Show the picture or the process</h2>
 <p>Open <strong>Video</strong> in Studio. Choose <strong>Plan a tour</strong> to fly past stars toward the nebula. Drag the left edge of a stop to change travel time and the right edge to linger over a detail. To show how you brought out that detail, choose <strong>Steps</strong> and compare the picture before and after each edit.</p>
-<p><a href="release-notes-0.17.html#download">Download 0.17.0</a> or read the <a href="release-notes-0.17.html">full 0.17 release notes</a> for Gaia DR4, star removal, depth masks, export options and fixes.</p>
+<p><a href="release-notes-0.17.html#download">Download 0.17.0</a> or read the <a href="release-notes-0.17.html">full 0.17 release notes</a> for star removal, depth masks, export options and fixes.</p>
 </main>
 </div>
 
