@@ -231,6 +231,17 @@ function gtag_report_demo() {
   <p>Click the panel's <strong>Stacks</strong> title to collapse the whole panel. A
   collapsed panel shows the channel count, or indicates that a build is running.</p>
 
+  <h2 id="fused-projects">Combine stacks from several rigs</h2>
+  <p>Install the star catalog under <strong>Settings › Storage &amp; backups › Reference catalogs</strong>. If each rig has its own database, build each rig’s stacks first. A fused project combines the results by filter and leaves the original frames, grades and plans in place.</p>
+  <ol>
+    <li>Open one project’s <strong>Stacks</strong> page and choose <strong>Fuse with other rigs</strong>. Guard suggests projects that share a Target Scheduler project or have a target within 1°. Choose the projects and click <strong>Match targets</strong>. For rigs on one plan, you can start from the plan’s <strong>Rigs</strong> tab with <strong>Fuse these rigs…</strong>.</li>
+    <li>Check that each row covers the same sky. For panels of a single mosaic, select <strong>One mosaic</strong>. Under <strong>Sky to cover</strong>, choose one telescope’s field or the full area.</li>
+    <li>Click <strong>Create and fuse</strong>. Check each rig’s share and exposure on the filter card. Click <strong>Lights</strong> to inspect the source frames. Choose <strong>Open in PSF Studio</strong> to edit the result.</li>
+  </ol>
+  <p>Reopen the fused project from the Library. When a rig’s stacks change, click <strong>Fuse</strong> to update the result. With <strong>Automatically refresh stack previews</strong> on, Guard updates it one minute after the last change. To include a new rig or panel, open the plan’s <strong>Rigs</strong> tab and click <strong>Add to fused project…</strong>.</p>
+  <h3 id="several-telescopes">When the lights share a database</h3>
+  <p>Guard stacks each telescope’s lights separately and combines the stacks for each filter. If the catalog is missing or alignment fails, Guard stacks the lights together and explains why on the card. To use that method by default, choose <strong>Stack together</strong> under <strong>Settings › Processing › Stacking › Several telescopes</strong>. This excludes frames whose dimensions differ from the reference frame.</p>
+
   <h2 id="gpu">Choose GPU passes</h2>
 <p>Open <strong>Settings → Performance → GPU</strong>. Supported computers use Metal on macOS, Vulkan on Linux or Direct3D 12 on Windows for debayering, star detection, resampling, live stacking and the final pass. Computers without a supported GPU, and frames under about a million pixels, use the CPU.</p>
 <p>Choose which passes may use the GPU. With <strong>Use the GPU</strong> off, all stacking stays on the CPU, including artifact searches and color-channel alignment. <a href="workers.html">Workers</a> can run stack builds on another computer.</p>

@@ -372,13 +372,15 @@ function gtag_report_demo() {
   database. Target Scheduler with the Sync plugin is the recommended way to run a
   rig.</p>
 
+  <p>If several rigs captured the same field, open <strong>Rigs</strong> and choose
+  <strong>Fuse these rigs…</strong> to <a href="stacking.html#fused-projects">combine their stacks</a>.</p>
+
   <h2 id="priority">Order projects</h2>
-  <p>In 0.17, open <strong>Priority and defaults</strong> and click
+  <p>Open <strong>Priority and defaults</strong> and click
   <strong>Show this plan</strong>. To change a site or rig’s inherited order,
   clear <strong>Use inherited order</strong> first. Click a rank, enter the
   new position and click <strong>Move</strong>.</p>
-  <p>In 0.16, expand <strong>Project priority</strong>. Use the up and down
-  buttons to move a project one place at a time in either version. Save the
+  <p>Use the up and down buttons to move a project one place at a time. Save the
   <strong>Global order</strong> for all rigs. A site or rig override replaces
   that list for its rigs. Select <strong>Use inherited order</strong> to
   return to the parent order.</p>
@@ -389,24 +391,20 @@ function gtag_report_demo() {
   projects.</p>
   <figure>
     <img src="../assets/plan-priority.png" alt="Project priority: Scope and Rig selects and the Global order with up and down buttons" loading="lazy">
-    <figcaption>Collapsed Project priority shows the plan's position in the
-    order.</figcaption>
+    <figcaption>In 0.16, the priority controls appeared under Project priority. Open Priority and defaults in 0.17.</figcaption>
   </figure>
 
   <h2 id="scheduling">Scheduling limits</h2>
   <p>A plan carries Target Scheduler's per-project limits: minimum time,
   minimum and maximum altitude, custom horizon and its offset, meridian window,
   filter switch frequency, dither interval and smart exposure order.</p>
-  <p>In 0.17, open <strong>Settings → Presets → Exposure templates</strong>
+  <p>Open <strong>Settings → Presets → Exposure templates</strong>
   or <strong>Rig setup → Target Scheduler templates</strong>. Click
   <strong>Edit</strong>. Under <strong>Dithering</strong>, choose
   <strong>Use default</strong>, <strong>Off</strong> or <strong>Every N frames</strong>.</p>
-  <p>In 0.16.4, set <strong>Dither
-  every</strong> on an exposure template in <strong>Settings → Presets →
-  Exposure templates</strong>, or on a rig's own template. Leave it blank to
-  use the project's or the Director Session's interval, or enter 0 to turn
-  dithering off for that filter. When the Director Session dithers, each
-  exposure uses its template's interval, and night forecasts count dithers
+  <p><strong>Use default</strong> follows the project or Director Session interval.
+  <strong>Off</strong> disables dithering for that filter. With <strong>Every N frames</strong>,
+  enter the number of exposures between dithers. Night forecasts count dithers
   for each filter separately.</p>
   <ul>
     <li>Set defaults for every plan, or for one site, on <strong>Priority and
