@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tools &amp; processing reference · PSF Studio 0.16</title>
+  <title>Tools &amp; processing reference · PSF Studio 0.17</title>
   <meta name="description" content="Complete Stage 1 through Stage 6 reference for every tool and processing step in PSF Studio: light-frame and mosaic stacking, linear and AI tools, 12 stretch models, adjustments, canvas tools, masks, HDR and export.">
   <link rel="canonical" href="https://psf.studio/processing.html">
   <link rel="icon" type="image/svg+xml" href="assets/studio.svg">
@@ -227,6 +227,11 @@
   <h4 id="server">Open and update stacks on a PSF Guard server</h4>
   <p>Click <strong>PSF Guard</strong> in the top bar, enter the server address, connect (allowing sign-in in the browser if prompted), and choose a server, database, project, target (or mosaic), and <strong>New document</strong> or a saved picture. When both exist, choose <strong>Stacks PSF Guard made</strong> or <strong>Stacks WBPP made</strong>. You can also launch Studio directly from <strong>Open in PSF Studio</strong> in PSF Guard.</p>
   <p id="server-updates">To check a picture opened from <strong>Recent pictures</strong> against the server, open <strong>Picture setup</strong>: under <strong>Stacks from the PSF Guard server</strong>, <strong>On the server</strong> reports <strong>Up to date</strong>, <strong>Built again</strong>, <strong>New</strong> or <strong>No longer listed</strong>. Click <strong>Update stacks</strong> to pull changed channels while keeping layers, steps and masks (or switch <strong>Opened from</strong> between PSF Guard and WBPP stacks, checking masks, heals and crop afterward if dimensions changed).</p>
+
+  <h4 id="telescopes">Combine data from several telescopes</h4>
+  <p>Install the star catalog first. Studio aligns filters even when the cameras have different pixel scales. For example, use H-alpha from one telescope and OIII from another. If both captured H-alpha, Studio gives sharper, cleaner stacks more weight. Check each file’s share in <strong>Picture setup</strong>.</p>
+  <p>Under <strong>Sky in the picture</strong>, <strong>One telescope's frame</strong> uses the field of the telescope with the finest pixels. Choose <strong>All the sky covered</strong> to include the outer fields. The automatic color crop still keeps only the area covered by every filter. To inspect the full field, set the final crop to <strong>Whole</strong> and view one filter at a time. Color layers appear black where a filter has no data.</p>
+  <p>For a mosaic, Studio stacks each telescope’s panels first, then combines the mosaics. The telescopes can cover different panels. If you already <a href="https://psf-guard.com/docs/stacking.html#fused-projects">combined the stacks in Guard</a>, open <strong>PSF Guard › Fused projects</strong> and choose the project.</p>
 
   <h4 id="stack-lights">Stack light frames, mosaics and new nights</h4>
   <ol>
@@ -947,7 +952,7 @@
 </article>
 </main>
 <!-- studio-footer:start -->
-<footer><div class="foot"><span>PSF Studio 0.16</span>
+<footer><div class="foot"><span>PSF Studio 0.17</span>
   <nav aria-label="More from PSF Studio">
     <a href="psf-studio-manual.pdf">Download manual (PDF)</a>
     <a href="https://psf-guard.com/">PSF Guard</a>
