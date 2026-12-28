@@ -450,6 +450,18 @@
   <p>Select a stars input under <strong>Stars and lines</strong>. Choose <strong>As the input</strong> to return the stars with the source input's stretch, <strong>Own Stretch step</strong> for an independent curve, or <strong>Star stretch</strong> to brighten stars by <strong>Amount</strong>. On an RGB stars group or a <strong>Stars from Ha and OIII</strong> group, one <strong>Star stretch</strong> acts on the channels together so stars keep their color ratios. Recipes that place colored stars over a narrowband nebula start <strong>Amount</strong> at 3 instead of 5 so dense star fields do not cover the nebula.</p>
   <p>Increase <strong>Preserve highlights</strong> to retain differences between bright cores. <strong>Keep star color</strong> measures a star's color outside its core and uses it throughout the star. In HDR, lower <strong>Headroom from</strong> to extend the effect to fainter stars. Raise <strong>Headroom amount</strong> to take bright stars above SDR white. On a stars layer or stars group, <strong>Star reduction</strong> reduces apparent star size. At 100%, stars are about half their size and the faintest fade out. Give Studio time to recompute the stars after changing the amount.</p>
 
+  <section aria-labelledby="iris-star-stretch">
+    <h3 id="iris-star-stretch">Compare the RGB stars before and after stretching</h3>
+    <p>The <a href="index.html#iris-steps">Iris video</a> shows the stars removed from the red, green and blue stacks together. Look for changes in the faint stars and the halo around the bright star to the right of center. The nebula returns when the layers combine.</p>
+    <figure class="step-shot">
+      <div class="step-views">
+        <a href="assets/iris-steps-linear.jpg"><span>0:38 · Before Star stretch</span><img src="assets/iris-steps-linear.jpg" width="1920" height="1080" alt="The isolated RGB star group before Star stretch, with the bright star above and right of center." loading="lazy"></a>
+        <a href="assets/iris-steps-stars.jpg"><span>0:41 · After Star stretch</span><img src="assets/iris-steps-stars.jpg" width="1920" height="1080" alt="The same star field after Star stretch, without the nebula behind it." loading="lazy"></a>
+      </div>
+      <figcaption>In the development build, select the Star stretch key frame in Video → Steps. Under View, choose What the step edits and set Before s above zero. Studio follows the group that combines the matching star inputs. If there is no matching group, Studio shows the whole picture.</figcaption>
+    </figure>
+  </section>
+
   <h2 id="adjustments">Stage 04 · Compose, adjust &amp; blend</h2>
   <h3 id="recipes">Compose with recipes, palettes and layers</h3>
   <p>Open <strong>Picture setup</strong> at the foot of the tree or open the <strong>Recipe</strong> menu beside <strong>Combine</strong> to choose a full starting recipe or add a single component under <strong>Add to this picture</strong>. Studio previews every replacement before applying changes and lets you confirm with <strong>Use this recipe</strong> or <strong>Make these changes</strong>. For every full recipe, all 11 <strong>Add to this picture</strong> choices, super and synthetic luminance sums, sulfur in gold, Ha/OIII stars and narrowband cores, see <a href="recipes.html">Recipes, palettes and luminance</a>.</p>
@@ -708,6 +720,27 @@
     </ol>
   </section>
 
+  <section class="mask-study" aria-labelledby="iris-shadow-mask">
+    <h3 id="iris-shadow-mask">Reduce color in the shadows without dulling the Iris</h3>
+    <p>Look at the sky above and to the left of the blue core. The faint sky has patches of uneven color. A global cut in saturation would also mute the reflection nebula. In the <a href="index.html#iris-steps">Iris video</a>, a brightness mask limits the cut to the shadows.</p>
+    <p>On the <strong>Saturation</strong> adjustment, choose <strong>Mask by brightness</strong>. Studio measures the brightness of each pixel in the combined layers beneath the adjustment. The saved edit uses <strong>From</strong> 0.000, <strong>To</strong> 0.035 and <strong>Softness</strong> 0.085. The inspector rounds the values to two decimal places.</p>
+    <figure class="step-shot">
+      <div class="step-views">
+        <a href="assets/iris-steps-mask.jpg"><span>0:59 · Shadow mask</span><img src="assets/iris-steps-mask.jpg" width="1920" height="1080" alt="White areas follow the dark sky around the Iris. The bright central nebula is black." loading="lazy"></a>
+        <a href="assets/iris-steps-after.jpg"><span>1:06 · Saturation at 0.29</span><img src="assets/iris-steps-after.jpg" width="1920" height="1080" alt="The dark sky has less color while the core remains blue and the dust stays brown." loading="lazy"></a>
+      </div>
+      <figcaption>White applies the full adjustment. Gray tapers the effect from 0.035 to 0.120. Black protects the core and bright stars. The mask follows brightness, so it also selects dark pockets inside the dust.</figcaption>
+    </figure>
+    <figure class="step-shot">
+      <div class="step-views">
+        <a href="assets/iris-steps-before.jpg"><span>1:03 · Before</span><img src="assets/iris-steps-before.jpg" width="1920" height="1080" alt="Color variation in the faint sky around the brown dust before the masked edit." loading="lazy"></a>
+        <a href="assets/iris-steps-after.jpg"><span>1:06 · After</span><img src="assets/iris-steps-after.jpg" width="1920" height="1080" alt="The same sky with less color variation after the masked edit." loading="lazy"></a>
+      </div>
+      <figcaption>Compare the sky near the upper left corner, then check the blue core. The next key frame raises overall saturation to 1.15. Both pictures here precede that change.</figcaption>
+    </figure>
+    <p><strong>In the development build</strong>, Studio adds the mask before the edit when it plans a Steps video and has room. For a saved video, open <strong>Video → Steps</strong>, select the masked adjustment and click <strong>Add</strong>. Turn on <strong>Show mask</strong> on the first copy. On the second, leave it off and set <strong>Before s</strong> to 1.6. Keep the zoom and center the same. Choose <strong>Changed</strong> under <strong>Step settings</strong> to include the brightness values.</p>
+  </section>
+
   <section class="mask-study" aria-labelledby="oxygen-snr">
     <h3 id="oxygen-snr">Lift an oxygen filament in SNR G132</h3>
     <p>Use the stretched OIII input when an adjustment should follow an emission line through several bends. The input supplies the shape of the mask, including its faint edges.</p>
@@ -742,7 +775,7 @@
     <dt><strong>Computed from inputs</strong></dt><dd>Select a layer and choose <strong>New mask for this layer</strong>. Pick inputs and a <strong>Shape</strong>, use <a href="#color-mask">Select a color</a>, or enter the mask's <strong>Pixel math</strong>. The input shortcut multiplies the chosen stretched channels and replaces the previous expression. Use <strong>Lift faint</strong> to include weak signal. Lower <strong>Reach</strong> below 1 to extend coverage, or raise it above 1 for stronger signal alone. Use <a href="#grow-mask">Grow by</a> to expand or shrink the mask in pixels, then <strong>Smoothing</strong> to blur its edge. Touch up the result with the brush. <a href="pixel-math.html#oxygen-mask">Build an oxygen mask with an expression</a>.</dd>
     <dt><strong>Strong</strong> and <strong>Weak</strong></dt><dd>Several layers can share a computed mask. For each layer, choose <strong>Strong</strong> to show it where the mask is white or <strong>Weak</strong> to show it where the mask is black. Editing the shared mask changes every layer that uses it. To give one layer its own version, right-click the computed mask's row, choose <strong>Duplicate</strong>, then assign the copy to that layer.</dd>
   </dl>
-  <p>To see the effective mask, select the layer's mask row under <strong>Masks</strong>. A shared mask, painted strokes and clipping to another layer can all limit coverage. A brightness range follows the image being processed and is omitted from the gray mask preview. Use the picture view to inspect its effect.</p>
+  <p>To see the effective mask, select the layer's mask row under <strong>Masks</strong>. A shared mask, painted strokes and clipping to another layer can all limit coverage. A brightness range follows the image being processed and is omitted from the gray mask preview. Use the picture view to inspect its effect. The <a href="#iris-shadow-mask">Iris video example</a> shows the brightness mask and its effect separately.</p>
 
   <h3 id="color-mask">Limit a layer to one color with a mask</h3>
   <p>Use <strong>Select a color</strong> on a computed mask to isolate a single hue, weak desaturated regions, or stars of one color—for example, boosting saturation on weak colors without over-saturating strong emission, or protecting blue reflection dust when adding H-alpha.</p>

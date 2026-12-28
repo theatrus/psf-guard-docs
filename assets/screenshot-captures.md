@@ -3788,3 +3788,25 @@ same guide revision. Keep the 2× view centered on the dust lanes with
 the transform origin at 60% 65%. Check the 50% split and both endpoints
 at 390 × 900 and 1440 × 900 on the Guard home page, its Studio page
 and the Studio home page.
+
+## Iris Steps movie and reference frames · December 28, 2026
+
+- Source: Starfront UltraCat 131, NGC 7023, seven LRGB stacks from the saved
+  neutral-sky Iris edit. This is a separate local workspace with 21 key
+  frames. PSF Studio development build for theatrus/psf-guard#1411, based on
+  6efe62dde. The Steps writer produced the movie directly from the document.
+- State: HD, 24 fps, Fade, titles on, Step settings set to Changed. The
+  viewport is the 1920 × 1080 video frame. There is no window capture or
+  additional crop. The clips are iris-masks-hdr.mp4 (HDR10) and
+  iris-masks-sdr.mp4 (H.264, SDR copy of the HDR render using the same
+  Mobius mapping as the previous Iris movie). The poster is from 89 s.
+- To repeat the comparison in processing.html, open Video → Steps.
+  Use What the step edits for RGB Star stretch at 1.8×, with Before s at
+  1.6. At 1.35× centered on pixel 5100, 3000, show the brightness mask
+  of the Saturation adjustment, then the effect at 0.29 with Before s at
+  1.6. From is 0, To is 0.035 and Softness is 0.085.
+- Extract full frames from the SDR copy with ffmpeg, one JPEG per time
+  using -q:v 1. Under psf-studio/assets, iris-steps-linear.jpg is 38.3 s,
+  iris-steps-stars.jpg is 41.2 s, iris-steps-mask.jpg is 60 s,
+  iris-steps-before.jpg is 63.4 s and iris-steps-after.jpg is 66.6 s.
+  The labels in the movie identify the view and adjustment.
