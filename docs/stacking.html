@@ -211,7 +211,6 @@ function gtag_report_demo() {
   <h2 id="view">Open Stacks</h2>
   <p id="default-processing">To process new channel stacks automatically, save a <strong>View processing</strong> setup. Open <strong>Settings → Presets → Processing setups</strong> and click <strong>Make default</strong>. Existing stacks keep their processing.</p>
   <p id="binning">Color previews can combine channels from the same telescope with different binning, such as 1×1 H-alpha and 2×2 OIII.</p>
-  <p id="continuum">In <strong>RGB + emission</strong>, <strong>LRGB + emission</strong> or <strong>Narrowband + broadband structure</strong>, open <strong>Subtract continuum</strong>. Under <strong>Method</strong>, choose <strong>Stars</strong> for red and blue stars or <strong>Galaxy</strong> for the core and arms. Saved previews keep <strong>One scale</strong>.</p>
   <p><strong>Stacks</strong> sits beside <strong>Images</strong> and
   <strong>Sequence</strong> in the header. It stacks every frame of the project
   selected in the header, or of a single target when one is selected. Each project
@@ -785,6 +784,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
 <figcaption>Heart Mosaic’s applied SHO pipeline uses RGB stars, Star Stretch 5 and no star reduction. Expand a numbered step to inspect its controls.</figcaption>
 </figure>
 <h3 id="continuum">Subtract continuum from emission inputs</h3>
+<p>In <strong>RGB + emission</strong>, <strong>LRGB + emission</strong> or <strong>Narrowband + broadband structure</strong>, open <strong>Subtract continuum</strong>. Under <strong>Method</strong>, choose <strong>Stars</strong> for red and blue stars or <strong>Galaxy</strong> for the core and arms. Saved previews keep <strong>One scale</strong>.</p>
 <p>Custom <strong>RGB + emission</strong>, <strong>LRGB + emission</strong> and <strong>Narrowband + broadband structure</strong> combinations fit and subtract continuum on aligned linear inputs. Automatic, Manual and Off controls keep signed residual FITS downloads and per-line fit reports. Failed natural-color lines are omitted with a warning; a failed mapped line keeps the previous preview.</p>
 <p>Reports can validate held-out stellar profiles and show core/halo error, PSF broadening and changed resolution. Optional calibrated-response exports retain signed line flux and provenance. A failed or missing measurement is not evidence of a successful fit.</p>
 <!-- SHOT: stack-continuum-report-013.png | P2. Open a completed real emission combination with continuum subtraction enabled and a genuine fit report, per-line result and signed residual download. Record mode, inputs, fit status and warnings. Do not describe the Heart and Soul broadband-structure example as a continuum fit: its continuum subtraction was Off. If no real report exists, leave pending rather than generate one on live data. | Inspect the measured continuum fit before using an emission result. -->
