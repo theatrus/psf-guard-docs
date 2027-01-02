@@ -104,6 +104,8 @@ function gtag_report_demo() {
   <h4>Start</h4>
   <ul>
     <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.18.html">New in 0.18</a></li>
+    <li><a href="release-notes-0.18.html">0.18 Release Notes</a></li>
     <li><a href="new-in-0.17.html">New in 0.17</a></li>
     <li><a href="release-notes-0.17.html">0.17 Release Notes</a></li>
     <li><a href="new-in-0.16.html">New in 0.16</a></li>
@@ -207,6 +209,8 @@ function gtag_report_demo() {
   flats by flat group.</div>
 
   <h2 id="view">Open Stacks</h2>
+  <p>To process new channel stacks automatically, save a <strong>View processing</strong> setup. Open <strong>Settings → Presets → Processing setups</strong> and click <strong>Make default</strong>. Existing stacks keep their processing.</p>
+  <p>Color previews can combine channels from the same telescope with different binning, such as 1×1 H-alpha and 2×2 OIII. In <strong>RGB + emission</strong>, <strong>LRGB + emission</strong> or <strong>Narrowband + broadband structure</strong>, open <strong>Subtract continuum</strong>. Under <strong>Method</strong>, choose <strong>Stars</strong> for red and blue stars or <strong>Galaxy</strong> for the core and arms. Saved previews keep <strong>One scale</strong>.</p>
   <p><strong>Stacks</strong> sits beside <strong>Images</strong> and
   <strong>Sequence</strong> in the header. It stacks every frame of the project
   selected in the header, or of a single target when one is selected. Each project
@@ -1117,7 +1121,7 @@ psf-guard stack-snr /path/to/lights --weight-by-noise</code></pre>
 
   <h2 id="mosaic">Build integrated mosaics</h2>
 <p>Select the project's mosaic in the header and choose <strong>Build stacks</strong>. PSF Guard integrates source frames into one FITS image per filter and exposure group. Each frame keeps its calibration masters, and Seiza aligns it against overlapping panels. Local background normalization matches panel backgrounds across the canvas.</p>
-<p>Every panel must have eligible frames in the channel and contribute aligned frames. An incomplete mosaic identifies missing panel targets; inspect frame decisions for registration failures. Mosaic builds replan the canvas when inputs change rather than extending a saved accumulator. Bayer drizzle is not supported.</p>
+<p>A connected grid can include empty cells, as in an L-shaped field. If at least two panels contribute, PSF Guard can save a partial mosaic. Check the list of missing panels and the reasons before reusing crops or masks. Mosaic builds replan the canvas when inputs change rather than extending a saved accumulator. Bayer drizzle is not supported.</p>
 <p>Compose RGB, LRGB or narrowband color from the integrated channels. Gaia calibration solves the integrated canvas instead of borrowing a single source frame's solve. Older uncalibrated previews are marked out of date; <strong>Build current set</strong> refreshes them from cached stacks.</p>
 <p>Mosaic SNR plots show canvas coverage and mean pixel depth. They retain measured checkpoint signal and do not apply same-field forecasts or plateau/degrading verdicts to frames that cover different sky areas.</p>
 <figure>

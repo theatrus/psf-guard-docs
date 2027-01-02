@@ -27,6 +27,8 @@ const docsNavigation = [
     label: "Start",
     pages: [
       ["index.html", "Getting Started"],
+      ["new-in-0.18.html", "New in 0.18"],
+      ["release-notes-0.18.html", "0.18 Release Notes"],
       ["new-in-0.17.html", "New in 0.17"],
       ["release-notes-0.17.html", "0.17 Release Notes"],
       ["new-in-0.16.html", "New in 0.16"],

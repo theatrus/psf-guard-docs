@@ -104,6 +104,8 @@ function gtag_report_demo() {
   <h4>Start</h4>
   <ul>
     <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.18.html">New in 0.18</a></li>
+    <li><a href="release-notes-0.18.html">0.18 Release Notes</a></li>
     <li><a href="new-in-0.17.html">New in 0.17</a></li>
     <li><a href="release-notes-0.17.html">0.17 Release Notes</a></li>
     <li><a href="new-in-0.16.html">New in 0.16</a></li>
@@ -394,6 +396,10 @@ function gtag_report_demo() {
     <figcaption>In 0.16, the priority controls appeared under Project priority. Open Priority and defaults in 0.17.</figcaption>
   </figure>
 
+  <h2 id="moonlight">Plan narrowband exposures around moonlight</h2>
+  <p>Open <strong>Visibility</strong> in a plan. Point at a filter’s strip under the altitude chart or open <strong>Moonlight by the hour</strong>. At 2×, two hours in moonlight match one hour with the Moon down. Under <strong>Exposures</strong>, compare each rig’s accepted hours with the equivalent hours under a dark sky.</p>
+  <p>PSF Guard needs the rig’s location and quality scans from several nights. It predicts the cost for clear skies and marks estimates based on another filter. A missing value can mean too few frames, a target below 20° or a target within 10° of the Moon.</p>
+  <p><strong>Update the Director plugin first.</strong> An older plugin starts no new work from a plan with a limit. On a rig that Director schedules, select <strong>Limit moonlight</strong> under the narrowband template, enter a limit, then save and activate the plan. Director skips that filter while the cost exceeds your limit. Limits start off. Target Scheduler ignores them.</p>
   <h2 id="scheduling">Scheduling limits</h2>
   <p>A plan carries Target Scheduler's per-project limits: minimum time,
   minimum and maximum altitude, custom horizon and its offset, meridian window,
