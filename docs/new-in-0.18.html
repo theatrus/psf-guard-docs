@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New in 0.18 — PSF Guard</title>
+  <meta name="description" content="See how much exposure moonlight costs, find soft frames and show finished pictures on the Sky.">
+  <link class="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/site.css?v=ea165d02812b3211">
+<!-- google-tag:start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GT-WPLWLB7B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1059723840');
+  gtag('config', 'GT-WPLWLB7B');
+</script>
+<!-- Event snippets for Outbound click conversions (call from a link's onclick). -->
+<!-- gtag_report_conversion: Download + GitHub links (same-tab; navigates after the beacon). -->
+<!-- gtag_report_demo: the Live demo link (target=_blank; fire-and-forget so the new tab still opens). -->
+<script>
+function gtag_report_conversion(url) {
+  var done = false;
+  var go = function () {
+    if (done) return;
+    done = true;
+    if (typeof(url) !== 'undefined') { window.location = url; }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/lLNaCJjDgdccEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': go
+  });
+  setTimeout(go, 1000);
+  return false;
+}
+function gtag_report_demo() {
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18350447582/haZMCIXZ6dYcEN63lq5E',
+      'value': 1.0,
+      'currency': 'USD'
+  });
+}
+</script>
+<!-- google-tag:end -->
+  <link rel="stylesheet" href="../psf-studio/navigation.css?v=4851a6e78d4cf263">
+</head>
+<body>
+
+<!-- site-header:start -->
+<header class="site-header">
+  <nav class="product-nav" aria-label="Primary navigation">
+    <div class="product-links" role="group" aria-label="Products">
+      <a href="../" aria-current="true"><img src="../psf-studio/assets/guard.svg" width="24" height="24" alt="">PSF Guard</a>
+      <a href="https://psf.studio/"><img src="../psf-studio/assets/studio.svg" width="24" height="24" alt="">PSF Studio</a>
+      <a href="https://seiza.fyi/"><img src="../psf-studio/assets/seiza.png" width="24" height="24" alt="">Seiza</a>
+    </div>
+    <div class="nav-groups">
+      <details class="nav-group" name="primary-menu">
+      <summary>Explore</summary>
+      <div class="nav-list">
+        <a href="../#planning">Plan observations</a>
+        <a href="../#screening">Grade frames</a>
+        <a href="../#stacking">Stack images</a>
+        <a href="https://demo.psf-guard.com/" target="_blank" rel="noopener" aria-label="Open the live PSF Guard demo in a new tab" onclick="gtag_report_demo()">Live demo</a>
+        <a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">Source on GitHub</a>
+      </div>
+    </details>
+      <details class="nav-group" name="primary-menu">
+      <summary>Docs</summary>
+      <div class="nav-list">
+        <a href="../docs/">Guard getting started</a>
+        <a href="../docs/install.html">Installation</a>
+        <a href="../docs/planning.html">Planning</a>
+        <a href="../docs/grader.html">Library &amp; Grader</a>
+        <a href="../docs/stacking.html">Stacks</a>
+        <a href="https://psf.studio/guide.html">Studio getting started</a>
+      </div>
+    </details>
+    </div>
+    <a class="nav-kofi" href="https://ko-fi.com/M5X02C9VDK" target="_blank" rel="noopener"
+       aria-label="Donate to support development on Ko-fi" title="Donate to support development on Ko-fi">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21 3.5 12.6C-2 6.9 5.8-.9 11.3 4.8l.7.8.7-.8C18.2-.9 26 6.9 20.5 12.6Z"/>
+      </svg>
+      <span>Donate<span class="donation-purpose"> to support development</span></span>
+    </a>
+    <a class="nav-download" href="../#install">Download</a>
+  </nav>
+  <script defer src="../psf-studio/navigation-menus.js"></script>
+</header>
+<!-- site-header:end -->
+
+<div class="docs-wrap">
+<!-- docs-nav:start -->
+<aside class="docs-nav">
+<details class="docs-menu" open>
+  <summary>Browse documentation</summary>
+  <div class="docs-nav-sections">
+  <h4>Start</h4>
+  <ul>
+    <li><a href="./">Getting Started</a></li>
+    <li><a href="new-in-0.18.html" class="active" aria-current="page">New in 0.18</a></li>
+    <li><a href="release-notes-0.18.html">0.18 Release Notes</a></li>
+    <li><a href="new-in-0.17.html">New in 0.17</a></li>
+    <li><a href="release-notes-0.17.html">0.17 Release Notes</a></li>
+    <li><a href="new-in-0.16.html">New in 0.16</a></li>
+    <li><a href="release-notes-0.16.html">0.16 Release Notes</a></li>
+    <li><a href="new-in-0.15.html">New in 0.15</a></li>
+    <li><a href="release-notes-0.15.html">0.15 Release Notes</a></li>
+    <li><a href="new-in-0.14.html">New in 0.14</a></li>
+    <li><a href="release-notes-0.14.html">0.14 Release Notes</a></li>
+    <li><a href="new-in-0.13.html">New in 0.13</a></li>
+    <li><a href="release-notes-0.13.html">0.13 Release Notes</a></li>
+    <li><a href="new-in-0.12.html">New in 0.12</a></li>
+    <li><a href="release-notes-0.12.html">0.12 Release Notes</a></li>
+    <li><a href="install.html">Installation</a></li>
+    <li><a href="grader.html">Library & Grader</a></li>
+    <li><a href="importing.html">Import Images</a></li>
+  </ul>
+  <h4>Review</h4>
+  <ul>
+    <li><a href="screening.html">Quality Screening</a></li>
+    <li><a href="astrometry.html">Sky Context & Solver</a></li>
+    <li><a href="astrometry-quality.html">Astrometry Quality</a></li>
+    <li><a href="satellites.html">Satellite Tracks</a></li>
+    <li><a href="sky.html">Sky Coverage</a></li>
+  </ul>
+  <h4>Stack</h4>
+  <ul>
+    <li><a href="stacking.html">Stacks</a></li>
+    <li><a href="wbpp.html">WBPP Runs</a></li>
+    <li><a href="calibration.html">Calibration Libraries</a></li>
+    <li><a href="calibration-grading.html">Calibration Grades & Coverage</a></li>
+    <li><a href="calibration-flats.html">Flats & Dust Changes</a></li>
+    <li><a href="calibration-masters.html">Calibration Masters & Settings</a></li>
+    <li><a href="exporting.html">Export & AstroBin</a></li>
+  </ul>
+  <h4>Plan</h4>
+  <ul>
+    <li><a href="planning.html">Planning</a></li>
+    <li><a href="framing.html">Framing</a></li>
+    <li><a href="activation.html">Exposures & Activation</a></li>
+    <li><a href="rigs.html">Rigs, Sites & Live</a></li>
+    <li><a href="collaboration.html">Collaboration</a></li>
+  </ul>
+  <h4>Operate</h4>
+  <ul>
+    <li><a href="storage.html">Storage & Performance</a></li>
+    <li><a href="workers.html">Workers</a></li>
+    <li><a href="backups.html">Backups</a></li>
+  </ul>
+  <h4>Server</h4>
+  <ul>
+    <li><a href="configuration.html">Configuration & API</a></li>
+    <li><a href="authentication.html">Server Accounts</a></li>
+    <li><a href="sync-plugin.html">Connect N.I.N.A.</a></li>
+    <li><a href="mcp.html">MCP for Agents</a></li>
+  </ul>
+  <h4>Advanced workflows</h4>
+  <ul>
+    <li><a href="workflows.html">Rejects & Database Transfer</a></li>
+    <li><a href="cli.html">CLI Reference</a></li>
+  </ul>
+  <h4>PixInsight</h4>
+  <ul>
+    <li><a href="pixinsight.html">PixInsight Scripts</a></li>
+  </ul>
+  <h4>Project</h4>
+  <ul>
+    <li><a href="https://github.com/theatrus/psf-guard" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard')">GitHub</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/releases" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/releases')">Releases</a></li>
+    <li><a href="https://github.com/theatrus/psf-guard/issues" onclick="return gtag_report_conversion('https://github.com/theatrus/psf-guard/issues')">Report an issue</a></li>
+    <li><a href="https://theatr.us/software">More at theatr.us</a></li>
+  </ul>
+  </div>
+</details>
+<script>
+  (() => {
+    const menu = document.currentScript.previousElementSibling;
+    const narrow = window.matchMedia("(max-width: 900px)");
+    const sync = () => { menu.open = !narrow.matches; };
+    sync();
+    narrow.addEventListener("change", sync);
+    const nav = menu.parentElement;
+    const active = menu.querySelector("a.active");
+    if (active && nav.scrollHeight > nav.clientHeight) {
+      nav.scrollTop = active.offsetTop - nav.clientHeight / 2;
+    }
+  })();
+</script>
+</aside>
+<!-- docs-nav:end -->
+
+<main class="docs-main">
+<h1>New in 0.18</h1>
+<p><a href="release-notes-0.18.html#download">Download 0.18.0</a> · <a href="release-notes-0.18.html#upgrading">Before you upgrade</a> · <a href="release-notes-0.18.html">Full release notes</a></p>
+<h2>Which filter should you use tonight?</h2>
+<p>Open a plan’s <strong>Visibility</strong> tab. If OIII shows 3× at midnight, you’d need about three hours through that filter to match one hour with the Moon down. Compare the filters by hour. After updating the Director plugin, you can <a href="planning.html#moonlight">set a limit for each filter</a> so the rig skips costly exposures.</p>
+<h2>Find frames that need a closer look</h2>
+<p>Choose <strong>View → Advanced query</strong> in the grid or Sequence. <a href="grader.html#query">Find unusually soft frames</a> by comparing each one with others through the same filter. Share the URL to show someone else the same selection.</p>
+<h2>Use the panels and channels you have</h2>
+<p>Combine 1×1 H-alpha and 2×2 OIII from the same telescope. Guard and Studio can save <a href="stacking.html">partial mosaics</a> and show which panels are missing. In Studio, <a href="https://psf.studio/processing.html#stack-lights">group lights by solved position</a> when the panel names are wrong.</p>
+<h2>Keep the emission in a galaxy’s arms</h2>
+<p>When you <a href="https://psf.studio/processing.html#continuum">subtract continuum</a>, choose <strong>Galaxy</strong> to remove broadband light from the core and arms while keeping H II regions. Choose <strong>Stars</strong> for a field where removing red stars leaves blue ones behind. Guard color previews offer both methods too.</p>
+<h2>Put your finished picture on the Sky</h2>
+<p><a href="sky.html#finished">Add a Studio picture or a JPEG, PNG or TIFF</a> to your project. Guard uses its stars to place it over your stacks. Zoom in, choose which stack appears on top and click <strong>Save PNG</strong> to share the map.</p>
+</main>
+</div>
+
+<script src="../js/lightbox.js?v=1" defer></script>
+</body>
+</html>
